@@ -7,16 +7,22 @@ part of 'models.dart';
 class Team implements SdkJsonModel {
   /// Value is always "team"
   final String? type;
+
   /// The id of the team
   final String? id;
+
   /// The name of the team
   final String? name;
+
   /// The list of admin IDs that are a part of the team.
   final List<int>? adminIds;
+
   /// Admin priority levels for the team
   final AdminPriorityLevel? adminPriorityLevel;
+
   /// The assignment limit for the team. This field is only present when the team's distribution type is load balanced.
   final int? assignmentLimit;
+
   /// Describes how assignments are distributed among the team members
   final String? distributionMethod;
 
@@ -48,42 +54,57 @@ class Team implements SdkJsonModel {
     Object? adminPriorityLevel = sdkOmittedValue,
     Object? assignmentLimit = sdkOmittedValue,
     Object? distributionMethod = sdkOmittedValue,
-  }) => Team(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    adminIds: identical(adminIds, sdkOmittedValue) ? this.adminIds : adminIds as List<int>?,
-    adminPriorityLevel: identical(
-      adminPriorityLevel,
-      sdkOmittedValue,
-    ) ? this.adminPriorityLevel : adminPriorityLevel as AdminPriorityLevel?,
-    assignmentLimit: identical(assignmentLimit, sdkOmittedValue) ? this.assignmentLimit : assignmentLimit as int?,
-    distributionMethod: identical(
-      distributionMethod,
-      sdkOmittedValue,
-    ) ? this.distributionMethod : distributionMethod as String?,
-  );
+  }) =>
+      Team(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        adminIds: identical(adminIds, sdkOmittedValue)
+            ? this.adminIds
+            : adminIds as List<int>?,
+        adminPriorityLevel: identical(
+          adminPriorityLevel,
+          sdkOmittedValue,
+        )
+            ? this.adminPriorityLevel
+            : adminPriorityLevel as AdminPriorityLevel?,
+        assignmentLimit: identical(assignmentLimit, sdkOmittedValue)
+            ? this.assignmentLimit
+            : assignmentLimit as int?,
+        distributionMethod: identical(
+          distributionMethod,
+          sdkOmittedValue,
+        )
+            ? this.distributionMethod
+            : distributionMethod as String?,
+      );
 
-  factory Team.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Team(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    adminIds: (json['admin_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    adminPriorityLevel: json['admin_priority_level'] != null ? AdminPriorityLevel.fromJson(
-      json['admin_priority_level'] as Map<String, dynamic>
-    ) : null,
-    assignmentLimit: (json['assignment_limit'] as num?)?.toInt(),
-    distributionMethod: json['distribution_method'] as String?,
-  ), json);
+  factory Team.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Team(
+        type: json['type'] as String?,
+        id: json['id'] as String?,
+        name: json['name'] as String?,
+        adminIds: (json['admin_ids'] as List?)
+            ?.map((e) => (e as num).toInt())
+            .toList(),
+        adminPriorityLevel: json['admin_priority_level'] != null
+            ? AdminPriorityLevel.fromJson(
+                json['admin_priority_level'] as Map<String, dynamic>)
+            : null,
+        assignmentLimit: (json['assignment_limit'] as num?)?.toInt(),
+        distributionMethod: json['distribution_method'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (adminIds case final value?) 'admin_ids': value,
-    if (adminPriorityLevel case final value?) 'admin_priority_level': value.toJson(),
-    if (assignmentLimit case final value?) 'assignment_limit': value,
-    if (distributionMethod case final value?) 'distribution_method': value,
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (adminIds case final value?) 'admin_ids': value,
+        if (adminPriorityLevel case final value?)
+          'admin_priority_level': value.toJson(),
+        if (assignmentLimit case final value?) 'assignment_limit': value,
+        if (distributionMethod case final value?) 'distribution_method': value,
+      };
 }

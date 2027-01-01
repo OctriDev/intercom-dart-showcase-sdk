@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class HelpCenterNamespace {
   final ClientConfig _config;
   HelpCenterNamespace(ClientConfig config) : _config = config;
+
   /// Lists URL redirects configured for a help center, ordered by the `updated_at` attribute in descending order. Use
   /// `page` and `per_page` to paginate the results. Access requires the `read_help_center_redirects_scope` OAuth scope.
   ///
@@ -227,5 +228,4 @@ class HelpCenterNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

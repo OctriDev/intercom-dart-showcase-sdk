@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class SwitchNamespace {
   final ClientConfig _config;
   SwitchNamespace(ClientConfig config) : _config = config;
+
   /// Triggers a phone call redirect by sending an SMS with a Messenger link to the specified phone number. Supply
   /// `phone` in E.164 format; you can also include `custom_attributes` to add caller-set attributes to the contact or
   /// lead. The SMS directs the recipient to continue the conversation in Messenger.
@@ -26,5 +27,4 @@ class SwitchNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

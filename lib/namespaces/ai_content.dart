@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class AiContentNamespace {
   final ClientConfig _config;
   AiContentNamespace(ClientConfig config) : _config = config;
+
   /// Lists the content import sources configured for the workspace. Use the pagination links in the response to
   /// navigate through the source list. Each source represents an external source added to the Fin Content Library.
   ///
@@ -211,5 +212,4 @@ class AiContentNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -7,6 +7,7 @@ part of 'contacts.dart';
 class MergePreviewAttributeChanges implements SdkJsonModel {
   /// The individual attribute changes. Capped at 50 items; total_count reflects the full number of changes.
   final List<MergePreviewAttributeChange>? attributes;
+
   /// The total number of attribute changes detected, which may exceed the number of items in attributes.
   final int? totalCount;
 
@@ -20,25 +21,34 @@ class MergePreviewAttributeChanges implements SdkJsonModel {
   MergePreviewAttributeChanges _copyWith({
     Object? attributes = sdkOmittedValue,
     Object? totalCount = sdkOmittedValue,
-  }) => MergePreviewAttributeChanges(
-    attributes: identical(
-      attributes,
-      sdkOmittedValue,
-    ) ? this.attributes : attributes as List<MergePreviewAttributeChange>?,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-  );
+  }) =>
+      MergePreviewAttributeChanges(
+        attributes: identical(
+          attributes,
+          sdkOmittedValue,
+        )
+            ? this.attributes
+            : attributes as List<MergePreviewAttributeChange>?,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+      );
 
   factory MergePreviewAttributeChanges.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MergePreviewAttributeChanges(
-    attributes: (json['attributes'] as List?)?.map(
-      (e) => MergePreviewAttributeChange.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    totalCount: (json['total_count'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          MergePreviewAttributeChanges(
+            attributes: (json['attributes'] as List?)
+                ?.map((e) => MergePreviewAttributeChange.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            totalCount: (json['total_count'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (attributes case final value?) 'attributes': value.map((item) => item.toJson()).toList(),
-    if (totalCount case final value?) 'total_count': value,
-  };
+        if (attributes case final value?)
+          'attributes': value.map((item) => item.toJson()).toList(),
+        if (totalCount case final value?) 'total_count': value,
+      };
 }

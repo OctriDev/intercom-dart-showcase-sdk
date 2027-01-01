@@ -7,13 +7,17 @@ part of 'models.dart';
 class Tag implements SdkJsonModel {
   /// value is "tag"
   final String? type;
+
   /// The id of the tag
   final String? id;
+
   /// The name of the tag
   final String? name;
+
   /// The time when the tag was applied to the object. Only present when the tag is returned as part of a tagging
   /// operation on a contact, conversation, or ticket.
   final int? appliedAt;
+
   /// The admin who applied the tag. Only present when the tag is returned as part of a tagging operation on a contact,
   /// conversation, or ticket.
   final Reference? appliedBy;
@@ -34,65 +38,80 @@ class Tag implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? appliedAt = sdkOmittedValue,
     Object? appliedBy = sdkOmittedValue,
-  }) => Tag(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    appliedAt: identical(appliedAt, sdkOmittedValue) ? this.appliedAt : appliedAt as int?,
-    appliedBy: identical(appliedBy, sdkOmittedValue) ? this.appliedBy : appliedBy as Reference?,
-  );
+  }) =>
+      Tag(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        appliedAt: identical(appliedAt, sdkOmittedValue)
+            ? this.appliedAt
+            : appliedAt as int?,
+        appliedBy: identical(appliedBy, sdkOmittedValue)
+            ? this.appliedBy
+            : appliedBy as Reference?,
+      );
 
-  factory Tag.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Tag(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    appliedAt: (json['applied_at'] as num?)?.toInt(),
-    appliedBy: json['applied_by'] != null ? Reference.fromJson(json['applied_by'] as Map<String, dynamic>) : null,
-  ), json);
+  factory Tag.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Tag(
+        type: json['type'] as String?,
+        id: json['id'] as String?,
+        name: json['name'] as String?,
+        appliedAt: (json['applied_at'] as num?)?.toInt(),
+        appliedBy: json['applied_by'] != null
+            ? Reference.fromJson(json['applied_by'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (appliedAt case final value?) 'applied_at': value,
-    if (appliedBy case final value?) 'applied_by': value.toJson(),
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (appliedAt case final value?) 'applied_at': value,
+        if (appliedBy case final value?) 'applied_by': value.toJson(),
+      };
 }
 
 /// A tag allows you to label your contacts, companies, and conversations and list them using that tag.
 class TagBasic implements SdkJsonModel {
   /// value is "tag"
   final String? type;
+
   /// The id of the tag
   final String? id;
+
   /// The name of the tag
   final String? name;
 
   const TagBasic({this.type, this.id, this.name});
 
-  TagBasic Function({String? type, String? id, String? name}) get copyWith => _copyWith;
+  TagBasic Function({String? type, String? id, String? name}) get copyWith =>
+      _copyWith;
 
   TagBasic _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => TagBasic(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      TagBasic(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory TagBasic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TagBasic(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-  ), json);
+  factory TagBasic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TagBasic(
+        type: json['type'] as String?,
+        id: json['id'] as String?,
+        name: json['name'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+      };
 }

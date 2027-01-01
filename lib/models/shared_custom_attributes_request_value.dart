@@ -6,54 +6,80 @@ part of 'shared_custom.dart';
 sealed class CustomAttributesRequestValue extends SdkUnion {
   const CustomAttributesRequestValue();
   factory CustomAttributesRequestValue.fromJson(Object? json) {
-    if (json is String) { return CustomAttributesRequestValueString(json); }
-    if (json is int) { return CustomAttributesRequestValueInt(json); }
-    if (json is num) { return CustomAttributesRequestValueDouble(json.toDouble()); }
-    if (json is bool) { return CustomAttributesRequestValueBool(json); }
+    if (json is String) {
+      return CustomAttributesRequestValueString(json);
+    }
+    if (json is int) {
+      return CustomAttributesRequestValueInt(json);
+    }
+    if (json is num) {
+      return CustomAttributesRequestValueDouble(json.toDouble());
+    }
+    if (json is bool) {
+      return CustomAttributesRequestValueBool(json);
+    }
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<CustomAttributesRequestValue>(json, [
         () => CustomAttributesRequestValueDatetime(Datetime.fromJson(json)),
-        () => CustomAttributesRequestValueObjectInstanceList(CustomObjectInstanceList.fromJson(json)),
+        () => CustomAttributesRequestValueObjectInstanceList(
+            CustomObjectInstanceList.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    try { return CustomAttributesRequestValueDatetime(Datetime.fromJson(json)); } catch (_) {}
-    throw FormatException("No variant matched for CustomAttributesRequestValue");
+    try {
+      return CustomAttributesRequestValueDatetime(Datetime.fromJson(json));
+    } catch (_) {}
+    throw FormatException(
+        "No variant matched for CustomAttributesRequestValue");
   }
 }
 
-final class CustomAttributesRequestValueString extends CustomAttributesRequestValue {
+final class CustomAttributesRequestValueString
+    extends CustomAttributesRequestValue {
   final String value;
   const CustomAttributesRequestValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class CustomAttributesRequestValueInt extends CustomAttributesRequestValue {
+final class CustomAttributesRequestValueInt
+    extends CustomAttributesRequestValue {
   final int value;
   const CustomAttributesRequestValueInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class CustomAttributesRequestValueDouble extends CustomAttributesRequestValue {
+final class CustomAttributesRequestValueDouble
+    extends CustomAttributesRequestValue {
   final double value;
   const CustomAttributesRequestValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class CustomAttributesRequestValueBool extends CustomAttributesRequestValue {
+final class CustomAttributesRequestValueBool
+    extends CustomAttributesRequestValue {
   final bool value;
   const CustomAttributesRequestValueBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class CustomAttributesRequestValueDatetime extends CustomAttributesRequestValue {
+final class CustomAttributesRequestValueDatetime
+    extends CustomAttributesRequestValue {
   final Datetime value;
   const CustomAttributesRequestValueDatetime(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CustomAttributesRequestValueObjectInstanceList extends CustomAttributesRequestValue {
+final class CustomAttributesRequestValueObjectInstanceList
+    extends CustomAttributesRequestValue {
   final CustomObjectInstanceList value;
   const CustomAttributesRequestValueObjectInstanceList(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -7,17 +7,26 @@ part of 'models.dart';
 class TicketState implements SdkJsonModel {
   /// String representing the object's type. Always has the value `ticket_state`.
   final String? type;
+
   /// The id of the ticket state
   final String? id;
+
   /// The category of the ticket state
   final TicketStateCategory? category;
+
   /// The state the ticket is currently in, in a human readable form - visible in Intercom
   final String? internalLabel;
+
   /// The state the ticket is currently in, in a human readable form - visible to customers, in the messenger, email and
   /// tickets portal.
   final String? externalLabel;
 
-  const TicketState({this.type, this.id, this.category, this.internalLabel, this.externalLabel});
+  const TicketState(
+      {this.type,
+      this.id,
+      this.category,
+      this.internalLabel,
+      this.externalLabel});
 
   TicketState Function({
     String? type,
@@ -33,28 +42,39 @@ class TicketState implements SdkJsonModel {
     Object? category = sdkOmittedValue,
     Object? internalLabel = sdkOmittedValue,
     Object? externalLabel = sdkOmittedValue,
-  }) => TicketState(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    category: identical(category, sdkOmittedValue) ? this.category : category as TicketStateCategory?,
-    internalLabel: identical(internalLabel, sdkOmittedValue) ? this.internalLabel : internalLabel as String?,
-    externalLabel: identical(externalLabel, sdkOmittedValue) ? this.externalLabel : externalLabel as String?,
-  );
+  }) =>
+      TicketState(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        category: identical(category, sdkOmittedValue)
+            ? this.category
+            : category as TicketStateCategory?,
+        internalLabel: identical(internalLabel, sdkOmittedValue)
+            ? this.internalLabel
+            : internalLabel as String?,
+        externalLabel: identical(externalLabel, sdkOmittedValue)
+            ? this.externalLabel
+            : externalLabel as String?,
+      );
 
-  factory TicketState.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TicketState(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-    category: json['category'] != null ? TicketStateCategory.fromJson(json['category'] as String) : null,
-    internalLabel: json['internal_label'] as String?,
-    externalLabel: json['external_label'] as String?,
-  ), json);
+  factory TicketState.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TicketState(
+        type: json['type'] as String?,
+        id: json['id'] as String?,
+        category: json['category'] != null
+            ? TicketStateCategory.fromJson(json['category'] as String)
+            : null,
+        internalLabel: json['internal_label'] as String?,
+        externalLabel: json['external_label'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-    if (category case final value?) 'category': value.toJson(),
-    if (internalLabel case final value?) 'internal_label': value,
-    if (externalLabel case final value?) 'external_label': value,
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+        if (category case final value?) 'category': value.toJson(),
+        if (internalLabel case final value?) 'internal_label': value,
+        if (externalLabel case final value?) 'external_label': value,
+      };
 }

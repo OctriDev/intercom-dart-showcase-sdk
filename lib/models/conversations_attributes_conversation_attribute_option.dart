@@ -7,35 +7,45 @@ part of 'conversations_attributes.dart';
 class ConversationAttributeOption implements SdkJsonModel {
   /// The unique UUID identifier for this option. Use this value as `option_id` in the options management endpoints.
   final String? id;
+
   /// The display label for the option.
   final String? label;
+
   /// Whether this option is archived (soft-deleted).
   final bool? archived;
 
   const ConversationAttributeOption({this.id, this.label, this.archived});
 
-  ConversationAttributeOption Function({String? id, String? label, bool? archived}) get copyWith => _copyWith;
+  ConversationAttributeOption Function(
+      {String? id, String? label, bool? archived}) get copyWith => _copyWith;
 
   ConversationAttributeOption _copyWith({
     Object? id = sdkOmittedValue,
     Object? label = sdkOmittedValue,
     Object? archived = sdkOmittedValue,
-  }) => ConversationAttributeOption(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    label: identical(label, sdkOmittedValue) ? this.label : label as String?,
-    archived: identical(archived, sdkOmittedValue) ? this.archived : archived as bool?,
-  );
+  }) =>
+      ConversationAttributeOption(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        label:
+            identical(label, sdkOmittedValue) ? this.label : label as String?,
+        archived: identical(archived, sdkOmittedValue)
+            ? this.archived
+            : archived as bool?,
+      );
 
-  factory ConversationAttributeOption.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConversationAttributeOption(
-    id: json['id'] as String?,
-    label: json['label'] as String?,
-    archived: json['archived'] as bool?,
-  ), json);
+  factory ConversationAttributeOption.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationAttributeOption(
+            id: json['id'] as String?,
+            label: json['label'] as String?,
+            archived: json['archived'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (label case final value?) 'label': value,
-    if (archived case final value?) 'archived': value,
-  };
+        if (id case final value?) 'id': value,
+        if (label case final value?) 'label': value,
+        if (archived case final value?) 'archived': value,
+      };
 }

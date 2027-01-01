@@ -7,12 +7,15 @@ part of 'articles.dart';
 class ArticleList implements SdkJsonModel {
   /// The type of the object - `list`.
   final ArticleListType? type;
+
   /// Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts of data.
   /// A "cursor" or pointer is used to keep track of the current position in the result set, allowing the API to return
   /// the data in small chunks or "pages" as needed.
   final CursorPages? pages;
+
   /// A count of the total number of articles.
   final int? totalCount;
+
   /// An array of Article objects
   final List<ArticleListItem>? data;
 
@@ -30,25 +33,43 @@ class ArticleList implements SdkJsonModel {
     Object? pages = sdkOmittedValue,
     Object? totalCount = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ArticleList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ArticleListType?,
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as CursorPages?,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ArticleListItem>?,
-  );
+  }) =>
+      ArticleList(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ArticleListType?,
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as CursorPages?,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ArticleListItem>?,
+      );
 
-  factory ArticleList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ArticleList(
-    type: json['type'] != null ? ArticleListType.fromJson(json['type'] as String) : null,
-    pages: json['pages'] != null ? CursorPages.fromJson(json['pages'] as Map<String, dynamic>) : null,
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    data: (json['data'] as List?)?.map((e) => ArticleListItem.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ArticleList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ArticleList(
+        type: json['type'] != null
+            ? ArticleListType.fromJson(json['type'] as String)
+            : null,
+        pages: json['pages'] != null
+            ? CursorPages.fromJson(json['pages'] as Map<String, dynamic>)
+            : null,
+        totalCount: (json['total_count'] as num?)?.toInt(),
+        data: (json['data'] as List?)
+            ?.map((e) => ArticleListItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (pages case final value?) 'pages': value.toJson(),
-    if (totalCount case final value?) 'total_count': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (pages case final value?) 'pages': value.toJson(),
+        if (totalCount case final value?) 'total_count': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class BrandsNamespace {
   final ClientConfig _config;
   BrandsNamespace(ClientConfig config) : _config = config;
+
   /// Lists all brands configured for the workspace, including the default brand. Use this operation to retrieve brand
   /// identifiers and configuration details. The default brand's ID matches the workspace ID.
   ///
@@ -14,7 +15,8 @@ class BrandsNamespace {
   Future<BrandList> list(
       {IntercomVersion? intercomVersion,
       RequestOptions? requestOptions}) async {
-    return brands_methods.listBrands(_config, intercomVersion: intercomVersion, requestOptions: requestOptions);
+    return brands_methods.listBrands(_config,
+        intercomVersion: intercomVersion, requestOptions: requestOptions);
   }
 
   /// Retrieves a brand by its unique identifier. Use `id` to select the brand; the response includes its display name,
@@ -32,5 +34,4 @@ class BrandsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

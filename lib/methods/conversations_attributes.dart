@@ -12,20 +12,24 @@ import '../types.dart';
 /// You can fetch a list of all conversation attributes for your workspace.
 ///
 /// [includeArchived] Include archived attributes in the list. Default `false`.
-Future<ConversationAttributeList>
-    listConversationAttributes(ClientConfig config,
-        {bool? includeArchived,
-        IntercomVersion? intercomVersion,
-        RequestOptions? requestOptions}) async {
+Future<ConversationAttributeList> listConversationAttributes(
+    ClientConfig config,
+    {bool? includeArchived,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ConversationAttributeList>(
           'GET', '/conversations/attributes',
           config: config,
           query: {'include_archived': includeArchived},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listConversationAttributes',
-          fromJsonRaw: (value) => ConversationAttributeList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ConversationAttributeList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -41,14 +45,15 @@ Future<ConversationAttribute> createConversationAttribute(ClientConfig config,
           'POST', '/conversations/attributes',
           config: config,
           body: body,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createConversationAttribute',
           fromJsonRaw: (value) => ConversationAttribute.fromJson(value),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -64,14 +69,15 @@ Future<ConversationAttribute> getConversationAttribute(ClientConfig config,
   return (await sdkRequest<ConversationAttribute>(
           'GET', '/conversations/attributes/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'getConversationAttribute',
           fromJsonRaw: (value) => ConversationAttribute.fromJson(value),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -111,7 +117,8 @@ Future<ConversationAttribute> updateConversationAttribute(ClientConfig config,
             'visible_to_team_ids': SdkUtils.optional(visibleToTeamIds),
             'reference': SdkUtils.optional(reference)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateConversationAttribute',
           fromJsonRaw: (value) => ConversationAttribute.fromJson(value),
           options: requestOptions,
@@ -135,14 +142,15 @@ Future<ConversationAttribute> deleteConversationAttribute(ClientConfig config,
   return (await sdkRequest<ConversationAttribute>('DELETE',
           '/conversations/attributes/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteConversationAttribute',
           fromJsonRaw: (value) => ConversationAttribute.fromJson(value),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -153,17 +161,18 @@ Future<ConversationAttribute> deleteConversationAttribute(ClientConfig config,
 ///
 /// [id] The conversation attribute id
 /// [label] The label for the new option.
-Future<ConversationAttribute>
-    createConversationAttributeOption(ClientConfig config,
-        {required int id,
-        required String label,
-        IntercomVersion? intercomVersion,
-        RequestOptions? requestOptions}) async {
+Future<ConversationAttribute> createConversationAttributeOption(
+    ClientConfig config,
+    {required int id,
+    required String label,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ConversationAttribute>('POST',
           '/conversations/attributes/${SdkUtils.pathSegment('id', id)}/options',
           config: config,
           body: {'label': label},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createConversationAttributeOption',
           fromJsonRaw: (value) => ConversationAttribute.fromJson(value),
           options: requestOptions,
@@ -186,19 +195,21 @@ Future<ConversationAttribute>
 /// [optionId] The UUID of the list option to update (from the `id` field in the
 ///   options array)
 /// [label] The updated label for the option.
-Future<ConversationAttribute>
-    updateConversationAttributeOption(ClientConfig config,
-        {required int id,
-        required String optionId,
-        required String label,
-        IntercomVersion? intercomVersion,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ConversationAttribute>('PUT',
+Future<ConversationAttribute> updateConversationAttributeOption(
+    ClientConfig config,
+    {required int id,
+    required String optionId,
+    required String label,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ConversationAttribute>(
+          'PUT',
           '/conversations/attributes/${SdkUtils.pathSegment('id', id)}/options'
               '/${SdkUtils.pathSegment('option_id', optionId)}',
           config: config,
           body: {'label': label},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateConversationAttributeOption',
           fromJsonRaw: (value) => ConversationAttribute.fromJson(value),
           options: requestOptions,
@@ -219,24 +230,26 @@ Future<ConversationAttribute>
 /// [id] The conversation attribute id
 /// [optionId] The UUID of the list option to archive (from the `id` field in
 ///   the options array)
-Future<ConversationAttribute>
-    deleteConversationAttributeOption(ClientConfig config,
-        {required int id,
-        required String optionId,
-        IntercomVersion? intercomVersion,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ConversationAttribute>('DELETE',
+Future<ConversationAttribute> deleteConversationAttributeOption(
+    ClientConfig config,
+    {required int id,
+    required String optionId,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ConversationAttribute>(
+          'DELETE',
           '/conversations/attributes/${SdkUtils.pathSegment('id', id)}/options'
               '/${SdkUtils.pathSegment('option_id', optionId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteConversationAttributeOption',
           fromJsonRaw: (value) => ConversationAttribute.fromJson(value),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

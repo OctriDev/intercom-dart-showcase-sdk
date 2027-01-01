@@ -9,54 +9,66 @@ class ConversationAttributeUpdatedByAdminAttribute implements SdkJsonModel {
 
   const ConversationAttributeUpdatedByAdminAttribute({this.name});
 
-  ConversationAttributeUpdatedByAdminAttribute Function({String? name}) get copyWith => _copyWith;
+  ConversationAttributeUpdatedByAdminAttribute Function({String? name})
+      get copyWith => _copyWith;
 
   ConversationAttributeUpdatedByAdminAttribute _copyWith(
-    {Object? name = sdkOmittedValue}
-  ) => ConversationAttributeUpdatedByAdminAttribute(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+          {Object? name = sdkOmittedValue}) =>
+      ConversationAttributeUpdatedByAdminAttribute(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory ConversationAttributeUpdatedByAdminAttribute.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationAttributeUpdatedByAdminAttribute(
-    name: json['name'] as String?,
-  ), json);
+  factory ConversationAttributeUpdatedByAdminAttribute.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationAttributeUpdatedByAdminAttribute(
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-  };
+        if (name case final value?) 'name': value,
+      };
 }
 
 class ConversationAttributeUpdatedByAdminValue implements SdkJsonModel {
   /// Current value of the CDA updated
   final String? name;
+
   /// Previous value of the CDA
   final String? previous;
 
   const ConversationAttributeUpdatedByAdminValue({this.name, this.previous});
 
-  ConversationAttributeUpdatedByAdminValue Function({String? name, String? previous}) get copyWith => _copyWith;
+  ConversationAttributeUpdatedByAdminValue Function(
+      {String? name, String? previous}) get copyWith => _copyWith;
 
   ConversationAttributeUpdatedByAdminValue _copyWith({
     Object? name = sdkOmittedValue,
     Object? previous = sdkOmittedValue,
-  }) => ConversationAttributeUpdatedByAdminValue(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    previous: identical(previous, sdkOmittedValue) ? this.previous : previous as String?,
-  );
+  }) =>
+      ConversationAttributeUpdatedByAdminValue(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        previous: identical(previous, sdkOmittedValue)
+            ? this.previous
+            : previous as String?,
+      );
 
-  factory ConversationAttributeUpdatedByAdminValue.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationAttributeUpdatedByAdminValue(
-    name: json['name'] as String?,
-    previous: json['previous'] as String?,
-  ), json);
+  factory ConversationAttributeUpdatedByAdminValue.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationAttributeUpdatedByAdminValue(
+            name: json['name'] as String?,
+            previous: json['previous'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (previous case final value?) 'previous': value,
-  };
+        if (name case final value?) 'name': value,
+        if (previous case final value?) 'previous': value,
+      };
 }
 
 /// Contains details about Custom Data Attributes (CDAs) that were modified by an admin (operator) for conversation part
@@ -75,27 +87,37 @@ class ConversationAttributeUpdatedByAdmin implements SdkJsonModel {
   ConversationAttributeUpdatedByAdmin _copyWith({
     Object? attribute = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => ConversationAttributeUpdatedByAdmin(
-    attribute: identical(
-      attribute,
-      sdkOmittedValue,
-    ) ? this.attribute : attribute as ConversationAttributeUpdatedByAdminAttribute?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as ConversationAttributeUpdatedByAdminValue?,
-  );
+  }) =>
+      ConversationAttributeUpdatedByAdmin(
+        attribute: identical(
+          attribute,
+          sdkOmittedValue,
+        )
+            ? this.attribute
+            : attribute as ConversationAttributeUpdatedByAdminAttribute?,
+        value: identical(value, sdkOmittedValue)
+            ? this.value
+            : value as ConversationAttributeUpdatedByAdminValue?,
+      );
 
-  factory ConversationAttributeUpdatedByAdmin.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationAttributeUpdatedByAdmin(
-    attribute: json['attribute'] != null ? ConversationAttributeUpdatedByAdminAttribute.fromJson(
-      json['attribute'] as Map<String, dynamic>
-    ) : null,
-    value: json['value'] != null
-      ? ConversationAttributeUpdatedByAdminValue.fromJson(json['value'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory ConversationAttributeUpdatedByAdmin.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationAttributeUpdatedByAdmin(
+            attribute: json['attribute'] != null
+                ? ConversationAttributeUpdatedByAdminAttribute.fromJson(
+                    json['attribute'] as Map<String, dynamic>)
+                : null,
+            value: json['value'] != null
+                ? ConversationAttributeUpdatedByAdminValue.fromJson(
+                    json['value'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (attribute case final value?) 'attribute': value.toJson(),
-    if (value case final value?) 'value': value.toJson(),
-  };
+        if (attribute case final value?) 'attribute': value.toJson(),
+        if (value case final value?) 'value': value.toJson(),
+      };
 }

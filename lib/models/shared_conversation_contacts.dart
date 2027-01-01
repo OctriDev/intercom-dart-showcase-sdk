@@ -7,6 +7,7 @@ part of 'shared_conversation.dart';
 /// were added via the group conversation feature.
 class ConversationContacts implements SdkJsonModel {
   final ConversationContactsType? type;
+
   /// The list of contacts (users or leads) involved in this conversation. This will only contain one customer unless
   /// more were added via the group conversation feature.
   final List<ContactReference>? contacts;
@@ -21,19 +22,33 @@ class ConversationContacts implements SdkJsonModel {
   ConversationContacts _copyWith({
     Object? type = sdkOmittedValue,
     Object? contacts = sdkOmittedValue,
-  }) => ConversationContacts(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ConversationContactsType?,
-    contacts: identical(contacts, sdkOmittedValue) ? this.contacts : contacts as List<ContactReference>?,
-  );
+  }) =>
+      ConversationContacts(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ConversationContactsType?,
+        contacts: identical(contacts, sdkOmittedValue)
+            ? this.contacts
+            : contacts as List<ContactReference>?,
+      );
 
-  factory ConversationContacts.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConversationContacts(
-    type: json['type'] != null ? ConversationContactsType.fromJson(json['type'] as String) : null,
-    contacts: (json['contacts'] as List?)?.map((e) => ContactReference.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ConversationContacts.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationContacts(
+            type: json['type'] != null
+                ? ConversationContactsType.fromJson(json['type'] as String)
+                : null,
+            contacts: (json['contacts'] as List?)
+                ?.map(
+                    (e) => ContactReference.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (contacts case final value?) 'contacts': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (contacts case final value?)
+          'contacts': value.map((item) => item.toJson()).toList(),
+      };
 }

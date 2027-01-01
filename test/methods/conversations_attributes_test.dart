@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_intercom/octridev_intercom.dart';
-import 'package:octridev_intercom/methods/conversations_attributes.dart' as conversations_attributes_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_intercom/methods/conversations_attributes.dart'
+    as conversations_attributes_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,21 +13,25 @@ void main() {
   groupMethodTests('conversations_attributes', (config) {
     test('createConversationAttribute', () async {
       final example = MethodExample('createConversationAttribute');
-      final actual = await conversations_attributes_methods.createConversationAttribute(
+      final actual =
+          await conversations_attributes_methods.createConversationAttribute(
         config,
-        body: CreateConversationAttributeRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: CreateConversationAttributeRequest.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
         intercomVersion: IntercomVersion.fromJson('2.17'),
       );
       example.expectAnswer(actual);
     });
 
-    test('createConversationAttribute answers 401 with its declared error body', () async {
+    test('createConversationAttribute answers 401 with its declared error body',
+        () async {
       final example = MethodExample('createConversationAttribute', '401');
       await example.expectError(
         401,
         () => conversations_attributes_methods.createConversationAttribute(
           config,
-          body: CreateConversationAttributeRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: CreateConversationAttributeRequest.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
           intercomVersion: IntercomVersion.fromJson('2.17'),
         ),
       );
@@ -33,7 +39,8 @@ void main() {
 
     test('createConversationAttributeOption', () async {
       final example = MethodExample('createConversationAttributeOption');
-      final actual = await conversations_attributes_methods.createConversationAttributeOption(
+      final actual = await conversations_attributes_methods
+          .createConversationAttributeOption(
         config,
         id: 2,
         label: 'High',
@@ -42,11 +49,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createConversationAttributeOption answers 401 with its declared error body', () async {
+    test(
+        'createConversationAttributeOption answers 401 with its declared error body',
+        () async {
       final example = MethodExample('createConversationAttributeOption', '401');
       await example.expectError(
         401,
-        () => conversations_attributes_methods.createConversationAttributeOption(
+        () =>
+            conversations_attributes_methods.createConversationAttributeOption(
           config,
           id: 2,
           label: 'High',
@@ -57,7 +67,8 @@ void main() {
 
     test('deleteConversationAttribute', () async {
       final example = MethodExample('deleteConversationAttribute');
-      final actual = await conversations_attributes_methods.deleteConversationAttribute(
+      final actual =
+          await conversations_attributes_methods.deleteConversationAttribute(
         config,
         id: 8,
         intercomVersion: IntercomVersion.fromJson('2.17'),
@@ -65,7 +76,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteConversationAttribute answers 401 with its declared error body', () async {
+    test('deleteConversationAttribute answers 401 with its declared error body',
+        () async {
       final example = MethodExample('deleteConversationAttribute', '401');
       await example.expectError(
         401,
@@ -79,7 +91,8 @@ void main() {
 
     test('deleteConversationAttributeOption', () async {
       final example = MethodExample('deleteConversationAttributeOption');
-      final actual = await conversations_attributes_methods.deleteConversationAttributeOption(
+      final actual = await conversations_attributes_methods
+          .deleteConversationAttributeOption(
         config,
         id: 2,
         optionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
@@ -88,11 +101,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteConversationAttributeOption answers 401 with its declared error body', () async {
+    test(
+        'deleteConversationAttributeOption answers 401 with its declared error body',
+        () async {
       final example = MethodExample('deleteConversationAttributeOption', '401');
       await example.expectError(
         401,
-        () => conversations_attributes_methods.deleteConversationAttributeOption(
+        () =>
+            conversations_attributes_methods.deleteConversationAttributeOption(
           config,
           id: 2,
           optionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
@@ -103,7 +119,8 @@ void main() {
 
     test('getConversationAttribute', () async {
       final example = MethodExample('getConversationAttribute');
-      final actual = await conversations_attributes_methods.getConversationAttribute(
+      final actual =
+          await conversations_attributes_methods.getConversationAttribute(
         config,
         id: 3,
         intercomVersion: IntercomVersion.fromJson('2.17'),
@@ -111,7 +128,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('getConversationAttribute answers 401 with its declared error body', () async {
+    test('getConversationAttribute answers 401 with its declared error body',
+        () async {
       final example = MethodExample('getConversationAttribute', '401');
       await example.expectError(
         401,
@@ -125,7 +143,8 @@ void main() {
 
     test('listConversationAttributes', () async {
       final example = MethodExample('listConversationAttributes');
-      final actual = await conversations_attributes_methods.listConversationAttributes(
+      final actual =
+          await conversations_attributes_methods.listConversationAttributes(
         config,
         includeArchived: false,
         intercomVersion: IntercomVersion.fromJson('2.17'),
@@ -133,7 +152,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listConversationAttributes answers 401 with its declared error body', () async {
+    test('listConversationAttributes answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listConversationAttributes', '401');
       await example.expectError(
         401,
@@ -147,7 +167,8 @@ void main() {
 
     test('updateConversationAttribute', () async {
       final example = MethodExample('updateConversationAttribute');
-      final actual = await conversations_attributes_methods.updateConversationAttribute(
+      final actual =
+          await conversations_attributes_methods.updateConversationAttribute(
         config,
         id: 8,
         intercomVersion: IntercomVersion.fromJson('2.17'),
@@ -161,7 +182,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateConversationAttribute answers 401 with its declared error body', () async {
+    test('updateConversationAttribute answers 401 with its declared error body',
+        () async {
       final example = MethodExample('updateConversationAttribute', '401');
       await example.expectError(
         401,
@@ -181,7 +203,8 @@ void main() {
 
     test('updateConversationAttributeOption', () async {
       final example = MethodExample('updateConversationAttributeOption');
-      final actual = await conversations_attributes_methods.updateConversationAttributeOption(
+      final actual = await conversations_attributes_methods
+          .updateConversationAttributeOption(
         config,
         id: 2,
         optionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
@@ -191,11 +214,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateConversationAttributeOption answers 401 with its declared error body', () async {
+    test(
+        'updateConversationAttributeOption answers 401 with its declared error body',
+        () async {
       final example = MethodExample('updateConversationAttributeOption', '401');
       await example.expectError(
         401,
-        () => conversations_attributes_methods.updateConversationAttributeOption(
+        () =>
+            conversations_attributes_methods.updateConversationAttributeOption(
           config,
           id: 2,
           optionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',

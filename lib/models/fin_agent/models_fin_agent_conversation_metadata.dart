@@ -9,6 +9,7 @@ class FinAgentConversationMetadata implements SdkJsonModel {
   /// This data provides context to Fin and helps generate a better answer.
   /// Limit to the last 10 messages.
   final List<FinAgentMessage>? history;
+
   /// A hash of attributes associated with the conversation.
   /// These attributes can be used by Fin to provide more contextual responses.
   /// Limit to 20 attributes.
@@ -24,22 +25,34 @@ class FinAgentConversationMetadata implements SdkJsonModel {
   FinAgentConversationMetadata _copyWith({
     Object? history = sdkOmittedValue,
     Object? attributes = sdkOmittedValue,
-  }) => FinAgentConversationMetadata(
-    history: identical(history, sdkOmittedValue) ? this.history : history as List<FinAgentMessage>?,
-    attributes: identical(attributes, sdkOmittedValue) ? this.attributes : attributes as Map<String, Object?>?,
-  );
+  }) =>
+      FinAgentConversationMetadata(
+        history: identical(history, sdkOmittedValue)
+            ? this.history
+            : history as List<FinAgentMessage>?,
+        attributes: identical(attributes, sdkOmittedValue)
+            ? this.attributes
+            : attributes as Map<String, Object?>?,
+      );
 
   factory FinAgentConversationMetadata.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FinAgentConversationMetadata(
-    history: (json['history'] as List?)?.map((e) => FinAgentMessage.fromJson(e as Map<String, dynamic>)).toList(),
-    attributes: json['attributes'] == null
-      ? null
-      : Map<String, dynamic>.from(json['attributes'] as Map).map((key, value) => MapEntry(key, value)),
-  ), json);
+      sdkKeepRawJson(
+          FinAgentConversationMetadata(
+            history: (json['history'] as List?)
+                ?.map(
+                    (e) => FinAgentMessage.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            attributes: json['attributes'] == null
+                ? null
+                : Map<String, dynamic>.from(json['attributes'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (history case final value?) 'history': value.map((item) => item.toJson()).toList(),
-    if (attributes case final value?) 'attributes': value,
-  };
+        if (history case final value?)
+          'history': value.map((item) => item.toJson()).toList(),
+        if (attributes case final value?) 'attributes': value,
+      };
 }

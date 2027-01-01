@@ -7,16 +7,21 @@ part of 'models.dart';
 class ConversationScorecardNote implements SdkJsonModel {
   /// The id of the note.
   final String? id;
+
   /// The time the note was created.
   final int? createdAt;
+
   /// The time the note was last edited. Equal to `created_at` when the note has never been edited.
   final int? updatedAt;
+
   /// Who wrote the note. Null when the teammate who wrote it has since been deleted.
   final ConversationScorecardNoteAuthor? author;
+
   /// The text of the note exactly as the teammate entered it. Plain text; it is not rendered as HTML.
   final String? body;
 
-  const ConversationScorecardNote({this.id, this.createdAt, this.updatedAt, this.author, this.body});
+  const ConversationScorecardNote(
+      {this.id, this.createdAt, this.updatedAt, this.author, this.body});
 
   ConversationScorecardNote Function({
     String? id,
@@ -32,30 +37,41 @@ class ConversationScorecardNote implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? author = sdkOmittedValue,
     Object? body = sdkOmittedValue,
-  }) => ConversationScorecardNote(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    author: identical(author, sdkOmittedValue) ? this.author : author as ConversationScorecardNoteAuthor?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-  );
+  }) =>
+      ConversationScorecardNote(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        author: identical(author, sdkOmittedValue)
+            ? this.author
+            : author as ConversationScorecardNoteAuthor?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+      );
 
-  factory ConversationScorecardNote.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConversationScorecardNote(
-    id: json['id'] as String?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    author: json['author'] != null
-      ? ConversationScorecardNoteAuthor.fromJson(json['author'] as Map<String, dynamic>)
-      : null,
-    body: json['body'] as String?,
-  ), json);
+  factory ConversationScorecardNote.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationScorecardNote(
+            id: json['id'] as String?,
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            updatedAt: (json['updated_at'] as num?)?.toInt(),
+            author: json['author'] != null
+                ? ConversationScorecardNoteAuthor.fromJson(
+                    json['author'] as Map<String, dynamic>)
+                : null,
+            body: json['body'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (author case final value?) 'author': value.toJson(),
-    if (body case final value?) 'body': value,
-  };
+        if (id case final value?) 'id': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (author case final value?) 'author': value.toJson(),
+        if (body case final value?) 'body': value,
+      };
 }

@@ -7,10 +7,12 @@ part of 'conversations_attributes.dart';
 class ConversationAttributeRelationshipTypeReference implements SdkJsonModel {
   /// The cardinality of the relationship: `one` or `many`.
   final ConversationAttributeRelationshipTypeReferenceType? type;
+
   /// The ID of the related custom object type.
   final String? objectTypeId;
 
-  const ConversationAttributeRelationshipTypeReference({this.type, this.objectTypeId});
+  const ConversationAttributeRelationshipTypeReference(
+      {this.type, this.objectTypeId});
 
   ConversationAttributeRelationshipTypeReference Function({
     ConversationAttributeRelationshipTypeReferenceType? type,
@@ -20,48 +22,67 @@ class ConversationAttributeRelationshipTypeReference implements SdkJsonModel {
   ConversationAttributeRelationshipTypeReference _copyWith({
     Object? type = sdkOmittedValue,
     Object? objectTypeId = sdkOmittedValue,
-  }) => ConversationAttributeRelationshipTypeReference(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ConversationAttributeRelationshipTypeReferenceType?,
-    objectTypeId: identical(objectTypeId, sdkOmittedValue) ? this.objectTypeId : objectTypeId as String?,
-  );
+  }) =>
+      ConversationAttributeRelationshipTypeReference(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ConversationAttributeRelationshipTypeReferenceType?,
+        objectTypeId: identical(objectTypeId, sdkOmittedValue)
+            ? this.objectTypeId
+            : objectTypeId as String?,
+      );
 
-  factory ConversationAttributeRelationshipTypeReference.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationAttributeRelationshipTypeReference(
-    type: json['type'] != null
-      ? ConversationAttributeRelationshipTypeReferenceType.fromJson(json['type'] as String)
-      : null,
-    objectTypeId: json['object_type_id'] as String?,
-  ), json);
+  factory ConversationAttributeRelationshipTypeReference.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationAttributeRelationshipTypeReference(
+            type: json['type'] != null
+                ? ConversationAttributeRelationshipTypeReferenceType.fromJson(
+                    json['type'] as String)
+                : null,
+            objectTypeId: json['object_type_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (objectTypeId case final value?) 'object_type_id': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (objectTypeId case final value?) 'object_type_id': value,
+      };
 }
 
 class ConversationAttributeRelationshipType implements SdkJsonModel {
   /// Value is `conversation_attribute`.
   final ConversationAttributeBaseType? type;
+
   /// The unique identifier for the conversation attribute.
   final int? id;
+
   /// Name of the attribute.
   final String? name;
+
   /// Readable description of the attribute.
   final String? description;
   final ConversationAttributeRelationshipTypeDataType? dataType;
+
   /// Whether this attribute is required.
   final bool? required_;
+
   /// Team IDs that can see this attribute. Empty array means all teams.
   final List<String>? visibleToTeamIds;
+
   /// Whether this attribute is archived.
   final bool? archived;
+
   /// The time the attribute was created as a UTC Unix timestamp.
   final int? createdAt;
+
   /// The time the attribute was last updated as a UTC Unix timestamp.
   final int? updatedAt;
+
   /// ID of the admin who created the attribute.
   final String? adminId;
+
   /// Reference configuration for related objects.
   final ConversationAttributeRelationshipTypeReference? reference;
 
@@ -108,63 +129,93 @@ class ConversationAttributeRelationshipType implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? adminId = sdkOmittedValue,
     Object? reference = sdkOmittedValue,
-  }) => ConversationAttributeRelationshipType(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ConversationAttributeBaseType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    dataType: identical(
-      dataType,
-      sdkOmittedValue,
-    ) ? this.dataType : dataType as ConversationAttributeRelationshipTypeDataType?,
-    required_: identical(required_, sdkOmittedValue) ? this.required_ : required_ as bool?,
-    visibleToTeamIds: identical(
-      visibleToTeamIds,
-      sdkOmittedValue,
-    ) ? this.visibleToTeamIds : visibleToTeamIds as List<String>?,
-    archived: identical(archived, sdkOmittedValue) ? this.archived : archived as bool?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    adminId: identical(adminId, sdkOmittedValue) ? this.adminId : adminId as String?,
-    reference: identical(
-      reference,
-      sdkOmittedValue,
-    ) ? this.reference : reference as ConversationAttributeRelationshipTypeReference?,
-  );
+  }) =>
+      ConversationAttributeRelationshipType(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ConversationAttributeBaseType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        dataType: identical(
+          dataType,
+          sdkOmittedValue,
+        )
+            ? this.dataType
+            : dataType as ConversationAttributeRelationshipTypeDataType?,
+        required_: identical(required_, sdkOmittedValue)
+            ? this.required_
+            : required_ as bool?,
+        visibleToTeamIds: identical(
+          visibleToTeamIds,
+          sdkOmittedValue,
+        )
+            ? this.visibleToTeamIds
+            : visibleToTeamIds as List<String>?,
+        archived: identical(archived, sdkOmittedValue)
+            ? this.archived
+            : archived as bool?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        adminId: identical(adminId, sdkOmittedValue)
+            ? this.adminId
+            : adminId as String?,
+        reference: identical(
+          reference,
+          sdkOmittedValue,
+        )
+            ? this.reference
+            : reference as ConversationAttributeRelationshipTypeReference?,
+      );
 
-  factory ConversationAttributeRelationshipType.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationAttributeRelationshipType(
-    type: json['type'] != null ? ConversationAttributeBaseType.fromJson(json['type'] as String) : null,
-    id: (json['id'] as num?)?.toInt(),
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    dataType: json['data_type'] != null
-      ? ConversationAttributeRelationshipTypeDataType.fromJson(json['data_type'] as String)
-      : null,
-    required_: json['required'] as bool?,
-    visibleToTeamIds: (json['visible_to_team_ids'] as List?)?.map((e) => e as String).toList(),
-    archived: json['archived'] as bool?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    adminId: json['admin_id'] as String?,
-    reference: json['reference'] != null ? ConversationAttributeRelationshipTypeReference.fromJson(
-      json['reference'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ConversationAttributeRelationshipType.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationAttributeRelationshipType(
+            type: json['type'] != null
+                ? ConversationAttributeBaseType.fromJson(json['type'] as String)
+                : null,
+            id: (json['id'] as num?)?.toInt(),
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            dataType: json['data_type'] != null
+                ? ConversationAttributeRelationshipTypeDataType.fromJson(
+                    json['data_type'] as String)
+                : null,
+            required_: json['required'] as bool?,
+            visibleToTeamIds: (json['visible_to_team_ids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            archived: json['archived'] as bool?,
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            updatedAt: (json['updated_at'] as num?)?.toInt(),
+            adminId: json['admin_id'] as String?,
+            reference: json['reference'] != null
+                ? ConversationAttributeRelationshipTypeReference.fromJson(
+                    json['reference'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (dataType case final value?) 'data_type': value.toJson(),
-    if (required_ case final value?) 'required': value,
-    if (visibleToTeamIds case final value?) 'visible_to_team_ids': value,
-    if (archived case final value?) 'archived': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (adminId case final value?) 'admin_id': value,
-    if (reference case final value?) 'reference': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (dataType case final value?) 'data_type': value.toJson(),
+        if (required_ case final value?) 'required': value,
+        if (visibleToTeamIds case final value?) 'visible_to_team_ids': value,
+        if (archived case final value?) 'archived': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (adminId case final value?) 'admin_id': value,
+        if (reference case final value?) 'reference': value.toJson(),
+      };
 }

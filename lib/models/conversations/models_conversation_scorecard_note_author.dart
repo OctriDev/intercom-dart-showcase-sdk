@@ -7,6 +7,7 @@ part of 'models.dart';
 class ConversationScorecardNoteAuthor implements SdkJsonModel {
   /// The kind of author. `admin` when a teammate wrote the note; `ai` when Fin did.
   final ConversationScorecardNoteAuthorType? type;
+
   /// The id of the admin who wrote the note. Present only when `type` is `admin`.
   final String? adminId;
 
@@ -20,20 +21,30 @@ class ConversationScorecardNoteAuthor implements SdkJsonModel {
   ConversationScorecardNoteAuthor _copyWith({
     Object? type = sdkOmittedValue,
     Object? adminId = sdkOmittedValue,
-  }) => ConversationScorecardNoteAuthor(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ConversationScorecardNoteAuthorType?,
-    adminId: identical(adminId, sdkOmittedValue) ? this.adminId : adminId as String?,
-  );
+  }) =>
+      ConversationScorecardNoteAuthor(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ConversationScorecardNoteAuthorType?,
+        adminId: identical(adminId, sdkOmittedValue)
+            ? this.adminId
+            : adminId as String?,
+      );
 
   factory ConversationScorecardNoteAuthor.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationScorecardNoteAuthor(
-    type: json['type'] != null ? ConversationScorecardNoteAuthorType.fromJson(json['type'] as String) : null,
-    adminId: json['admin_id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ConversationScorecardNoteAuthor(
+            type: json['type'] != null
+                ? ConversationScorecardNoteAuthorType.fromJson(
+                    json['type'] as String)
+                : null,
+            adminId: json['admin_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (adminId case final value?) 'admin_id': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (adminId case final value?) 'admin_id': value,
+      };
 }

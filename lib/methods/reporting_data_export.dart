@@ -29,9 +29,11 @@ Future<CreateEnqueueResponse> createEnqueue(ClientConfig config,
             'start_time': startTime,
             'end_time': endTime
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createEnqueue',
-          fromJsonRaw: (value) => CreateEnqueueResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreateEnqueueResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -53,16 +55,21 @@ Future<GetReportingDataResponse> getReportingData(ClientConfig config,
     required String clientId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GetReportingDataResponse>('GET',
+  return (await sdkRequest<GetReportingDataResponse>(
+          'GET',
           '/export/reporting_data'
               '/${SdkUtils.pathSegment('job_identifier', jobIdentifier)}',
           config: config,
           query: {'app_id': appId, 'client_id': clientId},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'getReportingData',
-          fromJsonRaw: (value) => GetReportingDataResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetReportingDataResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -73,9 +80,11 @@ Future<ListGetDatasetsResponse> listGetDatasets(ClientConfig config,
   return (await sdkRequest<ListGetDatasetsResponse>(
           'GET', '/export/reporting_data/get_datasets',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listGetDatasets',
-          fromJsonRaw: (value) => ListGetDatasetsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListGetDatasetsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -94,15 +103,19 @@ Future<void> getDownloadReportingData(ClientConfig config,
     required GetDownloadReportingDataAccept accept,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/download/reporting_data'
               '/${SdkUtils.pathSegment('job_identifier', jobIdentifier)}',
           config: config,
           query: {'app_id': appId},
           decoder: SdkResponseDecoder.empty,
-          extraHeaders: SdkUtils.serializeHeaders({'Accept': accept, 'Intercom-Version': intercomVersion}),
+          extraHeaders: SdkUtils.serializeHeaders(
+              {'Accept': accept, 'Intercom-Version': intercomVersion}),
           operationId: 'getDownloadReportingData',
           options: requestOptions,
-          errors: {'404': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }

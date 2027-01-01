@@ -14,10 +14,14 @@ Future<AwayStatusReasonList> listAwayStatusReasons(ClientConfig config,
     {IntercomVersion? intercomVersion, RequestOptions? requestOptions}) async {
   return (await sdkRequest<AwayStatusReasonList>('GET', '/away_status_reasons',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listAwayStatusReasons',
-          fromJsonRaw: (value) => AwayStatusReasonList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AwayStatusReasonList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }

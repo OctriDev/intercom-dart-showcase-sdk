@@ -7,30 +7,43 @@ part of 'models.dart';
 class ContentSnippet implements SdkJsonModel {
   /// String representing the object's type. Always has the value `content_snippet`.
   final String? type;
+
   /// The unique identifier for the content snippet.
   final String? id;
+
   /// The title of the content snippet.
   final String? title;
+
   /// The locale of the content snippet.
   final String? locale;
+
   /// The content blocks that make up the body of the snippet.
   final List<Map<String, dynamic>>? jsonBlocks;
+
   /// The body of the content snippet in markdown.
   final String? bodyMarkdown;
+
   /// Deprecated. Use ai_chatbot_availability instead. Whether this snippet is available for Fin (1 = on, 0 = off).
   final int? chatbotAvailability;
+
   /// Deprecated. Use ai_copilot_availability instead. Whether this snippet is available for Copilot (1 = on, 0 = off).
   final int? copilotAvailability;
+
   /// Whether the content snippet is available for AI Chatbot (Fin).
   final bool? aiChatbotAvailability;
+
   /// Whether the content snippet is available for AI Copilot.
   final bool? aiCopilotAvailability;
+
   /// Whether the content snippet is available for AI Sales Agent.
   final bool? aiSalesAgentAvailability;
+
   /// The time the snippet was created as a UNIX timestamp.
   final int? createdAt;
+
   /// The time the snippet was last updated as a UNIX timestamp.
   final int? updatedAt;
+
   /// The list of audience IDs this content snippet is targeted to for Fin AI Agent. Empty array means no audience
   /// targeting is set.
   final List<int>? audienceIds;
@@ -84,70 +97,105 @@ class ContentSnippet implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? audienceIds = sdkOmittedValue,
-  }) => ContentSnippet(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    locale: identical(locale, sdkOmittedValue) ? this.locale : locale as String?,
-    jsonBlocks: identical(jsonBlocks, sdkOmittedValue) ? this.jsonBlocks : jsonBlocks as List<Map<String, dynamic>>?,
-    bodyMarkdown: identical(bodyMarkdown, sdkOmittedValue) ? this.bodyMarkdown : bodyMarkdown as String?,
-    chatbotAvailability: identical(
-      chatbotAvailability,
-      sdkOmittedValue,
-    ) ? this.chatbotAvailability : chatbotAvailability as int?,
-    copilotAvailability: identical(
-      copilotAvailability,
-      sdkOmittedValue,
-    ) ? this.copilotAvailability : copilotAvailability as int?,
-    aiChatbotAvailability: identical(
-      aiChatbotAvailability,
-      sdkOmittedValue,
-    ) ? this.aiChatbotAvailability : aiChatbotAvailability as bool?,
-    aiCopilotAvailability: identical(
-      aiCopilotAvailability,
-      sdkOmittedValue,
-    ) ? this.aiCopilotAvailability : aiCopilotAvailability as bool?,
-    aiSalesAgentAvailability: identical(
-      aiSalesAgentAvailability,
-      sdkOmittedValue,
-    ) ? this.aiSalesAgentAvailability : aiSalesAgentAvailability as bool?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    audienceIds: identical(audienceIds, sdkOmittedValue) ? this.audienceIds : audienceIds as List<int>?,
-  );
+  }) =>
+      ContentSnippet(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        locale: identical(locale, sdkOmittedValue)
+            ? this.locale
+            : locale as String?,
+        jsonBlocks: identical(jsonBlocks, sdkOmittedValue)
+            ? this.jsonBlocks
+            : jsonBlocks as List<Map<String, dynamic>>?,
+        bodyMarkdown: identical(bodyMarkdown, sdkOmittedValue)
+            ? this.bodyMarkdown
+            : bodyMarkdown as String?,
+        chatbotAvailability: identical(
+          chatbotAvailability,
+          sdkOmittedValue,
+        )
+            ? this.chatbotAvailability
+            : chatbotAvailability as int?,
+        copilotAvailability: identical(
+          copilotAvailability,
+          sdkOmittedValue,
+        )
+            ? this.copilotAvailability
+            : copilotAvailability as int?,
+        aiChatbotAvailability: identical(
+          aiChatbotAvailability,
+          sdkOmittedValue,
+        )
+            ? this.aiChatbotAvailability
+            : aiChatbotAvailability as bool?,
+        aiCopilotAvailability: identical(
+          aiCopilotAvailability,
+          sdkOmittedValue,
+        )
+            ? this.aiCopilotAvailability
+            : aiCopilotAvailability as bool?,
+        aiSalesAgentAvailability: identical(
+          aiSalesAgentAvailability,
+          sdkOmittedValue,
+        )
+            ? this.aiSalesAgentAvailability
+            : aiSalesAgentAvailability as bool?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        audienceIds: identical(audienceIds, sdkOmittedValue)
+            ? this.audienceIds
+            : audienceIds as List<int>?,
+      );
 
-  factory ContentSnippet.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentSnippet(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-    title: json['title'] as String?,
-    locale: json['locale'] as String?,
-    jsonBlocks: (json['json_blocks'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-    bodyMarkdown: json['body_markdown'] as String?,
-    chatbotAvailability: (json['chatbot_availability'] as num?)?.toInt(),
-    copilotAvailability: (json['copilot_availability'] as num?)?.toInt(),
-    aiChatbotAvailability: json['ai_chatbot_availability'] as bool?,
-    aiCopilotAvailability: json['ai_copilot_availability'] as bool?,
-    aiSalesAgentAvailability: json['ai_sales_agent_availability'] as bool?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    audienceIds: (json['audience_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-  ), json);
+  factory ContentSnippet.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ContentSnippet(
+        type: json['type'] as String?,
+        id: json['id'] as String?,
+        title: json['title'] as String?,
+        locale: json['locale'] as String?,
+        jsonBlocks: (json['json_blocks'] as List?)
+            ?.map((e) => e as Map<String, dynamic>)
+            .toList(),
+        bodyMarkdown: json['body_markdown'] as String?,
+        chatbotAvailability: (json['chatbot_availability'] as num?)?.toInt(),
+        copilotAvailability: (json['copilot_availability'] as num?)?.toInt(),
+        aiChatbotAvailability: json['ai_chatbot_availability'] as bool?,
+        aiCopilotAvailability: json['ai_copilot_availability'] as bool?,
+        aiSalesAgentAvailability: json['ai_sales_agent_availability'] as bool?,
+        createdAt: (json['created_at'] as num?)?.toInt(),
+        updatedAt: (json['updated_at'] as num?)?.toInt(),
+        audienceIds: (json['audience_ids'] as List?)
+            ?.map((e) => (e as num).toInt())
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-    if (title case final value?) 'title': value,
-    if (locale case final value?) 'locale': value,
-    if (jsonBlocks case final value?) 'json_blocks': value,
-    if (bodyMarkdown case final value?) 'body_markdown': value,
-    if (chatbotAvailability case final value?) 'chatbot_availability': value,
-    if (copilotAvailability case final value?) 'copilot_availability': value,
-    if (aiChatbotAvailability case final value?) 'ai_chatbot_availability': value,
-    if (aiCopilotAvailability case final value?) 'ai_copilot_availability': value,
-    if (aiSalesAgentAvailability case final value?) 'ai_sales_agent_availability': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (audienceIds case final value?) 'audience_ids': value,
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+        if (title case final value?) 'title': value,
+        if (locale case final value?) 'locale': value,
+        if (jsonBlocks case final value?) 'json_blocks': value,
+        if (bodyMarkdown case final value?) 'body_markdown': value,
+        if (chatbotAvailability case final value?)
+          'chatbot_availability': value,
+        if (copilotAvailability case final value?)
+          'copilot_availability': value,
+        if (aiChatbotAvailability case final value?)
+          'ai_chatbot_availability': value,
+        if (aiCopilotAvailability case final value?)
+          'ai_copilot_availability': value,
+        if (aiSalesAgentAvailability case final value?)
+          'ai_sales_agent_availability': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (audienceIds case final value?) 'audience_ids': value,
+      };
 }

@@ -19,13 +19,14 @@ Future<Jobs> jobsStatus(ClientConfig config,
   return (await sdkRequest<Jobs>(
           'GET', '/jobs/status/${SdkUtils.pathSegment('job_id', jobId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'jobsStatus',
           fromJsonRaw: (value) => Jobs.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

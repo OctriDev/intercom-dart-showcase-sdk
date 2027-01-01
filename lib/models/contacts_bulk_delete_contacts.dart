@@ -12,19 +12,22 @@ class BulkDeleteContactsRequestJob implements SdkJsonModel {
 
   BulkDeleteContactsRequestJob Function({String? id}) get copyWith => _copyWith;
 
-  BulkDeleteContactsRequestJob _copyWith({Object? id = sdkOmittedValue}) => BulkDeleteContactsRequestJob(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  BulkDeleteContactsRequestJob _copyWith({Object? id = sdkOmittedValue}) =>
+      BulkDeleteContactsRequestJob(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
   factory BulkDeleteContactsRequestJob.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BulkDeleteContactsRequestJob(
-    id: json['id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          BulkDeleteContactsRequestJob(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 class BulkDeleteContactsRequestContactsItem implements SdkJsonModel {
@@ -33,29 +36,34 @@ class BulkDeleteContactsRequestContactsItem implements SdkJsonModel {
 
   const BulkDeleteContactsRequestContactsItem({required this.id});
 
-  BulkDeleteContactsRequestContactsItem Function({String id}) get copyWith => _copyWith;
+  BulkDeleteContactsRequestContactsItem Function({String id}) get copyWith =>
+      _copyWith;
 
   BulkDeleteContactsRequestContactsItem _copyWith(
-    {Object? id = sdkOmittedValue}
-  ) => BulkDeleteContactsRequestContactsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+          {Object? id = sdkOmittedValue}) =>
+      BulkDeleteContactsRequestContactsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory BulkDeleteContactsRequestContactsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BulkDeleteContactsRequestContactsItem(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory BulkDeleteContactsRequestContactsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BulkDeleteContactsRequestContactsItem(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }
 
 /// Request body for permanently bulk deleting contacts.
 class BulkDeleteContactsRequest implements SdkJsonModel {
   /// An array of contacts to delete, each identified by `id`. Maximum 100 contacts per request.
   final List<BulkDeleteContactsRequestContactsItem> contacts;
+
   /// Optional. Include to append tasks to an existing job.
   final BulkDeleteContactsRequestJob? job;
 
@@ -69,27 +77,39 @@ class BulkDeleteContactsRequest implements SdkJsonModel {
   BulkDeleteContactsRequest _copyWith({
     Object? contacts = sdkOmittedValue,
     Object? job = sdkOmittedValue,
-  }) => BulkDeleteContactsRequest(
-    contacts: identical(
-      contacts,
-      sdkOmittedValue,
-    ) ? this.contacts : contacts as List<BulkDeleteContactsRequestContactsItem>,
-    job: identical(job, sdkOmittedValue) ? this.job : job as BulkDeleteContactsRequestJob?,
-  );
+  }) =>
+      BulkDeleteContactsRequest(
+        contacts: identical(
+          contacts,
+          sdkOmittedValue,
+        )
+            ? this.contacts
+            : contacts as List<BulkDeleteContactsRequestContactsItem>,
+        job: identical(job, sdkOmittedValue)
+            ? this.job
+            : job as BulkDeleteContactsRequestJob?,
+      );
 
-  factory BulkDeleteContactsRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BulkDeleteContactsRequest(
-    contacts: sdkRequired<List<BulkDeleteContactsRequestContactsItem>>(
-      (json['contacts'] as List?)?.map(
-        (e) => BulkDeleteContactsRequestContactsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'contacts',
-    ),
-    job: json['job'] != null ? BulkDeleteContactsRequestJob.fromJson(json['job'] as Map<String, dynamic>) : null,
-  ), json);
+  factory BulkDeleteContactsRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BulkDeleteContactsRequest(
+            contacts: sdkRequired<List<BulkDeleteContactsRequestContactsItem>>(
+              (json['contacts'] as List?)
+                  ?.map((e) => BulkDeleteContactsRequestContactsItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'contacts',
+            ),
+            job: json['job'] != null
+                ? BulkDeleteContactsRequestJob.fromJson(
+                    json['job'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'contacts': contacts.map((item) => item.toJson()).toList(),
-    if (job case final value?) 'job': value.toJson(),
-  };
+        'contacts': contacts.map((item) => item.toJson()).toList(),
+        if (job case final value?) 'job': value.toJson(),
+      };
 }

@@ -22,13 +22,15 @@ Future<WorkflowExport> exportWorkflow(ClientConfig config,
   return (await sdkRequest<WorkflowExport>(
           'GET', '/export/workflows/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'exportWorkflow',
-          fromJsonRaw: (value) => WorkflowExport.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WorkflowExport.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

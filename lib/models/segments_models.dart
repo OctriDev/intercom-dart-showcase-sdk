@@ -7,8 +7,10 @@ part of 'segments.dart';
 class SegmentList implements SdkJsonModel {
   /// The type of the object
   final SegmentListType? type;
+
   /// A list of Segment objects
   final List<Segment>? segments;
+
   /// A pagination object, which may be empty, indicating no further pages to fetch.
   final Map<String, dynamic>? pages;
 
@@ -24,22 +26,38 @@ class SegmentList implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? segments = sdkOmittedValue,
     Object? pages = sdkOmittedValue,
-  }) => SegmentList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SegmentListType?,
-    segments: identical(segments, sdkOmittedValue) ? this.segments : segments as List<Segment>?,
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as Map<String, dynamic>?,
-  );
+  }) =>
+      SegmentList(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SegmentListType?,
+        segments: identical(segments, sdkOmittedValue)
+            ? this.segments
+            : segments as List<Segment>?,
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as Map<String, dynamic>?,
+      );
 
-  factory SegmentList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SegmentList(
-    type: json['type'] != null ? SegmentListType.fromJson(json['type'] as String) : null,
-    segments: (json['segments'] as List?)?.map((e) => Segment.fromJson(e as Map<String, dynamic>)).toList(),
-    pages: json['pages'] == null ? null : json['pages'] as Map<String, dynamic>,
-  ), json);
+  factory SegmentList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SegmentList(
+        type: json['type'] != null
+            ? SegmentListType.fromJson(json['type'] as String)
+            : null,
+        segments: (json['segments'] as List?)
+            ?.map((e) => Segment.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        pages: json['pages'] == null
+            ? null
+            : json['pages'] as Map<String, dynamic>,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (segments case final value?) 'segments': value.map((item) => item.toJson()).toList(),
-    if (pages case final value?) 'pages': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (segments case final value?)
+          'segments': value.map((item) => item.toJson()).toList(),
+        if (pages case final value?) 'pages': value,
+      };
 }

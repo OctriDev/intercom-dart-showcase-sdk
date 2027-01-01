@@ -7,87 +7,109 @@ part of 'visitors.dart';
 class ConvertVisitorRequestUser implements SdkJsonModel {
   /// The unique identifier for the contact which is given by Intercom.
   final String? id;
+
   /// A unique identifier for the contact which is given to Intercom, which will be represented as external_id.
   final String? userId;
+
   /// The contact's email, retained by default if one is present.
   final String? email;
 
   const ConvertVisitorRequestUser({this.id, this.userId, this.email});
 
-  ConvertVisitorRequestUser Function({String? id, String? userId, String? email}) get copyWith => _copyWith;
+  ConvertVisitorRequestUser Function(
+      {String? id, String? userId, String? email}) get copyWith => _copyWith;
 
   ConvertVisitorRequestUser _copyWith({
     Object? id = sdkOmittedValue,
     Object? userId = sdkOmittedValue,
     Object? email = sdkOmittedValue,
-  }) => ConvertVisitorRequestUser(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-  );
+  }) =>
+      ConvertVisitorRequestUser(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+      );
 
-  factory ConvertVisitorRequestUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConvertVisitorRequestUser(
-    id: json['id'] as String?,
-    userId: json['user_id'] as String?,
-    email: json['email'] as String?,
-  ), json);
+  factory ConvertVisitorRequestUser.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConvertVisitorRequestUser(
+            id: json['id'] as String?,
+            userId: json['user_id'] as String?,
+            email: json['email'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (userId case final value?) 'user_id': value,
-    if (email case final value?) 'email': value,
-  };
+        if (id case final value?) 'id': value,
+        if (userId case final value?) 'user_id': value,
+        if (email case final value?) 'email': value,
+      };
 }
 
 /// The unique identifiers to convert a single Visitor.
 class ConvertVisitorRequestVisitor implements SdkJsonModel {
   /// The unique identifier for the contact which is given by Intercom.
   final String? id;
+
   /// A unique identifier for the contact which is given to Intercom.
   final String? userId;
+
   /// The visitor's email.
   final String? email;
 
   const ConvertVisitorRequestVisitor({this.id, this.userId, this.email});
 
-  ConvertVisitorRequestVisitor Function({String? id, String? userId, String? email}) get copyWith => _copyWith;
+  ConvertVisitorRequestVisitor Function(
+      {String? id, String? userId, String? email}) get copyWith => _copyWith;
 
   ConvertVisitorRequestVisitor _copyWith({
     Object? id = sdkOmittedValue,
     Object? userId = sdkOmittedValue,
     Object? email = sdkOmittedValue,
-  }) => ConvertVisitorRequestVisitor(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-  );
+  }) =>
+      ConvertVisitorRequestVisitor(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+      );
 
   factory ConvertVisitorRequestVisitor.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConvertVisitorRequestVisitor(
-    id: json['id'] as String?,
-    userId: json['user_id'] as String?,
-    email: json['email'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ConvertVisitorRequestVisitor(
+            id: json['id'] as String?,
+            userId: json['user_id'] as String?,
+            email: json['email'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (userId case final value?) 'user_id': value,
-    if (email case final value?) 'email': value,
-  };
+        if (id case final value?) 'id': value,
+        if (userId case final value?) 'user_id': value,
+        if (email case final value?) 'email': value,
+      };
 }
 
 /// You can merge a Visitor to a Contact of role type lead or user.
 class ConvertVisitorRequest implements SdkJsonModel {
   /// Represents the role of the Contact model. Accepts `lead` or `user`.
   final String type;
+
   /// The unique identifiers retained after converting or merging.
   final ConvertVisitorRequestUser user;
+
   /// The unique identifiers to convert a single Visitor.
   final ConvertVisitorRequestVisitor visitor;
 
-  const ConvertVisitorRequest({required this.type, required this.user, required this.visitor});
+  const ConvertVisitorRequest(
+      {required this.type, required this.user, required this.visitor});
 
   ConvertVisitorRequest Function({
     String type,
@@ -99,28 +121,42 @@ class ConvertVisitorRequest implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? user = sdkOmittedValue,
     Object? visitor = sdkOmittedValue,
-  }) => ConvertVisitorRequest(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    user: identical(user, sdkOmittedValue) ? this.user : user as ConvertVisitorRequestUser,
-    visitor: identical(visitor, sdkOmittedValue) ? this.visitor : visitor as ConvertVisitorRequestVisitor,
-  );
+  }) =>
+      ConvertVisitorRequest(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as ConvertVisitorRequestUser,
+        visitor: identical(visitor, sdkOmittedValue)
+            ? this.visitor
+            : visitor as ConvertVisitorRequestVisitor,
+      );
 
-  factory ConvertVisitorRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConvertVisitorRequest(
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    user: sdkRequired<ConvertVisitorRequestUser>(
-      json['user'] != null ? ConvertVisitorRequestUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-      'user',
-    ),
-    visitor: sdkRequired<ConvertVisitorRequestVisitor>(
-      json['visitor'] != null ? ConvertVisitorRequestVisitor.fromJson(json['visitor'] as Map<String, dynamic>) : null,
-      'visitor',
-    ),
-  ), json);
+  factory ConvertVisitorRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConvertVisitorRequest(
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            user: sdkRequired<ConvertVisitorRequestUser>(
+              json['user'] != null
+                  ? ConvertVisitorRequestUser.fromJson(
+                      json['user'] as Map<String, dynamic>)
+                  : null,
+              'user',
+            ),
+            visitor: sdkRequired<ConvertVisitorRequestVisitor>(
+              json['visitor'] != null
+                  ? ConvertVisitorRequestVisitor.fromJson(
+                      json['visitor'] as Map<String, dynamic>)
+                  : null,
+              'visitor',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type,
-    'user': user.toJson(),
-    'visitor': visitor.toJson(),
-  };
+        'type': type,
+        'user': user.toJson(),
+        'visitor': visitor.toJson(),
+      };
 }

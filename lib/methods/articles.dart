@@ -18,11 +18,15 @@ Future<ArticleList> listArticles(ClientConfig config,
     {IntercomVersion? intercomVersion, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ArticleList>('GET', '/articles',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listArticles',
-          fromJsonRaw: (value) => ArticleList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ArticleList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -132,13 +136,16 @@ Future<Article> createArticle(ClientConfig config,
             'audience_ids': SdkUtils.optional(audienceIds),
             'ai_chatbot_availability': SdkUtils.optional(aiChatbotAvailability),
             'ai_copilot_availability': SdkUtils.optional(aiCopilotAvailability),
-            'ai_sales_agent_availability': SdkUtils.optional(aiSalesAgentAvailability),
+            'ai_sales_agent_availability':
+                SdkUtils.optional(aiSalesAgentAvailability),
             'scheduled_publish_at': SdkUtils.optional(scheduledPublishAt),
             'scheduled_unpublish_at': SdkUtils.optional(scheduledUnpublishAt)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createArticle',
-          fromJsonRaw: (value) => Article.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Article.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -162,14 +169,16 @@ Future<Article> retrieveArticle(ClientConfig config,
   return (await sdkRequest<Article>(
           'GET', '/articles/${SdkUtils.pathSegment('article_id', articleId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveArticle',
-          fromJsonRaw: (value) => Article.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Article.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -289,13 +298,16 @@ Future<Article> updateArticle(ClientConfig config,
             'audience_ids': SdkUtils.optional(audienceIds),
             'ai_chatbot_availability': SdkUtils.optional(aiChatbotAvailability),
             'ai_copilot_availability': SdkUtils.optional(aiCopilotAvailability),
-            'ai_sales_agent_availability': SdkUtils.optional(aiSalesAgentAvailability),
+            'ai_sales_agent_availability':
+                SdkUtils.optional(aiSalesAgentAvailability),
             'scheduled_publish_at': SdkUtils.optional(scheduledPublishAt),
             'scheduled_unpublish_at': SdkUtils.optional(scheduledUnpublishAt)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateArticle',
-          fromJsonRaw: (value) => Article.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Article.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -318,14 +330,16 @@ Future<DeletedArticleObject> deleteArticle(ClientConfig config,
   return (await sdkRequest<DeletedArticleObject>('DELETE',
           '/articles/${SdkUtils.pathSegment('article_id', articleId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteArticle',
-          fromJsonRaw: (value) => DeletedArticleObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeletedArticleObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -346,14 +360,16 @@ Future<Article> retrieveArticleDraft(ClientConfig config,
   return (await sdkRequest<Article>(
           'GET', '/articles/${SdkUtils.pathSegment('id', id)}/draft',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveArticleDraft',
-          fromJsonRaw: (value) => Article.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Article.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -474,13 +490,16 @@ Future<Article> stageArticleDraft(ClientConfig config,
             'audience_ids': SdkUtils.optional(audienceIds),
             'ai_chatbot_availability': SdkUtils.optional(aiChatbotAvailability),
             'ai_copilot_availability': SdkUtils.optional(aiCopilotAvailability),
-            'ai_sales_agent_availability': SdkUtils.optional(aiSalesAgentAvailability),
+            'ai_sales_agent_availability':
+                SdkUtils.optional(aiSalesAgentAvailability),
             'scheduled_publish_at': SdkUtils.optional(scheduledPublishAt),
             'scheduled_unpublish_at': SdkUtils.optional(scheduledUnpublishAt)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'stageArticleDraft',
-          fromJsonRaw: (value) => Article.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Article.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -512,9 +531,11 @@ Future<Article> publishArticleDraft(ClientConfig config,
           'POST', '/articles/${SdkUtils.pathSegment('id', id)}/draft/publish',
           config: config,
           body: {'locales': SdkUtils.optional(locales)},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'publishArticleDraft',
-          fromJsonRaw: (value) => Article.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Article.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -547,7 +568,8 @@ Future<Tag> attachArticlesTag(ClientConfig config,
           '/articles/${SdkUtils.pathSegment('article_id', articleId)}/tags',
           config: config,
           body: {'id': id, 'admin_id': SdkUtils.optional(adminId)},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'attachArticlesTag',
           fromJsonRaw: (value) => Tag.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
@@ -575,19 +597,21 @@ Future<Tag> detachArticlesTag(ClientConfig config,
     required String id,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Tag>('DELETE',
+  return (await sdkRequest<Tag>(
+          'DELETE',
           '/articles/${SdkUtils.pathSegment('article_id', articleId)}/tags'
               '/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'detachArticlesTag',
           fromJsonRaw: (value) => Tag.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -618,9 +642,11 @@ Future<ArticleVersionList> listArticleVersions(ClientConfig config,
           '/articles/${SdkUtils.pathSegment('article_id', articleId)}/versions',
           config: config,
           query: {'page': page, 'per_page': perPage, 'locale': locale},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listArticleVersions',
-          fromJsonRaw: (value) => ArticleVersionList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ArticleVersionList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -648,14 +674,17 @@ Future<ArticleVersion> retrieveArticleVersion(ClientConfig config,
     String? locale,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ArticleVersion>('GET',
+  return (await sdkRequest<ArticleVersion>(
+          'GET',
           '/articles/${SdkUtils.pathSegment('article_id', articleId)}/versions'
               '/${SdkUtils.pathSegment('id', id)}',
           config: config,
           query: {'locale': locale},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveArticleVersion',
-          fromJsonRaw: (value) => ArticleVersion.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ArticleVersion.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -691,10 +720,14 @@ Future<ArticleSearchResponse> searchArticles(ClientConfig config,
             'help_center_id': helpCenterId,
             'highlight': highlight
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'searchArticles',
-          fromJsonRaw: (value) => ArticleSearchResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ArticleSearchResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }

@@ -7,32 +7,47 @@ part of 'shared.dart';
 class TeamPriorityLevel implements SdkJsonModel {
   /// The primary team ids for the team
   final List<int>? primaryTeamIds;
+
   /// The secondary team ids for the team
   final List<int>? secondaryTeamIds;
 
   const TeamPriorityLevel({this.primaryTeamIds, this.secondaryTeamIds});
 
-  TeamPriorityLevel Function({List<int>? primaryTeamIds, List<int>? secondaryTeamIds}) get copyWith => _copyWith;
+  TeamPriorityLevel Function(
+      {List<int>? primaryTeamIds,
+      List<int>? secondaryTeamIds}) get copyWith => _copyWith;
 
   TeamPriorityLevel _copyWith({
     Object? primaryTeamIds = sdkOmittedValue,
     Object? secondaryTeamIds = sdkOmittedValue,
-  }) => TeamPriorityLevel(
-    primaryTeamIds: identical(primaryTeamIds, sdkOmittedValue) ? this.primaryTeamIds : primaryTeamIds as List<int>?,
-    secondaryTeamIds: identical(
-      secondaryTeamIds,
-      sdkOmittedValue,
-    ) ? this.secondaryTeamIds : secondaryTeamIds as List<int>?,
-  );
+  }) =>
+      TeamPriorityLevel(
+        primaryTeamIds: identical(primaryTeamIds, sdkOmittedValue)
+            ? this.primaryTeamIds
+            : primaryTeamIds as List<int>?,
+        secondaryTeamIds: identical(
+          secondaryTeamIds,
+          sdkOmittedValue,
+        )
+            ? this.secondaryTeamIds
+            : secondaryTeamIds as List<int>?,
+      );
 
-  factory TeamPriorityLevel.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TeamPriorityLevel(
-    primaryTeamIds: (json['primary_team_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    secondaryTeamIds: (json['secondary_team_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-  ), json);
+  factory TeamPriorityLevel.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TeamPriorityLevel(
+            primaryTeamIds: (json['primary_team_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+            secondaryTeamIds: (json['secondary_team_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (primaryTeamIds case final value?) 'primary_team_ids': value,
-    if (secondaryTeamIds case final value?) 'secondary_team_ids': value,
-  };
+        if (primaryTeamIds case final value?) 'primary_team_ids': value,
+        if (secondaryTeamIds case final value?) 'secondary_team_ids': value,
+      };
 }

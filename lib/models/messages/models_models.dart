@@ -8,16 +8,22 @@ part of 'models.dart';
 class Message implements SdkJsonModel {
   /// The type of the message
   final String type;
+
   /// The id representing the message.
   final String id;
+
   /// The time the conversation was created.
   final int createdAt;
+
   /// The subject of the message. Only present if message_type: email.
   final String? subject;
+
   /// The message body, which may contain HTML.
   final String body;
+
   /// The type of message that was sent. Can be email, inapp, facebook or twitter.
   final MessageMessageType messageType;
+
   /// The associated conversation_id
   final String? conversationId;
 
@@ -49,37 +55,51 @@ class Message implements SdkJsonModel {
     Object? body = sdkOmittedValue,
     Object? messageType = sdkOmittedValue,
     Object? conversationId = sdkOmittedValue,
-  }) => Message(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    subject: identical(subject, sdkOmittedValue) ? this.subject : subject as String?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-    messageType: identical(messageType, sdkOmittedValue) ? this.messageType : messageType as MessageMessageType,
-    conversationId: identical(conversationId, sdkOmittedValue) ? this.conversationId : conversationId as String?,
-  );
+  }) =>
+      Message(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        subject: identical(subject, sdkOmittedValue)
+            ? this.subject
+            : subject as String?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+        messageType: identical(messageType, sdkOmittedValue)
+            ? this.messageType
+            : messageType as MessageMessageType,
+        conversationId: identical(conversationId, sdkOmittedValue)
+            ? this.conversationId
+            : conversationId as String?,
+      );
 
-  factory Message.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Message(
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    subject: json['subject'] as String?,
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-    messageType: sdkRequired<MessageMessageType>(
-      json['message_type'] != null ? MessageMessageType.fromJson(json['message_type'] as String) : null,
-      'message_type',
-    ),
-    conversationId: json['conversation_id'] as String?,
-  ), json);
+  factory Message.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Message(
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        subject: json['subject'] as String?,
+        body: sdkRequired<String>(json['body'] as String?, 'body'),
+        messageType: sdkRequired<MessageMessageType>(
+          json['message_type'] != null
+              ? MessageMessageType.fromJson(json['message_type'] as String)
+              : null,
+          'message_type',
+        ),
+        conversationId: json['conversation_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type,
-    'id': id,
-    'created_at': createdAt,
-    if (subject case final value?) 'subject': value,
-    'body': body,
-    'message_type': messageType.toJson(),
-    if (conversationId case final value?) 'conversation_id': value,
-  };
+        'type': type,
+        'id': id,
+        'created_at': createdAt,
+        if (subject case final value?) 'subject': value,
+        'body': body,
+        'message_type': messageType.toJson(),
+        if (conversationId case final value?) 'conversation_id': value,
+      };
 }

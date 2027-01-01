@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class TicketTypeAttributesNamespace {
   final ClientConfig _config;
   TicketTypeAttributesNamespace(ClientConfig config) : _config = config;
+
   /// Creates an attribute for a ticket type to define a data field captured on tickets. Supply `name`, `description`,
   /// and `data_type`; `data_type` must be one of the supported values. Use the remaining fields to configure the
   /// attribute's visibility and input options.
@@ -80,5 +81,4 @@ class TicketTypeAttributesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

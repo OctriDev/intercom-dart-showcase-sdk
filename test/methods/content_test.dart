@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/content.dart' as content_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -14,9 +15,10 @@ void main() {
       final actual = await content_methods.bulkContentActions(
         config,
         action: ContentBulkActionRequestAction.fromJson('publish'),
-        contentIds: (example.argument('contentIds') as List).map(
-          (element) => ContentBulkActionRequestContentIdsItem.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        contentIds: (example.argument('contentIds') as List)
+            .map((element) => ContentBulkActionRequestContentIdsItem.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         intercomVersion: IntercomVersion.fromJson('2.17'),
         availability: null,
         audience: null,
@@ -25,16 +27,18 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('bulkContentActions answers 401 with its declared error body', () async {
+    test('bulkContentActions answers 401 with its declared error body',
+        () async {
       final example = MethodExample('bulkContentActions', '401');
       await example.expectError(
         401,
         () => content_methods.bulkContentActions(
           config,
           action: ContentBulkActionRequestAction.fromJson('publish'),
-          contentIds: (example.argument('contentIds') as List).map(
-            (element) => ContentBulkActionRequestContentIdsItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          contentIds: (example.argument('contentIds') as List)
+              .map((element) => ContentBulkActionRequestContentIdsItem.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           intercomVersion: IntercomVersion.fromJson('2.17'),
           availability: null,
           audience: null,
@@ -52,17 +56,27 @@ void main() {
         perPage: 10,
         states: [SearchContentState.fromJson('published')],
         locales: ['locales'],
-        tagIds: (example.argument('tagIds') as List).map((element) => (element as num).toInt()).toList(),
+        tagIds: (example.argument('tagIds') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
         tagOperator: SearchContentTagOperator.fromJson('IN'),
-        anyTagIds: (example.argument('tagIds') as List).map((element) => (element as num).toInt()).toList(),
-        folderIds: (example.argument('tagIds') as List).map((element) => (element as num).toInt()).toList(),
+        anyTagIds: (example.argument('tagIds') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
+        folderIds: (example.argument('tagIds') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
         folderEntityType: SearchContentFolderEntityType.fromJson('folder'),
         contentTypes: [SearchContentContentType.fromJson('snippet')],
         copilotState: SearchContentCopilotState.fromJson('on'),
         finServiceState: SearchContentFinServiceState.fromJson('on'),
         finSalesState: SearchContentFinSalesState.fromJson('on'),
-        createdByIds: (example.argument('tagIds') as List).map((element) => (element as num).toInt()).toList(),
-        lastUpdatedByIds: (example.argument('tagIds') as List).map((element) => (element as num).toInt()).toList(),
+        createdByIds: (example.argument('tagIds') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
+        lastUpdatedByIds: (example.argument('tagIds') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
         createdAtAfter: 1677253093,
         createdAtBefore: 1677861493,
         updatedAtAfter: 1677253093,
@@ -83,17 +97,27 @@ void main() {
           perPage: 10,
           states: [SearchContentState.fromJson('published')],
           locales: ['locales'],
-          tagIds: (example.argument('tagIds') as List).map((element) => (element as num).toInt()).toList(),
+          tagIds: (example.argument('tagIds') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
           tagOperator: SearchContentTagOperator.fromJson('IN'),
-          anyTagIds: (example.argument('tagIds') as List).map((element) => (element as num).toInt()).toList(),
-          folderIds: (example.argument('tagIds') as List).map((element) => (element as num).toInt()).toList(),
+          anyTagIds: (example.argument('tagIds') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
+          folderIds: (example.argument('tagIds') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
           folderEntityType: SearchContentFolderEntityType.fromJson('folder'),
           contentTypes: [SearchContentContentType.fromJson('snippet')],
           copilotState: SearchContentCopilotState.fromJson('on'),
           finServiceState: SearchContentFinServiceState.fromJson('on'),
           finSalesState: SearchContentFinSalesState.fromJson('on'),
-          createdByIds: (example.argument('tagIds') as List).map((element) => (element as num).toInt()).toList(),
-          lastUpdatedByIds: (example.argument('tagIds') as List).map((element) => (element as num).toInt()).toList(),
+          createdByIds: (example.argument('tagIds') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
+          lastUpdatedByIds: (example.argument('tagIds') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
           createdAtAfter: 1677253093,
           createdAtBefore: 1677861493,
           updatedAtAfter: 1677253093,

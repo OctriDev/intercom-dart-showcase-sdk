@@ -30,9 +30,11 @@ Future<DataConnectorList> listDataConnectors(ClientConfig config,
   return (await sdkRequest<DataConnectorList>('GET', '/data_connectors',
           config: config,
           query: {'per_page': perPage, 'starting_after': startingAfter},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listDataConnectors',
-          fromJsonRaw: (value) => DataConnectorList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DataConnectorList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -97,15 +99,19 @@ Future<DataConnectorDetail> createDataConnector(ClientConfig config,
             'audiences': SdkUtils.optional(audiences),
             'headers': SdkUtils.optional(headers),
             'data_inputs': SdkUtils.optional(dataInputs),
-            'customer_authentication': SdkUtils.optional(customerAuthentication),
+            'customer_authentication':
+                SdkUtils.optional(customerAuthentication),
             'bypass_authentication': SdkUtils.optional(bypassAuthentication),
-            'validate_missing_attributes': SdkUtils.optional(validateMissingAttributes),
+            'validate_missing_attributes':
+                SdkUtils.optional(validateMissingAttributes),
             'mock_response': SdkUtils.optional(mockResponse),
             'token_ids': SdkUtils.optional(tokenIds)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createDataConnector',
-          fromJsonRaw: (value) => DataConnectorDetail.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DataConnectorDetail.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -133,9 +139,11 @@ Future<DataConnectorDetail> retrieveDataConnector(ClientConfig config,
           'GET', '/data_connectors/${SdkUtils.pathSegment('id', id)}',
           config: config,
           query: {'state_version': stateVersion},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveDataConnector',
-          fromJsonRaw: (value) => DataConnectorDetail.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DataConnectorDetail.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -159,15 +167,17 @@ Future<DeletedDataConnectorObject> deleteDataConnector(ClientConfig config,
   return (await sdkRequest<DeletedDataConnectorObject>(
           'DELETE', '/data_connectors/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteDataConnector',
-          fromJsonRaw: (value) => DeletedDataConnectorObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DeletedDataConnectorObject.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -235,15 +245,19 @@ Future<DataConnectorDetail> updateDataConnector(ClientConfig config,
             'audiences': SdkUtils.optional(audiences),
             'headers': SdkUtils.optional(headers),
             'data_inputs': SdkUtils.optional(dataInputs),
-            'customer_authentication': SdkUtils.optional(customerAuthentication),
+            'customer_authentication':
+                SdkUtils.optional(customerAuthentication),
             'bypass_authentication': SdkUtils.optional(bypassAuthentication),
-            'validate_missing_attributes': SdkUtils.optional(validateMissingAttributes),
+            'validate_missing_attributes':
+                SdkUtils.optional(validateMissingAttributes),
             'mock_response': SdkUtils.optional(mockResponse),
             'token_ids': SdkUtils.optional(tokenIds)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateDataConnector',
-          fromJsonRaw: (value) => DataConnectorDetail.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DataConnectorDetail.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -272,23 +286,24 @@ Future<DataConnectorDetail> updateDataConnector(ClientConfig config,
 /// [endTs] Unix timestamp for end of time range (default now).
 /// [includeBodies] Include request/response bodies in the response (default
 ///   false).
-Future<DataConnectorExecutionResultList>
-    listDataConnectorExecutionResults(ClientConfig config,
-        {required String dataConnectorId,
-        int? perPage,
-        String? startingAfter,
-        ListDataConnectorExecutionResultsSuccess? success,
-        ListDataConnectorExecutionResultsErrorType? errorType,
-        int? startTs,
-        int? endTs,
-        ListDataConnectorExecutionResultsIncludeBodies? includeBodies,
-        IntercomVersion? intercomVersion,
-        RequestOptions? requestOptions}) async {
+Future<DataConnectorExecutionResultList> listDataConnectorExecutionResults(
+    ClientConfig config,
+    {required String dataConnectorId,
+    int? perPage,
+    String? startingAfter,
+    ListDataConnectorExecutionResultsSuccess? success,
+    ListDataConnectorExecutionResultsErrorType? errorType,
+    int? startTs,
+    int? endTs,
+    ListDataConnectorExecutionResultsIncludeBodies? includeBodies,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async {
   if (perPage != null) {
     validateRange('per_page', perPage, min: 1, max: 30);
   }
 
-  return (await sdkRequest<DataConnectorExecutionResultList>('GET',
+  return (await sdkRequest<DataConnectorExecutionResultList>(
+          'GET',
           '/data_connectors'
               '/${SdkUtils.pathSegment('data_connector_id', dataConnectorId)}'
               '/execution_results',
@@ -302,9 +317,11 @@ Future<DataConnectorExecutionResultList>
             'end_ts': endTs,
             'include_bodies': includeBodies
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listDataConnectorExecutionResults',
-          fromJsonRaw: (value) => DataConnectorExecutionResultList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DataConnectorExecutionResultList.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -323,25 +340,28 @@ Future<DataConnectorExecutionResultList>
 ///
 /// [dataConnectorId] The unique identifier for the data connector.
 /// [id] The unique identifier for the execution result.
-Future<DataConnectorExecutionResult>
-    showDataConnectorExecutionResult(ClientConfig config,
-        {required String dataConnectorId,
-        required String id,
-        IntercomVersion? intercomVersion,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DataConnectorExecutionResult>('GET',
+Future<DataConnectorExecutionResult> showDataConnectorExecutionResult(
+    ClientConfig config,
+    {required String dataConnectorId,
+    required String id,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<DataConnectorExecutionResult>(
+          'GET',
           '/data_connectors'
               '/${SdkUtils.pathSegment('data_connector_id', dataConnectorId)}'
               '/execution_results/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'showDataConnectorExecutionResult',
-          fromJsonRaw: (value) => DataConnectorExecutionResult.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DataConnectorExecutionResult.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -374,9 +394,11 @@ Future<DataConnectorVersionList> listDataConnectorVersions(ClientConfig config,
           'GET', '/data_connectors/${SdkUtils.pathSegment('id', id)}/versions',
           config: config,
           query: {'per_page': perPage, 'starting_after': startingAfter},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listDataConnectorVersions',
-          fromJsonRaw: (value) => DataConnectorVersionList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DataConnectorVersionList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -401,18 +423,21 @@ Future<DataConnectorVersion> retrieveDataConnectorVersion(ClientConfig config,
     required int versionId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DataConnectorVersion>('GET',
+  return (await sdkRequest<DataConnectorVersion>(
+          'GET',
           '/data_connectors/${SdkUtils.pathSegment('id', id)}/versions'
               '/${SdkUtils.pathSegment('version_id', versionId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveDataConnectorVersion',
-          fromJsonRaw: (value) => DataConnectorVersion.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DataConnectorVersion.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -435,14 +460,17 @@ Future<DataConnectorVersion> updateDataConnectorVersion(ClientConfig config,
     required String? note,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DataConnectorVersion>('PATCH',
+  return (await sdkRequest<DataConnectorVersion>(
+          'PATCH',
           '/data_connectors/${SdkUtils.pathSegment('id', id)}/versions'
               '/${SdkUtils.pathSegment('version_id', versionId)}',
           config: config,
           body: {'note': note},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateDataConnectorVersion',
-          fromJsonRaw: (value) => DataConnectorVersion.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DataConnectorVersion.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),

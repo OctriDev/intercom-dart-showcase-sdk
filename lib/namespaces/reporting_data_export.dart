@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class ReportingDataExportNamespace {
   final ClientConfig _config;
   ReportingDataExportNamespace(ClientConfig config) : _config = config;
+
   /// Enqueues a reporting data export job for a selected dataset and time range. Supply `dataset_id`, `attribute_ids`,
   /// `start_time`, and `end_time` to define the export. For the conversation dataset, this API version includes
   /// conversations that never received a user reply.
@@ -82,5 +83,4 @@ class ReportingDataExportNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

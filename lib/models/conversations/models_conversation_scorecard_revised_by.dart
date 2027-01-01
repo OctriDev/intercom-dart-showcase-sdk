@@ -9,6 +9,7 @@ part of 'models.dart';
 class ConversationScorecardRevisedBy implements SdkJsonModel {
   /// The kind of reviser. `ai` if Fin changed the review; `admin` if a teammate did.
   final ConversationScorecardRevisedByType? type;
+
   /// The id of the admin who last changed the review. Present only when `type` is `admin`.
   final String? adminId;
 
@@ -22,20 +23,30 @@ class ConversationScorecardRevisedBy implements SdkJsonModel {
   ConversationScorecardRevisedBy _copyWith({
     Object? type = sdkOmittedValue,
     Object? adminId = sdkOmittedValue,
-  }) => ConversationScorecardRevisedBy(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ConversationScorecardRevisedByType?,
-    adminId: identical(adminId, sdkOmittedValue) ? this.adminId : adminId as String?,
-  );
+  }) =>
+      ConversationScorecardRevisedBy(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ConversationScorecardRevisedByType?,
+        adminId: identical(adminId, sdkOmittedValue)
+            ? this.adminId
+            : adminId as String?,
+      );
 
   factory ConversationScorecardRevisedBy.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationScorecardRevisedBy(
-    type: json['type'] != null ? ConversationScorecardRevisedByType.fromJson(json['type'] as String) : null,
-    adminId: json['admin_id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ConversationScorecardRevisedBy(
+            type: json['type'] != null
+                ? ConversationScorecardRevisedByType.fromJson(
+                    json['type'] as String)
+                : null,
+            adminId: json['admin_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (adminId case final value?) 'admin_id': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (adminId case final value?) 'admin_id': value,
+      };
 }

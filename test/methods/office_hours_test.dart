@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_intercom/octridev_intercom.dart';
-import 'package:octridev_intercom/methods/office_hours.dart' as office_hours_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_intercom/methods/office_hours.dart'
+    as office_hours_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -15,7 +17,9 @@ void main() {
         config,
         officeHoursScheduleId: '123',
         exceptionDate: '2026-12-25',
-        exceptionType: CreateOfficeHoursExceptionRequestRequestExceptionType.fromJson('closed'),
+        exceptionType:
+            CreateOfficeHoursExceptionRequestRequestExceptionType.fromJson(
+                'closed'),
         intercomVersion: IntercomVersion.fromJson('2.17'),
         name: 'Christmas Day',
         timeIntervals: null,
@@ -24,7 +28,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createOfficeHoursException answers 401 with its declared error body', () async {
+    test('createOfficeHoursException answers 401 with its declared error body',
+        () async {
       final example = MethodExample('createOfficeHoursException', '401');
       await example.expectError(
         401,
@@ -32,7 +37,9 @@ void main() {
           config,
           officeHoursScheduleId: '123',
           exceptionDate: '2026-12-25',
-          exceptionType: CreateOfficeHoursExceptionRequestRequestExceptionType.fromJson('closed'),
+          exceptionType:
+              CreateOfficeHoursExceptionRequestRequestExceptionType.fromJson(
+                  'closed'),
           intercomVersion: IntercomVersion.fromJson('2.17'),
           name: 'Christmas Day',
           timeIntervals: null,
@@ -47,13 +54,17 @@ void main() {
         config,
         name: 'Standard Support Hours',
         timeZoneName: 'America/New_York',
-        timeIntervals: [OfficeHoursTimeIntervalRequest.fromJson({'start_minute': 540, 'end_minute': 1020})],
+        timeIntervals: [
+          OfficeHoursTimeIntervalRequest.fromJson(
+              {'start_minute': 540, 'end_minute': 1020})
+        ],
         intercomVersion: IntercomVersion.fromJson('2.17'),
       );
       example.expectAnswer(actual);
     });
 
-    test('createOfficeHoursSchedule answers 401 with its declared error body', () async {
+    test('createOfficeHoursSchedule answers 401 with its declared error body',
+        () async {
       final example = MethodExample('createOfficeHoursSchedule', '401');
       await example.expectError(
         401,
@@ -61,7 +72,10 @@ void main() {
           config,
           name: 'Standard Support Hours',
           timeZoneName: 'America/New_York',
-          timeIntervals: [OfficeHoursTimeIntervalRequest.fromJson({'start_minute': 540, 'end_minute': 1020})],
+          timeIntervals: [
+            OfficeHoursTimeIntervalRequest.fromJson(
+                {'start_minute': 540, 'end_minute': 1020})
+          ],
           intercomVersion: IntercomVersion.fromJson('2.17'),
         ),
       );
@@ -78,7 +92,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteOfficeHoursException answers 401 with its declared error body', () async {
+    test('deleteOfficeHoursException answers 401 with its declared error body',
+        () async {
       final example = MethodExample('deleteOfficeHoursException', '401');
       await example.expectError(
         401,
@@ -101,7 +116,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteOfficeHoursSchedule answers 401 with its declared error body', () async {
+    test('deleteOfficeHoursSchedule answers 401 with its declared error body',
+        () async {
       final example = MethodExample('deleteOfficeHoursSchedule', '401');
       await example.expectError(
         401,
@@ -124,7 +140,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('getOfficeHoursException answers 401 with its declared error body', () async {
+    test('getOfficeHoursException answers 401 with its declared error body',
+        () async {
       final example = MethodExample('getOfficeHoursException', '401');
       await example.expectError(
         401,
@@ -147,7 +164,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('getOfficeHoursSchedule answers 401 with its declared error body', () async {
+    test('getOfficeHoursSchedule answers 401 with its declared error body',
+        () async {
       final example = MethodExample('getOfficeHoursSchedule', '401');
       await example.expectError(
         401,
@@ -169,7 +187,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listOfficeHoursExceptions answers 401 with its declared error body', () async {
+    test('listOfficeHoursExceptions answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listOfficeHoursExceptions', '401');
       await example.expectError(
         401,
@@ -190,11 +209,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listOfficeHoursSchedules answers 401 with its declared error body', () async {
+    test('listOfficeHoursSchedules answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listOfficeHoursSchedules', '401');
       await example.expectError(
         401,
-        () => office_hours_methods.listOfficeHoursSchedules(config, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => office_hours_methods.listOfficeHoursSchedules(config,
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -206,15 +227,21 @@ void main() {
         id: '456',
         intercomVersion: IntercomVersion.fromJson('2.17'),
         exceptionDate: null,
-        exceptionType: UpdateOfficeHoursExceptionRequestRequestExceptionType.fromJson('custom_hours'),
+        exceptionType:
+            UpdateOfficeHoursExceptionRequestRequestExceptionType.fromJson(
+                'custom_hours'),
         name: 'Christmas Day (reduced hours)',
-        timeIntervals: [OfficeHoursTimeIntervalRequest.fromJson({'start_minute': 540, 'end_minute': 780})],
+        timeIntervals: [
+          OfficeHoursTimeIntervalRequest.fromJson(
+              {'start_minute': 540, 'end_minute': 780})
+        ],
         recurringAnnually: true,
       );
       example.expectAnswer(actual);
     });
 
-    test('updateOfficeHoursException answers 401 with its declared error body', () async {
+    test('updateOfficeHoursException answers 401 with its declared error body',
+        () async {
       final example = MethodExample('updateOfficeHoursException', '401');
       await example.expectError(
         401,
@@ -224,9 +251,14 @@ void main() {
           id: '456',
           intercomVersion: IntercomVersion.fromJson('2.17'),
           exceptionDate: null,
-          exceptionType: UpdateOfficeHoursExceptionRequestRequestExceptionType.fromJson('custom_hours'),
+          exceptionType:
+              UpdateOfficeHoursExceptionRequestRequestExceptionType.fromJson(
+                  'custom_hours'),
           name: 'Christmas Day (reduced hours)',
-          timeIntervals: [OfficeHoursTimeIntervalRequest.fromJson({'start_minute': 540, 'end_minute': 780})],
+          timeIntervals: [
+            OfficeHoursTimeIntervalRequest.fromJson(
+                {'start_minute': 540, 'end_minute': 780})
+          ],
           recurringAnnually: true,
         ),
       );
@@ -240,12 +272,16 @@ void main() {
         intercomVersion: IntercomVersion.fromJson('2.17'),
         name: 'Extended Support Hours',
         timeZoneName: null,
-        timeIntervals: [OfficeHoursTimeIntervalRequest.fromJson({'start_minute': 480, 'end_minute': 1080})],
+        timeIntervals: [
+          OfficeHoursTimeIntervalRequest.fromJson(
+              {'start_minute': 480, 'end_minute': 1080})
+        ],
       );
       example.expectAnswer(actual);
     });
 
-    test('updateOfficeHoursSchedule answers 401 with its declared error body', () async {
+    test('updateOfficeHoursSchedule answers 401 with its declared error body',
+        () async {
       final example = MethodExample('updateOfficeHoursSchedule', '401');
       await example.expectError(
         401,
@@ -255,7 +291,10 @@ void main() {
           intercomVersion: IntercomVersion.fromJson('2.17'),
           name: 'Extended Support Hours',
           timeZoneName: null,
-          timeIntervals: [OfficeHoursTimeIntervalRequest.fromJson({'start_minute': 480, 'end_minute': 1080})],
+          timeIntervals: [
+            OfficeHoursTimeIntervalRequest.fromJson(
+                {'start_minute': 480, 'end_minute': 1080})
+          ],
         ),
       );
     });

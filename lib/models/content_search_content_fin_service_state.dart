@@ -4,22 +4,25 @@
 part of 'content.dart';
 
 final class SearchContentFinServiceState {
-
   final String value;
 
   const SearchContentFinServiceState._(this.value);
 
-  factory SearchContentFinServiceState.fromJson(String value) => SearchContentFinServiceState._(value);
+  factory SearchContentFinServiceState.fromJson(String value) =>
+      SearchContentFinServiceState._(value);
 
   static const on = SearchContentFinServiceState._('on');
   static const off = SearchContentFinServiceState._('off');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SearchContentFinServiceState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SearchContentFinServiceState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

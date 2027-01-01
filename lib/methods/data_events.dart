@@ -60,10 +60,13 @@ Future<void> createDataEvent(ClientConfig config,
             'metadata': SdkUtils.optional(metadata)
           },
           decoder: SdkResponseDecoder.empty,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createDataEvent',
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -93,11 +96,15 @@ Future<DataEventSummary> listDataEvents(ClientConfig config,
   return (await sdkRequest<DataEventSummary>('GET', '/events',
           config: config,
           query: {'filter': filter, 'type': type, 'summary': summary},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listDataEvents',
-          fromJsonRaw: (value) => DataEventSummary.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DataEventSummary.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -125,9 +132,12 @@ Future<void> dataEventSummaries(ClientConfig config,
             'event_summaries': SdkUtils.optional(eventSummaries)
           },
           decoder: SdkResponseDecoder.empty,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'dataEventSummaries',
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }

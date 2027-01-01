@@ -7,11 +7,14 @@ part of 'contacts.dart';
 class MergePreviewRequest implements SdkJsonModel {
   /// The unique identifier for the contact to merge away from (the source contact).
   final String from;
+
   /// The unique identifier for the contact to merge into (the destination contact). Must have a `role` of `user`.
   final String into;
+
   /// When `true`, previews the merge even if the contacts don't share a common identifier. Must be a JSON boolean; the
   /// string `"true"` does not bypass the check. Defaults to false.
   final bool? skipDuplicateValidation;
+
   /// Custom attribute names to include in the previewed attribute changes.
   final List<String>? customAttributeNames;
 
@@ -34,31 +37,43 @@ class MergePreviewRequest implements SdkJsonModel {
     Object? into = sdkOmittedValue,
     Object? skipDuplicateValidation = sdkOmittedValue,
     Object? customAttributeNames = sdkOmittedValue,
-  }) => MergePreviewRequest(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-    into: identical(into, sdkOmittedValue) ? this.into : into as String,
-    skipDuplicateValidation: identical(
-      skipDuplicateValidation,
-      sdkOmittedValue,
-    ) ? this.skipDuplicateValidation : skipDuplicateValidation as bool?,
-    customAttributeNames: identical(
-      customAttributeNames,
-      sdkOmittedValue,
-    ) ? this.customAttributeNames : customAttributeNames as List<String>?,
-  );
+  }) =>
+      MergePreviewRequest(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+        into: identical(into, sdkOmittedValue) ? this.into : into as String,
+        skipDuplicateValidation: identical(
+          skipDuplicateValidation,
+          sdkOmittedValue,
+        )
+            ? this.skipDuplicateValidation
+            : skipDuplicateValidation as bool?,
+        customAttributeNames: identical(
+          customAttributeNames,
+          sdkOmittedValue,
+        )
+            ? this.customAttributeNames
+            : customAttributeNames as List<String>?,
+      );
 
-  factory MergePreviewRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MergePreviewRequest(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-    into: sdkRequired<String>(json['into'] as String?, 'into'),
-    skipDuplicateValidation: json['skip_duplicate_validation'] as bool?,
-    customAttributeNames: (json['custom_attribute_names'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory MergePreviewRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MergePreviewRequest(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+            into: sdkRequired<String>(json['into'] as String?, 'into'),
+            skipDuplicateValidation: json['skip_duplicate_validation'] as bool?,
+            customAttributeNames: (json['custom_attribute_names'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-    'into': into,
-    if (skipDuplicateValidation case final value?) 'skip_duplicate_validation': value,
-    if (customAttributeNames case final value?) 'custom_attribute_names': value,
-  };
+        'from': from,
+        'into': into,
+        if (skipDuplicateValidation case final value?)
+          'skip_duplicate_validation': value,
+        if (customAttributeNames case final value?)
+          'custom_attribute_names': value,
+      };
 }

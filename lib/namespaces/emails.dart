@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class EmailsNamespace {
   final ClientConfig _config;
   EmailsNamespace(ClientConfig config) : _config = config;
+
   /// Lists sender email address settings for the workspace. Use this operation to review configured sender addresses
   /// and their verification, domain, and forwarding details.
   ///
@@ -13,7 +14,8 @@ class EmailsNamespace {
   Future<EmailList> list(
       {IntercomVersion? intercomVersion,
       RequestOptions? requestOptions}) async {
-    return emails_methods.listEmails(_config, intercomVersion: intercomVersion, requestOptions: requestOptions);
+    return emails_methods.listEmails(_config,
+        intercomVersion: intercomVersion, requestOptions: requestOptions);
   }
 
   /// Retrieves a sender email setting by its unique identifier. Use the `id` path parameter to inspect its configured
@@ -31,5 +33,4 @@ class EmailsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

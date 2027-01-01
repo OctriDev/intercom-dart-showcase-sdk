@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class VisitorsNamespace {
   final ClientConfig _config;
   VisitorsNamespace(ClientConfig config) : _config = config;
+
   /// Updates an existing visitor's name or custom attributes. Identify the visitor with `id` or `user_id` in the
   /// request body, and provide only the fields you want to update. The response returns the updated visitor.
   ///
@@ -69,5 +70,4 @@ class VisitorsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

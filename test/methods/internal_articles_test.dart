@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_intercom/octridev_intercom.dart';
-import 'package:octridev_intercom/methods/internal_articles.dart' as internal_articles_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_intercom/methods/internal_articles.dart'
+    as internal_articles_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -21,7 +23,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('attachInternalArticlesTag answers 401 with its declared error body', () async {
+    test('attachInternalArticlesTag answers 401 with its declared error body',
+        () async {
       final example = MethodExample('attachInternalArticlesTag', '401');
       await example.expectError(
         401,
@@ -54,7 +57,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createInternalArticle answers 400 with its declared error body', () async {
+    test('createInternalArticle answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createInternalArticle', '400');
       await example.expectError(
         400,
@@ -85,7 +89,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteInternalArticle answers 401 with its declared error body', () async {
+    test('deleteInternalArticle answers 401 with its declared error body',
+        () async {
       final example = MethodExample('deleteInternalArticle', '401');
       await example.expectError(
         401,
@@ -108,7 +113,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('detachInternalArticlesTag answers 401 with its declared error body', () async {
+    test('detachInternalArticlesTag answers 401 with its declared error body',
+        () async {
       final example = MethodExample('detachInternalArticlesTag', '401');
       await example.expectError(
         401,
@@ -130,11 +136,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listInternalArticles answers 401 with its declared error body', () async {
+    test('listInternalArticles answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listInternalArticles', '401');
       await example.expectError(
         401,
-        () => internal_articles_methods.listInternalArticles(config, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => internal_articles_methods.listInternalArticles(config,
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -148,7 +156,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveInternalArticle answers 401 with its declared error body', () async {
+    test('retrieveInternalArticle answers 401 with its declared error body',
+        () async {
       final example = MethodExample('retrieveInternalArticle', '401');
       await example.expectError(
         401,
@@ -170,7 +179,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('searchInternalArticles answers 401 with its declared error body', () async {
+    test('searchInternalArticles answers 401 with its declared error body',
+        () async {
       final example = MethodExample('searchInternalArticles', '401');
       await example.expectError(
         401,
@@ -202,7 +212,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateInternalArticle answers 401 with its declared error body', () async {
+    test('updateInternalArticle answers 401 with its declared error body',
+        () async {
       final example = MethodExample('updateInternalArticle', '401');
       await example.expectError(
         401,

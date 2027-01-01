@@ -15,11 +15,15 @@ Future<InternalArticleList> listInternalArticles(ClientConfig config,
     {IntercomVersion? intercomVersion, RequestOptions? requestOptions}) async {
   return (await sdkRequest<InternalArticleList>('GET', '/internal_articles',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listInternalArticles',
-          fromJsonRaw: (value) => InternalArticleList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InternalArticleList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -73,11 +77,14 @@ Future<InternalArticle> createInternalArticle(ClientConfig config,
             'audience_ids': SdkUtils.optional(audienceIds),
             'ai_chatbot_availability': SdkUtils.optional(aiChatbotAvailability),
             'ai_copilot_availability': SdkUtils.optional(aiCopilotAvailability),
-            'ai_sales_agent_availability': SdkUtils.optional(aiSalesAgentAvailability)
+            'ai_sales_agent_availability':
+                SdkUtils.optional(aiSalesAgentAvailability)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createInternalArticle',
-          fromJsonRaw: (value) => InternalArticle.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InternalArticle.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -98,18 +105,21 @@ Future<InternalArticle> retrieveInternalArticle(ClientConfig config,
     {required int internalArticleId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<InternalArticle>('GET',
+  return (await sdkRequest<InternalArticle>(
+          'GET',
           '/internal_articles'
               '/${SdkUtils.pathSegment('internal_article_id', internalArticleId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveInternalArticle',
-          fromJsonRaw: (value) => InternalArticle.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InternalArticle.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -156,7 +166,8 @@ Future<InternalArticle> updateInternalArticle(ClientConfig config,
     bool? aiCopilotAvailability,
     bool? aiSalesAgentAvailability,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<InternalArticle>('PUT',
+  return (await sdkRequest<InternalArticle>(
+          'PUT',
           '/internal_articles'
               '/${SdkUtils.pathSegment('internal_article_id', internalArticleId)}',
           config: config,
@@ -170,11 +181,14 @@ Future<InternalArticle> updateInternalArticle(ClientConfig config,
             'audience_ids': SdkUtils.optional(audienceIds),
             'ai_chatbot_availability': SdkUtils.optional(aiChatbotAvailability),
             'ai_copilot_availability': SdkUtils.optional(aiCopilotAvailability),
-            'ai_sales_agent_availability': SdkUtils.optional(aiSalesAgentAvailability)
+            'ai_sales_agent_availability':
+                SdkUtils.optional(aiSalesAgentAvailability)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateInternalArticle',
-          fromJsonRaw: (value) => InternalArticle.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InternalArticle.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -195,18 +209,21 @@ Future<DeletedInternalArticleObject> deleteInternalArticle(ClientConfig config,
     {required int internalArticleId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeletedInternalArticleObject>('DELETE',
+  return (await sdkRequest<DeletedInternalArticleObject>(
+          'DELETE',
           '/internal_articles'
               '/${SdkUtils.pathSegment('internal_article_id', internalArticleId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteInternalArticle',
-          fromJsonRaw: (value) => DeletedInternalArticleObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DeletedInternalArticleObject.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -229,13 +246,15 @@ Future<Tag> attachInternalArticlesTag(ClientConfig config,
     IntercomVersion? intercomVersion,
     String? adminId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Tag>('POST',
+  return (await sdkRequest<Tag>(
+          'POST',
           '/internal_articles'
               '/${SdkUtils.pathSegment('internal_article_id', internalArticleId)}'
               '/tags',
           config: config,
           body: {'id': id, 'admin_id': SdkUtils.optional(adminId)},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'attachInternalArticlesTag',
           fromJsonRaw: (value) => Tag.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
@@ -263,20 +282,22 @@ Future<Tag> detachInternalArticlesTag(ClientConfig config,
     required String id,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Tag>('DELETE',
+  return (await sdkRequest<Tag>(
+          'DELETE',
           '/internal_articles'
               '/${SdkUtils.pathSegment('internal_article_id', internalArticleId)}'
               '/tags/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'detachInternalArticlesTag',
           fromJsonRaw: (value) => Tag.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -287,19 +308,23 @@ Future<Tag> detachInternalArticlesTag(ClientConfig config,
 ///
 /// [folderId] The ID of the folder to search in. Results will include articles
 ///   from this folder and all its descendant folders.
-Future<InternalArticleSearchResponse>
-    searchInternalArticles(ClientConfig config,
-        {int? folderId,
-        IntercomVersion? intercomVersion,
-        RequestOptions? requestOptions}) async {
+Future<InternalArticleSearchResponse> searchInternalArticles(
+    ClientConfig config,
+    {int? folderId,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<InternalArticleSearchResponse>(
           'GET', '/internal_articles/search',
           config: config,
           query: {'folder_id': folderId},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'searchInternalArticles',
-          fromJsonRaw: (value) => InternalArticleSearchResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => InternalArticleSearchResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }

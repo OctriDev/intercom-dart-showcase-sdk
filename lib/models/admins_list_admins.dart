@@ -7,28 +7,38 @@ part of 'admins.dart';
 class AdminList implements SdkJsonModel {
   /// String representing the object's type. Always has the value `admin.list`.
   final String? type;
+
   /// A list of admins associated with a given workspace.
   final List<Admin?>? admins;
 
   const AdminList({this.type, this.admins});
 
-  AdminList Function({String? type, List<Admin?>? admins}) get copyWith => _copyWith;
+  AdminList Function({String? type, List<Admin?>? admins}) get copyWith =>
+      _copyWith;
 
-  AdminList _copyWith({Object? type = sdkOmittedValue, Object? admins = sdkOmittedValue}) => AdminList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    admins: identical(admins, sdkOmittedValue) ? this.admins : admins as List<Admin?>?,
-  );
+  AdminList _copyWith(
+          {Object? type = sdkOmittedValue, Object? admins = sdkOmittedValue}) =>
+      AdminList(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        admins: identical(admins, sdkOmittedValue)
+            ? this.admins
+            : admins as List<Admin?>?,
+      );
 
-  factory AdminList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AdminList(
-    type: json['type'] as String?,
-    admins: (json['admins'] as List?)?.map(
-      (e) => e == null ? null : Admin.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory AdminList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AdminList(
+        type: json['type'] as String?,
+        admins: (json['admins'] as List?)
+            ?.map((e) =>
+                e == null ? null : Admin.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (admins case final value?) 'admins': value.map((item) => item?.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value,
+        if (admins case final value?)
+          'admins': value.map((item) => item?.toJson()).toList(),
+      };
 }

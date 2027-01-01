@@ -10,16 +10,21 @@ part of 'models.dart';
 class Newsfeed implements SdkJsonModel {
   /// The unique identifier for the newsfeed which is given by Intercom.
   final String? id;
+
   /// The type of object.
   final NewsfeedType? type;
+
   /// The name of the newsfeed. This name will never be visible to your users.
   final String? name;
+
   /// Timestamp for when the newsfeed was created.
   final int? createdAt;
+
   /// Timestamp for when the newsfeed was last updated.
   final int? updatedAt;
 
-  const Newsfeed({this.id, this.type, this.name, this.createdAt, this.updatedAt});
+  const Newsfeed(
+      {this.id, this.type, this.name, this.createdAt, this.updatedAt});
 
   Newsfeed Function({
     String? id,
@@ -35,30 +40,41 @@ class Newsfeed implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => Newsfeed(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as NewsfeedType?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-  );
+  }) =>
+      Newsfeed(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as NewsfeedType?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+      );
 
-  factory Newsfeed.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Newsfeed(
-    id: json['id'] as String?,
-    type: json['type'] != null ? NewsfeedType.fromJson(json['type'] as String) : null,
-    name: json['name'] as String?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-  ), json);
+  factory Newsfeed.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Newsfeed(
+        id: json['id'] as String?,
+        type: json['type'] != null
+            ? NewsfeedType.fromJson(json['type'] as String)
+            : null,
+        name: json['name'] as String?,
+        createdAt: (json['created_at'] as num?)?.toInt(),
+        updatedAt: (json['updated_at'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (name case final value?) 'name': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (name case final value?) 'name': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 /// Assigns a news item to a newsfeed.
@@ -66,32 +82,42 @@ class NewsfeedAssignment implements SdkJsonModel {
   /// The unique identifier for the newsfeed which is given by Intercom. Publish dates cannot be in the future, to
   /// schedule news items use the dedicated feature in app (see this article).
   final int? newsfeedId;
+
   /// Publish date of the news item on the newsfeed, use this field if you want to set a publish date in the past (e.g.
   /// when importing existing news items). On write, this field will be ignored if the news item state is "draft".
   final int? publishedAt;
 
   const NewsfeedAssignment({this.newsfeedId, this.publishedAt});
 
-  NewsfeedAssignment Function({int? newsfeedId, int? publishedAt}) get copyWith => _copyWith;
+  NewsfeedAssignment Function({int? newsfeedId, int? publishedAt})
+      get copyWith => _copyWith;
 
   NewsfeedAssignment _copyWith({
     Object? newsfeedId = sdkOmittedValue,
     Object? publishedAt = sdkOmittedValue,
-  }) => NewsfeedAssignment(
-    newsfeedId: identical(newsfeedId, sdkOmittedValue) ? this.newsfeedId : newsfeedId as int?,
-    publishedAt: identical(publishedAt, sdkOmittedValue) ? this.publishedAt : publishedAt as int?,
-  );
+  }) =>
+      NewsfeedAssignment(
+        newsfeedId: identical(newsfeedId, sdkOmittedValue)
+            ? this.newsfeedId
+            : newsfeedId as int?,
+        publishedAt: identical(publishedAt, sdkOmittedValue)
+            ? this.publishedAt
+            : publishedAt as int?,
+      );
 
-  factory NewsfeedAssignment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NewsfeedAssignment(
-    newsfeedId: (json['newsfeed_id'] as num?)?.toInt(),
-    publishedAt: (json['published_at'] as num?)?.toInt(),
-  ), json);
+  factory NewsfeedAssignment.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NewsfeedAssignment(
+            newsfeedId: (json['newsfeed_id'] as num?)?.toInt(),
+            publishedAt: (json['published_at'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (newsfeedId case final value?) 'newsfeed_id': value,
-    if (publishedAt case final value?) 'published_at': value,
-  };
+        if (newsfeedId case final value?) 'newsfeed_id': value,
+        if (publishedAt case final value?) 'published_at': value,
+      };
 }
 
 /// A News Item is a content type in Intercom enabling you to announce product updates, company news, promotions, events
@@ -99,30 +125,43 @@ class NewsfeedAssignment implements SdkJsonModel {
 class NewsItem implements SdkJsonModel {
   /// The type of object.
   final NewsItemType? type;
+
   /// The unique identifier for the news item which is given by Intercom.
   final String? id;
+
   /// The id of the workspace which the news item belongs to.
   final String? workspaceId;
+
   /// The title of the news item.
   final String? title;
+
   /// The news item body, which may contain HTML.
   final String? body;
+
   /// The id of the sender of the news item. Must be a teammate on the workspace.
   final int? senderId;
+
   /// News items will not be visible to your users in the assigned newsfeeds until they are set live.
   final NewsItemState? state;
+
   /// A list of newsfeed_assignments to assign to the specified newsfeed.
   final List<NewsfeedAssignment>? newsfeedAssignments;
+
   /// Label names displayed to users to categorize the news item.
   final List<String?>? labels;
+
   /// URL of the image used as cover. Must have .jpg or .png extension.
   final String? coverImageUrl;
+
   /// Ordered list of emoji reactions to the news item. When empty, reactions are disabled.
   final List<String?>? reactions;
+
   /// When set to true, the news item will appear in the messenger newsfeed without showing a notification badge.
   final bool? deliverSilently;
+
   /// Timestamp for when the news item was created.
   final int? createdAt;
+
   /// Timestamp for when the news item was last updated.
   final int? updatedAt;
 
@@ -175,60 +214,95 @@ class NewsItem implements SdkJsonModel {
     Object? deliverSilently = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => NewsItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as NewsItemType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    senderId: identical(senderId, sdkOmittedValue) ? this.senderId : senderId as int?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as NewsItemState?,
-    newsfeedAssignments: identical(
-      newsfeedAssignments,
-      sdkOmittedValue,
-    ) ? this.newsfeedAssignments : newsfeedAssignments as List<NewsfeedAssignment>?,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<String?>?,
-    coverImageUrl: identical(coverImageUrl, sdkOmittedValue) ? this.coverImageUrl : coverImageUrl as String?,
-    reactions: identical(reactions, sdkOmittedValue) ? this.reactions : reactions as List<String?>?,
-    deliverSilently: identical(deliverSilently, sdkOmittedValue) ? this.deliverSilently : deliverSilently as bool?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-  );
+  }) =>
+      NewsItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as NewsItemType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        senderId: identical(senderId, sdkOmittedValue)
+            ? this.senderId
+            : senderId as int?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as NewsItemState?,
+        newsfeedAssignments: identical(
+          newsfeedAssignments,
+          sdkOmittedValue,
+        )
+            ? this.newsfeedAssignments
+            : newsfeedAssignments as List<NewsfeedAssignment>?,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<String?>?,
+        coverImageUrl: identical(coverImageUrl, sdkOmittedValue)
+            ? this.coverImageUrl
+            : coverImageUrl as String?,
+        reactions: identical(reactions, sdkOmittedValue)
+            ? this.reactions
+            : reactions as List<String?>?,
+        deliverSilently: identical(deliverSilently, sdkOmittedValue)
+            ? this.deliverSilently
+            : deliverSilently as bool?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+      );
 
-  factory NewsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NewsItem(
-    type: json['type'] != null ? NewsItemType.fromJson(json['type'] as String) : null,
-    id: json['id'] as String?,
-    workspaceId: json['workspace_id'] as String?,
-    title: json['title'] as String?,
-    body: json['body'] as String?,
-    senderId: (json['sender_id'] as num?)?.toInt(),
-    state: json['state'] != null ? NewsItemState.fromJson(json['state'] as String) : null,
-    newsfeedAssignments: (json['newsfeed_assignments'] as List?)?.map(
-      (e) => NewsfeedAssignment.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    labels: (json['labels'] as List?)?.map((e) => e == null ? null : e as String).toList(),
-    coverImageUrl: json['cover_image_url'] as String?,
-    reactions: (json['reactions'] as List?)?.map((e) => e == null ? null : e as String).toList(),
-    deliverSilently: json['deliver_silently'] as bool?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-  ), json);
+  factory NewsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NewsItem(
+        type: json['type'] != null
+            ? NewsItemType.fromJson(json['type'] as String)
+            : null,
+        id: json['id'] as String?,
+        workspaceId: json['workspace_id'] as String?,
+        title: json['title'] as String?,
+        body: json['body'] as String?,
+        senderId: (json['sender_id'] as num?)?.toInt(),
+        state: json['state'] != null
+            ? NewsItemState.fromJson(json['state'] as String)
+            : null,
+        newsfeedAssignments: (json['newsfeed_assignments'] as List?)
+            ?.map((e) => NewsfeedAssignment.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        labels: (json['labels'] as List?)
+            ?.map((e) => e == null ? null : e as String)
+            .toList(),
+        coverImageUrl: json['cover_image_url'] as String?,
+        reactions: (json['reactions'] as List?)
+            ?.map((e) => e == null ? null : e as String)
+            .toList(),
+        deliverSilently: json['deliver_silently'] as bool?,
+        createdAt: (json['created_at'] as num?)?.toInt(),
+        updatedAt: (json['updated_at'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (workspaceId case final value?) 'workspace_id': value,
-    if (title case final value?) 'title': value,
-    if (body case final value?) 'body': value,
-    if (senderId case final value?) 'sender_id': value,
-    if (state case final value?) 'state': value.toJson(),
-    if (newsfeedAssignments case final value?) 'newsfeed_assignments': value.map((item) => item.toJson()).toList(),
-    if (labels case final value?) 'labels': value,
-    if (coverImageUrl case final value?) 'cover_image_url': value,
-    if (reactions case final value?) 'reactions': value,
-    if (deliverSilently case final value?) 'deliver_silently': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (workspaceId case final value?) 'workspace_id': value,
+        if (title case final value?) 'title': value,
+        if (body case final value?) 'body': value,
+        if (senderId case final value?) 'sender_id': value,
+        if (state case final value?) 'state': value.toJson(),
+        if (newsfeedAssignments case final value?)
+          'newsfeed_assignments': value.map((item) => item.toJson()).toList(),
+        if (labels case final value?) 'labels': value,
+        if (coverImageUrl case final value?) 'cover_image_url': value,
+        if (reactions case final value?) 'reactions': value,
+        if (deliverSilently case final value?) 'deliver_silently': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }

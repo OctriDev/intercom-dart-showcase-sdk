@@ -7,20 +7,33 @@ part of 'shared.dart';
 class PartAttachment implements SdkJsonModel {
   /// The type of attachment
   final String? type;
+
   /// The name of the attachment
   final String? name;
+
   /// The URL of the attachment
   final String? url;
+
   /// The content type of the attachment
   final String? contentType;
+
   /// The size of the attachment
   final int? filesize;
+
   /// The width of the attachment
   final int? width;
+
   /// The height of the attachment
   final int? height;
 
-  const PartAttachment({this.type, this.name, this.url, this.contentType, this.filesize, this.width, this.height});
+  const PartAttachment(
+      {this.type,
+      this.name,
+      this.url,
+      this.contentType,
+      this.filesize,
+      this.width,
+      this.height});
 
   PartAttachment Function({
     String? type,
@@ -40,34 +53,42 @@ class PartAttachment implements SdkJsonModel {
     Object? filesize = sdkOmittedValue,
     Object? width = sdkOmittedValue,
     Object? height = sdkOmittedValue,
-  }) => PartAttachment(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String?,
-    filesize: identical(filesize, sdkOmittedValue) ? this.filesize : filesize as int?,
-    width: identical(width, sdkOmittedValue) ? this.width : width as int?,
-    height: identical(height, sdkOmittedValue) ? this.height : height as int?,
-  );
+  }) =>
+      PartAttachment(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String?,
+        filesize: identical(filesize, sdkOmittedValue)
+            ? this.filesize
+            : filesize as int?,
+        width: identical(width, sdkOmittedValue) ? this.width : width as int?,
+        height:
+            identical(height, sdkOmittedValue) ? this.height : height as int?,
+      );
 
-  factory PartAttachment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PartAttachment(
-    type: json['type'] as String?,
-    name: json['name'] as String?,
-    url: json['url'] as String?,
-    contentType: json['content_type'] as String?,
-    filesize: (json['filesize'] as num?)?.toInt(),
-    width: (json['width'] as num?)?.toInt(),
-    height: (json['height'] as num?)?.toInt(),
-  ), json);
+  factory PartAttachment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PartAttachment(
+        type: json['type'] as String?,
+        name: json['name'] as String?,
+        url: json['url'] as String?,
+        contentType: json['content_type'] as String?,
+        filesize: (json['filesize'] as num?)?.toInt(),
+        width: (json['width'] as num?)?.toInt(),
+        height: (json['height'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (name case final value?) 'name': value,
-    if (url case final value?) 'url': value,
-    if (contentType case final value?) 'content_type': value,
-    if (filesize case final value?) 'filesize': value,
-    if (width case final value?) 'width': value,
-    if (height case final value?) 'height': value,
-  };
+        if (type case final value?) 'type': value,
+        if (name case final value?) 'name': value,
+        if (url case final value?) 'url': value,
+        if (contentType case final value?) 'content_type': value,
+        if (filesize case final value?) 'filesize': value,
+        if (width case final value?) 'width': value,
+        if (height case final value?) 'height': value,
+      };
 }

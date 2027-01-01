@@ -7,12 +7,15 @@ part of 'models.dart';
 class ConversationScorecardEvaluator implements SdkJsonModel {
   /// The unique identifier of the evaluator (criterion) within the scorecard.
   final String? evaluatorId;
+
   /// The name of the evaluator (criterion). Null if the evaluator's name could not be resolved.
   final String? name;
+
   /// The evaluator's result for this conversation. Null if the evaluator was not scored.
   final ConversationScorecardEvaluatorResult? result;
 
-  const ConversationScorecardEvaluator({this.evaluatorId, this.name, this.result});
+  const ConversationScorecardEvaluator(
+      {this.evaluatorId, this.name, this.result});
 
   ConversationScorecardEvaluator Function({
     String? evaluatorId,
@@ -24,25 +27,33 @@ class ConversationScorecardEvaluator implements SdkJsonModel {
     Object? evaluatorId = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? result = sdkOmittedValue,
-  }) => ConversationScorecardEvaluator(
-    evaluatorId: identical(evaluatorId, sdkOmittedValue) ? this.evaluatorId : evaluatorId as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    result: identical(result, sdkOmittedValue) ? this.result : result as ConversationScorecardEvaluatorResult?,
-  );
+  }) =>
+      ConversationScorecardEvaluator(
+        evaluatorId: identical(evaluatorId, sdkOmittedValue)
+            ? this.evaluatorId
+            : evaluatorId as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        result: identical(result, sdkOmittedValue)
+            ? this.result
+            : result as ConversationScorecardEvaluatorResult?,
+      );
 
   factory ConversationScorecardEvaluator.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationScorecardEvaluator(
-    evaluatorId: json['evaluator_id'] as String?,
-    name: json['name'] as String?,
-    result: json['result'] != null
-      ? ConversationScorecardEvaluatorResult.fromJson(json['result'] as Map<String, dynamic>)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          ConversationScorecardEvaluator(
+            evaluatorId: json['evaluator_id'] as String?,
+            name: json['name'] as String?,
+            result: json['result'] != null
+                ? ConversationScorecardEvaluatorResult.fromJson(
+                    json['result'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (evaluatorId case final value?) 'evaluator_id': value,
-    if (name case final value?) 'name': value,
-    if (result case final value?) 'result': value.toJson(),
-  };
+        if (evaluatorId case final value?) 'evaluator_id': value,
+        if (name case final value?) 'name': value,
+        if (result case final value?) 'result': value.toJson(),
+      };
 }

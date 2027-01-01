@@ -10,30 +10,38 @@ class DataConnectorVersionListPagesNext implements SdkJsonModel {
 
   const DataConnectorVersionListPagesNext({this.startingAfter});
 
-  DataConnectorVersionListPagesNext Function({String? startingAfter}) get copyWith => _copyWith;
+  DataConnectorVersionListPagesNext Function({String? startingAfter})
+      get copyWith => _copyWith;
 
   DataConnectorVersionListPagesNext _copyWith(
-    {Object? startingAfter = sdkOmittedValue}
-  ) => DataConnectorVersionListPagesNext(
-    startingAfter: identical(startingAfter, sdkOmittedValue) ? this.startingAfter : startingAfter as String?,
-  );
+          {Object? startingAfter = sdkOmittedValue}) =>
+      DataConnectorVersionListPagesNext(
+        startingAfter: identical(startingAfter, sdkOmittedValue)
+            ? this.startingAfter
+            : startingAfter as String?,
+      );
 
-  factory DataConnectorVersionListPagesNext.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DataConnectorVersionListPagesNext(
-    startingAfter: json['starting_after'] as String?,
-  ), json);
+  factory DataConnectorVersionListPagesNext.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DataConnectorVersionListPagesNext(
+            startingAfter: json['starting_after'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (startingAfter case final value?) 'starting_after': value,
-  };
+        if (startingAfter case final value?) 'starting_after': value,
+      };
 }
 
 /// Pagination information. `next` is omitted on the last page.
 class DataConnectorVersionListPages implements SdkJsonModel {
   final DataConnectorVersionListPagesType? type;
+
   /// The number of results per page.
   final int? perPage;
+
   /// Cursor for the next page of results.
   final DataConnectorVersionListPagesNext? next;
 
@@ -49,35 +57,50 @@ class DataConnectorVersionListPages implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? perPage = sdkOmittedValue,
     Object? next = sdkOmittedValue,
-  }) => DataConnectorVersionListPages(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DataConnectorVersionListPagesType?,
-    perPage: identical(perPage, sdkOmittedValue) ? this.perPage : perPage as int?,
-    next: identical(next, sdkOmittedValue) ? this.next : next as DataConnectorVersionListPagesNext?,
-  );
+  }) =>
+      DataConnectorVersionListPages(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DataConnectorVersionListPagesType?,
+        perPage: identical(perPage, sdkOmittedValue)
+            ? this.perPage
+            : perPage as int?,
+        next: identical(next, sdkOmittedValue)
+            ? this.next
+            : next as DataConnectorVersionListPagesNext?,
+      );
 
   factory DataConnectorVersionListPages.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DataConnectorVersionListPages(
-    type: json['type'] != null ? DataConnectorVersionListPagesType.fromJson(json['type'] as String) : null,
-    perPage: (json['per_page'] as num?)?.toInt(),
-    next: json['next'] != null
-      ? DataConnectorVersionListPagesNext.fromJson(json['next'] as Map<String, dynamic>)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          DataConnectorVersionListPages(
+            type: json['type'] != null
+                ? DataConnectorVersionListPagesType.fromJson(
+                    json['type'] as String)
+                : null,
+            perPage: (json['per_page'] as num?)?.toInt(),
+            next: json['next'] != null
+                ? DataConnectorVersionListPagesNext.fromJson(
+                    json['next'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (perPage case final value?) 'per_page': value,
-    if (next case final value?) 'next': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (perPage case final value?) 'per_page': value,
+        if (next case final value?) 'next': value.toJson(),
+      };
 }
 
 /// A paginated list of data connector versions, newest first.
 class DataConnectorVersionList implements SdkJsonModel {
   /// The type of object - `list`.
   final DataConnectorVersionListType? type;
+
   /// An array of data connector version objects.
   final List<DataConnectorVersion>? data;
+
   /// Pagination information. `next` is omitted on the last page.
   final DataConnectorVersionListPages? pages;
 
@@ -93,22 +116,41 @@ class DataConnectorVersionList implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? data = sdkOmittedValue,
     Object? pages = sdkOmittedValue,
-  }) => DataConnectorVersionList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DataConnectorVersionListType?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<DataConnectorVersion>?,
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as DataConnectorVersionListPages?,
-  );
+  }) =>
+      DataConnectorVersionList(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DataConnectorVersionListType?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<DataConnectorVersion>?,
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as DataConnectorVersionListPages?,
+      );
 
-  factory DataConnectorVersionList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DataConnectorVersionList(
-    type: json['type'] != null ? DataConnectorVersionListType.fromJson(json['type'] as String) : null,
-    data: (json['data'] as List?)?.map((e) => DataConnectorVersion.fromJson(e as Map<String, dynamic>)).toList(),
-    pages: json['pages'] != null ? DataConnectorVersionListPages.fromJson(json['pages'] as Map<String, dynamic>) : null,
-  ), json);
+  factory DataConnectorVersionList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DataConnectorVersionList(
+            type: json['type'] != null
+                ? DataConnectorVersionListType.fromJson(json['type'] as String)
+                : null,
+            data: (json['data'] as List?)
+                ?.map((e) =>
+                    DataConnectorVersion.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            pages: json['pages'] != null
+                ? DataConnectorVersionListPages.fromJson(
+                    json['pages'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (pages case final value?) 'pages': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (pages case final value?) 'pages': value.toJson(),
+      };
 }

@@ -7,16 +7,20 @@ part of 'companies.dart';
 class CompanyAttachedContacts implements SdkJsonModel {
   /// The type of object - `list`
   final CompanyAttachedContactsType? type;
+
   /// An array containing Contact Objects
   final List<Contact>? data;
+
   /// The total number of contacts
   final int? totalCount;
+
   /// Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts of data.
   /// A "cursor" or pointer is used to keep track of the current position in the result set, allowing the API to return
   /// the data in small chunks or "pages" as needed.
   final CursorPages? pages;
 
-  const CompanyAttachedContacts({this.type, this.data, this.totalCount, this.pages});
+  const CompanyAttachedContacts(
+      {this.type, this.data, this.totalCount, this.pages});
 
   CompanyAttachedContacts Function({
     CompanyAttachedContactsType? type,
@@ -30,25 +34,44 @@ class CompanyAttachedContacts implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? totalCount = sdkOmittedValue,
     Object? pages = sdkOmittedValue,
-  }) => CompanyAttachedContacts(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CompanyAttachedContactsType?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<Contact>?,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as CursorPages?,
-  );
+  }) =>
+      CompanyAttachedContacts(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CompanyAttachedContactsType?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<Contact>?,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as CursorPages?,
+      );
 
-  factory CompanyAttachedContacts.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CompanyAttachedContacts(
-    type: json['type'] != null ? CompanyAttachedContactsType.fromJson(json['type'] as String) : null,
-    data: (json['data'] as List?)?.map((e) => Contact.fromJson(e as Map<String, dynamic>)).toList(),
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    pages: json['pages'] != null ? CursorPages.fromJson(json['pages'] as Map<String, dynamic>) : null,
-  ), json);
+  factory CompanyAttachedContacts.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CompanyAttachedContacts(
+            type: json['type'] != null
+                ? CompanyAttachedContactsType.fromJson(json['type'] as String)
+                : null,
+            data: (json['data'] as List?)
+                ?.map((e) => Contact.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            totalCount: (json['total_count'] as num?)?.toInt(),
+            pages: json['pages'] != null
+                ? CursorPages.fromJson(json['pages'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (totalCount case final value?) 'total_count': value,
-    if (pages case final value?) 'pages': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (totalCount case final value?) 'total_count': value,
+        if (pages case final value?) 'pages': value.toJson(),
+      };
 }

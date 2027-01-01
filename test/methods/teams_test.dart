@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/teams.dart' as teams_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -35,7 +36,8 @@ void main() {
 
     test('listTeams', () async {
       final example = MethodExample('listTeams');
-      final actual = await teams_methods.listTeams(config, intercomVersion: IntercomVersion.fromJson('2.17'));
+      final actual = await teams_methods.listTeams(config,
+          intercomVersion: IntercomVersion.fromJson('2.17'));
       example.expectAnswer(actual);
     });
 
@@ -43,7 +45,8 @@ void main() {
       final example = MethodExample('listTeams', '401');
       await example.expectError(
         401,
-        () => teams_methods.listTeams(config, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => teams_methods.listTeams(config,
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -61,7 +64,8 @@ void main() {
       final example = MethodExample('retrieveTeam', '401');
       await example.expectError(
         401,
-        () => teams_methods.retrieveTeam(config, teamId: '123', intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => teams_methods.retrieveTeam(config,
+            teamId: '123', intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
   });

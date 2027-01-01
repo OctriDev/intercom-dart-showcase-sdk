@@ -7,6 +7,7 @@ part of 'contacts.dart';
 class MergePreviewBlocked implements SdkJsonModel {
   /// Always false. The merge is not allowed.
   final MergePreviewBlockedAllowed? allowed;
+
   /// One or more reasons the merge is not allowed.
   final List<MergePreviewReason>? reasons;
 
@@ -20,19 +21,33 @@ class MergePreviewBlocked implements SdkJsonModel {
   MergePreviewBlocked _copyWith({
     Object? allowed = sdkOmittedValue,
     Object? reasons = sdkOmittedValue,
-  }) => MergePreviewBlocked(
-    allowed: identical(allowed, sdkOmittedValue) ? this.allowed : allowed as MergePreviewBlockedAllowed?,
-    reasons: identical(reasons, sdkOmittedValue) ? this.reasons : reasons as List<MergePreviewReason>?,
-  );
+  }) =>
+      MergePreviewBlocked(
+        allowed: identical(allowed, sdkOmittedValue)
+            ? this.allowed
+            : allowed as MergePreviewBlockedAllowed?,
+        reasons: identical(reasons, sdkOmittedValue)
+            ? this.reasons
+            : reasons as List<MergePreviewReason>?,
+      );
 
-  factory MergePreviewBlocked.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MergePreviewBlocked(
-    allowed: json['allowed'] != null ? MergePreviewBlockedAllowed.fromJson(json['allowed'] as bool) : null,
-    reasons: (json['reasons'] as List?)?.map((e) => MergePreviewReason.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory MergePreviewBlocked.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MergePreviewBlocked(
+            allowed: json['allowed'] != null
+                ? MergePreviewBlockedAllowed.fromJson(json['allowed'] as bool)
+                : null,
+            reasons: (json['reasons'] as List?)
+                ?.map((e) =>
+                    MergePreviewReason.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (allowed case final value?) 'allowed': value.toJson(),
-    if (reasons case final value?) 'reasons': value.map((item) => item.toJson()).toList(),
-  };
+        if (allowed case final value?) 'allowed': value.toJson(),
+        if (reasons case final value?)
+          'reasons': value.map((item) => item.toJson()).toList(),
+      };
 }

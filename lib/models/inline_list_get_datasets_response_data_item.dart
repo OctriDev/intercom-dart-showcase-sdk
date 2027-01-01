@@ -33,39 +33,54 @@ class ListGetDatasetsResponseDataItem implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? defaultTimeAttributeId = sdkOmittedValue,
     Object? attributes = sdkOmittedValue,
-  }) => ListGetDatasetsResponseDataItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    defaultTimeAttributeId: identical(
-      defaultTimeAttributeId,
-      sdkOmittedValue,
-    ) ? this.defaultTimeAttributeId : defaultTimeAttributeId as String?,
-    attributes: identical(
-      attributes,
-      sdkOmittedValue,
-    ) ? this.attributes : attributes as List<ListGetDatasetsResponseDataItemAttributesItem>?,
-  );
+  }) =>
+      ListGetDatasetsResponseDataItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        defaultTimeAttributeId: identical(
+          defaultTimeAttributeId,
+          sdkOmittedValue,
+        )
+            ? this.defaultTimeAttributeId
+            : defaultTimeAttributeId as String?,
+        attributes: identical(
+          attributes,
+          sdkOmittedValue,
+        )
+            ? this.attributes
+            : attributes
+                as List<ListGetDatasetsResponseDataItemAttributesItem>?,
+      );
 
   factory ListGetDatasetsResponseDataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListGetDatasetsResponseDataItem(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    defaultTimeAttributeId: json['default_time_attribute_id'] as String?,
-    attributes: (json['attributes'] as List?)?.map(
-      (e) => ListGetDatasetsResponseDataItemAttributesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ListGetDatasetsResponseDataItem(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            defaultTimeAttributeId:
+                json['default_time_attribute_id'] as String?,
+            attributes: (json['attributes'] as List?)
+                ?.map((e) =>
+                    ListGetDatasetsResponseDataItemAttributesItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (defaultTimeAttributeId case final value?) 'default_time_attribute_id': value,
-    if (attributes case final value?) 'attributes': value.map((item) => item.toJson()).toList(),
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (defaultTimeAttributeId case final value?)
+          'default_time_attribute_id': value,
+        if (attributes case final value?)
+          'attributes': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ListGetDatasetsResponse implements SdkJsonModel {
@@ -82,36 +97,49 @@ class ListGetDatasetsResponse implements SdkJsonModel {
   ListGetDatasetsResponse _copyWith({
     Object? type = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListGetDatasetsResponse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ListGetDatasetsResponseDataItem>?,
-  );
+  }) =>
+      ListGetDatasetsResponse(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ListGetDatasetsResponseDataItem>?,
+      );
 
-  factory ListGetDatasetsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListGetDatasetsResponse(
-    type: json['type'] as String?,
-    data: (json['data'] as List?)?.map(
-      (e) => ListGetDatasetsResponseDataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListGetDatasetsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListGetDatasetsResponse(
+            type: json['type'] as String?,
+            data: (json['data'] as List?)
+                ?.map((e) => ListGetDatasetsResponseDataItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class StartFinConversationRequestBody implements SdkJsonModel {
   /// The ID of the conversation that is calling Fin via this API.
   final String conversationId;
+
   /// A message exchanged within a Fin Agent conversation.
   final FinAgentMessage message;
+
   /// A user object representing the user in a Fin Agent conversation.
   final FinAgentUser user;
+
   /// An array of attachments to include with the message. Maximum of 10 attachments.
   final List<FinAgentAttachment>? attachments;
+
   /// Metadata about the conversation, including history and attributes.
   final FinAgentConversationMetadata? conversationMetadata;
+
   /// The identifier of the environment to start the conversation in, if your Fin for Platforms workspace has
   /// environments. Use the same value as `messenger_environment` in your Messenger installation. Defaults to the
   /// workspace's default environment; an identifier that matches no environment is rejected.
@@ -142,62 +170,92 @@ class StartFinConversationRequestBody implements SdkJsonModel {
     Object? attachments = sdkOmittedValue,
     Object? conversationMetadata = sdkOmittedValue,
     Object? environment = sdkOmittedValue,
-  }) => StartFinConversationRequestBody(
-    conversationId: identical(conversationId, sdkOmittedValue) ? this.conversationId : conversationId as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as FinAgentMessage,
-    user: identical(user, sdkOmittedValue) ? this.user : user as FinAgentUser,
-    attachments: identical(attachments, sdkOmittedValue) ? this.attachments : attachments as List<FinAgentAttachment>?,
-    conversationMetadata: identical(
-      conversationMetadata,
-      sdkOmittedValue,
-    ) ? this.conversationMetadata : conversationMetadata as FinAgentConversationMetadata?,
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as String?,
-  );
+  }) =>
+      StartFinConversationRequestBody(
+        conversationId: identical(conversationId, sdkOmittedValue)
+            ? this.conversationId
+            : conversationId as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as FinAgentMessage,
+        user:
+            identical(user, sdkOmittedValue) ? this.user : user as FinAgentUser,
+        attachments: identical(attachments, sdkOmittedValue)
+            ? this.attachments
+            : attachments as List<FinAgentAttachment>?,
+        conversationMetadata: identical(
+          conversationMetadata,
+          sdkOmittedValue,
+        )
+            ? this.conversationMetadata
+            : conversationMetadata as FinAgentConversationMetadata?,
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as String?,
+      );
 
   factory StartFinConversationRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(StartFinConversationRequestBody(
-    conversationId: sdkRequired<String>(json['conversation_id'] as String?, 'conversation_id'),
-    message: sdkRequired<FinAgentMessage>(
-      json['message'] != null ? FinAgentMessage.fromJson(json['message'] as Map<String, dynamic>) : null,
-      'message',
-    ),
-    user: sdkRequired<FinAgentUser>(
-      json['user'] != null ? FinAgentUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-      'user',
-    ),
-    attachments: (json['attachments'] as List?)?.map(
-      (e) => FinAgentAttachment.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    conversationMetadata: json['conversation_metadata'] != null ? FinAgentConversationMetadata.fromJson(
-      json['conversation_metadata'] as Map<String, dynamic>
-    ) : null,
-    environment: json['environment'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          StartFinConversationRequestBody(
+            conversationId: sdkRequired<String>(
+                json['conversation_id'] as String?, 'conversation_id'),
+            message: sdkRequired<FinAgentMessage>(
+              json['message'] != null
+                  ? FinAgentMessage.fromJson(
+                      json['message'] as Map<String, dynamic>)
+                  : null,
+              'message',
+            ),
+            user: sdkRequired<FinAgentUser>(
+              json['user'] != null
+                  ? FinAgentUser.fromJson(json['user'] as Map<String, dynamic>)
+                  : null,
+              'user',
+            ),
+            attachments: (json['attachments'] as List?)
+                ?.map((e) =>
+                    FinAgentAttachment.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            conversationMetadata: json['conversation_metadata'] != null
+                ? FinAgentConversationMetadata.fromJson(
+                    json['conversation_metadata'] as Map<String, dynamic>)
+                : null,
+            environment: json['environment'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'conversation_id': conversationId,
-    'message': message.toJson(),
-    'user': user.toJson(),
-    if (attachments case final value?) 'attachments': value.map((item) => item.toJson()).toList(),
-    if (conversationMetadata case final value?) 'conversation_metadata': value.toJson(),
-    if (environment case final value?) 'environment': value,
-  };
+        'conversation_id': conversationId,
+        'message': message.toJson(),
+        'user': user.toJson(),
+        if (attachments case final value?)
+          'attachments': value.map((item) => item.toJson()).toList(),
+        if (conversationMetadata case final value?)
+          'conversation_metadata': value.toJson(),
+        if (environment case final value?) 'environment': value,
+      };
 }
 
 class StartFinConversationResponse implements SdkJsonModel {
   /// The ID of the conversation.
   final String? conversationId;
+
   /// The internal Intercom conversation ID, useful for matching this Agent API session to the conversation in Intercom.
   final String? intercomConversationId;
+
   /// The ID of the user.
   final String? userId;
+
   /// Fin's current status in the conversation workflow.
   final StartFinConversationResponseStatus? status;
+
   /// The timestamp the response was created at, with millisecond precision.
   final String? createdAtMs;
+
   /// Contains error details if any user or conversation attribute updates failed.
   final FinAgentAttributeErrors? errors;
+
   /// Optional. A URL to subscribe to Server-Sent Events (SSE) for this conversation, if SSE is enabled. The access
   /// token is a JWT with a 3-minute TTL. The token is revoked when Fin sets the conversation to awaiting_user_reply or
   /// complete status. When CSAT is enabled and a survey will follow the resolution, `complete` revocation is deferred
@@ -232,52 +290,79 @@ class StartFinConversationResponse implements SdkJsonModel {
     Object? createdAtMs = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
     Object? sseSubscriptionUrl = sdkOmittedValue,
-  }) => StartFinConversationResponse(
-    conversationId: identical(conversationId, sdkOmittedValue) ? this.conversationId : conversationId as String?,
-    intercomConversationId: identical(
-      intercomConversationId,
-      sdkOmittedValue,
-    ) ? this.intercomConversationId : intercomConversationId as String?,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as StartFinConversationResponseStatus?,
-    createdAtMs: identical(createdAtMs, sdkOmittedValue) ? this.createdAtMs : createdAtMs as String?,
-    errors: identical(errors, sdkOmittedValue) ? this.errors : errors as FinAgentAttributeErrors?,
-    sseSubscriptionUrl: identical(
-      sseSubscriptionUrl,
-      sdkOmittedValue,
-    ) ? this.sseSubscriptionUrl : sseSubscriptionUrl as String?,
-  );
+  }) =>
+      StartFinConversationResponse(
+        conversationId: identical(conversationId, sdkOmittedValue)
+            ? this.conversationId
+            : conversationId as String?,
+        intercomConversationId: identical(
+          intercomConversationId,
+          sdkOmittedValue,
+        )
+            ? this.intercomConversationId
+            : intercomConversationId as String?,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as StartFinConversationResponseStatus?,
+        createdAtMs: identical(createdAtMs, sdkOmittedValue)
+            ? this.createdAtMs
+            : createdAtMs as String?,
+        errors: identical(errors, sdkOmittedValue)
+            ? this.errors
+            : errors as FinAgentAttributeErrors?,
+        sseSubscriptionUrl: identical(
+          sseSubscriptionUrl,
+          sdkOmittedValue,
+        )
+            ? this.sseSubscriptionUrl
+            : sseSubscriptionUrl as String?,
+      );
 
   factory StartFinConversationResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(StartFinConversationResponse(
-    conversationId: json['conversation_id'] as String?,
-    intercomConversationId: json['intercom_conversation_id'] as String?,
-    userId: json['user_id'] as String?,
-    status: json['status'] != null ? StartFinConversationResponseStatus.fromJson(json['status'] as String) : null,
-    createdAtMs: json['created_at_ms'] as String?,
-    errors: json['errors'] != null ? FinAgentAttributeErrors.fromJson(json['errors'] as Map<String, dynamic>) : null,
-    sseSubscriptionUrl: json['sse_subscription_url'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          StartFinConversationResponse(
+            conversationId: json['conversation_id'] as String?,
+            intercomConversationId: json['intercom_conversation_id'] as String?,
+            userId: json['user_id'] as String?,
+            status: json['status'] != null
+                ? StartFinConversationResponseStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            createdAtMs: json['created_at_ms'] as String?,
+            errors: json['errors'] != null
+                ? FinAgentAttributeErrors.fromJson(
+                    json['errors'] as Map<String, dynamic>)
+                : null,
+            sseSubscriptionUrl: json['sse_subscription_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (conversationId case final value?) 'conversation_id': value,
-    if (intercomConversationId case final value?) 'intercom_conversation_id': value,
-    if (userId case final value?) 'user_id': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (createdAtMs case final value?) 'created_at_ms': value,
-    if (errors case final value?) 'errors': value.toJson(),
-    if (sseSubscriptionUrl case final value?) 'sse_subscription_url': value,
-  };
+        if (conversationId case final value?) 'conversation_id': value,
+        if (intercomConversationId case final value?)
+          'intercom_conversation_id': value,
+        if (userId case final value?) 'user_id': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (createdAtMs case final value?) 'created_at_ms': value,
+        if (errors case final value?) 'errors': value.toJson(),
+        if (sseSubscriptionUrl case final value?) 'sse_subscription_url': value,
+      };
 }
 
 class ReplyToFinRequestBody implements SdkJsonModel {
   /// The ID of the conversation.
   final String conversationId;
+
   /// A message exchanged within a Fin Agent conversation.
   final FinAgentMessage message;
+
   /// A user object representing the user in a Fin Agent conversation.
   final FinAgentUser user;
+
   /// An array of attachments to include with the message. Maximum of 10 attachments.
   final List<FinAgentAttachment>? attachments;
 
@@ -300,50 +385,75 @@ class ReplyToFinRequestBody implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? user = sdkOmittedValue,
     Object? attachments = sdkOmittedValue,
-  }) => ReplyToFinRequestBody(
-    conversationId: identical(conversationId, sdkOmittedValue) ? this.conversationId : conversationId as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as FinAgentMessage,
-    user: identical(user, sdkOmittedValue) ? this.user : user as FinAgentUser,
-    attachments: identical(attachments, sdkOmittedValue) ? this.attachments : attachments as List<FinAgentAttachment>?,
-  );
+  }) =>
+      ReplyToFinRequestBody(
+        conversationId: identical(conversationId, sdkOmittedValue)
+            ? this.conversationId
+            : conversationId as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as FinAgentMessage,
+        user:
+            identical(user, sdkOmittedValue) ? this.user : user as FinAgentUser,
+        attachments: identical(attachments, sdkOmittedValue)
+            ? this.attachments
+            : attachments as List<FinAgentAttachment>?,
+      );
 
-  factory ReplyToFinRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReplyToFinRequestBody(
-    conversationId: sdkRequired<String>(json['conversation_id'] as String?, 'conversation_id'),
-    message: sdkRequired<FinAgentMessage>(
-      json['message'] != null ? FinAgentMessage.fromJson(json['message'] as Map<String, dynamic>) : null,
-      'message',
-    ),
-    user: sdkRequired<FinAgentUser>(
-      json['user'] != null ? FinAgentUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-      'user',
-    ),
-    attachments: (json['attachments'] as List?)?.map(
-      (e) => FinAgentAttachment.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ReplyToFinRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReplyToFinRequestBody(
+            conversationId: sdkRequired<String>(
+                json['conversation_id'] as String?, 'conversation_id'),
+            message: sdkRequired<FinAgentMessage>(
+              json['message'] != null
+                  ? FinAgentMessage.fromJson(
+                      json['message'] as Map<String, dynamic>)
+                  : null,
+              'message',
+            ),
+            user: sdkRequired<FinAgentUser>(
+              json['user'] != null
+                  ? FinAgentUser.fromJson(json['user'] as Map<String, dynamic>)
+                  : null,
+              'user',
+            ),
+            attachments: (json['attachments'] as List?)
+                ?.map((e) =>
+                    FinAgentAttachment.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'conversation_id': conversationId,
-    'message': message.toJson(),
-    'user': user.toJson(),
-    if (attachments case final value?) 'attachments': value.map((item) => item.toJson()).toList(),
-  };
+        'conversation_id': conversationId,
+        'message': message.toJson(),
+        'user': user.toJson(),
+        if (attachments case final value?)
+          'attachments': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ReplyToFinResponse implements SdkJsonModel {
   /// The ID of the conversation.
   final String? conversationId;
+
   /// The internal Intercom conversation ID, useful for matching this Agent API session to the conversation in Intercom.
   final String? intercomConversationId;
+
   /// The ID of the user.
   final String? userId;
+
   /// Fin's current status in the conversation workflow.
   final ReplyToFinResponseStatus? status;
+
   /// The timestamp the response was created at, with millisecond precision.
   final String? createdAtMs;
+
   /// Contains error details if any user or conversation attribute updates failed.
   final FinAgentAttributeErrors? errors;
+
   /// Optional. A URL to subscribe to Server-Sent Events (SSE) for this conversation, if SSE is enabled. The access
   /// token is a JWT with a 3-minute TTL. The token is revoked when Fin sets the conversation to awaiting_user_reply or
   /// complete status. When CSAT is enabled and a survey will follow the resolution, `complete` revocation is deferred
@@ -378,55 +488,82 @@ class ReplyToFinResponse implements SdkJsonModel {
     Object? createdAtMs = sdkOmittedValue,
     Object? errors = sdkOmittedValue,
     Object? sseSubscriptionUrl = sdkOmittedValue,
-  }) => ReplyToFinResponse(
-    conversationId: identical(conversationId, sdkOmittedValue) ? this.conversationId : conversationId as String?,
-    intercomConversationId: identical(
-      intercomConversationId,
-      sdkOmittedValue,
-    ) ? this.intercomConversationId : intercomConversationId as String?,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ReplyToFinResponseStatus?,
-    createdAtMs: identical(createdAtMs, sdkOmittedValue) ? this.createdAtMs : createdAtMs as String?,
-    errors: identical(errors, sdkOmittedValue) ? this.errors : errors as FinAgentAttributeErrors?,
-    sseSubscriptionUrl: identical(
-      sseSubscriptionUrl,
-      sdkOmittedValue,
-    ) ? this.sseSubscriptionUrl : sseSubscriptionUrl as String?,
-  );
+  }) =>
+      ReplyToFinResponse(
+        conversationId: identical(conversationId, sdkOmittedValue)
+            ? this.conversationId
+            : conversationId as String?,
+        intercomConversationId: identical(
+          intercomConversationId,
+          sdkOmittedValue,
+        )
+            ? this.intercomConversationId
+            : intercomConversationId as String?,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ReplyToFinResponseStatus?,
+        createdAtMs: identical(createdAtMs, sdkOmittedValue)
+            ? this.createdAtMs
+            : createdAtMs as String?,
+        errors: identical(errors, sdkOmittedValue)
+            ? this.errors
+            : errors as FinAgentAttributeErrors?,
+        sseSubscriptionUrl: identical(
+          sseSubscriptionUrl,
+          sdkOmittedValue,
+        )
+            ? this.sseSubscriptionUrl
+            : sseSubscriptionUrl as String?,
+      );
 
-  factory ReplyToFinResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReplyToFinResponse(
-    conversationId: json['conversation_id'] as String?,
-    intercomConversationId: json['intercom_conversation_id'] as String?,
-    userId: json['user_id'] as String?,
-    status: json['status'] != null ? ReplyToFinResponseStatus.fromJson(json['status'] as String) : null,
-    createdAtMs: json['created_at_ms'] as String?,
-    errors: json['errors'] != null ? FinAgentAttributeErrors.fromJson(json['errors'] as Map<String, dynamic>) : null,
-    sseSubscriptionUrl: json['sse_subscription_url'] as String?,
-  ), json);
+  factory ReplyToFinResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReplyToFinResponse(
+            conversationId: json['conversation_id'] as String?,
+            intercomConversationId: json['intercom_conversation_id'] as String?,
+            userId: json['user_id'] as String?,
+            status: json['status'] != null
+                ? ReplyToFinResponseStatus.fromJson(json['status'] as String)
+                : null,
+            createdAtMs: json['created_at_ms'] as String?,
+            errors: json['errors'] != null
+                ? FinAgentAttributeErrors.fromJson(
+                    json['errors'] as Map<String, dynamic>)
+                : null,
+            sseSubscriptionUrl: json['sse_subscription_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (conversationId case final value?) 'conversation_id': value,
-    if (intercomConversationId case final value?) 'intercom_conversation_id': value,
-    if (userId case final value?) 'user_id': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (createdAtMs case final value?) 'created_at_ms': value,
-    if (errors case final value?) 'errors': value.toJson(),
-    if (sseSubscriptionUrl case final value?) 'sse_subscription_url': value,
-  };
+        if (conversationId case final value?) 'conversation_id': value,
+        if (intercomConversationId case final value?)
+          'intercom_conversation_id': value,
+        if (userId case final value?) 'user_id': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (createdAtMs case final value?) 'created_at_ms': value,
+        if (errors case final value?) 'errors': value.toJson(),
+        if (sseSubscriptionUrl case final value?) 'sse_subscription_url': value,
+      };
 }
 
 class SubmitFinCsatRequestBody implements SdkJsonModel {
   /// Your external conversation ID — the same ID you started the conversation with, and the one echoed on the
   /// `csat_requested` event.
   final String conversationId;
+
   /// The rating the user selected — one of the `key` values from the `csat_requested` event's options.
   final SubmitFinCsatRequestBodyRating rating;
+
   /// Optional free-text comment the user left alongside the rating. Can be added to an already-rated survey, but only
   /// once — the rating locks after a remark is recorded.
   final String? remark;
 
-  const SubmitFinCsatRequestBody({required this.conversationId, required this.rating, this.remark});
+  const SubmitFinCsatRequestBody(
+      {required this.conversationId, required this.rating, this.remark});
 
   SubmitFinCsatRequestBody Function({
     String conversationId,
@@ -438,25 +575,39 @@ class SubmitFinCsatRequestBody implements SdkJsonModel {
     Object? conversationId = sdkOmittedValue,
     Object? rating = sdkOmittedValue,
     Object? remark = sdkOmittedValue,
-  }) => SubmitFinCsatRequestBody(
-    conversationId: identical(conversationId, sdkOmittedValue) ? this.conversationId : conversationId as String,
-    rating: identical(rating, sdkOmittedValue) ? this.rating : rating as SubmitFinCsatRequestBodyRating,
-    remark: identical(remark, sdkOmittedValue) ? this.remark : remark as String?,
-  );
+  }) =>
+      SubmitFinCsatRequestBody(
+        conversationId: identical(conversationId, sdkOmittedValue)
+            ? this.conversationId
+            : conversationId as String,
+        rating: identical(rating, sdkOmittedValue)
+            ? this.rating
+            : rating as SubmitFinCsatRequestBodyRating,
+        remark: identical(remark, sdkOmittedValue)
+            ? this.remark
+            : remark as String?,
+      );
 
-  factory SubmitFinCsatRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SubmitFinCsatRequestBody(
-    conversationId: sdkRequired<String>(json['conversation_id'] as String?, 'conversation_id'),
-    rating: sdkRequired<SubmitFinCsatRequestBodyRating>(
-      json['rating'] != null ? SubmitFinCsatRequestBodyRating.fromJson(json['rating'] as String) : null,
-      'rating',
-    ),
-    remark: json['remark'] as String?,
-  ), json);
+  factory SubmitFinCsatRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SubmitFinCsatRequestBody(
+            conversationId: sdkRequired<String>(
+                json['conversation_id'] as String?, 'conversation_id'),
+            rating: sdkRequired<SubmitFinCsatRequestBodyRating>(
+              json['rating'] != null
+                  ? SubmitFinCsatRequestBodyRating.fromJson(
+                      json['rating'] as String)
+                  : null,
+              'rating',
+            ),
+            remark: json['remark'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'conversation_id': conversationId,
-    'rating': rating.toJson(),
-    if (remark case final value?) 'remark': value,
-  };
+        'conversation_id': conversationId,
+        'rating': rating.toJson(),
+        if (remark case final value?) 'remark': value,
+      };
 }

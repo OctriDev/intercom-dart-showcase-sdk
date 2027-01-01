@@ -13,20 +13,29 @@ enum ContentSearchDefaultItemType {
 
   static ContentSearchDefaultItemType fromJson(String value) {
     switch (value) {
-      case 'content_snippet': return ContentSearchDefaultItemType.contentSnippet;
-      case 'external_content': return ContentSearchDefaultItemType.externalContent;
-      case 'file_source_content': return ContentSearchDefaultItemType.fileSourceContent;
-      case 'internal_article': return ContentSearchDefaultItemType.internalArticle;
-      default: throw ArgumentError('Unknown ContentSearchDefaultItemType: $value');
+      case 'content_snippet':
+        return ContentSearchDefaultItemType.contentSnippet;
+      case 'external_content':
+        return ContentSearchDefaultItemType.externalContent;
+      case 'file_source_content':
+        return ContentSearchDefaultItemType.fileSourceContent;
+      case 'internal_article':
+        return ContentSearchDefaultItemType.internalArticle;
+      default:
+        throw ArgumentError('Unknown ContentSearchDefaultItemType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ContentSearchDefaultItemType.contentSnippet: return 'content_snippet';
-      case ContentSearchDefaultItemType.externalContent: return 'external_content';
-      case ContentSearchDefaultItemType.fileSourceContent: return 'file_source_content';
-      case ContentSearchDefaultItemType.internalArticle: return 'internal_article';
+      case ContentSearchDefaultItemType.contentSnippet:
+        return 'content_snippet';
+      case ContentSearchDefaultItemType.externalContent:
+        return 'external_content';
+      case ContentSearchDefaultItemType.fileSourceContent:
+        return 'file_source_content';
+      case ContentSearchDefaultItemType.internalArticle:
+        return 'internal_article';
     }
   }
 
@@ -35,120 +44,137 @@ enum ContentSearchDefaultItemType {
 }
 
 final class ContentSearchResponsePagesType {
-
   final String value;
 
   const ContentSearchResponsePagesType._(this.value);
 
-  factory ContentSearchResponsePagesType.fromJson(String value) => ContentSearchResponsePagesType._(value);
+  factory ContentSearchResponsePagesType.fromJson(String value) =>
+      ContentSearchResponsePagesType._(value);
 
   static const pages = ContentSearchResponsePagesType._('pages');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ContentSearchResponsePagesType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ContentSearchResponsePagesType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `list`.
 final class ContentSearchResponseType {
-
   final String value;
 
   const ContentSearchResponseType._(this.value);
 
-  factory ContentSearchResponseType.fromJson(String value) => ContentSearchResponseType._(value);
+  factory ContentSearchResponseType.fromJson(String value) =>
+      ContentSearchResponseType._(value);
 
   static const list = ContentSearchResponseType._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ContentSearchResponseType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ContentSearchResponseType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ContentSnippetListType {
-
   final String value;
 
   const ContentSnippetListType._(this.value);
 
-  factory ContentSnippetListType.fromJson(String value) => ContentSnippetListType._(value);
+  factory ContentSnippetListType.fromJson(String value) =>
+      ContentSnippetListType._(value);
 
   static const list = ContentSnippetListType._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ContentSnippetListType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ContentSnippetListType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the content source.
 final class ContentSourceContentType {
-
   final String value;
 
   const ContentSourceContentType._(this.value);
 
-  factory ContentSourceContentType.fromJson(String value) => ContentSourceContentType._(value);
+  factory ContentSourceContentType.fromJson(String value) =>
+      ContentSourceContentType._(value);
 
   static const file = ContentSourceContentType._('file');
   static const article = ContentSourceContentType._('article');
   static const externalContent = ContentSourceContentType._('external_content');
   static const contentSnippet = ContentSourceContentType._('content_snippet');
-  static const workflowConnectorAction = ContentSourceContentType._('workflow_connector_action');
+  static const workflowConnectorAction =
+      ContentSourceContentType._('workflow_connector_action');
   static const internalArticle = ContentSourceContentType._('internal_article');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ContentSourceContentType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ContentSourceContentType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ContentSourcesListType {
-
   final String value;
 
   const ContentSourcesListType._(this.value);
 
-  factory ContentSourcesListType.fromJson(String value) => ContentSourcesListType._(value);
+  factory ContentSourcesListType.fromJson(String value) =>
+      ContentSourcesListType._(value);
 
-  static const contentSourceList = ContentSourcesListType._('content_source.list');
+  static const contentSourceList =
+      ContentSourcesListType._('content_source.list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ContentSourcesListType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ContentSourcesListType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The priority level of the conversation. Returns one of none, low, medium, high, or urgent.
 final class ConversationPriority {
-
   final String value;
 
   const ConversationPriority._(this.value);
 
-  factory ConversationPriority.fromJson(String value) => ConversationPriority._(value);
+  factory ConversationPriority.fromJson(String value) =>
+      ConversationPriority._(value);
 
   static const none = ConversationPriority._('none');
   static const low = ConversationPriority._('low');
@@ -158,22 +184,25 @@ final class ConversationPriority {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ConversationPriority && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ConversationPriority && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Can be set to "open", "closed" or "snoozed".
 final class ConversationState {
-
   final String value;
 
   const ConversationState._(this.value);
 
-  factory ConversationState.fromJson(String value) => ConversationState._(value);
+  factory ConversationState.fromJson(String value) =>
+      ConversationState._(value);
 
   static const open = ConversationState._('open');
   static const closed = ConversationState._('closed');
@@ -181,12 +210,15 @@ final class ConversationState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ConversationState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ConversationState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The data type of the attribute. Allowed types: string, integer, list, decimal, boolean, datetime, relationship,
@@ -203,28 +235,46 @@ enum ConversationAttributeBaseDataType {
 
   static ConversationAttributeBaseDataType fromJson(String value) {
     switch (value) {
-      case 'string': return ConversationAttributeBaseDataType.string;
-      case 'integer': return ConversationAttributeBaseDataType.integer;
-      case 'list': return ConversationAttributeBaseDataType.list;
-      case 'decimal': return ConversationAttributeBaseDataType.decimal;
-      case 'boolean': return ConversationAttributeBaseDataType.boolean;
-      case 'datetime': return ConversationAttributeBaseDataType.datetime;
-      case 'relationship': return ConversationAttributeBaseDataType.relationship;
-      case 'files': return ConversationAttributeBaseDataType.files;
-      default: throw ArgumentError('Unknown ConversationAttributeBaseDataType: $value');
+      case 'string':
+        return ConversationAttributeBaseDataType.string;
+      case 'integer':
+        return ConversationAttributeBaseDataType.integer;
+      case 'list':
+        return ConversationAttributeBaseDataType.list;
+      case 'decimal':
+        return ConversationAttributeBaseDataType.decimal;
+      case 'boolean':
+        return ConversationAttributeBaseDataType.boolean;
+      case 'datetime':
+        return ConversationAttributeBaseDataType.datetime;
+      case 'relationship':
+        return ConversationAttributeBaseDataType.relationship;
+      case 'files':
+        return ConversationAttributeBaseDataType.files;
+      default:
+        throw ArgumentError(
+            'Unknown ConversationAttributeBaseDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ConversationAttributeBaseDataType.string: return 'string';
-      case ConversationAttributeBaseDataType.integer: return 'integer';
-      case ConversationAttributeBaseDataType.list: return 'list';
-      case ConversationAttributeBaseDataType.decimal: return 'decimal';
-      case ConversationAttributeBaseDataType.boolean: return 'boolean';
-      case ConversationAttributeBaseDataType.datetime: return 'datetime';
-      case ConversationAttributeBaseDataType.relationship: return 'relationship';
-      case ConversationAttributeBaseDataType.files: return 'files';
+      case ConversationAttributeBaseDataType.string:
+        return 'string';
+      case ConversationAttributeBaseDataType.integer:
+        return 'integer';
+      case ConversationAttributeBaseDataType.list:
+        return 'list';
+      case ConversationAttributeBaseDataType.decimal:
+        return 'decimal';
+      case ConversationAttributeBaseDataType.boolean:
+        return 'boolean';
+      case ConversationAttributeBaseDataType.datetime:
+        return 'datetime';
+      case ConversationAttributeBaseDataType.relationship:
+        return 'relationship';
+      case ConversationAttributeBaseDataType.files:
+        return 'files';
     }
   }
 
@@ -234,23 +284,27 @@ enum ConversationAttributeBaseDataType {
 
 /// Value is `conversation_attribute`.
 final class ConversationAttributeBaseType {
-
   final String value;
 
   const ConversationAttributeBaseType._(this.value);
 
-  factory ConversationAttributeBaseType.fromJson(String value) => ConversationAttributeBaseType._(value);
+  factory ConversationAttributeBaseType.fromJson(String value) =>
+      ConversationAttributeBaseType._(value);
 
-  static const conversationAttribute = ConversationAttributeBaseType._('conversation_attribute');
+  static const conversationAttribute =
+      ConversationAttributeBaseType._('conversation_attribute');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ConversationAttributeBaseType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ConversationAttributeBaseType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum ConversationAttributeBooleanTypeDataType {
@@ -258,14 +312,18 @@ enum ConversationAttributeBooleanTypeDataType {
 
   static ConversationAttributeBooleanTypeDataType fromJson(String value) {
     switch (value) {
-      case 'boolean': return ConversationAttributeBooleanTypeDataType.boolean;
-      default: throw ArgumentError('Unknown ConversationAttributeBooleanTypeDataType: $value');
+      case 'boolean':
+        return ConversationAttributeBooleanTypeDataType.boolean;
+      default:
+        throw ArgumentError(
+            'Unknown ConversationAttributeBooleanTypeDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ConversationAttributeBooleanTypeDataType.boolean: return 'boolean';
+      case ConversationAttributeBooleanTypeDataType.boolean:
+        return 'boolean';
     }
   }
 
@@ -278,14 +336,18 @@ enum ConversationAttributeDatetimeTypeDataType {
 
   static ConversationAttributeDatetimeTypeDataType fromJson(String value) {
     switch (value) {
-      case 'datetime': return ConversationAttributeDatetimeTypeDataType.datetime;
-      default: throw ArgumentError('Unknown ConversationAttributeDatetimeTypeDataType: $value');
+      case 'datetime':
+        return ConversationAttributeDatetimeTypeDataType.datetime;
+      default:
+        throw ArgumentError(
+            'Unknown ConversationAttributeDatetimeTypeDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ConversationAttributeDatetimeTypeDataType.datetime: return 'datetime';
+      case ConversationAttributeDatetimeTypeDataType.datetime:
+        return 'datetime';
     }
   }
 

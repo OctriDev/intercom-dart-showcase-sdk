@@ -7,10 +7,12 @@ part of 'conversations_attributes.dart';
 class UpdateConversationAttributeRequestReference implements SdkJsonModel {
   /// The cardinality of the relationship: `one` or `many`.
   final UpdateConversationAttributeRequestReferenceType type;
+
   /// The ID of the related custom object type.
   final String? objectTypeId;
 
-  const UpdateConversationAttributeRequestReference({required this.type, this.objectTypeId});
+  const UpdateConversationAttributeRequestReference(
+      {required this.type, this.objectTypeId});
 
   UpdateConversationAttributeRequestReference Function({
     UpdateConversationAttributeRequestReferenceType type,
@@ -20,39 +22,55 @@ class UpdateConversationAttributeRequestReference implements SdkJsonModel {
   UpdateConversationAttributeRequestReference _copyWith({
     Object? type = sdkOmittedValue,
     Object? objectTypeId = sdkOmittedValue,
-  }) => UpdateConversationAttributeRequestReference(
-    type: identical(type, sdkOmittedValue) ? this.type : type as UpdateConversationAttributeRequestReferenceType,
-    objectTypeId: identical(objectTypeId, sdkOmittedValue) ? this.objectTypeId : objectTypeId as String?,
-  );
+  }) =>
+      UpdateConversationAttributeRequestReference(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as UpdateConversationAttributeRequestReferenceType,
+        objectTypeId: identical(objectTypeId, sdkOmittedValue)
+            ? this.objectTypeId
+            : objectTypeId as String?,
+      );
 
-  factory UpdateConversationAttributeRequestReference.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateConversationAttributeRequestReference(
-    type: sdkRequired<UpdateConversationAttributeRequestReferenceType>(
-      json['type'] != null ? UpdateConversationAttributeRequestReferenceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    objectTypeId: json['object_type_id'] as String?,
-  ), json);
+  factory UpdateConversationAttributeRequestReference.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateConversationAttributeRequestReference(
+            type: sdkRequired<UpdateConversationAttributeRequestReferenceType>(
+              json['type'] != null
+                  ? UpdateConversationAttributeRequestReferenceType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            objectTypeId: json['object_type_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (objectTypeId case final value?) 'object_type_id': value,
-  };
+        'type': type.toJson(),
+        if (objectTypeId case final value?) 'object_type_id': value,
+      };
 }
 
 /// Payload for updating a conversation attribute.
 class UpdateConversationAttributeRequest implements SdkJsonModel {
   /// Name of the attribute.
   final String? name;
+
   /// Readable description of the attribute.
   final String? description;
+
   /// (String data type only) Whether this string attribute is multiline.
   final bool? multiline;
+
   /// Whether this attribute is required.
   final bool? required_;
+
   /// Team IDs that can see this attribute. Empty array means all teams.
   final List<String>? visibleToTeamIds;
+
   /// (Relationship data type only) Reference configuration for related objects.
   final UpdateConversationAttributeRequestReference? reference;
 
@@ -81,40 +99,57 @@ class UpdateConversationAttributeRequest implements SdkJsonModel {
     Object? required_ = sdkOmittedValue,
     Object? visibleToTeamIds = sdkOmittedValue,
     Object? reference = sdkOmittedValue,
-  }) => UpdateConversationAttributeRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    multiline: identical(multiline, sdkOmittedValue) ? this.multiline : multiline as bool?,
-    required_: identical(required_, sdkOmittedValue) ? this.required_ : required_ as bool?,
-    visibleToTeamIds: identical(
-      visibleToTeamIds,
-      sdkOmittedValue,
-    ) ? this.visibleToTeamIds : visibleToTeamIds as List<String>?,
-    reference: identical(
-      reference,
-      sdkOmittedValue,
-    ) ? this.reference : reference as UpdateConversationAttributeRequestReference?,
-  );
+  }) =>
+      UpdateConversationAttributeRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        multiline: identical(multiline, sdkOmittedValue)
+            ? this.multiline
+            : multiline as bool?,
+        required_: identical(required_, sdkOmittedValue)
+            ? this.required_
+            : required_ as bool?,
+        visibleToTeamIds: identical(
+          visibleToTeamIds,
+          sdkOmittedValue,
+        )
+            ? this.visibleToTeamIds
+            : visibleToTeamIds as List<String>?,
+        reference: identical(
+          reference,
+          sdkOmittedValue,
+        )
+            ? this.reference
+            : reference as UpdateConversationAttributeRequestReference?,
+      );
 
-  factory UpdateConversationAttributeRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateConversationAttributeRequest(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    multiline: json['multiline'] as bool?,
-    required_: json['required'] as bool?,
-    visibleToTeamIds: (json['visible_to_team_ids'] as List?)?.map((e) => e as String).toList(),
-    reference: json['reference'] != null ? UpdateConversationAttributeRequestReference.fromJson(
-      json['reference'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory UpdateConversationAttributeRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateConversationAttributeRequest(
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            multiline: json['multiline'] as bool?,
+            required_: json['required'] as bool?,
+            visibleToTeamIds: (json['visible_to_team_ids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            reference: json['reference'] != null
+                ? UpdateConversationAttributeRequestReference.fromJson(
+                    json['reference'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (multiline case final value?) 'multiline': value,
-    if (required_ case final value?) 'required': value,
-    if (visibleToTeamIds case final value?) 'visible_to_team_ids': value,
-    if (reference case final value?) 'reference': value.toJson(),
-  };
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (multiline case final value?) 'multiline': value,
+        if (required_ case final value?) 'required': value,
+        if (visibleToTeamIds case final value?) 'visible_to_team_ids': value,
+        if (reference case final value?) 'reference': value.toJson(),
+      };
 }

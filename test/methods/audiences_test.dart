@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/audiences.dart' as audiences_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -16,10 +17,20 @@ void main() {
         name: 'VIP Customers',
         intercomVersion: IntercomVersion.fromJson('2.17'),
         predicates: [
-          Predicate.fromJson({'attribute': 'company.name', 'type': 'string', 'comparison': 'contains', 'value': 'Acme'})
+          Predicate.fromJson({
+            'attribute': 'company.name',
+            'type': 'string',
+            'comparison': 'contains',
+            'value': 'Acme'
+          })
         ],
         rolePredicates: [
-          Predicate.fromJson({'attribute': 'role', 'type': 'role', 'comparison': 'eq', 'value': 'user'})
+          Predicate.fromJson({
+            'attribute': 'role',
+            'type': 'role',
+            'comparison': 'eq',
+            'value': 'user'
+          })
         ],
       );
       example.expectAnswer(actual);
@@ -42,21 +53,28 @@ void main() {
             })
           ],
           rolePredicates: [
-            Predicate.fromJson({'attribute': 'role', 'type': 'role', 'comparison': 'eq', 'value': 'user'})
+            Predicate.fromJson({
+              'attribute': 'role',
+              'type': 'role',
+              'comparison': 'eq',
+              'value': 'user'
+            })
           ],
         ),
       );
     });
 
     test('deleteAudience', () async {
-      await audiences_methods.deleteAudience(config, id: '123', intercomVersion: IntercomVersion.fromJson('2.17'));
+      await audiences_methods.deleteAudience(config,
+          id: '123', intercomVersion: IntercomVersion.fromJson('2.17'));
     });
 
     test('deleteAudience answers 401 with its declared error body', () async {
       final example = MethodExample('deleteAudience', '401');
       await example.expectError(
         401,
-        () => audiences_methods.deleteAudience(config, id: '123', intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => audiences_methods.deleteAudience(config,
+            id: '123', intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -98,7 +116,8 @@ void main() {
       final example = MethodExample('retrieveAudience', '401');
       await example.expectError(
         401,
-        () => audiences_methods.retrieveAudience(config, id: '123', intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => audiences_methods.retrieveAudience(config,
+            id: '123', intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -109,9 +128,10 @@ void main() {
         id: '123',
         intercomVersion: IntercomVersion.fromJson('2.17'),
         name: 'Enterprise Accounts',
-        predicates: (example.argument('predicates') as List).map(
-          (element) => Predicate.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        predicates: (example.argument('predicates') as List)
+            .map((element) =>
+                Predicate.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
         rolePredicates: null,
       );
       example.expectAnswer(actual);
@@ -126,9 +146,10 @@ void main() {
           id: '123',
           intercomVersion: IntercomVersion.fromJson('2.17'),
           name: 'Enterprise Accounts',
-          predicates: (example.argument('predicates') as List).map(
-            (element) => Predicate.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          predicates: (example.argument('predicates') as List)
+              .map((element) =>
+                  Predicate.fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
           rolePredicates: null,
         ),
       );

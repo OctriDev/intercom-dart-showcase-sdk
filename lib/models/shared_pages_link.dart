@@ -9,13 +9,15 @@ part of 'shared.dart';
 class PagesLink implements SdkJsonModel {
   final PagesLinkType? type;
   final int? page;
+
   /// A link to the next page of results. A response that does not contain a next link does not have further data to
   /// fetch.
   final String? next;
   final int? perPage;
   final int? totalPages;
 
-  const PagesLink({this.type, this.page, this.next, this.perPage, this.totalPages});
+  const PagesLink(
+      {this.type, this.page, this.next, this.perPage, this.totalPages});
 
   PagesLink Function({
     PagesLinkType? type,
@@ -31,28 +33,39 @@ class PagesLink implements SdkJsonModel {
     Object? next = sdkOmittedValue,
     Object? perPage = sdkOmittedValue,
     Object? totalPages = sdkOmittedValue,
-  }) => PagesLink(
-    type: identical(type, sdkOmittedValue) ? this.type : type as PagesLinkType?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    next: identical(next, sdkOmittedValue) ? this.next : next as String?,
-    perPage: identical(perPage, sdkOmittedValue) ? this.perPage : perPage as int?,
-    totalPages: identical(totalPages, sdkOmittedValue) ? this.totalPages : totalPages as int?,
-  );
+  }) =>
+      PagesLink(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as PagesLinkType?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        next: identical(next, sdkOmittedValue) ? this.next : next as String?,
+        perPage: identical(perPage, sdkOmittedValue)
+            ? this.perPage
+            : perPage as int?,
+        totalPages: identical(totalPages, sdkOmittedValue)
+            ? this.totalPages
+            : totalPages as int?,
+      );
 
-  factory PagesLink.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PagesLink(
-    type: json['type'] != null ? PagesLinkType.fromJson(json['type'] as String) : null,
-    page: (json['page'] as num?)?.toInt(),
-    next: json['next'] as String?,
-    perPage: (json['per_page'] as num?)?.toInt(),
-    totalPages: (json['total_pages'] as num?)?.toInt(),
-  ), json);
+  factory PagesLink.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PagesLink(
+        type: json['type'] != null
+            ? PagesLinkType.fromJson(json['type'] as String)
+            : null,
+        page: (json['page'] as num?)?.toInt(),
+        next: json['next'] as String?,
+        perPage: (json['per_page'] as num?)?.toInt(),
+        totalPages: (json['total_pages'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (page case final value?) 'page': value,
-    if (next case final value?) 'next': value,
-    if (perPage case final value?) 'per_page': value,
-    if (totalPages case final value?) 'total_pages': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (page case final value?) 'page': value,
+        if (next case final value?) 'next': value,
+        if (perPage case final value?) 'per_page': value,
+        if (totalPages case final value?) 'total_pages': value,
+      };
 }

@@ -7,46 +7,64 @@ part of 'models.dart';
 class CompanyNoteCompany implements SdkJsonModel {
   /// String representing the object's type. Always has the value `company`.
   final String? type;
+
   /// The id of the company.
   final String? id;
 
   const CompanyNoteCompany({this.type, this.id});
 
-  CompanyNoteCompany Function({String? type, String? id}) get copyWith => _copyWith;
+  CompanyNoteCompany Function({String? type, String? id}) get copyWith =>
+      _copyWith;
 
-  CompanyNoteCompany _copyWith({Object? type = sdkOmittedValue, Object? id = sdkOmittedValue}) => CompanyNoteCompany(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  CompanyNoteCompany _copyWith(
+          {Object? type = sdkOmittedValue, Object? id = sdkOmittedValue}) =>
+      CompanyNoteCompany(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory CompanyNoteCompany.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CompanyNoteCompany(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-  ), json);
+  factory CompanyNoteCompany.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CompanyNoteCompany(
+            type: json['type'] as String?,
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// Notes allow you to annotate and comment on companies.
 class CompanyNote implements SdkJsonModel {
   /// String representing the object's type. Always has the value `note`.
   final String? type;
+
   /// The id of the note.
   final String? id;
+
   /// The time the note was created.
   final int? createdAt;
+
   /// Represents the company that the note was created about.
   final CompanyNoteCompany? company;
+
   /// Optional. Represents the Admin that created the note.
   final Admin? author;
+
   /// The body text of the note.
   final String? body;
 
-  const CompanyNote({this.type, this.id, this.createdAt, this.company, this.author, this.body});
+  const CompanyNote(
+      {this.type,
+      this.id,
+      this.createdAt,
+      this.company,
+      this.author,
+      this.body});
 
   CompanyNote Function({
     String? type,
@@ -64,39 +82,53 @@ class CompanyNote implements SdkJsonModel {
     Object? company = sdkOmittedValue,
     Object? author = sdkOmittedValue,
     Object? body = sdkOmittedValue,
-  }) => CompanyNote(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    company: identical(company, sdkOmittedValue) ? this.company : company as CompanyNoteCompany?,
-    author: identical(author, sdkOmittedValue) ? this.author : author as Admin?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-  );
+  }) =>
+      CompanyNote(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        company: identical(company, sdkOmittedValue)
+            ? this.company
+            : company as CompanyNoteCompany?,
+        author:
+            identical(author, sdkOmittedValue) ? this.author : author as Admin?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+      );
 
-  factory CompanyNote.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CompanyNote(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    company: json['company'] != null ? CompanyNoteCompany.fromJson(json['company'] as Map<String, dynamic>) : null,
-    author: json['author'] != null ? Admin.fromJson(json['author'] as Map<String, dynamic>) : null,
-    body: json['body'] as String?,
-  ), json);
+  factory CompanyNote.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CompanyNote(
+        type: json['type'] as String?,
+        id: json['id'] as String?,
+        createdAt: (json['created_at'] as num?)?.toInt(),
+        company: json['company'] != null
+            ? CompanyNoteCompany.fromJson(
+                json['company'] as Map<String, dynamic>)
+            : null,
+        author: json['author'] != null
+            ? Admin.fromJson(json['author'] as Map<String, dynamic>)
+            : null,
+        body: json['body'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (company case final value?) 'company': value.toJson(),
-    if (author case final value?) 'author': value.toJson(),
-    if (body case final value?) 'body': value,
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (company case final value?) 'company': value.toJson(),
+        if (author case final value?) 'author': value.toJson(),
+        if (body case final value?) 'body': value,
+      };
 }
 
 /// Represents the contact that the note was created about.
 class NoteContact implements SdkJsonModel {
   /// String representing the object's type. Always has the value `contact`.
   final String? type;
+
   /// The id of the contact.
   final String? id;
 
@@ -104,27 +136,32 @@ class NoteContact implements SdkJsonModel {
 
   NoteContact Function({String? type, String? id}) get copyWith => _copyWith;
 
-  NoteContact _copyWith({Object? type = sdkOmittedValue, Object? id = sdkOmittedValue}) => NoteContact(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  NoteContact _copyWith(
+          {Object? type = sdkOmittedValue, Object? id = sdkOmittedValue}) =>
+      NoteContact(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory NoteContact.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NoteContact(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-  ), json);
+  factory NoteContact.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NoteContact(
+        type: json['type'] as String?,
+        id: json['id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// Represents the company that the note was created about.
 class NoteCompany implements SdkJsonModel {
   /// String representing the object's type. Always has the value `company`.
   final String? type;
+
   /// The id of the company.
   final String? id;
 
@@ -132,21 +169,25 @@ class NoteCompany implements SdkJsonModel {
 
   NoteCompany Function({String? type, String? id}) get copyWith => _copyWith;
 
-  NoteCompany _copyWith({Object? type = sdkOmittedValue, Object? id = sdkOmittedValue}) => NoteCompany(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  NoteCompany _copyWith(
+          {Object? type = sdkOmittedValue, Object? id = sdkOmittedValue}) =>
+      NoteCompany(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory NoteCompany.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NoteCompany(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-  ), json);
+  factory NoteCompany.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NoteCompany(
+        type: json['type'] as String?,
+        id: json['id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// Notes allow you to annotate and comment on your contacts and companies. A note is attached to either a contact or a
@@ -154,20 +195,33 @@ class NoteCompany implements SdkJsonModel {
 class Note implements SdkJsonModel {
   /// String representing the object's type. Always has the value `note`.
   final String? type;
+
   /// The id of the note.
   final String? id;
+
   /// The time the note was created.
   final int? createdAt;
+
   /// Represents the contact that the note was created about.
   final NoteContact? contact;
+
   /// Represents the company that the note was created about.
   final NoteCompany? company;
+
   /// Optional. Represents the Admin that created the note.
   final Admin? author;
+
   /// The body text of the note.
   final String? body;
 
-  const Note({this.type, this.id, this.createdAt, this.contact, this.company, this.author, this.body});
+  const Note(
+      {this.type,
+      this.id,
+      this.createdAt,
+      this.contact,
+      this.company,
+      this.author,
+      this.body});
 
   Note Function({
     String? type,
@@ -187,34 +241,50 @@ class Note implements SdkJsonModel {
     Object? company = sdkOmittedValue,
     Object? author = sdkOmittedValue,
     Object? body = sdkOmittedValue,
-  }) => Note(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    contact: identical(contact, sdkOmittedValue) ? this.contact : contact as NoteContact?,
-    company: identical(company, sdkOmittedValue) ? this.company : company as NoteCompany?,
-    author: identical(author, sdkOmittedValue) ? this.author : author as Admin?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-  );
+  }) =>
+      Note(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        contact: identical(contact, sdkOmittedValue)
+            ? this.contact
+            : contact as NoteContact?,
+        company: identical(company, sdkOmittedValue)
+            ? this.company
+            : company as NoteCompany?,
+        author:
+            identical(author, sdkOmittedValue) ? this.author : author as Admin?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+      );
 
-  factory Note.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Note(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    contact: json['contact'] != null ? NoteContact.fromJson(json['contact'] as Map<String, dynamic>) : null,
-    company: json['company'] != null ? NoteCompany.fromJson(json['company'] as Map<String, dynamic>) : null,
-    author: json['author'] != null ? Admin.fromJson(json['author'] as Map<String, dynamic>) : null,
-    body: json['body'] as String?,
-  ), json);
+  factory Note.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Note(
+        type: json['type'] as String?,
+        id: json['id'] as String?,
+        createdAt: (json['created_at'] as num?)?.toInt(),
+        contact: json['contact'] != null
+            ? NoteContact.fromJson(json['contact'] as Map<String, dynamic>)
+            : null,
+        company: json['company'] != null
+            ? NoteCompany.fromJson(json['company'] as Map<String, dynamic>)
+            : null,
+        author: json['author'] != null
+            ? Admin.fromJson(json['author'] as Map<String, dynamic>)
+            : null,
+        body: json['body'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (contact case final value?) 'contact': value.toJson(),
-    if (company case final value?) 'company': value.toJson(),
-    if (author case final value?) 'author': value.toJson(),
-    if (body case final value?) 'body': value,
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (contact case final value?) 'contact': value.toJson(),
+        if (company case final value?) 'company': value.toJson(),
+        if (author case final value?) 'author': value.toJson(),
+        if (body case final value?) 'body': value,
+      };
 }

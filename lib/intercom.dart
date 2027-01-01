@@ -27,8 +27,10 @@ import 'methods/content.dart' as content_methods;
 import 'methods/content_snippets.dart' as content_snippets_methods;
 import 'methods/dynamic_content.dart' as dynamic_content_methods;
 import 'methods/conversations.dart' as conversations_methods;
-import 'methods/conversations_attributes.dart' as conversations_attributes_methods;
-import 'methods/custom_object_instances.dart' as custom_object_instances_methods;
+import 'methods/conversations_attributes.dart'
+    as conversations_attributes_methods;
+import 'methods/custom_object_instances.dart'
+    as custom_object_instances_methods;
 import 'methods/data_attributes.dart' as data_attributes_methods;
 import 'methods/data_connectors.dart' as data_connectors_methods;
 import 'methods/data_events.dart' as data_events_methods;
@@ -213,5 +215,4 @@ class Intercom {
     logging.enabled = enabled ?? true;
     return logging;
   }
-
 }

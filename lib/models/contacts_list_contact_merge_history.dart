@@ -4,35 +4,41 @@
 part of 'contacts.dart';
 
 final class ListContactMergeHistoryOrder {
-
   final String value;
 
   const ListContactMergeHistoryOrder._(this.value);
 
-  factory ListContactMergeHistoryOrder.fromJson(String value) => ListContactMergeHistoryOrder._(value);
+  factory ListContactMergeHistoryOrder.fromJson(String value) =>
+      ListContactMergeHistoryOrder._(value);
 
   static const asc = ListContactMergeHistoryOrder._('asc');
   static const desc = ListContactMergeHistoryOrder._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListContactMergeHistoryOrder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListContactMergeHistoryOrder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A paginated list of merge history entries for a contact.
 class MergeHistoryList implements SdkJsonModel {
   /// The type of object.
   final MergeHistoryListType? type;
+
   /// An array of merge history entries.
   final List<MergeHistoryItem>? data;
+
   /// A cursor to pass as the `cursor` query parameter to fetch the next page of results. Absent when there are no more
   /// pages.
   final String? nextCursor;
+
   /// Whether there are more results to fetch.
   final bool? hasMore;
 
@@ -50,25 +56,43 @@ class MergeHistoryList implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? nextCursor = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => MergeHistoryList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MergeHistoryListType?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<MergeHistoryItem>?,
-    nextCursor: identical(nextCursor, sdkOmittedValue) ? this.nextCursor : nextCursor as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-  );
+  }) =>
+      MergeHistoryList(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MergeHistoryListType?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<MergeHistoryItem>?,
+        nextCursor: identical(nextCursor, sdkOmittedValue)
+            ? this.nextCursor
+            : nextCursor as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+      );
 
-  factory MergeHistoryList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MergeHistoryList(
-    type: json['type'] != null ? MergeHistoryListType.fromJson(json['type'] as String) : null,
-    data: (json['data'] as List?)?.map((e) => MergeHistoryItem.fromJson(e as Map<String, dynamic>)).toList(),
-    nextCursor: json['next_cursor'] as String?,
-    hasMore: json['has_more'] as bool?,
-  ), json);
+  factory MergeHistoryList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MergeHistoryList(
+            type: json['type'] != null
+                ? MergeHistoryListType.fromJson(json['type'] as String)
+                : null,
+            data: (json['data'] as List?)
+                ?.map(
+                    (e) => MergeHistoryItem.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            nextCursor: json['next_cursor'] as String?,
+            hasMore: json['has_more'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (nextCursor case final value?) 'next_cursor': value,
-    if (hasMore case final value?) 'has_more': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (nextCursor case final value?) 'next_cursor': value,
+        if (hasMore case final value?) 'has_more': value,
+      };
 }

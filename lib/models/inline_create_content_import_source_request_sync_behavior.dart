@@ -6,40 +6,47 @@ part of 'inline.dart';
 // Inline operation models
 /// If you intend to create or update External Pages via the API, this should be set to `api`.
 final class CreateContentImportSourceRequestSyncBehavior {
-
   final String value;
 
   const CreateContentImportSourceRequestSyncBehavior._(this.value);
 
   factory CreateContentImportSourceRequestSyncBehavior.fromJson(String value) =>
-    CreateContentImportSourceRequestSyncBehavior._(value);
+      CreateContentImportSourceRequestSyncBehavior._(value);
 
   static const api = CreateContentImportSourceRequestSyncBehavior._('api');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is CreateContentImportSourceRequestSyncBehavior && other.value == value;
+  bool operator ==(Object other) =>
+      other is CreateContentImportSourceRequestSyncBehavior &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum CreateConversationAttributeBooleanRequestDataType {
   boolean;
 
-  static CreateConversationAttributeBooleanRequestDataType fromJson(String value) {
+  static CreateConversationAttributeBooleanRequestDataType fromJson(
+      String value) {
     switch (value) {
-      case 'boolean': return CreateConversationAttributeBooleanRequestDataType.boolean;
-      default: throw ArgumentError('Unknown CreateConversationAttributeBooleanRequestDataType: $value');
+      case 'boolean':
+        return CreateConversationAttributeBooleanRequestDataType.boolean;
+      default:
+        throw ArgumentError(
+            'Unknown CreateConversationAttributeBooleanRequestDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateConversationAttributeBooleanRequestDataType.boolean: return 'boolean';
+      case CreateConversationAttributeBooleanRequestDataType.boolean:
+        return 'boolean';
     }
   }
 
@@ -50,16 +57,21 @@ enum CreateConversationAttributeBooleanRequestDataType {
 enum CreateConversationAttributeDatetimeRequestDataType {
   datetime;
 
-  static CreateConversationAttributeDatetimeRequestDataType fromJson(String value) {
+  static CreateConversationAttributeDatetimeRequestDataType fromJson(
+      String value) {
     switch (value) {
-      case 'datetime': return CreateConversationAttributeDatetimeRequestDataType.datetime;
-      default: throw ArgumentError('Unknown CreateConversationAttributeDatetimeRequestDataType: $value');
+      case 'datetime':
+        return CreateConversationAttributeDatetimeRequestDataType.datetime;
+      default:
+        throw ArgumentError(
+            'Unknown CreateConversationAttributeDatetimeRequestDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateConversationAttributeDatetimeRequestDataType.datetime: return 'datetime';
+      case CreateConversationAttributeDatetimeRequestDataType.datetime:
+        return 'datetime';
     }
   }
 
@@ -70,16 +82,21 @@ enum CreateConversationAttributeDatetimeRequestDataType {
 enum CreateConversationAttributeDecimalRequestDataType {
   decimal;
 
-  static CreateConversationAttributeDecimalRequestDataType fromJson(String value) {
+  static CreateConversationAttributeDecimalRequestDataType fromJson(
+      String value) {
     switch (value) {
-      case 'decimal': return CreateConversationAttributeDecimalRequestDataType.decimal;
-      default: throw ArgumentError('Unknown CreateConversationAttributeDecimalRequestDataType: $value');
+      case 'decimal':
+        return CreateConversationAttributeDecimalRequestDataType.decimal;
+      default:
+        throw ArgumentError(
+            'Unknown CreateConversationAttributeDecimalRequestDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateConversationAttributeDecimalRequestDataType.decimal: return 'decimal';
+      case CreateConversationAttributeDecimalRequestDataType.decimal:
+        return 'decimal';
     }
   }
 
@@ -90,16 +107,21 @@ enum CreateConversationAttributeDecimalRequestDataType {
 enum CreateConversationAttributeFilesRequestDataType {
   files;
 
-  static CreateConversationAttributeFilesRequestDataType fromJson(String value) {
+  static CreateConversationAttributeFilesRequestDataType fromJson(
+      String value) {
     switch (value) {
-      case 'files': return CreateConversationAttributeFilesRequestDataType.files;
-      default: throw ArgumentError('Unknown CreateConversationAttributeFilesRequestDataType: $value');
+      case 'files':
+        return CreateConversationAttributeFilesRequestDataType.files;
+      default:
+        throw ArgumentError(
+            'Unknown CreateConversationAttributeFilesRequestDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateConversationAttributeFilesRequestDataType.files: return 'files';
+      case CreateConversationAttributeFilesRequestDataType.files:
+        return 'files';
     }
   }
 
@@ -110,16 +132,21 @@ enum CreateConversationAttributeFilesRequestDataType {
 enum CreateConversationAttributeIntegerRequestDataType {
   integer;
 
-  static CreateConversationAttributeIntegerRequestDataType fromJson(String value) {
+  static CreateConversationAttributeIntegerRequestDataType fromJson(
+      String value) {
     switch (value) {
-      case 'integer': return CreateConversationAttributeIntegerRequestDataType.integer;
-      default: throw ArgumentError('Unknown CreateConversationAttributeIntegerRequestDataType: $value');
+      case 'integer':
+        return CreateConversationAttributeIntegerRequestDataType.integer;
+      default:
+        throw ArgumentError(
+            'Unknown CreateConversationAttributeIntegerRequestDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateConversationAttributeIntegerRequestDataType.integer: return 'integer';
+      case CreateConversationAttributeIntegerRequestDataType.integer:
+        return 'integer';
     }
   }
 
@@ -132,14 +159,18 @@ enum CreateConversationAttributeListRequestDataType {
 
   static CreateConversationAttributeListRequestDataType fromJson(String value) {
     switch (value) {
-      case 'list': return CreateConversationAttributeListRequestDataType.list;
-      default: throw ArgumentError('Unknown CreateConversationAttributeListRequestDataType: $value');
+      case 'list':
+        return CreateConversationAttributeListRequestDataType.list;
+      default:
+        throw ArgumentError(
+            'Unknown CreateConversationAttributeListRequestDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateConversationAttributeListRequestDataType.list: return 'list';
+      case CreateConversationAttributeListRequestDataType.list:
+        return 'list';
     }
   }
 
@@ -150,16 +181,22 @@ enum CreateConversationAttributeListRequestDataType {
 enum CreateConversationAttributeRelationshipRequestDataType {
   relationship;
 
-  static CreateConversationAttributeRelationshipRequestDataType fromJson(String value) {
+  static CreateConversationAttributeRelationshipRequestDataType fromJson(
+      String value) {
     switch (value) {
-      case 'relationship': return CreateConversationAttributeRelationshipRequestDataType.relationship;
-      default: throw ArgumentError('Unknown CreateConversationAttributeRelationshipRequestDataType: $value');
+      case 'relationship':
+        return CreateConversationAttributeRelationshipRequestDataType
+            .relationship;
+      default:
+        throw ArgumentError(
+            'Unknown CreateConversationAttributeRelationshipRequestDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateConversationAttributeRelationshipRequestDataType.relationship: return 'relationship';
+      case CreateConversationAttributeRelationshipRequestDataType.relationship:
+        return 'relationship';
     }
   }
 
@@ -169,27 +206,32 @@ enum CreateConversationAttributeRelationshipRequestDataType {
 
 /// The cardinality of the relationship: `one` or `many`.
 final class CreateConversationAttributeRelationshipRequestReferenceType {
-
   final String value;
 
-  const CreateConversationAttributeRelationshipRequestReferenceType._(this.value);
+  const CreateConversationAttributeRelationshipRequestReferenceType._(
+      this.value);
 
-  factory CreateConversationAttributeRelationshipRequestReferenceType.fromJson(String value) =>
-    CreateConversationAttributeRelationshipRequestReferenceType._(value);
+  factory CreateConversationAttributeRelationshipRequestReferenceType.fromJson(
+          String value) =>
+      CreateConversationAttributeRelationshipRequestReferenceType._(value);
 
-  static const one = CreateConversationAttributeRelationshipRequestReferenceType._('one');
-  static const many = CreateConversationAttributeRelationshipRequestReferenceType._('many');
+  static const one =
+      CreateConversationAttributeRelationshipRequestReferenceType._('one');
+  static const many =
+      CreateConversationAttributeRelationshipRequestReferenceType._('many');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is CreateConversationAttributeRelationshipRequestReferenceType && other.value == value;
+      other is CreateConversationAttributeRelationshipRequestReferenceType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The data type of the attribute. Allowed types: string, integer, list, decimal, boolean, datetime, relationship,
@@ -206,28 +248,46 @@ enum CreateConversationAttributeRequestBaseDataType {
 
   static CreateConversationAttributeRequestBaseDataType fromJson(String value) {
     switch (value) {
-      case 'string': return CreateConversationAttributeRequestBaseDataType.string;
-      case 'integer': return CreateConversationAttributeRequestBaseDataType.integer;
-      case 'list': return CreateConversationAttributeRequestBaseDataType.list;
-      case 'decimal': return CreateConversationAttributeRequestBaseDataType.decimal;
-      case 'boolean': return CreateConversationAttributeRequestBaseDataType.boolean;
-      case 'datetime': return CreateConversationAttributeRequestBaseDataType.datetime;
-      case 'relationship': return CreateConversationAttributeRequestBaseDataType.relationship;
-      case 'files': return CreateConversationAttributeRequestBaseDataType.files;
-      default: throw ArgumentError('Unknown CreateConversationAttributeRequestBaseDataType: $value');
+      case 'string':
+        return CreateConversationAttributeRequestBaseDataType.string;
+      case 'integer':
+        return CreateConversationAttributeRequestBaseDataType.integer;
+      case 'list':
+        return CreateConversationAttributeRequestBaseDataType.list;
+      case 'decimal':
+        return CreateConversationAttributeRequestBaseDataType.decimal;
+      case 'boolean':
+        return CreateConversationAttributeRequestBaseDataType.boolean;
+      case 'datetime':
+        return CreateConversationAttributeRequestBaseDataType.datetime;
+      case 'relationship':
+        return CreateConversationAttributeRequestBaseDataType.relationship;
+      case 'files':
+        return CreateConversationAttributeRequestBaseDataType.files;
+      default:
+        throw ArgumentError(
+            'Unknown CreateConversationAttributeRequestBaseDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateConversationAttributeRequestBaseDataType.string: return 'string';
-      case CreateConversationAttributeRequestBaseDataType.integer: return 'integer';
-      case CreateConversationAttributeRequestBaseDataType.list: return 'list';
-      case CreateConversationAttributeRequestBaseDataType.decimal: return 'decimal';
-      case CreateConversationAttributeRequestBaseDataType.boolean: return 'boolean';
-      case CreateConversationAttributeRequestBaseDataType.datetime: return 'datetime';
-      case CreateConversationAttributeRequestBaseDataType.relationship: return 'relationship';
-      case CreateConversationAttributeRequestBaseDataType.files: return 'files';
+      case CreateConversationAttributeRequestBaseDataType.string:
+        return 'string';
+      case CreateConversationAttributeRequestBaseDataType.integer:
+        return 'integer';
+      case CreateConversationAttributeRequestBaseDataType.list:
+        return 'list';
+      case CreateConversationAttributeRequestBaseDataType.decimal:
+        return 'decimal';
+      case CreateConversationAttributeRequestBaseDataType.boolean:
+        return 'boolean';
+      case CreateConversationAttributeRequestBaseDataType.datetime:
+        return 'datetime';
+      case CreateConversationAttributeRequestBaseDataType.relationship:
+        return 'relationship';
+      case CreateConversationAttributeRequestBaseDataType.files:
+        return 'files';
     }
   }
 
@@ -238,16 +298,21 @@ enum CreateConversationAttributeRequestBaseDataType {
 enum CreateConversationAttributeStringRequestDataType {
   string;
 
-  static CreateConversationAttributeStringRequestDataType fromJson(String value) {
+  static CreateConversationAttributeStringRequestDataType fromJson(
+      String value) {
     switch (value) {
-      case 'string': return CreateConversationAttributeStringRequestDataType.string;
-      default: throw ArgumentError('Unknown CreateConversationAttributeStringRequestDataType: $value');
+      case 'string':
+        return CreateConversationAttributeStringRequestDataType.string;
+      default:
+        throw ArgumentError(
+            'Unknown CreateConversationAttributeStringRequestDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case CreateConversationAttributeStringRequestDataType.string: return 'string';
+      case CreateConversationAttributeStringRequestDataType.string:
+        return 'string';
     }
   }
 
@@ -257,12 +322,12 @@ enum CreateConversationAttributeStringRequestDataType {
 
 /// The role associated to the contact - user or lead.
 final class CreateConversationRequestFromType {
-
   final String value;
 
   const CreateConversationRequestFromType._(this.value);
 
-  factory CreateConversationRequestFromType.fromJson(String value) => CreateConversationRequestFromType._(value);
+  factory CreateConversationRequestFromType.fromJson(String value) =>
+      CreateConversationRequestFromType._(value);
 
   static const lead = CreateConversationRequestFromType._('lead');
   static const user = CreateConversationRequestFromType._('user');
@@ -270,32 +335,39 @@ final class CreateConversationRequestFromType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateConversationRequestFromType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateConversationRequestFromType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class CreateDataAttributeRequestListAttributeDataType {
-
   final String value;
 
   const CreateDataAttributeRequestListAttributeDataType._(this.value);
 
-  factory CreateDataAttributeRequestListAttributeDataType.fromJson(String value) =>
-    CreateDataAttributeRequestListAttributeDataType._(value);
+  factory CreateDataAttributeRequestListAttributeDataType.fromJson(
+          String value) =>
+      CreateDataAttributeRequestListAttributeDataType._(value);
 
-  static const options = CreateDataAttributeRequestListAttributeDataType._('options');
+  static const options =
+      CreateDataAttributeRequestListAttributeDataType._('options');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is CreateDataAttributeRequestListAttributeDataType && other.value == value;
+  bool operator ==(Object other) =>
+      other is CreateDataAttributeRequestListAttributeDataType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

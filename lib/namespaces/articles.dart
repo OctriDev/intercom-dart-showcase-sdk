@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class ArticlesNamespace {
   final ClientConfig _config;
   ArticlesNamespace(ClientConfig config) : _config = config;
+
   /// Lists articles, ordered by `updated_at` with the most recently updated articles first. Use cursor-based pagination
   /// to retrieve additional pages of results.
   ///
@@ -16,7 +17,8 @@ class ArticlesNamespace {
   Future<ArticleList> list(
       {IntercomVersion? intercomVersion,
       RequestOptions? requestOptions}) async {
-    return articles_methods.listArticles(_config, intercomVersion: intercomVersion, requestOptions: requestOptions);
+    return articles_methods.listArticles(_config,
+        intercomVersion: intercomVersion, requestOptions: requestOptions);
   }
 
   /// Creates a new article in the help center. Supply `title` and `author_id`; choose either `body` or `body_markdown`
@@ -362,5 +364,4 @@ class ArticlesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -7,6 +7,7 @@ part of 'misc.dart';
 class Metadata implements SdkJsonModel {
   /// The quick reply options sent by the Admin or bot, presented in this conversation part.
   final List<ConversationPartMetadataQuickReplyOptionsItem>? quickReplyOptions;
+
   /// The unique identifier for the quick reply option that was clicked by the end user.
   final String? quickReplyUuid;
 
@@ -20,61 +21,86 @@ class Metadata implements SdkJsonModel {
   Metadata _copyWith({
     Object? quickReplyOptions = sdkOmittedValue,
     Object? quickReplyUuid = sdkOmittedValue,
-  }) => Metadata(
-    quickReplyOptions: identical(
-      quickReplyOptions,
-      sdkOmittedValue,
-    ) ? this.quickReplyOptions : quickReplyOptions as List<ConversationPartMetadataQuickReplyOptionsItem>?,
-    quickReplyUuid: identical(quickReplyUuid, sdkOmittedValue) ? this.quickReplyUuid : quickReplyUuid as String?,
-  );
+  }) =>
+      Metadata(
+        quickReplyOptions: identical(
+          quickReplyOptions,
+          sdkOmittedValue,
+        )
+            ? this.quickReplyOptions
+            : quickReplyOptions
+                as List<ConversationPartMetadataQuickReplyOptionsItem>?,
+        quickReplyUuid: identical(quickReplyUuid, sdkOmittedValue)
+            ? this.quickReplyUuid
+            : quickReplyUuid as String?,
+      );
 
-  factory Metadata.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Metadata(
-    quickReplyOptions: (json['quick_reply_options'] as List?)?.map(
-      (e) => ConversationPartMetadataQuickReplyOptionsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    quickReplyUuid: json['quick_reply_uuid'] as String?,
-  ), json);
+  factory Metadata.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Metadata(
+        quickReplyOptions: (json['quick_reply_options'] as List?)
+            ?.map((e) => ConversationPartMetadataQuickReplyOptionsItem.fromJson(
+                e as Map<String, dynamic>))
+            .toList(),
+        quickReplyUuid: json['quick_reply_uuid'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (quickReplyOptions case final value?) 'quick_reply_options': value.map((item) => item.toJson()).toList(),
-    if (quickReplyUuid case final value?) 'quick_reply_uuid': value,
-  };
+        if (quickReplyOptions case final value?)
+          'quick_reply_options': value.map((item) => item.toJson()).toList(),
+        if (quickReplyUuid case final value?) 'quick_reply_uuid': value,
+      };
 }
 
 /// Response returned when an object is deleted
 class VisitorDeletedObject implements SdkJsonModel {
   /// The unique identifier for the visitor which is given by Intercom.
   final String? id;
+
   /// The type of object which was deleted
   final VisitorDeletedObjectType? type;
+
   /// Automatically generated identifier for the Visitor.
   final String? userId;
 
   const VisitorDeletedObject({this.id, this.type, this.userId});
 
-  VisitorDeletedObject Function({String? id, VisitorDeletedObjectType? type, String? userId}) get copyWith => _copyWith;
+  VisitorDeletedObject Function(
+      {String? id,
+      VisitorDeletedObjectType? type,
+      String? userId}) get copyWith => _copyWith;
 
   VisitorDeletedObject _copyWith({
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? userId = sdkOmittedValue,
-  }) => VisitorDeletedObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as VisitorDeletedObjectType?,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-  );
+  }) =>
+      VisitorDeletedObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VisitorDeletedObjectType?,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+      );
 
-  factory VisitorDeletedObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VisitorDeletedObject(
-    id: json['id'] as String?,
-    type: json['type'] != null ? VisitorDeletedObjectType.fromJson(json['type'] as String) : null,
-    userId: json['user_id'] as String?,
-  ), json);
+  factory VisitorDeletedObject.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VisitorDeletedObject(
+            id: json['id'] as String?,
+            type: json['type'] != null
+                ? VisitorDeletedObjectType.fromJson(json['type'] as String)
+                : null,
+            userId: json['user_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (userId case final value?) 'user_id': value,
-  };
+        if (id case final value?) 'id': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (userId case final value?) 'user_id': value,
+      };
 }

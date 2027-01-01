@@ -7,14 +7,18 @@ part of 'help_center.dart';
 class UpdateCollectionRequest implements SdkJsonModel {
   /// The name of the collection. For multilingual collections, this will be the name of the default language's content.
   final String? name;
+
   /// The description of the collection. For multilingual collections, this will be the description of the default
   /// language's content.
   final String? description;
+
   /// The Translated Content of an Group. The keys are the locale codes and the values are the translated content of the
   /// Group.
   final GroupTranslatedContent? translatedContent;
+
   /// The id of the parent collection. If `null` then it will be updated as the first level collection.
   final String? parentId;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -38,32 +42,44 @@ class UpdateCollectionRequest implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? translatedContent = sdkOmittedValue,
     Object? parentId = sdkOmittedValue,
-  }) => UpdateCollectionRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    translatedContent: identical(
-      translatedContent,
-      sdkOmittedValue,
-    ) ? this.translatedContent : translatedContent as GroupTranslatedContent?,
-    parentId: identical(parentId, sdkOmittedValue) ? this.parentId : parentId as String?,
-    clear: clear,
-  );
+  }) =>
+      UpdateCollectionRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        translatedContent: identical(
+          translatedContent,
+          sdkOmittedValue,
+        )
+            ? this.translatedContent
+            : translatedContent as GroupTranslatedContent?,
+        parentId: identical(parentId, sdkOmittedValue)
+            ? this.parentId
+            : parentId as String?,
+        clear: clear,
+      );
 
-  factory UpdateCollectionRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateCollectionRequest(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    translatedContent: json['translated_content'] != null ? GroupTranslatedContent.fromJson(
-      json['translated_content'] as Map<String, dynamic>
-    ) : null,
-    parentId: json['parent_id'] as String?,
-  ), json);
+  factory UpdateCollectionRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateCollectionRequest(
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            translatedContent: json['translated_content'] != null
+                ? GroupTranslatedContent.fromJson(
+                    json['translated_content'] as Map<String, dynamic>)
+                : null,
+            parentId: json['parent_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'translated_content', 'parent_id'}),
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (translatedContent case final value?) 'translated_content': value.toJson(),
-    if (parentId case final value?) 'parent_id': value,
-  };
+        ...sdkClearedFields(clear, const {'translated_content', 'parent_id'}),
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (translatedContent case final value?)
+          'translated_content': value.toJson(),
+        if (parentId case final value?) 'parent_id': value,
+      };
 }

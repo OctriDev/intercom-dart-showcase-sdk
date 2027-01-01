@@ -7,10 +7,13 @@ part of 'contacts.dart';
 class ContactArchived implements SdkJsonModel {
   /// always contact
   final ContactArchivedType? type;
+
   /// The unique identifier for the contact which is given by Intercom.
   final String? id;
+
   /// The unique identifier for the contact which is provided by the Client.
   final String? externalId;
+
   /// Whether the contact is archived or not.
   final bool? archived;
 
@@ -28,25 +31,36 @@ class ContactArchived implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? externalId = sdkOmittedValue,
     Object? archived = sdkOmittedValue,
-  }) => ContactArchived(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContactArchivedType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    externalId: identical(externalId, sdkOmittedValue) ? this.externalId : externalId as String?,
-    archived: identical(archived, sdkOmittedValue) ? this.archived : archived as bool?,
-  );
+  }) =>
+      ContactArchived(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContactArchivedType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        externalId: identical(externalId, sdkOmittedValue)
+            ? this.externalId
+            : externalId as String?,
+        archived: identical(archived, sdkOmittedValue)
+            ? this.archived
+            : archived as bool?,
+      );
 
-  factory ContactArchived.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactArchived(
-    type: json['type'] != null ? ContactArchivedType.fromJson(json['type'] as String) : null,
-    id: json['id'] as String?,
-    externalId: json['external_id'] as String?,
-    archived: json['archived'] as bool?,
-  ), json);
+  factory ContactArchived.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ContactArchived(
+        type: json['type'] != null
+            ? ContactArchivedType.fromJson(json['type'] as String)
+            : null,
+        id: json['id'] as String?,
+        externalId: json['external_id'] as String?,
+        archived: json['archived'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (externalId case final value?) 'external_id': value,
-    if (archived case final value?) 'archived': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (externalId case final value?) 'external_id': value,
+        if (archived case final value?) 'archived': value,
+      };
 }

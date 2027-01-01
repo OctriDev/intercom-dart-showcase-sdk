@@ -11,7 +11,9 @@ sealed class MergePreviewResponse extends SdkUnion {
         () => MergePreviewResponseAllowed(MergePreviewAllowed.fromJson(json)),
         () => MergePreviewResponseBlocked(MergePreviewBlocked.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for MergePreviewResponse");
   }
@@ -20,11 +22,13 @@ sealed class MergePreviewResponse extends SdkUnion {
 final class MergePreviewResponseAllowed extends MergePreviewResponse {
   final MergePreviewAllowed value;
   const MergePreviewResponseAllowed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class MergePreviewResponseBlocked extends MergePreviewResponse {
   final MergePreviewBlocked value;
   const MergePreviewResponseBlocked(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

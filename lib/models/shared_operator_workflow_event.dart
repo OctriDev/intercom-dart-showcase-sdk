@@ -9,51 +9,63 @@ class OperatorWorkflowEventWorkflow implements SdkJsonModel {
 
   const OperatorWorkflowEventWorkflow({this.name});
 
-  OperatorWorkflowEventWorkflow Function({String? name}) get copyWith => _copyWith;
+  OperatorWorkflowEventWorkflow Function({String? name}) get copyWith =>
+      _copyWith;
 
-  OperatorWorkflowEventWorkflow _copyWith({Object? name = sdkOmittedValue}) => OperatorWorkflowEventWorkflow(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  OperatorWorkflowEventWorkflow _copyWith({Object? name = sdkOmittedValue}) =>
+      OperatorWorkflowEventWorkflow(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
   factory OperatorWorkflowEventWorkflow.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OperatorWorkflowEventWorkflow(
-    name: json['name'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          OperatorWorkflowEventWorkflow(
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-  };
+        if (name case final value?) 'name': value,
+      };
 }
 
 class OperatorWorkflowEventEvent implements SdkJsonModel {
   /// Type of the workflow event initiated
   final String? type;
+
   /// Result of the workflow event
   final String? result;
 
   const OperatorWorkflowEventEvent({this.type, this.result});
 
-  OperatorWorkflowEventEvent Function({String? type, String? result}) get copyWith => _copyWith;
+  OperatorWorkflowEventEvent Function({String? type, String? result})
+      get copyWith => _copyWith;
 
   OperatorWorkflowEventEvent _copyWith({
     Object? type = sdkOmittedValue,
     Object? result = sdkOmittedValue,
-  }) => OperatorWorkflowEventEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    result: identical(result, sdkOmittedValue) ? this.result : result as String?,
-  );
+  }) =>
+      OperatorWorkflowEventEvent(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        result: identical(result, sdkOmittedValue)
+            ? this.result
+            : result as String?,
+      );
 
-  factory OperatorWorkflowEventEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OperatorWorkflowEventEvent(
-    type: json['type'] as String?,
-    result: json['result'] as String?,
-  ), json);
+  factory OperatorWorkflowEventEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OperatorWorkflowEventEvent(
+            type: json['type'] as String?,
+            result: json['result'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (result case final value?) 'result': value,
-  };
+        if (type case final value?) 'type': value,
+        if (result case final value?) 'result': value,
+      };
 }
 
 /// Contains details about name of the workflow for conversation part type
@@ -72,21 +84,33 @@ class OperatorWorkflowEvent implements SdkJsonModel {
   OperatorWorkflowEvent _copyWith({
     Object? workflow = sdkOmittedValue,
     Object? event = sdkOmittedValue,
-  }) => OperatorWorkflowEvent(
-    workflow: identical(workflow, sdkOmittedValue) ? this.workflow : workflow as OperatorWorkflowEventWorkflow?,
-    event: identical(event, sdkOmittedValue) ? this.event : event as OperatorWorkflowEventEvent?,
-  );
+  }) =>
+      OperatorWorkflowEvent(
+        workflow: identical(workflow, sdkOmittedValue)
+            ? this.workflow
+            : workflow as OperatorWorkflowEventWorkflow?,
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as OperatorWorkflowEventEvent?,
+      );
 
-  factory OperatorWorkflowEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OperatorWorkflowEvent(
-    workflow: json['workflow'] != null ? OperatorWorkflowEventWorkflow.fromJson(
-      json['workflow'] as Map<String, dynamic>
-    ) : null,
-    event: json['event'] != null ? OperatorWorkflowEventEvent.fromJson(json['event'] as Map<String, dynamic>) : null,
-  ), json);
+  factory OperatorWorkflowEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OperatorWorkflowEvent(
+            workflow: json['workflow'] != null
+                ? OperatorWorkflowEventWorkflow.fromJson(
+                    json['workflow'] as Map<String, dynamic>)
+                : null,
+            event: json['event'] != null
+                ? OperatorWorkflowEventEvent.fromJson(
+                    json['event'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (workflow case final value?) 'workflow': value.toJson(),
-    if (event case final value?) 'event': value.toJson(),
-  };
+        if (workflow case final value?) 'workflow': value.toJson(),
+        if (event case final value?) 'event': value.toJson(),
+      };
 }

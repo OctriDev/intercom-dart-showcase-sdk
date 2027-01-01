@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_intercom/octridev_intercom.dart';
-import 'package:octridev_intercom/methods/content_snippets.dart' as content_snippets_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_intercom/methods/content_snippets.dart'
+    as content_snippets_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -21,7 +23,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('attachContentSnippetsTag answers 401 with its declared error body', () async {
+    test('attachContentSnippetsTag answers 401 with its declared error body',
+        () async {
       final example = MethodExample('attachContentSnippetsTag', '401');
       await example.expectError(
         401,
@@ -41,10 +44,17 @@ void main() {
         config,
         title: 'How to reset your password',
         intercomVersion: IntercomVersion.fromJson('2.17'),
-        jsonBlocks: [{'type': 'paragraph', 'text': 'Navigate to Settings > Security > Reset password.'}],
+        jsonBlocks: [
+          {
+            'type': 'paragraph',
+            'text': 'Navigate to Settings > Security > Reset password.'
+          }
+        ],
         bodyMarkdown: null,
         locale: 'en',
-        audienceIds: (example.argument('audienceIds') as List).map((element) => (element as num).toInt()).toList(),
+        audienceIds: (example.argument('audienceIds') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
         aiChatbotAvailability: null,
         aiCopilotAvailability: null,
         aiSalesAgentAvailability: null,
@@ -52,7 +62,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createContentSnippet answers 404 with its declared error body', () async {
+    test('createContentSnippet answers 404 with its declared error body',
+        () async {
       final example = MethodExample('createContentSnippet', '404');
       await example.expectError(
         404,
@@ -60,10 +71,17 @@ void main() {
           config,
           title: 'How to reset your password',
           intercomVersion: IntercomVersion.fromJson('2.17'),
-          jsonBlocks: [{'type': 'paragraph', 'text': 'Navigate to Settings > Security > Reset password.'}],
+          jsonBlocks: [
+            {
+              'type': 'paragraph',
+              'text': 'Navigate to Settings > Security > Reset password.'
+            }
+          ],
           bodyMarkdown: null,
           locale: 'en',
-          audienceIds: (example.argument('audienceIds') as List).map((element) => (element as num).toInt()).toList(),
+          audienceIds: (example.argument('audienceIds') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
           aiChatbotAvailability: null,
           aiCopilotAvailability: null,
           aiSalesAgentAvailability: null,
@@ -79,7 +97,8 @@ void main() {
       );
     });
 
-    test('deleteContentSnippet answers 404 with its declared error body', () async {
+    test('deleteContentSnippet answers 404 with its declared error body',
+        () async {
       final example = MethodExample('deleteContentSnippet', '404');
       await example.expectError(
         404,
@@ -102,7 +121,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('detachContentSnippetsTag answers 401 with its declared error body', () async {
+    test('detachContentSnippetsTag answers 401 with its declared error body',
+        () async {
       final example = MethodExample('detachContentSnippetsTag', '401');
       await example.expectError(
         401,
@@ -125,7 +145,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('getContentSnippet answers 404 with its declared error body', () async {
+    test('getContentSnippet answers 404 with its declared error body',
+        () async {
       final example = MethodExample('getContentSnippet', '404');
       await example.expectError(
         404,
@@ -155,10 +176,18 @@ void main() {
         id: '123',
         intercomVersion: IntercomVersion.fromJson('2.17'),
         title: 'How to reset your password (updated)',
-        jsonBlocks: [{'type': 'paragraph', 'text': 'Go to Settings > Security > Reset password and follow the steps.'}],
+        jsonBlocks: [
+          {
+            'type': 'paragraph',
+            'text':
+                'Go to Settings > Security > Reset password and follow the steps.'
+          }
+        ],
         bodyMarkdown: null,
         locale: null,
-        audienceIds: (example.argument('audienceIds') as List).map((element) => (element as num).toInt()).toList(),
+        audienceIds: (example.argument('audienceIds') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
         aiChatbotAvailability: null,
         aiCopilotAvailability: null,
         aiSalesAgentAvailability: null,
@@ -166,7 +195,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateContentSnippet answers 404 with its declared error body', () async {
+    test('updateContentSnippet answers 404 with its declared error body',
+        () async {
       final example = MethodExample('updateContentSnippet', '404');
       await example.expectError(
         404,
@@ -175,13 +205,18 @@ void main() {
           id: '123',
           intercomVersion: IntercomVersion.fromJson('2.17'),
           title: 'How to reset your password (updated)',
-          jsonBlocks: [{
-            'type': 'paragraph',
-            'text': 'Go to Settings > Security > Reset password and follow the steps.',
-          }],
+          jsonBlocks: [
+            {
+              'type': 'paragraph',
+              'text':
+                  'Go to Settings > Security > Reset password and follow the steps.',
+            }
+          ],
           bodyMarkdown: null,
           locale: null,
-          audienceIds: (example.argument('audienceIds') as List).map((element) => (element as num).toInt()).toList(),
+          audienceIds: (example.argument('audienceIds') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
           aiChatbotAvailability: null,
           aiCopilotAvailability: null,
           aiSalesAgentAvailability: null,

@@ -10,31 +10,40 @@ class DataEventListPages implements SdkJsonModel {
 
   const DataEventListPages({this.next, this.since});
 
-  DataEventListPages Function({String? next, String? since}) get copyWith => _copyWith;
+  DataEventListPages Function({String? next, String? since}) get copyWith =>
+      _copyWith;
 
-  DataEventListPages _copyWith({Object? next = sdkOmittedValue, Object? since = sdkOmittedValue}) => DataEventListPages(
-    next: identical(next, sdkOmittedValue) ? this.next : next as String?,
-    since: identical(since, sdkOmittedValue) ? this.since : since as String?,
-  );
+  DataEventListPages _copyWith(
+          {Object? next = sdkOmittedValue, Object? since = sdkOmittedValue}) =>
+      DataEventListPages(
+        next: identical(next, sdkOmittedValue) ? this.next : next as String?,
+        since:
+            identical(since, sdkOmittedValue) ? this.since : since as String?,
+      );
 
-  factory DataEventListPages.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DataEventListPages(
-    next: json['next'] as String?,
-    since: json['since'] as String?,
-  ), json);
+  factory DataEventListPages.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DataEventListPages(
+            next: json['next'] as String?,
+            since: json['since'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (next case final value?) 'next': value,
-    if (since case final value?) 'since': value,
-  };
+        if (next case final value?) 'next': value,
+        if (since case final value?) 'since': value,
+      };
 }
 
 /// This will return a list of data events for the App.
 class DataEventList implements SdkJsonModel {
   /// The type of the object
   final DataEventListType? type;
+
   /// A list of data events
   final List<DataEvent>? events;
+
   /// Pagination
   final DataEventListPages? pages;
 
@@ -50,22 +59,38 @@ class DataEventList implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? events = sdkOmittedValue,
     Object? pages = sdkOmittedValue,
-  }) => DataEventList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DataEventListType?,
-    events: identical(events, sdkOmittedValue) ? this.events : events as List<DataEvent>?,
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as DataEventListPages?,
-  );
+  }) =>
+      DataEventList(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DataEventListType?,
+        events: identical(events, sdkOmittedValue)
+            ? this.events
+            : events as List<DataEvent>?,
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as DataEventListPages?,
+      );
 
-  factory DataEventList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DataEventList(
-    type: json['type'] != null ? DataEventListType.fromJson(json['type'] as String) : null,
-    events: (json['events'] as List?)?.map((e) => DataEvent.fromJson(e as Map<String, dynamic>)).toList(),
-    pages: json['pages'] != null ? DataEventListPages.fromJson(json['pages'] as Map<String, dynamic>) : null,
-  ), json);
+  factory DataEventList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DataEventList(
+        type: json['type'] != null
+            ? DataEventListType.fromJson(json['type'] as String)
+            : null,
+        events: (json['events'] as List?)
+            ?.map((e) => DataEvent.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        pages: json['pages'] != null
+            ? DataEventListPages.fromJson(json['pages'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (events case final value?) 'events': value.map((item) => item.toJson()).toList(),
-    if (pages case final value?) 'pages': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (events case final value?)
+          'events': value.map((item) => item.toJson()).toList(),
+        if (pages case final value?) 'pages': value.toJson(),
+      };
 }

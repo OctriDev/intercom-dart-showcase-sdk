@@ -22,9 +22,11 @@ Future<ContentSnippetList> listContentSnippets(ClientConfig config,
   return (await sdkRequest<ContentSnippetList>('GET', '/content_snippets',
           config: config,
           query: {'page': page, 'per_page': perPage},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listContentSnippets',
-          fromJsonRaw: (value) => ContentSnippetList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContentSnippetList.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -36,28 +38,29 @@ Future<ContentSnippetList> listContentSnippets(ClientConfig config,
 ///
 /// [page] The page of results to fetch.
 /// [perPage] The number of results to return per page. Max value of 50.
-Stream<ContentSnippet> listContentSnippetsPaginated(
-  ClientConfig config,
-  {int? page, int? perPage, IntercomVersion? intercomVersion, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listContentSnippetsPages(
-      config,
-      page: page,
-      perPage: perPage,
-      intercomVersion: intercomVersion,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ContentSnippet> listContentSnippetsPaginated(ClientConfig config,
+    {int? page,
+    int? perPage,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listContentSnippetsPages(
+    config,
+    page: page,
+    perPage: perPage,
+    intercomVersion: intercomVersion,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listContentSnippetsPaginated], each with the answer it came in.
 Stream<SdkPage<ContentSnippetList, ContentSnippet>> listContentSnippetsPages(
-  ClientConfig config,
-  {int? page, int? perPage, IntercomVersion? intercomVersion, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {int? page,
+    int? perPage,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async* {
   var sdkPageNumber = page ?? 1;
   while (true) {
     final sdkPage = await listContentSnippets(
@@ -70,7 +73,8 @@ Stream<SdkPage<ContentSnippetList, ContentSnippet>> listContentSnippetsPages(
     final sdkItems = sdkPage.data ?? [];
     if (sdkItems.isEmpty) return;
     final sdkNext = sdkPageNumber + 1;
-    final sdkHasMore = sdkPage.totalPages == null || sdkNext <= sdkPage.totalPages!;
+    final sdkHasMore =
+        sdkPage.totalPages == null || sdkNext <= sdkPage.totalPages!;
     yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
     if (!sdkHasMore) return;
     sdkPageNumber = sdkNext;
@@ -122,11 +126,14 @@ Future<ContentSnippet> createContentSnippet(ClientConfig config,
             'audience_ids': SdkUtils.optional(audienceIds),
             'ai_chatbot_availability': SdkUtils.optional(aiChatbotAvailability),
             'ai_copilot_availability': SdkUtils.optional(aiCopilotAvailability),
-            'ai_sales_agent_availability': SdkUtils.optional(aiSalesAgentAvailability)
+            'ai_sales_agent_availability':
+                SdkUtils.optional(aiSalesAgentAvailability)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createContentSnippet',
-          fromJsonRaw: (value) => ContentSnippet.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContentSnippet.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -148,11 +155,15 @@ Future<ContentSnippet> getContentSnippet(ClientConfig config,
   return (await sdkRequest<ContentSnippet>(
           'GET', '/content_snippets/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'getContentSnippet',
-          fromJsonRaw: (value) => ContentSnippet.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContentSnippet.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -206,11 +217,14 @@ Future<ContentSnippet> updateContentSnippet(ClientConfig config,
             'audience_ids': SdkUtils.optional(audienceIds),
             'ai_chatbot_availability': SdkUtils.optional(aiChatbotAvailability),
             'ai_copilot_availability': SdkUtils.optional(aiCopilotAvailability),
-            'ai_sales_agent_availability': SdkUtils.optional(aiSalesAgentAvailability)
+            'ai_sales_agent_availability':
+                SdkUtils.optional(aiSalesAgentAvailability)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateContentSnippet',
-          fromJsonRaw: (value) => ContentSnippet.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContentSnippet.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -233,13 +247,14 @@ Future<void> deleteContentSnippet(ClientConfig config,
           'DELETE', '/content_snippets/${SdkUtils.pathSegment('id', id)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteContentSnippet',
           options: requestOptions,
           errors: {
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -261,13 +276,15 @@ Future<Tag> attachContentSnippetsTag(ClientConfig config,
     IntercomVersion? intercomVersion,
     String? adminId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Tag>('POST',
+  return (await sdkRequest<Tag>(
+          'POST',
           '/content_snippets'
               '/${SdkUtils.pathSegment('content_snippet_id', contentSnippetId)}'
               '/tags',
           config: config,
           body: {'id': id, 'admin_id': SdkUtils.optional(adminId)},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'attachContentSnippetsTag',
           fromJsonRaw: (value) => Tag.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
@@ -293,19 +310,21 @@ Future<Tag> detachContentSnippetsTag(ClientConfig config,
     required String id,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Tag>('DELETE',
+  return (await sdkRequest<Tag>(
+          'DELETE',
           '/content_snippets'
               '/${SdkUtils.pathSegment('content_snippet_id', contentSnippetId)}'
               '/tags/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'detachContentSnippetsTag',
           fromJsonRaw: (value) => Tag.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

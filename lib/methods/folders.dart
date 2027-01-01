@@ -29,11 +29,15 @@ Future<ListFoldersResponse> listFolders(ClientConfig config,
             'per_page': perPage,
             'parent_folder_id': parentFolderId
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listFolders',
-          fromJsonRaw: (value) => ListFoldersResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListFoldersResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -48,9 +52,11 @@ Future<Folder> createFolder(ClientConfig config,
   return (await sdkRequest<Folder>('POST', '/folders',
           config: config,
           body: {'folder': folder},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createFolder',
-          fromJsonRaw: (value) => Folder.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Folder.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -73,14 +79,16 @@ Future<Folder> retrieveFolder(ClientConfig config,
   return (await sdkRequest<Folder>(
           'GET', '/folders/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveFolder',
-          fromJsonRaw: (value) => Folder.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Folder.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -99,9 +107,11 @@ Future<Folder> updateFolder(ClientConfig config,
           'PUT', '/folders/${SdkUtils.pathSegment('id', id)}',
           config: config,
           body: {'folder': folder},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateFolder',
-          fromJsonRaw: (value) => Folder.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Folder.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -125,14 +135,16 @@ Future<DeletedFolderObject> deleteFolder(ClientConfig config,
   return (await sdkRequest<DeletedFolderObject>(
           'DELETE', '/folders/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteFolder',
-          fromJsonRaw: (value) => DeletedFolderObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeletedFolderObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

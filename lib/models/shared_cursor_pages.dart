@@ -9,15 +9,19 @@ part of 'shared.dart';
 class CursorPages implements SdkJsonModel {
   /// the type of object `pages`.
   final CursorPagesType? type;
+
   /// The current page
   final int? page;
   final StartingAfterPaging? next;
+
   /// Number of results per page
   final int? perPage;
+
   /// Total number of pages
   final int? totalPages;
 
-  const CursorPages({this.type, this.page, this.next, this.perPage, this.totalPages});
+  const CursorPages(
+      {this.type, this.page, this.next, this.perPage, this.totalPages});
 
   CursorPages Function({
     CursorPagesType? type,
@@ -33,28 +37,43 @@ class CursorPages implements SdkJsonModel {
     Object? next = sdkOmittedValue,
     Object? perPage = sdkOmittedValue,
     Object? totalPages = sdkOmittedValue,
-  }) => CursorPages(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CursorPagesType?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    next: identical(next, sdkOmittedValue) ? this.next : next as StartingAfterPaging?,
-    perPage: identical(perPage, sdkOmittedValue) ? this.perPage : perPage as int?,
-    totalPages: identical(totalPages, sdkOmittedValue) ? this.totalPages : totalPages as int?,
-  );
+  }) =>
+      CursorPages(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CursorPagesType?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        next: identical(next, sdkOmittedValue)
+            ? this.next
+            : next as StartingAfterPaging?,
+        perPage: identical(perPage, sdkOmittedValue)
+            ? this.perPage
+            : perPage as int?,
+        totalPages: identical(totalPages, sdkOmittedValue)
+            ? this.totalPages
+            : totalPages as int?,
+      );
 
-  factory CursorPages.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CursorPages(
-    type: json['type'] != null ? CursorPagesType.fromJson(json['type'] as String) : null,
-    page: (json['page'] as num?)?.toInt(),
-    next: json['next'] != null ? StartingAfterPaging.fromJson(json['next'] as Map<String, dynamic>) : null,
-    perPage: (json['per_page'] as num?)?.toInt(),
-    totalPages: (json['total_pages'] as num?)?.toInt(),
-  ), json);
+  factory CursorPages.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CursorPages(
+        type: json['type'] != null
+            ? CursorPagesType.fromJson(json['type'] as String)
+            : null,
+        page: (json['page'] as num?)?.toInt(),
+        next: json['next'] != null
+            ? StartingAfterPaging.fromJson(json['next'] as Map<String, dynamic>)
+            : null,
+        perPage: (json['per_page'] as num?)?.toInt(),
+        totalPages: (json['total_pages'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (page case final value?) 'page': value,
-    if (next case final value?) 'next': value.toJson(),
-    if (perPage case final value?) 'per_page': value,
-    if (totalPages case final value?) 'total_pages': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (page case final value?) 'page': value,
+        if (next case final value?) 'next': value.toJson(),
+        if (perPage case final value?) 'per_page': value,
+        if (totalPages case final value?) 'total_pages': value,
+      };
 }

@@ -7,6 +7,7 @@ part of 'switch.dart';
 class CreatePhoneSwitchRequest implements SdkJsonModel {
   /// Phone number in E.164 format, that will receive the SMS to continue the conversation in the Messenger.
   final String phone;
+
   /// The custom attributes which are set on this object, as key-value pairs. For relationship attributes the value
   /// should be a list of custom object instance models. Only attributes a caller may set are accepted here — attributes
   /// Intercom generates are returned in responses only.
@@ -14,54 +15,75 @@ class CreatePhoneSwitchRequest implements SdkJsonModel {
 
   const CreatePhoneSwitchRequest({required this.phone, this.customAttributes});
 
-  CreatePhoneSwitchRequest Function({String phone, Map<String, dynamic>? customAttributes}) get copyWith => _copyWith;
+  CreatePhoneSwitchRequest Function(
+      {String phone,
+      Map<String, dynamic>? customAttributes}) get copyWith => _copyWith;
 
   CreatePhoneSwitchRequest _copyWith({
     Object? phone = sdkOmittedValue,
     Object? customAttributes = sdkOmittedValue,
-  }) => CreatePhoneSwitchRequest(
-    phone: identical(phone, sdkOmittedValue) ? this.phone : phone as String,
-    customAttributes: identical(
-      customAttributes,
-      sdkOmittedValue,
-    ) ? this.customAttributes : customAttributes as Map<String, dynamic>?,
-  );
+  }) =>
+      CreatePhoneSwitchRequest(
+        phone: identical(phone, sdkOmittedValue) ? this.phone : phone as String,
+        customAttributes: identical(
+          customAttributes,
+          sdkOmittedValue,
+        )
+            ? this.customAttributes
+            : customAttributes as Map<String, dynamic>?,
+      );
 
-  factory CreatePhoneSwitchRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreatePhoneSwitchRequest(
-    phone: sdkRequired<String>(json['phone'] as String?, 'phone'),
-    customAttributes: json['custom_attributes'] == null ? null : json['custom_attributes'] as Map<String, dynamic>,
-  ), json);
+  factory CreatePhoneSwitchRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreatePhoneSwitchRequest(
+            phone: sdkRequired<String>(json['phone'] as String?, 'phone'),
+            customAttributes: json['custom_attributes'] == null
+                ? null
+                : json['custom_attributes'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'phone': phone,
-    if (customAttributes case final value?) 'custom_attributes': value,
-  };
+        'phone': phone,
+        if (customAttributes case final value?) 'custom_attributes': value,
+      };
 }
 
 /// Phone Switch Response
 class PhoneSwitch implements SdkJsonModel {
   final PhoneSwitchType? type;
+
   /// Phone number in E.164 format, that has received the SMS to continue the conversation in the Messenger.
   final String? phone;
 
   const PhoneSwitch({this.type, this.phone});
 
-  PhoneSwitch Function({PhoneSwitchType? type, String? phone}) get copyWith => _copyWith;
+  PhoneSwitch Function({PhoneSwitchType? type, String? phone}) get copyWith =>
+      _copyWith;
 
-  PhoneSwitch _copyWith({Object? type = sdkOmittedValue, Object? phone = sdkOmittedValue}) => PhoneSwitch(
-    type: identical(type, sdkOmittedValue) ? this.type : type as PhoneSwitchType?,
-    phone: identical(phone, sdkOmittedValue) ? this.phone : phone as String?,
-  );
+  PhoneSwitch _copyWith(
+          {Object? type = sdkOmittedValue, Object? phone = sdkOmittedValue}) =>
+      PhoneSwitch(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as PhoneSwitchType?,
+        phone:
+            identical(phone, sdkOmittedValue) ? this.phone : phone as String?,
+      );
 
-  factory PhoneSwitch.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PhoneSwitch(
-    type: json['type'] != null ? PhoneSwitchType.fromJson(json['type'] as String) : null,
-    phone: json['phone'] as String?,
-  ), json);
+  factory PhoneSwitch.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PhoneSwitch(
+        type: json['type'] != null
+            ? PhoneSwitchType.fromJson(json['type'] as String)
+            : null,
+        phone: json['phone'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (phone case final value?) 'phone': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (phone case final value?) 'phone': value,
+      };
 }

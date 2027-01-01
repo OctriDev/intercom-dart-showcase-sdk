@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class DynamicContentNamespace {
   final ClientConfig _config;
   DynamicContentNamespace(ClientConfig config) : _config = config;
+
   /// Lists dynamic content in the workspace, ordered from most recently updated to least recently updated. Use `page`
   /// and `per_page` to paginate the results.
   ///
@@ -124,5 +125,4 @@ class DynamicContentNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

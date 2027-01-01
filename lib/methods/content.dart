@@ -63,9 +63,11 @@ Future<ContentBulkActionResponse> bulkContentActions(ClientConfig config,
             'audience': SdkUtils.optional(audience),
             'tags': SdkUtils.optional(tags)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'bulkContentActions',
-          fromJsonRaw: (value) => ContentBulkActionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContentBulkActionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -176,15 +178,18 @@ Future<ContentSearchResponse> searchContent(ClientConfig config,
             'fin_service_state': finServiceState,
             'fin_sales_state': finSalesState,
             'created_by_ids': SdkQueryValue(createdByIds, explode: false),
-            'last_updated_by_ids': SdkQueryValue(lastUpdatedByIds, explode: false),
+            'last_updated_by_ids':
+                SdkQueryValue(lastUpdatedByIds, explode: false),
             'created_at_after': createdAtAfter,
             'created_at_before': createdAtBefore,
             'updated_at_after': updatedAtAfter,
             'updated_at_before': updatedAtBefore
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'searchContent',
-          fromJsonRaw: (value) => ContentSearchResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContentSearchResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),

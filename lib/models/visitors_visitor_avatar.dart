@@ -5,28 +5,37 @@ part of 'visitors.dart';
 
 class VisitorAvatar implements SdkJsonModel {
   final String? type;
+
   /// This object represents the avatar associated with the visitor.
   final String? imageUrl;
 
   const VisitorAvatar({this.type, this.imageUrl});
 
-  VisitorAvatar Function({String? type, String? imageUrl}) get copyWith => _copyWith;
+  VisitorAvatar Function({String? type, String? imageUrl}) get copyWith =>
+      _copyWith;
 
-  VisitorAvatar _copyWith({Object? type = sdkOmittedValue, Object? imageUrl = sdkOmittedValue}) => VisitorAvatar(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    imageUrl: identical(imageUrl, sdkOmittedValue) ? this.imageUrl : imageUrl as String?,
-  );
+  VisitorAvatar _copyWith(
+          {Object? type = sdkOmittedValue,
+          Object? imageUrl = sdkOmittedValue}) =>
+      VisitorAvatar(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        imageUrl: identical(imageUrl, sdkOmittedValue)
+            ? this.imageUrl
+            : imageUrl as String?,
+      );
 
-  factory VisitorAvatar.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VisitorAvatar(
-    type: json['type'] as String?,
-    imageUrl: json['image_url'] as String?,
-  ), json);
+  factory VisitorAvatar.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VisitorAvatar(
+        type: json['type'] as String?,
+        imageUrl: json['image_url'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (imageUrl case final value?) 'image_url': value,
-  };
+        if (type case final value?) 'type': value,
+        if (imageUrl case final value?) 'image_url': value,
+      };
 }
 
 class VisitorCompanies implements SdkJsonModel {
@@ -36,39 +45,63 @@ class VisitorCompanies implements SdkJsonModel {
 
   const VisitorCompanies({this.type, this.companies});
 
-  VisitorCompanies Function({VisitorCompaniesType? type, List<Company>? companies}) get copyWith => _copyWith;
+  VisitorCompanies Function(
+      {VisitorCompaniesType? type,
+      List<Company>? companies}) get copyWith => _copyWith;
 
-  VisitorCompanies _copyWith({Object? type = sdkOmittedValue, Object? companies = sdkOmittedValue}) => VisitorCompanies(
-    type: identical(type, sdkOmittedValue) ? this.type : type as VisitorCompaniesType?,
-    companies: identical(companies, sdkOmittedValue) ? this.companies : companies as List<Company>?,
-  );
+  VisitorCompanies _copyWith(
+          {Object? type = sdkOmittedValue,
+          Object? companies = sdkOmittedValue}) =>
+      VisitorCompanies(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VisitorCompaniesType?,
+        companies: identical(companies, sdkOmittedValue)
+            ? this.companies
+            : companies as List<Company>?,
+      );
 
-  factory VisitorCompanies.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VisitorCompanies(
-    type: json['type'] != null ? VisitorCompaniesType.fromJson(json['type'] as String) : null,
-    companies: (json['companies'] as List?)?.map((e) => Company.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory VisitorCompanies.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VisitorCompanies(
+            type: json['type'] != null
+                ? VisitorCompaniesType.fromJson(json['type'] as String)
+                : null,
+            companies: (json['companies'] as List?)
+                ?.map((e) => Company.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (companies case final value?) 'companies': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (companies case final value?)
+          'companies': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class VisitorLocationData implements SdkJsonModel {
   final String? type;
+
   /// The city name of the visitor.
   final String? cityName;
+
   /// The continent code of the visitor.
   final String? continentCode;
+
   /// The country code of the visitor.
   final String? countryCode;
+
   /// The country name of the visitor.
   final String? countryName;
+
   /// The postal code of the visitor.
   final String? postalCode;
+
   /// The region name of the visitor.
   final String? regionName;
+
   /// The timezone of the visitor.
   final String? timezone;
 
@@ -103,39 +136,57 @@ class VisitorLocationData implements SdkJsonModel {
     Object? postalCode = sdkOmittedValue,
     Object? regionName = sdkOmittedValue,
     Object? timezone = sdkOmittedValue,
-  }) => VisitorLocationData(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    cityName: identical(cityName, sdkOmittedValue) ? this.cityName : cityName as String?,
-    continentCode: identical(continentCode, sdkOmittedValue) ? this.continentCode : continentCode as String?,
-    countryCode: identical(countryCode, sdkOmittedValue) ? this.countryCode : countryCode as String?,
-    countryName: identical(countryName, sdkOmittedValue) ? this.countryName : countryName as String?,
-    postalCode: identical(postalCode, sdkOmittedValue) ? this.postalCode : postalCode as String?,
-    regionName: identical(regionName, sdkOmittedValue) ? this.regionName : regionName as String?,
-    timezone: identical(timezone, sdkOmittedValue) ? this.timezone : timezone as String?,
-  );
+  }) =>
+      VisitorLocationData(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        cityName: identical(cityName, sdkOmittedValue)
+            ? this.cityName
+            : cityName as String?,
+        continentCode: identical(continentCode, sdkOmittedValue)
+            ? this.continentCode
+            : continentCode as String?,
+        countryCode: identical(countryCode, sdkOmittedValue)
+            ? this.countryCode
+            : countryCode as String?,
+        countryName: identical(countryName, sdkOmittedValue)
+            ? this.countryName
+            : countryName as String?,
+        postalCode: identical(postalCode, sdkOmittedValue)
+            ? this.postalCode
+            : postalCode as String?,
+        regionName: identical(regionName, sdkOmittedValue)
+            ? this.regionName
+            : regionName as String?,
+        timezone: identical(timezone, sdkOmittedValue)
+            ? this.timezone
+            : timezone as String?,
+      );
 
-  factory VisitorLocationData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VisitorLocationData(
-    type: json['type'] as String?,
-    cityName: json['city_name'] as String?,
-    continentCode: json['continent_code'] as String?,
-    countryCode: json['country_code'] as String?,
-    countryName: json['country_name'] as String?,
-    postalCode: json['postal_code'] as String?,
-    regionName: json['region_name'] as String?,
-    timezone: json['timezone'] as String?,
-  ), json);
+  factory VisitorLocationData.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VisitorLocationData(
+            type: json['type'] as String?,
+            cityName: json['city_name'] as String?,
+            continentCode: json['continent_code'] as String?,
+            countryCode: json['country_code'] as String?,
+            countryName: json['country_name'] as String?,
+            postalCode: json['postal_code'] as String?,
+            regionName: json['region_name'] as String?,
+            timezone: json['timezone'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (cityName case final value?) 'city_name': value,
-    if (continentCode case final value?) 'continent_code': value,
-    if (countryCode case final value?) 'country_code': value,
-    if (countryName case final value?) 'country_name': value,
-    if (postalCode case final value?) 'postal_code': value,
-    if (regionName case final value?) 'region_name': value,
-    if (timezone case final value?) 'timezone': value,
-  };
+        if (type case final value?) 'type': value,
+        if (cityName case final value?) 'city_name': value,
+        if (continentCode case final value?) 'continent_code': value,
+        if (countryCode case final value?) 'country_code': value,
+        if (countryName case final value?) 'country_name': value,
+        if (postalCode case final value?) 'postal_code': value,
+        if (regionName case final value?) 'region_name': value,
+        if (timezone case final value?) 'timezone': value,
+      };
 }
 
 class VisitorSocialProfiles implements SdkJsonModel {
@@ -153,57 +204,82 @@ class VisitorSocialProfiles implements SdkJsonModel {
   VisitorSocialProfiles _copyWith({
     Object? type = sdkOmittedValue,
     Object? socialProfiles = sdkOmittedValue,
-  }) => VisitorSocialProfiles(
-    type: identical(type, sdkOmittedValue) ? this.type : type as VisitorSocialProfilesType?,
-    socialProfiles: identical(socialProfiles, sdkOmittedValue) ? this.socialProfiles : socialProfiles as List<String>?,
-  );
+  }) =>
+      VisitorSocialProfiles(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VisitorSocialProfilesType?,
+        socialProfiles: identical(socialProfiles, sdkOmittedValue)
+            ? this.socialProfiles
+            : socialProfiles as List<String>?,
+      );
 
-  factory VisitorSocialProfiles.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VisitorSocialProfiles(
-    type: json['type'] != null ? VisitorSocialProfilesType.fromJson(json['type'] as String) : null,
-    socialProfiles: (json['social_profiles'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory VisitorSocialProfiles.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VisitorSocialProfiles(
+            type: json['type'] != null
+                ? VisitorSocialProfilesType.fromJson(json['type'] as String)
+                : null,
+            socialProfiles: (json['social_profiles'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (socialProfiles case final value?) 'social_profiles': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (socialProfiles case final value?) 'social_profiles': value,
+      };
 }
 
 class VisitorTagsTagsItem implements SdkJsonModel {
   /// The type of the object
   final VisitorTagsTagsItemType? type;
+
   /// The id of the tag.
   final String? id;
+
   /// The name of the tag.
   final String? name;
 
   const VisitorTagsTagsItem({this.type, this.id, this.name});
 
-  VisitorTagsTagsItem Function({VisitorTagsTagsItemType? type, String? id, String? name}) get copyWith => _copyWith;
+  VisitorTagsTagsItem Function(
+      {VisitorTagsTagsItemType? type,
+      String? id,
+      String? name}) get copyWith => _copyWith;
 
   VisitorTagsTagsItem _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => VisitorTagsTagsItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as VisitorTagsTagsItemType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      VisitorTagsTagsItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VisitorTagsTagsItemType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory VisitorTagsTagsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VisitorTagsTagsItem(
-    type: json['type'] != null ? VisitorTagsTagsItemType.fromJson(json['type'] as String) : null,
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-  ), json);
+  factory VisitorTagsTagsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VisitorTagsTagsItem(
+            type: json['type'] != null
+                ? VisitorTagsTagsItemType.fromJson(json['type'] as String)
+                : null,
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 class VisitorTags implements SdkJsonModel {
@@ -213,23 +289,38 @@ class VisitorTags implements SdkJsonModel {
 
   const VisitorTags({this.type, this.tags});
 
-  VisitorTags Function({VisitorTagsType? type, List<VisitorTagsTagsItem>? tags}) get copyWith => _copyWith;
+  VisitorTags Function({VisitorTagsType? type, List<VisitorTagsTagsItem>? tags})
+      get copyWith => _copyWith;
 
-  VisitorTags _copyWith({Object? type = sdkOmittedValue, Object? tags = sdkOmittedValue}) => VisitorTags(
-    type: identical(type, sdkOmittedValue) ? this.type : type as VisitorTagsType?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<VisitorTagsTagsItem>?,
-  );
+  VisitorTags _copyWith(
+          {Object? type = sdkOmittedValue, Object? tags = sdkOmittedValue}) =>
+      VisitorTags(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VisitorTagsType?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<VisitorTagsTagsItem>?,
+      );
 
-  factory VisitorTags.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VisitorTags(
-    type: json['type'] != null ? VisitorTagsType.fromJson(json['type'] as String) : null,
-    tags: (json['tags'] as List?)?.map((e) => VisitorTagsTagsItem.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory VisitorTags.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VisitorTags(
+        type: json['type'] != null
+            ? VisitorTagsType.fromJson(json['type'] as String)
+            : null,
+        tags: (json['tags'] as List?)
+            ?.map(
+                (e) => VisitorTagsTagsItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (tags case final value?) 'tags': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (tags case final value?)
+          'tags': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class VisitorSegments implements SdkJsonModel {
@@ -239,21 +330,33 @@ class VisitorSegments implements SdkJsonModel {
 
   const VisitorSegments({this.type, this.segments});
 
-  VisitorSegments Function({VisitorSegmentsType? type, List<String>? segments}) get copyWith => _copyWith;
+  VisitorSegments Function({VisitorSegmentsType? type, List<String>? segments})
+      get copyWith => _copyWith;
 
-  VisitorSegments _copyWith({Object? type = sdkOmittedValue, Object? segments = sdkOmittedValue}) => VisitorSegments(
-    type: identical(type, sdkOmittedValue) ? this.type : type as VisitorSegmentsType?,
-    segments: identical(segments, sdkOmittedValue) ? this.segments : segments as List<String>?,
-  );
+  VisitorSegments _copyWith(
+          {Object? type = sdkOmittedValue,
+          Object? segments = sdkOmittedValue}) =>
+      VisitorSegments(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VisitorSegmentsType?,
+        segments: identical(segments, sdkOmittedValue)
+            ? this.segments
+            : segments as List<String>?,
+      );
 
-  factory VisitorSegments.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VisitorSegments(
-    type: json['type'] != null ? VisitorSegmentsType.fromJson(json['type'] as String) : null,
-    segments: (json['segments'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory VisitorSegments.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VisitorSegments(
+        type: json['type'] != null
+            ? VisitorSegmentsType.fromJson(json['type'] as String)
+            : null,
+        segments: (json['segments'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (segments case final value?) 'segments': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (segments case final value?) 'segments': value,
+      };
 }

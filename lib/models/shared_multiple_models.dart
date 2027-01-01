@@ -19,26 +19,37 @@ class MultipleFilterSearchRequest implements SdkJsonModel {
   MultipleFilterSearchRequest _copyWith({
     Object? operator_ = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => MultipleFilterSearchRequest(
-    operator_: identical(
-      operator_,
-      sdkOmittedValue,
-    ) ? this.operator_ : operator_ as MultipleFilterSearchRequestOperator?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as MultipleFilterSearchRequestValue?,
-  );
+  }) =>
+      MultipleFilterSearchRequest(
+        operator_: identical(
+          operator_,
+          sdkOmittedValue,
+        )
+            ? this.operator_
+            : operator_ as MultipleFilterSearchRequestOperator?,
+        value: identical(value, sdkOmittedValue)
+            ? this.value
+            : value as MultipleFilterSearchRequestValue?,
+      );
 
-  factory MultipleFilterSearchRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MultipleFilterSearchRequest(
-    operator_: json['operator'] != null
-      ? MultipleFilterSearchRequestOperator.fromJson(json['operator'] as String)
-      : null,
-    value: json['value'] != null ? MultipleFilterSearchRequestValue.fromJson(json['value']) : null,
-  ), json);
+  factory MultipleFilterSearchRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MultipleFilterSearchRequest(
+            operator_: json['operator'] != null
+                ? MultipleFilterSearchRequestOperator.fromJson(
+                    json['operator'] as String)
+                : null,
+            value: json['value'] != null
+                ? MultipleFilterSearchRequestValue.fromJson(json['value'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (operator_ case final value?) 'operator': value.toJson(),
-    if (value case final value?) 'value': value.toJson(),
-  };
+        if (operator_ case final value?) 'operator': value.toJson(),
+        if (value case final value?) 'value': value.toJson(),
+      };
 }
 
 sealed class MultipleFilterSearchRequestValue extends SdkUnion {
@@ -47,29 +58,40 @@ sealed class MultipleFilterSearchRequestValue extends SdkUnion {
     if (json is List) {
       try {
         return MultipleFilterSearchRequestValueListMultipleFilterSearchRequest(
-          json.map((item) => MultipleFilterSearchRequest.fromJson(item as Map<String, dynamic>)).toList()
-        );
+            json
+                .map((item) => MultipleFilterSearchRequest.fromJson(
+                    item as Map<String, dynamic>))
+                .toList());
       } catch (_) {}
     }
     if (json is List) {
       try {
         return MultipleFilterSearchRequestValueListSingleFilterSearchRequest(
-          json.map((item) => SingleFilterSearchRequest.fromJson(item as Map<String, dynamic>)).toList()
-        );
+            json
+                .map((item) => SingleFilterSearchRequest.fromJson(
+                    item as Map<String, dynamic>))
+                .toList());
       } catch (_) {}
     }
-    throw FormatException("No variant matched for MultipleFilterSearchRequestValue");
+    throw FormatException(
+        "No variant matched for MultipleFilterSearchRequestValue");
   }
 }
 
-final class MultipleFilterSearchRequestValueListMultipleFilterSearchRequest extends MultipleFilterSearchRequestValue {
+final class MultipleFilterSearchRequestValueListMultipleFilterSearchRequest
+    extends MultipleFilterSearchRequestValue {
   final List<MultipleFilterSearchRequest> value;
-  const MultipleFilterSearchRequestValueListMultipleFilterSearchRequest(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  const MultipleFilterSearchRequestValueListMultipleFilterSearchRequest(
+      this.value);
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
-final class MultipleFilterSearchRequestValueListSingleFilterSearchRequest extends MultipleFilterSearchRequestValue {
+final class MultipleFilterSearchRequestValueListSingleFilterSearchRequest
+    extends MultipleFilterSearchRequestValue {
   final List<SingleFilterSearchRequest> value;
-  const MultipleFilterSearchRequestValueListSingleFilterSearchRequest(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  const MultipleFilterSearchRequestValueListSingleFilterSearchRequest(
+      this.value);
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

@@ -23,11 +23,15 @@ Future<BannerList> listContactBanners(ClientConfig config,
   return (await sdkRequest<BannerList>(
           'GET', '/contacts/${SdkUtils.pathSegment('id', id)}/banners',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listContactBanners',
-          fromJsonRaw: (value) => BannerList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BannerList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -47,14 +51,19 @@ Future<BannerDismiss> dismissContactBanner(ClientConfig config,
     required String viewId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<BannerDismiss>('POST',
+  return (await sdkRequest<BannerDismiss>(
+          'POST',
           '/contacts/${SdkUtils.pathSegment('id', id)}/banners'
               '/${SdkUtils.pathSegment('view_id', viewId)}/dismiss',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'dismissContactBanner',
-          fromJsonRaw: (value) => BannerDismiss.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BannerDismiss.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }

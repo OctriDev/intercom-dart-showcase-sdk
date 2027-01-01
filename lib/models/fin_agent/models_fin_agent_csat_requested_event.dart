@@ -6,14 +6,17 @@ part of 'models.dart';
 class FinAgentCsatRequestedEventCsatOptionsItem implements SdkJsonModel {
   /// The stable key to send back as 'rating' on POST /fin/csat.
   final FinAgentCsatRequestedEventCsatOptionsItemKey key;
+
   /// The emoji representing this rating.
   final String emoji;
+
   /// The human-readable label for this rating, localised to the conversation's
   /// detected language. Distinct from 'key' — display the label, but send back
   /// the key.
   final String label;
 
-  const FinAgentCsatRequestedEventCsatOptionsItem({required this.key, required this.emoji, required this.label});
+  const FinAgentCsatRequestedEventCsatOptionsItem(
+      {required this.key, required this.emoji, required this.label});
 
   FinAgentCsatRequestedEventCsatOptionsItem Function({
     FinAgentCsatRequestedEventCsatOptionsItemKey key,
@@ -25,28 +28,37 @@ class FinAgentCsatRequestedEventCsatOptionsItem implements SdkJsonModel {
     Object? key = sdkOmittedValue,
     Object? emoji = sdkOmittedValue,
     Object? label = sdkOmittedValue,
-  }) => FinAgentCsatRequestedEventCsatOptionsItem(
-    key: identical(key, sdkOmittedValue) ? this.key : key as FinAgentCsatRequestedEventCsatOptionsItemKey,
-    emoji: identical(emoji, sdkOmittedValue) ? this.emoji : emoji as String,
-    label: identical(label, sdkOmittedValue) ? this.label : label as String,
-  );
+  }) =>
+      FinAgentCsatRequestedEventCsatOptionsItem(
+        key: identical(key, sdkOmittedValue)
+            ? this.key
+            : key as FinAgentCsatRequestedEventCsatOptionsItemKey,
+        emoji: identical(emoji, sdkOmittedValue) ? this.emoji : emoji as String,
+        label: identical(label, sdkOmittedValue) ? this.label : label as String,
+      );
 
-  factory FinAgentCsatRequestedEventCsatOptionsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FinAgentCsatRequestedEventCsatOptionsItem(
-    key: sdkRequired<FinAgentCsatRequestedEventCsatOptionsItemKey>(
-      json['key'] != null ? FinAgentCsatRequestedEventCsatOptionsItemKey.fromJson(json['key'] as String) : null,
-      'key',
-    ),
-    emoji: sdkRequired<String>(json['emoji'] as String?, 'emoji'),
-    label: sdkRequired<String>(json['label'] as String?, 'label'),
-  ), json);
+  factory FinAgentCsatRequestedEventCsatOptionsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FinAgentCsatRequestedEventCsatOptionsItem(
+            key: sdkRequired<FinAgentCsatRequestedEventCsatOptionsItemKey>(
+              json['key'] != null
+                  ? FinAgentCsatRequestedEventCsatOptionsItemKey.fromJson(
+                      json['key'] as String)
+                  : null,
+              'key',
+            ),
+            emoji: sdkRequired<String>(json['emoji'] as String?, 'emoji'),
+            label: sdkRequired<String>(json['label'] as String?, 'label'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'key': key.toJson(),
-    'emoji': emoji,
-    'label': label,
-  };
+        'key': key.toJson(),
+        'emoji': emoji,
+        'label': label,
+      };
 }
 
 /// The rating survey to present to the user.
@@ -56,31 +68,40 @@ class FinAgentCsatRequestedEventCsat implements SdkJsonModel {
 
   const FinAgentCsatRequestedEventCsat({required this.options});
 
-  FinAgentCsatRequestedEventCsat Function({
-    List<FinAgentCsatRequestedEventCsatOptionsItem> options
-  }) get copyWith => _copyWith;
+  FinAgentCsatRequestedEventCsat Function(
+          {List<FinAgentCsatRequestedEventCsatOptionsItem> options})
+      get copyWith => _copyWith;
 
-  FinAgentCsatRequestedEventCsat _copyWith({Object? options = sdkOmittedValue}) => FinAgentCsatRequestedEventCsat(
-    options: identical(
-      options,
-      sdkOmittedValue,
-    ) ? this.options : options as List<FinAgentCsatRequestedEventCsatOptionsItem>,
-  );
+  FinAgentCsatRequestedEventCsat _copyWith(
+          {Object? options = sdkOmittedValue}) =>
+      FinAgentCsatRequestedEventCsat(
+        options: identical(
+          options,
+          sdkOmittedValue,
+        )
+            ? this.options
+            : options as List<FinAgentCsatRequestedEventCsatOptionsItem>,
+      );
 
   factory FinAgentCsatRequestedEventCsat.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FinAgentCsatRequestedEventCsat(
-    options: sdkRequired<List<FinAgentCsatRequestedEventCsatOptionsItem>>(
-      (json['options'] as List?)?.map(
-        (e) => FinAgentCsatRequestedEventCsatOptionsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'options',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          FinAgentCsatRequestedEventCsat(
+            options:
+                sdkRequired<List<FinAgentCsatRequestedEventCsatOptionsItem>>(
+              (json['options'] as List?)
+                  ?.map((e) =>
+                      FinAgentCsatRequestedEventCsatOptionsItem.fromJson(
+                          e as Map<String, dynamic>))
+                  .toList(),
+              'options',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'options': options.map((item) => item.toJson()).toList(),
-  };
+        'options': options.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Event fired when Fin asks the user to rate the conversation.
@@ -93,12 +114,16 @@ class FinAgentCsatRequestedEventCsat implements SdkJsonModel {
 class FinAgentCsatRequestedEvent implements SdkJsonModel {
   /// The name of the event.
   final FinAgentCsatRequestedEventEventName eventName;
+
   /// The ID of the conversation.
   final String conversationId;
+
   /// The ID of the user.
   final String userId;
+
   /// The rating survey to present to the user.
   final FinAgentCsatRequestedEventCsat csat;
+
   /// The timestamp the event was created at, with millisecond precision.
   final String createdAtMs;
 
@@ -124,37 +149,58 @@ class FinAgentCsatRequestedEvent implements SdkJsonModel {
     Object? userId = sdkOmittedValue,
     Object? csat = sdkOmittedValue,
     Object? createdAtMs = sdkOmittedValue,
-  }) => FinAgentCsatRequestedEvent(
-    eventName: identical(
-      eventName,
-      sdkOmittedValue,
-    ) ? this.eventName : eventName as FinAgentCsatRequestedEventEventName,
-    conversationId: identical(conversationId, sdkOmittedValue) ? this.conversationId : conversationId as String,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String,
-    csat: identical(csat, sdkOmittedValue) ? this.csat : csat as FinAgentCsatRequestedEventCsat,
-    createdAtMs: identical(createdAtMs, sdkOmittedValue) ? this.createdAtMs : createdAtMs as String,
-  );
+  }) =>
+      FinAgentCsatRequestedEvent(
+        eventName: identical(
+          eventName,
+          sdkOmittedValue,
+        )
+            ? this.eventName
+            : eventName as FinAgentCsatRequestedEventEventName,
+        conversationId: identical(conversationId, sdkOmittedValue)
+            ? this.conversationId
+            : conversationId as String,
+        userId:
+            identical(userId, sdkOmittedValue) ? this.userId : userId as String,
+        csat: identical(csat, sdkOmittedValue)
+            ? this.csat
+            : csat as FinAgentCsatRequestedEventCsat,
+        createdAtMs: identical(createdAtMs, sdkOmittedValue)
+            ? this.createdAtMs
+            : createdAtMs as String,
+      );
 
-  factory FinAgentCsatRequestedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FinAgentCsatRequestedEvent(
-    eventName: sdkRequired<FinAgentCsatRequestedEventEventName>(
-      json['event_name'] != null ? FinAgentCsatRequestedEventEventName.fromJson(json['event_name'] as String) : null,
-      'event_name',
-    ),
-    conversationId: sdkRequired<String>(json['conversation_id'] as String?, 'conversation_id'),
-    userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
-    csat: sdkRequired<FinAgentCsatRequestedEventCsat>(
-      json['csat'] != null ? FinAgentCsatRequestedEventCsat.fromJson(json['csat'] as Map<String, dynamic>) : null,
-      'csat',
-    ),
-    createdAtMs: sdkRequired<String>(json['created_at_ms'] as String?, 'created_at_ms'),
-  ), json);
+  factory FinAgentCsatRequestedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FinAgentCsatRequestedEvent(
+            eventName: sdkRequired<FinAgentCsatRequestedEventEventName>(
+              json['event_name'] != null
+                  ? FinAgentCsatRequestedEventEventName.fromJson(
+                      json['event_name'] as String)
+                  : null,
+              'event_name',
+            ),
+            conversationId: sdkRequired<String>(
+                json['conversation_id'] as String?, 'conversation_id'),
+            userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
+            csat: sdkRequired<FinAgentCsatRequestedEventCsat>(
+              json['csat'] != null
+                  ? FinAgentCsatRequestedEventCsat.fromJson(
+                      json['csat'] as Map<String, dynamic>)
+                  : null,
+              'csat',
+            ),
+            createdAtMs: sdkRequired<String>(
+                json['created_at_ms'] as String?, 'created_at_ms'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_name': eventName.toJson(),
-    'conversation_id': conversationId,
-    'user_id': userId,
-    'csat': csat.toJson(),
-    'created_at_ms': createdAtMs,
-  };
+        'event_name': eventName.toJson(),
+        'conversation_id': conversationId,
+        'user_id': userId,
+        'csat': csat.toJson(),
+        'created_at_ms': createdAtMs,
+      };
 }

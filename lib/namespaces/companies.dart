@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class CompaniesNamespace {
   final ClientConfig _config;
   CompaniesNamespace(ClientConfig config) : _config = config;
+
   /// Creates a company or updates the company matched by `company_id`. Set `company_id` when creating a company because
   /// it cannot be changed after creation; a company is visible in the workspace only when it has at least one
   /// associated user. The response contains the created or updated company object.
@@ -310,5 +311,4 @@ class CompaniesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -6,13 +6,15 @@ part of '../intercom.dart';
 class TeamsNamespace {
   final ClientConfig _config;
   TeamsNamespace(ClientConfig config) : _config = config;
+
   /// Lists the teams in the workspace. Use this endpoint to retrieve team objects and their available team details.
   ///
   /// This will return a list of team objects for the App.
   Future<TeamList> list(
       {IntercomVersion? intercomVersion,
       RequestOptions? requestOptions}) async {
-    return teams_methods.listTeams(_config, intercomVersion: intercomVersion, requestOptions: requestOptions);
+    return teams_methods.listTeams(_config,
+        intercomVersion: intercomVersion, requestOptions: requestOptions);
   }
 
   /// Retrieves a team and the admins who belong to it. Use the `team_id` to identify the team whose details you need.
@@ -50,5 +52,4 @@ class TeamsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

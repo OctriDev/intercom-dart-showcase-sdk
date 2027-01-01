@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class MessagesNamespace {
   final ClientConfig _config;
   MessagesNamespace(ClientConfig config) : _config = config;
+
   /// Creates an admin-initiated message for a recipient by email, in-app messaging, or WhatsApp. Supply the fields
   /// required for the selected `message_type`, including `body` for email and in-app messages. Use an admin in `from`;
   /// to create a contact-initiated conversation, use POST /conversations.
@@ -45,7 +46,8 @@ class MessagesNamespace {
       cc: cc,
       bcc: bcc,
       createdAt: createdAt,
-      createConversationWithoutContactReply: createConversationWithoutContactReply,
+      createConversationWithoutContactReply:
+          createConversationWithoutContactReply,
       requestOptions: requestOptions,
     );
   }
@@ -88,5 +90,4 @@ class MessagesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

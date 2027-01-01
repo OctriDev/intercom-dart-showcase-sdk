@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/workflows.dart' as workflows_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -23,7 +24,8 @@ void main() {
       final example = MethodExample('exportWorkflow', '403');
       await example.expectError(
         403,
-        () => workflows_methods.exportWorkflow(config, id: '12345', intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => workflows_methods.exportWorkflow(config,
+            id: '12345', intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
   });

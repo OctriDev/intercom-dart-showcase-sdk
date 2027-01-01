@@ -10,18 +10,24 @@ part of 'models.dart';
 class FinAgentReplyChunkEvent implements SdkJsonModel {
   /// The name of the event.
   final FinAgentReplyChunkEventEventName eventName;
+
   /// The ID of the conversation.
   final String conversationId;
+
   /// A unique identifier for this streaming response.
   /// Correlates chunks with each other and with the eventual fin_replied event.
   final String streamId;
+
   /// 0-based counter for this chunk within the stream. Contiguous.
   final int chunkIndex;
+
   /// The full accumulated plain text of Fin's answer so far.
   /// Each chunk supersedes the previous — replace rather than append.
   final String chunkText;
+
   /// Fin's current status (always 'replying' for this event).
   final FinAgentReplyChunkEventStatus? status;
+
   /// The timestamp the event was created at, with millisecond precision.
   final String createdAtMs;
 
@@ -53,37 +59,66 @@ class FinAgentReplyChunkEvent implements SdkJsonModel {
     Object? chunkText = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? createdAtMs = sdkOmittedValue,
-  }) => FinAgentReplyChunkEvent(
-    eventName: identical(eventName, sdkOmittedValue) ? this.eventName : eventName as FinAgentReplyChunkEventEventName,
-    conversationId: identical(conversationId, sdkOmittedValue) ? this.conversationId : conversationId as String,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String,
-    chunkIndex: identical(chunkIndex, sdkOmittedValue) ? this.chunkIndex : chunkIndex as int,
-    chunkText: identical(chunkText, sdkOmittedValue) ? this.chunkText : chunkText as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as FinAgentReplyChunkEventStatus?,
-    createdAtMs: identical(createdAtMs, sdkOmittedValue) ? this.createdAtMs : createdAtMs as String,
-  );
+  }) =>
+      FinAgentReplyChunkEvent(
+        eventName: identical(eventName, sdkOmittedValue)
+            ? this.eventName
+            : eventName as FinAgentReplyChunkEventEventName,
+        conversationId: identical(conversationId, sdkOmittedValue)
+            ? this.conversationId
+            : conversationId as String,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String,
+        chunkIndex: identical(chunkIndex, sdkOmittedValue)
+            ? this.chunkIndex
+            : chunkIndex as int,
+        chunkText: identical(chunkText, sdkOmittedValue)
+            ? this.chunkText
+            : chunkText as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as FinAgentReplyChunkEventStatus?,
+        createdAtMs: identical(createdAtMs, sdkOmittedValue)
+            ? this.createdAtMs
+            : createdAtMs as String,
+      );
 
-  factory FinAgentReplyChunkEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FinAgentReplyChunkEvent(
-    eventName: sdkRequired<FinAgentReplyChunkEventEventName>(
-      json['event_name'] != null ? FinAgentReplyChunkEventEventName.fromJson(json['event_name'] as String) : null,
-      'event_name',
-    ),
-    conversationId: sdkRequired<String>(json['conversation_id'] as String?, 'conversation_id'),
-    streamId: sdkRequired<String>(json['stream_id'] as String?, 'stream_id'),
-    chunkIndex: sdkRequired<int>((json['chunk_index'] as num?)?.toInt(), 'chunk_index'),
-    chunkText: sdkRequired<String>(json['chunk_text'] as String?, 'chunk_text'),
-    status: json['status'] != null ? FinAgentReplyChunkEventStatus.fromJson(json['status'] as String) : null,
-    createdAtMs: sdkRequired<String>(json['created_at_ms'] as String?, 'created_at_ms'),
-  ), json);
+  factory FinAgentReplyChunkEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FinAgentReplyChunkEvent(
+            eventName: sdkRequired<FinAgentReplyChunkEventEventName>(
+              json['event_name'] != null
+                  ? FinAgentReplyChunkEventEventName.fromJson(
+                      json['event_name'] as String)
+                  : null,
+              'event_name',
+            ),
+            conversationId: sdkRequired<String>(
+                json['conversation_id'] as String?, 'conversation_id'),
+            streamId:
+                sdkRequired<String>(json['stream_id'] as String?, 'stream_id'),
+            chunkIndex: sdkRequired<int>(
+                (json['chunk_index'] as num?)?.toInt(), 'chunk_index'),
+            chunkText: sdkRequired<String>(
+                json['chunk_text'] as String?, 'chunk_text'),
+            status: json['status'] != null
+                ? FinAgentReplyChunkEventStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            createdAtMs: sdkRequired<String>(
+                json['created_at_ms'] as String?, 'created_at_ms'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_name': eventName.toJson(),
-    'conversation_id': conversationId,
-    'stream_id': streamId,
-    'chunk_index': chunkIndex,
-    'chunk_text': chunkText,
-    if (status case final value?) 'status': value.toJson(),
-    'created_at_ms': createdAtMs,
-  };
+        'event_name': eventName.toJson(),
+        'conversation_id': conversationId,
+        'stream_id': streamId,
+        'chunk_index': chunkIndex,
+        'chunk_text': chunkText,
+        if (status case final value?) 'status': value.toJson(),
+        'created_at_ms': createdAtMs,
+      };
 }

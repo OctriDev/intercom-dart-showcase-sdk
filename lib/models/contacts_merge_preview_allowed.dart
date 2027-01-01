@@ -7,6 +7,7 @@ part of 'contacts.dart';
 class MergePreviewAllowed implements SdkJsonModel {
   /// Always true. The merge is allowed.
   final MergePreviewAllowedAllowed? allowed;
+
   /// A summary of the changes the merge would make to the surviving contact.
   final MergePreviewSummary? summary;
 
@@ -20,19 +21,32 @@ class MergePreviewAllowed implements SdkJsonModel {
   MergePreviewAllowed _copyWith({
     Object? allowed = sdkOmittedValue,
     Object? summary = sdkOmittedValue,
-  }) => MergePreviewAllowed(
-    allowed: identical(allowed, sdkOmittedValue) ? this.allowed : allowed as MergePreviewAllowedAllowed?,
-    summary: identical(summary, sdkOmittedValue) ? this.summary : summary as MergePreviewSummary?,
-  );
+  }) =>
+      MergePreviewAllowed(
+        allowed: identical(allowed, sdkOmittedValue)
+            ? this.allowed
+            : allowed as MergePreviewAllowedAllowed?,
+        summary: identical(summary, sdkOmittedValue)
+            ? this.summary
+            : summary as MergePreviewSummary?,
+      );
 
-  factory MergePreviewAllowed.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MergePreviewAllowed(
-    allowed: json['allowed'] != null ? MergePreviewAllowedAllowed.fromJson(json['allowed'] as bool) : null,
-    summary: json['summary'] != null ? MergePreviewSummary.fromJson(json['summary'] as Map<String, dynamic>) : null,
-  ), json);
+  factory MergePreviewAllowed.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MergePreviewAllowed(
+            allowed: json['allowed'] != null
+                ? MergePreviewAllowedAllowed.fromJson(json['allowed'] as bool)
+                : null,
+            summary: json['summary'] != null
+                ? MergePreviewSummary.fromJson(
+                    json['summary'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (allowed case final value?) 'allowed': value.toJson(),
-    if (summary case final value?) 'summary': value.toJson(),
-  };
+        if (allowed case final value?) 'allowed': value.toJson(),
+        if (summary case final value?) 'summary': value.toJson(),
+      };
 }

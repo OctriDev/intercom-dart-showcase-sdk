@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class NotesNamespace {
   final ClientConfig _config;
   NotesNamespace(ClientConfig config) : _config = config;
+
   /// Lists the notes associated with a specific company. Use the company identifier to retrieve its notes; the response
   /// includes cursor-based pagination metadata.
   ///
@@ -111,5 +112,4 @@ class NotesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

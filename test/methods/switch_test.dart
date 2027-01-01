@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/switch.dart' as switch_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -20,7 +21,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createPhoneSwitch answers 401 with its declared error body', () async {
+    test('createPhoneSwitch answers 401 with its declared error body',
+        () async {
       final example = MethodExample('createPhoneSwitch', '401');
       await example.expectError(
         401,

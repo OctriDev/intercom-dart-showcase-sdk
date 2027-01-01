@@ -14,11 +14,15 @@ Future<TicketTypeList> listTicketTypes(ClientConfig config,
     {IntercomVersion? intercomVersion, RequestOptions? requestOptions}) async {
   return (await sdkRequest<TicketTypeList>('GET', '/ticket_types',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listTicketTypes',
-          fromJsonRaw: (value) => TicketTypeList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TicketTypeList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -54,11 +58,15 @@ Future<TicketType> createTicketType(ClientConfig config,
             'icon': SdkUtils.optional(icon),
             'is_internal': SdkUtils.optional(isInternal)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createTicketType',
-          fromJsonRaw: (value) => TicketType.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TicketType.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -73,15 +81,20 @@ Future<TicketType> getTicketType(ClientConfig config,
     {required String ticketTypeId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<TicketType>('GET',
+  return (await sdkRequest<TicketType>(
+          'GET',
           '/ticket_types'
               '/${SdkUtils.pathSegment('ticket_type_id', ticketTypeId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'getTicketType',
-          fromJsonRaw: (value) => TicketType.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TicketType.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -112,7 +125,8 @@ Future<TicketType> updateTicketType(ClientConfig config,
     bool? archived,
     bool? isInternal,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<TicketType>('PUT',
+  return (await sdkRequest<TicketType>(
+          'PUT',
           '/ticket_types'
               '/${SdkUtils.pathSegment('ticket_type_id', ticketTypeId)}',
           config: config,
@@ -124,10 +138,14 @@ Future<TicketType> updateTicketType(ClientConfig config,
             'archived': SdkUtils.optional(archived),
             'is_internal': SdkUtils.optional(isInternal)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateTicketType',
-          fromJsonRaw: (value) => TicketType.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TicketType.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }

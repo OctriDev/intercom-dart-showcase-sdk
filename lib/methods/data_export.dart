@@ -39,9 +39,11 @@ Future<DataExport> createDataExport(ClientConfig config,
             'created_at_after': createdAtAfter,
             'created_at_before': createdAtBefore
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createDataExport',
-          fromJsonRaw: (value) => DataExport.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DataExport.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -61,13 +63,16 @@ Future<DataExport> getDataExport(ClientConfig config,
     {required String jobIdentifier,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DataExport>('GET',
+  return (await sdkRequest<DataExport>(
+          'GET',
           '/export/content/data'
               '/${SdkUtils.pathSegment('job_identifier', jobIdentifier)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'getDataExport',
-          fromJsonRaw: (value) => DataExport.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DataExport.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -82,13 +87,16 @@ Future<DataExport> cancelDataExport(ClientConfig config,
     {required String jobIdentifier,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DataExport>('POST',
+  return (await sdkRequest<DataExport>(
+          'POST',
           '/export/cancel'
               '/${SdkUtils.pathSegment('job_identifier', jobIdentifier)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'cancelDataExport',
-          fromJsonRaw: (value) => DataExport.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DataExport.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -107,12 +115,14 @@ Future<void> downloadDataExport(ClientConfig config,
     {required String jobIdentifier,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('GET',
+  return (await sdkRequest<void>(
+          'GET',
           '/download/content/data'
               '/${SdkUtils.pathSegment('job_identifier', jobIdentifier)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'downloadDataExport',
           options: requestOptions))
       .data;

@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class FoldersNamespace {
   final ClientConfig _config;
   FoldersNamespace(ClientConfig config) : _config = config;
+
   /// Lists folders used to organize content. Use `parent_folder_id` to list only the direct children of a specific
   /// folder, and use `page` and `per_page` to paginate the results.
   ///
@@ -94,5 +95,4 @@ class FoldersNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

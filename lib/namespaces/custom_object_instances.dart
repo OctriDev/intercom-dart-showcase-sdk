@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class CustomObjectInstancesNamespace {
   final ClientConfig _config;
   CustomObjectInstancesNamespace(ClientConfig config) : _config = config;
+
   /// Creates or updates an instance of a custom object type. Supply `custom_attributes` and, when available, the
   /// instance's external identifier and external-system timestamps. The response contains the instance's
   /// Intercom-defined identifier and its custom attributes.
@@ -106,7 +107,8 @@ class CustomObjectInstancesNamespace {
       required String customObjectInstanceId,
       IntercomVersion? intercomVersion,
       RequestOptions? requestOptions}) async {
-    return custom_object_instances_methods.deleteCustomObjectInstancesByExternalId(
+    return custom_object_instances_methods
+        .deleteCustomObjectInstancesByExternalId(
       _config,
       customObjectTypeIdentifier: customObjectTypeIdentifier,
       customObjectInstanceId: customObjectInstanceId,
@@ -114,5 +116,4 @@ class CustomObjectInstancesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

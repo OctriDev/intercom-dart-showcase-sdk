@@ -7,22 +7,31 @@ part of 'ticket_type_attributes.dart';
 class CreateTicketTypeAttributeRequest implements SdkJsonModel {
   /// The name of the ticket type attribute
   final String name;
+
   /// The description of the attribute presented to the teammate or contact
   final String description;
+
   /// The data type of the attribute
   final CreateTicketTypeAttributeRequestDataType dataType;
+
   /// Whether the attribute is required to be filled in when teammates are creating the ticket in Inbox.
   final bool? requiredToCreate;
+
   /// Whether the attribute is required to be filled in when contacts are creating the ticket in Messenger.
   final bool? requiredToCreateForContacts;
+
   /// Whether the attribute is visible to teammates when creating a ticket in Inbox.
   final bool? visibleOnCreate;
+
   /// Whether the attribute is visible to contacts when creating a ticket in Messenger.
   final bool? visibleToContacts;
+
   /// Whether the attribute allows multiple lines of text (only applicable to string attributes)
   final bool? multiline;
+
   /// A comma delimited list of items for the attribute value (only applicable to list attributes)
   final String? listItems;
+
   /// Whether the attribute allows multiple files to be attached to it (only applicable to file attributes)
   final bool? allowMultipleValues;
 
@@ -63,83 +72,121 @@ class CreateTicketTypeAttributeRequest implements SdkJsonModel {
     Object? multiline = sdkOmittedValue,
     Object? listItems = sdkOmittedValue,
     Object? allowMultipleValues = sdkOmittedValue,
-  }) => CreateTicketTypeAttributeRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    dataType: identical(
-      dataType,
-      sdkOmittedValue,
-    ) ? this.dataType : dataType as CreateTicketTypeAttributeRequestDataType,
-    requiredToCreate: identical(requiredToCreate, sdkOmittedValue) ? this.requiredToCreate : requiredToCreate as bool?,
-    requiredToCreateForContacts: identical(
-      requiredToCreateForContacts,
-      sdkOmittedValue,
-    ) ? this.requiredToCreateForContacts : requiredToCreateForContacts as bool?,
-    visibleOnCreate: identical(visibleOnCreate, sdkOmittedValue) ? this.visibleOnCreate : visibleOnCreate as bool?,
-    visibleToContacts: identical(
-      visibleToContacts,
-      sdkOmittedValue,
-    ) ? this.visibleToContacts : visibleToContacts as bool?,
-    multiline: identical(multiline, sdkOmittedValue) ? this.multiline : multiline as bool?,
-    listItems: identical(listItems, sdkOmittedValue) ? this.listItems : listItems as String?,
-    allowMultipleValues: identical(
-      allowMultipleValues,
-      sdkOmittedValue,
-    ) ? this.allowMultipleValues : allowMultipleValues as bool?,
-  );
+  }) =>
+      CreateTicketTypeAttributeRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        dataType: identical(
+          dataType,
+          sdkOmittedValue,
+        )
+            ? this.dataType
+            : dataType as CreateTicketTypeAttributeRequestDataType,
+        requiredToCreate: identical(requiredToCreate, sdkOmittedValue)
+            ? this.requiredToCreate
+            : requiredToCreate as bool?,
+        requiredToCreateForContacts: identical(
+          requiredToCreateForContacts,
+          sdkOmittedValue,
+        )
+            ? this.requiredToCreateForContacts
+            : requiredToCreateForContacts as bool?,
+        visibleOnCreate: identical(visibleOnCreate, sdkOmittedValue)
+            ? this.visibleOnCreate
+            : visibleOnCreate as bool?,
+        visibleToContacts: identical(
+          visibleToContacts,
+          sdkOmittedValue,
+        )
+            ? this.visibleToContacts
+            : visibleToContacts as bool?,
+        multiline: identical(multiline, sdkOmittedValue)
+            ? this.multiline
+            : multiline as bool?,
+        listItems: identical(listItems, sdkOmittedValue)
+            ? this.listItems
+            : listItems as String?,
+        allowMultipleValues: identical(
+          allowMultipleValues,
+          sdkOmittedValue,
+        )
+            ? this.allowMultipleValues
+            : allowMultipleValues as bool?,
+      );
 
-  factory CreateTicketTypeAttributeRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateTicketTypeAttributeRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    dataType: sdkRequired<CreateTicketTypeAttributeRequestDataType>(
-      json['data_type'] != null ? CreateTicketTypeAttributeRequestDataType.fromJson(json['data_type'] as String) : null,
-      'data_type',
-    ),
-    requiredToCreate: json['required_to_create'] as bool?,
-    requiredToCreateForContacts: json['required_to_create_for_contacts'] as bool?,
-    visibleOnCreate: json['visible_on_create'] as bool?,
-    visibleToContacts: json['visible_to_contacts'] as bool?,
-    multiline: json['multiline'] as bool?,
-    listItems: json['list_items'] as String?,
-    allowMultipleValues: json['allow_multiple_values'] as bool?,
-  ), json);
+  factory CreateTicketTypeAttributeRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTicketTypeAttributeRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            dataType: sdkRequired<CreateTicketTypeAttributeRequestDataType>(
+              json['data_type'] != null
+                  ? CreateTicketTypeAttributeRequestDataType.fromJson(
+                      json['data_type'] as String)
+                  : null,
+              'data_type',
+            ),
+            requiredToCreate: json['required_to_create'] as bool?,
+            requiredToCreateForContacts:
+                json['required_to_create_for_contacts'] as bool?,
+            visibleOnCreate: json['visible_on_create'] as bool?,
+            visibleToContacts: json['visible_to_contacts'] as bool?,
+            multiline: json['multiline'] as bool?,
+            listItems: json['list_items'] as String?,
+            allowMultipleValues: json['allow_multiple_values'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'description': description,
-    'data_type': dataType.toJson(),
-    if (requiredToCreate case final value?) 'required_to_create': value,
-    if (requiredToCreateForContacts case final value?) 'required_to_create_for_contacts': value,
-    if (visibleOnCreate case final value?) 'visible_on_create': value,
-    if (visibleToContacts case final value?) 'visible_to_contacts': value,
-    if (multiline case final value?) 'multiline': value,
-    if (listItems case final value?) 'list_items': value,
-    if (allowMultipleValues case final value?) 'allow_multiple_values': value,
-  };
+        'name': name,
+        'description': description,
+        'data_type': dataType.toJson(),
+        if (requiredToCreate case final value?) 'required_to_create': value,
+        if (requiredToCreateForContacts case final value?)
+          'required_to_create_for_contacts': value,
+        if (visibleOnCreate case final value?) 'visible_on_create': value,
+        if (visibleToContacts case final value?) 'visible_to_contacts': value,
+        if (multiline case final value?) 'multiline': value,
+        if (listItems case final value?) 'list_items': value,
+        if (allowMultipleValues case final value?)
+          'allow_multiple_values': value,
+      };
 }
 
 /// You can update a Ticket Type Attribute
 class UpdateTicketTypeAttributeRequest implements SdkJsonModel {
   /// The name of the ticket type attribute
   final String? name;
+
   /// The description of the attribute presented to the teammate or contact
   final String? description;
+
   /// Whether the attribute is required to be filled in when teammates are creating the ticket in Inbox.
   final bool? requiredToCreate;
+
   /// Whether the attribute is required to be filled in when contacts are creating the ticket in Messenger.
   final bool? requiredToCreateForContacts;
+
   /// Whether the attribute is visible to teammates when creating a ticket in Inbox.
   final bool? visibleOnCreate;
+
   /// Whether the attribute is visible to contacts when creating a ticket in Messenger.
   final bool? visibleToContacts;
+
   /// Whether the attribute allows multiple lines of text (only applicable to string attributes)
   final bool? multiline;
+
   /// A comma delimited list of items for the attribute value (only applicable to list attributes)
   final String? listItems;
+
   /// Whether the attribute allows multiple files to be attached to it (only applicable to file attributes)
   final bool? allowMultipleValues;
+
   /// Whether the attribute should be archived and not shown during creation of the ticket (it will still be present on
   /// previously created tickets)
   final bool? archived;
@@ -181,53 +228,78 @@ class UpdateTicketTypeAttributeRequest implements SdkJsonModel {
     Object? listItems = sdkOmittedValue,
     Object? allowMultipleValues = sdkOmittedValue,
     Object? archived = sdkOmittedValue,
-  }) => UpdateTicketTypeAttributeRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    requiredToCreate: identical(requiredToCreate, sdkOmittedValue) ? this.requiredToCreate : requiredToCreate as bool?,
-    requiredToCreateForContacts: identical(
-      requiredToCreateForContacts,
-      sdkOmittedValue,
-    ) ? this.requiredToCreateForContacts : requiredToCreateForContacts as bool?,
-    visibleOnCreate: identical(visibleOnCreate, sdkOmittedValue) ? this.visibleOnCreate : visibleOnCreate as bool?,
-    visibleToContacts: identical(
-      visibleToContacts,
-      sdkOmittedValue,
-    ) ? this.visibleToContacts : visibleToContacts as bool?,
-    multiline: identical(multiline, sdkOmittedValue) ? this.multiline : multiline as bool?,
-    listItems: identical(listItems, sdkOmittedValue) ? this.listItems : listItems as String?,
-    allowMultipleValues: identical(
-      allowMultipleValues,
-      sdkOmittedValue,
-    ) ? this.allowMultipleValues : allowMultipleValues as bool?,
-    archived: identical(archived, sdkOmittedValue) ? this.archived : archived as bool?,
-  );
+  }) =>
+      UpdateTicketTypeAttributeRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        requiredToCreate: identical(requiredToCreate, sdkOmittedValue)
+            ? this.requiredToCreate
+            : requiredToCreate as bool?,
+        requiredToCreateForContacts: identical(
+          requiredToCreateForContacts,
+          sdkOmittedValue,
+        )
+            ? this.requiredToCreateForContacts
+            : requiredToCreateForContacts as bool?,
+        visibleOnCreate: identical(visibleOnCreate, sdkOmittedValue)
+            ? this.visibleOnCreate
+            : visibleOnCreate as bool?,
+        visibleToContacts: identical(
+          visibleToContacts,
+          sdkOmittedValue,
+        )
+            ? this.visibleToContacts
+            : visibleToContacts as bool?,
+        multiline: identical(multiline, sdkOmittedValue)
+            ? this.multiline
+            : multiline as bool?,
+        listItems: identical(listItems, sdkOmittedValue)
+            ? this.listItems
+            : listItems as String?,
+        allowMultipleValues: identical(
+          allowMultipleValues,
+          sdkOmittedValue,
+        )
+            ? this.allowMultipleValues
+            : allowMultipleValues as bool?,
+        archived: identical(archived, sdkOmittedValue)
+            ? this.archived
+            : archived as bool?,
+      );
 
-  factory UpdateTicketTypeAttributeRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateTicketTypeAttributeRequest(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    requiredToCreate: json['required_to_create'] as bool?,
-    requiredToCreateForContacts: json['required_to_create_for_contacts'] as bool?,
-    visibleOnCreate: json['visible_on_create'] as bool?,
-    visibleToContacts: json['visible_to_contacts'] as bool?,
-    multiline: json['multiline'] as bool?,
-    listItems: json['list_items'] as String?,
-    allowMultipleValues: json['allow_multiple_values'] as bool?,
-    archived: json['archived'] as bool?,
-  ), json);
+  factory UpdateTicketTypeAttributeRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateTicketTypeAttributeRequest(
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            requiredToCreate: json['required_to_create'] as bool?,
+            requiredToCreateForContacts:
+                json['required_to_create_for_contacts'] as bool?,
+            visibleOnCreate: json['visible_on_create'] as bool?,
+            visibleToContacts: json['visible_to_contacts'] as bool?,
+            multiline: json['multiline'] as bool?,
+            listItems: json['list_items'] as String?,
+            allowMultipleValues: json['allow_multiple_values'] as bool?,
+            archived: json['archived'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (requiredToCreate case final value?) 'required_to_create': value,
-    if (requiredToCreateForContacts case final value?) 'required_to_create_for_contacts': value,
-    if (visibleOnCreate case final value?) 'visible_on_create': value,
-    if (visibleToContacts case final value?) 'visible_to_contacts': value,
-    if (multiline case final value?) 'multiline': value,
-    if (listItems case final value?) 'list_items': value,
-    if (allowMultipleValues case final value?) 'allow_multiple_values': value,
-    if (archived case final value?) 'archived': value,
-  };
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (requiredToCreate case final value?) 'required_to_create': value,
+        if (requiredToCreateForContacts case final value?)
+          'required_to_create_for_contacts': value,
+        if (visibleOnCreate case final value?) 'visible_on_create': value,
+        if (visibleToContacts case final value?) 'visible_to_contacts': value,
+        if (multiline case final value?) 'multiline': value,
+        if (listItems case final value?) 'list_items': value,
+        if (allowMultipleValues case final value?)
+          'allow_multiple_values': value,
+        if (archived case final value?) 'archived': value,
+      };
 }

@@ -9,14 +9,18 @@ enum SnoozeConversationRequestMessageType {
 
   static SnoozeConversationRequestMessageType fromJson(String value) {
     switch (value) {
-      case 'snoozed': return SnoozeConversationRequestMessageType.snoozed;
-      default: throw ArgumentError('Unknown SnoozeConversationRequestMessageType: $value');
+      case 'snoozed':
+        return SnoozeConversationRequestMessageType.snoozed;
+      default:
+        throw ArgumentError(
+            'Unknown SnoozeConversationRequestMessageType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case SnoozeConversationRequestMessageType.snoozed: return 'snoozed';
+      case SnoozeConversationRequestMessageType.snoozed:
+        return 'snoozed';
     }
   }
 
@@ -26,55 +30,61 @@ enum SnoozeConversationRequestMessageType {
 
 /// Describes the type of consent.
 final class SubscriptionTypeConsentType {
-
   final String value;
 
   const SubscriptionTypeConsentType._(this.value);
 
-  factory SubscriptionTypeConsentType.fromJson(String value) => SubscriptionTypeConsentType._(value);
+  factory SubscriptionTypeConsentType.fromJson(String value) =>
+      SubscriptionTypeConsentType._(value);
 
   static const optOut = SubscriptionTypeConsentType._('opt_out');
   static const optIn = SubscriptionTypeConsentType._('opt_in');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SubscriptionTypeConsentType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SubscriptionTypeConsentType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class SubscriptionTypeContentTypesItem {
-
   final String value;
 
   const SubscriptionTypeContentTypesItem._(this.value);
 
-  factory SubscriptionTypeContentTypesItem.fromJson(String value) => SubscriptionTypeContentTypesItem._(value);
+  factory SubscriptionTypeContentTypesItem.fromJson(String value) =>
+      SubscriptionTypeContentTypesItem._(value);
 
   static const email = SubscriptionTypeContentTypesItem._('email');
   static const smsMessage = SubscriptionTypeContentTypesItem._('sms_message');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SubscriptionTypeContentTypesItem && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SubscriptionTypeContentTypesItem && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The state of the subscription type.
 final class SubscriptionTypeState {
-
   final String value;
 
   const SubscriptionTypeState._(this.value);
 
-  factory SubscriptionTypeState.fromJson(String value) => SubscriptionTypeState._(value);
+  factory SubscriptionTypeState.fromJson(String value) =>
+      SubscriptionTypeState._(value);
 
   static const live = SubscriptionTypeState._('live');
   static const draft = SubscriptionTypeState._('draft');
@@ -82,38 +92,43 @@ final class SubscriptionTypeState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SubscriptionTypeState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SubscriptionTypeState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the object
 final class SubscriptionTypeListType {
-
   final String value;
 
   const SubscriptionTypeListType._(this.value);
 
-  factory SubscriptionTypeListType.fromJson(String value) => SubscriptionTypeListType._(value);
+  factory SubscriptionTypeListType.fromJson(String value) =>
+      SubscriptionTypeListType._(value);
 
   static const list = SubscriptionTypeListType._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SubscriptionTypeListType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SubscriptionTypeListType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the object
 final class TagListType {
-
   final String value;
 
   const TagListType._(this.value);
@@ -124,17 +139,19 @@ final class TagListType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TagListType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TagListType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the object
 final class TagsType {
-
   final String value;
 
   const TagsType._(this.value);
@@ -145,17 +162,18 @@ final class TagsType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TagsType && other.value == value;
+  @override
+  bool operator ==(Object other) => other is TagsType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the object
 final class TeamListType {
-
   final String value;
 
   const TeamListType._(this.value);
@@ -166,22 +184,25 @@ final class TeamListType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TeamListType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TeamListType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of teammate
 final class TeammateReferenceType {
-
   final String value;
 
   const TeammateReferenceType._(this.value);
 
-  factory TeammateReferenceType.fromJson(String value) => TeammateReferenceType._(value);
+  factory TeammateReferenceType.fromJson(String value) =>
+      TeammateReferenceType._(value);
 
   static const admin = TeammateReferenceType._('admin');
   static const team = TeammateReferenceType._('team');
@@ -189,17 +210,19 @@ final class TeammateReferenceType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TeammateReferenceType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TeammateReferenceType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Category of the Ticket.
 final class TicketCategory {
-
   final String value;
 
   const TicketCategory._(this.value);
@@ -212,17 +235,19 @@ final class TicketCategory {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TicketCategory && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TicketCategory && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always ticket
 final class TicketTypeData {
-
   final String value;
 
   const TicketTypeData._(this.value);
@@ -233,52 +258,61 @@ final class TicketTypeData {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TicketTypeData && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TicketTypeData && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// always contact.list
 final class TicketContactsType {
-
   final String value;
 
   const TicketContactsType._(this.value);
 
-  factory TicketContactsType.fromJson(String value) => TicketContactsType._(value);
+  factory TicketContactsType.fromJson(String value) =>
+      TicketContactsType._(value);
 
   static const contactList = TicketContactsType._('contact.list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TicketContactsType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TicketContactsType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// always ticket
 final class TicketDeletedObject {
-
   final String value;
 
   const TicketDeletedObject._(this.value);
 
-  factory TicketDeletedObject.fromJson(String value) => TicketDeletedObject._(value);
+  factory TicketDeletedObject.fromJson(String value) =>
+      TicketDeletedObject._(value);
 
   static const ticket = TicketDeletedObject._('ticket');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TicketDeletedObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TicketDeletedObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

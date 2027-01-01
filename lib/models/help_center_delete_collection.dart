@@ -7,8 +7,10 @@ part of 'help_center.dart';
 class DeletedCollectionObject implements SdkJsonModel {
   /// The unique identifier for the collection which you provided in the URL.
   final String? id;
+
   /// The type of object which was deleted. - `collection`
   final DeletedCollectionObjectObject? object;
+
   /// Whether the collection was deleted successfully or not.
   final bool? deleted;
 
@@ -24,22 +26,33 @@ class DeletedCollectionObject implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => DeletedCollectionObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as DeletedCollectionObjectObject?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-  );
+  }) =>
+      DeletedCollectionObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as DeletedCollectionObjectObject?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+      );
 
-  factory DeletedCollectionObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeletedCollectionObject(
-    id: json['id'] as String?,
-    object: json['object'] != null ? DeletedCollectionObjectObject.fromJson(json['object'] as String) : null,
-    deleted: json['deleted'] as bool?,
-  ), json);
+  factory DeletedCollectionObject.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeletedCollectionObject(
+            id: json['id'] as String?,
+            object: json['object'] != null
+                ? DeletedCollectionObjectObject.fromJson(
+                    json['object'] as String)
+                : null,
+            deleted: json['deleted'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value.toJson(),
-    if (deleted case final value?) 'deleted': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value.toJson(),
+        if (deleted case final value?) 'deleted': value,
+      };
 }

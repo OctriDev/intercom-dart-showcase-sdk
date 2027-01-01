@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class JobsNamespace {
   final ClientConfig _config;
   JobsNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves the execution status of a specific job. Use `job_id` to identify the job and check whether it is
   /// pending, successful, or failed.
   ///
@@ -21,5 +22,4 @@ class JobsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

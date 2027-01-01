@@ -9,37 +9,53 @@ part of 'models.dart';
 class DataAttribute implements SdkJsonModel {
   /// Value is `data_attribute`.
   final DataAttributeType? type;
+
   /// The unique identifier for the data attribute which is given by Intercom. Only available for custom attributes.
   final int? id;
+
   /// Value is `contact` for user/lead attributes and `company` for company attributes.
   final DataAttributeModel? model;
+
   /// Name of the attribute.
   final String? name;
+
   /// Full name of the attribute. Should match the name unless it's a nested attribute. We can split full_name on `.` to
   /// access nested user object values.
   final String? fullName;
+
   /// Readable name of the attribute (i.e. name you see in the UI)
   final String? label;
+
   /// Readable description of the attribute.
   final String? description;
+
   /// The data type of the attribute.
   final DataAttributeDataType? dataType;
+
   /// List of predefined options for attribute value.
   final List<String>? options;
+
   /// Can this attribute be updated through API
   final bool? apiWritable;
+
   /// Can this attribute be updated by the Messenger
   final bool? messengerWritable;
+
   /// Can this attribute be updated in the UI
   final bool? uiWritable;
+
   /// Set to true if this is a CDA
   final bool? custom;
+
   /// Is this attribute archived. (Only applicable to CDAs)
   final bool? archived;
+
   /// The time the attribute was created as a UTC Unix timestamp
   final int? createdAt;
+
   /// The time the attribute was last updated as a UTC Unix timestamp
   final int? updatedAt;
+
   /// Teammate who created the attribute. Only applicable to CDAs
   final String? adminId;
 
@@ -101,67 +117,104 @@ class DataAttribute implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? adminId = sdkOmittedValue,
-  }) => DataAttribute(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DataAttributeType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as DataAttributeModel?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    fullName: identical(fullName, sdkOmittedValue) ? this.fullName : fullName as String?,
-    label: identical(label, sdkOmittedValue) ? this.label : label as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    dataType: identical(dataType, sdkOmittedValue) ? this.dataType : dataType as DataAttributeDataType?,
-    options: identical(options, sdkOmittedValue) ? this.options : options as List<String>?,
-    apiWritable: identical(apiWritable, sdkOmittedValue) ? this.apiWritable : apiWritable as bool?,
-    messengerWritable: identical(
-      messengerWritable,
-      sdkOmittedValue,
-    ) ? this.messengerWritable : messengerWritable as bool?,
-    uiWritable: identical(uiWritable, sdkOmittedValue) ? this.uiWritable : uiWritable as bool?,
-    custom: identical(custom, sdkOmittedValue) ? this.custom : custom as bool?,
-    archived: identical(archived, sdkOmittedValue) ? this.archived : archived as bool?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    adminId: identical(adminId, sdkOmittedValue) ? this.adminId : adminId as String?,
-  );
+  }) =>
+      DataAttribute(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DataAttributeType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        model: identical(model, sdkOmittedValue)
+            ? this.model
+            : model as DataAttributeModel?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        fullName: identical(fullName, sdkOmittedValue)
+            ? this.fullName
+            : fullName as String?,
+        label:
+            identical(label, sdkOmittedValue) ? this.label : label as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        dataType: identical(dataType, sdkOmittedValue)
+            ? this.dataType
+            : dataType as DataAttributeDataType?,
+        options: identical(options, sdkOmittedValue)
+            ? this.options
+            : options as List<String>?,
+        apiWritable: identical(apiWritable, sdkOmittedValue)
+            ? this.apiWritable
+            : apiWritable as bool?,
+        messengerWritable: identical(
+          messengerWritable,
+          sdkOmittedValue,
+        )
+            ? this.messengerWritable
+            : messengerWritable as bool?,
+        uiWritable: identical(uiWritable, sdkOmittedValue)
+            ? this.uiWritable
+            : uiWritable as bool?,
+        custom:
+            identical(custom, sdkOmittedValue) ? this.custom : custom as bool?,
+        archived: identical(archived, sdkOmittedValue)
+            ? this.archived
+            : archived as bool?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        adminId: identical(adminId, sdkOmittedValue)
+            ? this.adminId
+            : adminId as String?,
+      );
 
-  factory DataAttribute.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DataAttribute(
-    type: json['type'] != null ? DataAttributeType.fromJson(json['type'] as String) : null,
-    id: (json['id'] as num?)?.toInt(),
-    model: json['model'] != null ? DataAttributeModel.fromJson(json['model'] as String) : null,
-    name: json['name'] as String?,
-    fullName: json['full_name'] as String?,
-    label: json['label'] as String?,
-    description: json['description'] as String?,
-    dataType: json['data_type'] != null ? DataAttributeDataType.fromJson(json['data_type'] as String) : null,
-    options: (json['options'] as List?)?.map((e) => e as String).toList(),
-    apiWritable: json['api_writable'] as bool?,
-    messengerWritable: json['messenger_writable'] as bool?,
-    uiWritable: json['ui_writable'] as bool?,
-    custom: json['custom'] as bool?,
-    archived: json['archived'] as bool?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    adminId: json['admin_id'] as String?,
-  ), json);
+  factory DataAttribute.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DataAttribute(
+        type: json['type'] != null
+            ? DataAttributeType.fromJson(json['type'] as String)
+            : null,
+        id: (json['id'] as num?)?.toInt(),
+        model: json['model'] != null
+            ? DataAttributeModel.fromJson(json['model'] as String)
+            : null,
+        name: json['name'] as String?,
+        fullName: json['full_name'] as String?,
+        label: json['label'] as String?,
+        description: json['description'] as String?,
+        dataType: json['data_type'] != null
+            ? DataAttributeDataType.fromJson(json['data_type'] as String)
+            : null,
+        options: (json['options'] as List?)?.map((e) => e as String).toList(),
+        apiWritable: json['api_writable'] as bool?,
+        messengerWritable: json['messenger_writable'] as bool?,
+        uiWritable: json['ui_writable'] as bool?,
+        custom: json['custom'] as bool?,
+        archived: json['archived'] as bool?,
+        createdAt: (json['created_at'] as num?)?.toInt(),
+        updatedAt: (json['updated_at'] as num?)?.toInt(),
+        adminId: json['admin_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (model case final value?) 'model': value.toJson(),
-    if (name case final value?) 'name': value,
-    if (fullName case final value?) 'full_name': value,
-    if (label case final value?) 'label': value,
-    if (description case final value?) 'description': value,
-    if (dataType case final value?) 'data_type': value.toJson(),
-    if (options case final value?) 'options': value,
-    if (apiWritable case final value?) 'api_writable': value,
-    if (messengerWritable case final value?) 'messenger_writable': value,
-    if (uiWritable case final value?) 'ui_writable': value,
-    if (custom case final value?) 'custom': value,
-    if (archived case final value?) 'archived': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (adminId case final value?) 'admin_id': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (model case final value?) 'model': value.toJson(),
+        if (name case final value?) 'name': value,
+        if (fullName case final value?) 'full_name': value,
+        if (label case final value?) 'label': value,
+        if (description case final value?) 'description': value,
+        if (dataType case final value?) 'data_type': value.toJson(),
+        if (options case final value?) 'options': value,
+        if (apiWritable case final value?) 'api_writable': value,
+        if (messengerWritable case final value?) 'messenger_writable': value,
+        if (uiWritable case final value?) 'ui_writable': value,
+        if (custom case final value?) 'custom': value,
+        if (archived case final value?) 'archived': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (adminId case final value?) 'admin_id': value,
+      };
 }

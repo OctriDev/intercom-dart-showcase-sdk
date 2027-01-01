@@ -7,19 +7,26 @@ part of 'models.dart';
 class FinAgentMessage implements SdkJsonModel {
   /// The author that created the message.
   final FinAgentMessageAuthor author;
+
   /// The body of the message. Accepts both plain text and HTML format.
   /// When sending a message to Fin, this should contain the user's message.
   /// Fin's response will be returned as HTML.
   final String body;
+
   /// The timestamp when the message was created.
   /// Used to deduplicate messages sent within a 5 minute window.
   /// Ideally should include milliseconds for higher precision.
   final String timestamp;
+
   /// The timestamp when the message was created, with millisecond precision.
   /// Only present in webhook event responses (fin_replied).
   final String? timestampMs;
 
-  const FinAgentMessage({required this.author, required this.body, required this.timestamp, this.timestampMs});
+  const FinAgentMessage(
+      {required this.author,
+      required this.body,
+      required this.timestamp,
+      this.timestampMs});
 
   FinAgentMessage Function({
     FinAgentMessageAuthor author,
@@ -33,28 +40,40 @@ class FinAgentMessage implements SdkJsonModel {
     Object? body = sdkOmittedValue,
     Object? timestamp = sdkOmittedValue,
     Object? timestampMs = sdkOmittedValue,
-  }) => FinAgentMessage(
-    author: identical(author, sdkOmittedValue) ? this.author : author as FinAgentMessageAuthor,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-    timestamp: identical(timestamp, sdkOmittedValue) ? this.timestamp : timestamp as String,
-    timestampMs: identical(timestampMs, sdkOmittedValue) ? this.timestampMs : timestampMs as String?,
-  );
+  }) =>
+      FinAgentMessage(
+        author: identical(author, sdkOmittedValue)
+            ? this.author
+            : author as FinAgentMessageAuthor,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+        timestamp: identical(timestamp, sdkOmittedValue)
+            ? this.timestamp
+            : timestamp as String,
+        timestampMs: identical(timestampMs, sdkOmittedValue)
+            ? this.timestampMs
+            : timestampMs as String?,
+      );
 
-  factory FinAgentMessage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FinAgentMessage(
-    author: sdkRequired<FinAgentMessageAuthor>(
-      json['author'] != null ? FinAgentMessageAuthor.fromJson(json['author'] as String) : null,
-      'author',
-    ),
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-    timestamp: sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
-    timestampMs: json['timestamp_ms'] as String?,
-  ), json);
+  factory FinAgentMessage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      FinAgentMessage(
+        author: sdkRequired<FinAgentMessageAuthor>(
+          json['author'] != null
+              ? FinAgentMessageAuthor.fromJson(json['author'] as String)
+              : null,
+          'author',
+        ),
+        body: sdkRequired<String>(json['body'] as String?, 'body'),
+        timestamp:
+            sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
+        timestampMs: json['timestamp_ms'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'author': author.toJson(),
-    'body': body,
-    'timestamp': timestamp,
-    if (timestampMs case final value?) 'timestamp_ms': value,
-  };
+        'author': author.toJson(),
+        'body': body,
+        'timestamp': timestamp,
+        if (timestampMs case final value?) 'timestamp_ms': value,
+      };
 }

@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/macros.dart' as macros_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -23,7 +24,8 @@ void main() {
       final example = MethodExample('getMacro', '401');
       await example.expectError(
         401,
-        () => macros_methods.getMacro(config, id: '123', intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => macros_methods.getMacro(config,
+            id: '123', intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 

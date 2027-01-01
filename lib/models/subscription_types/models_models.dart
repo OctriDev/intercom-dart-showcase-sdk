@@ -8,17 +8,23 @@ part of 'models.dart';
 class SubscriptionType implements SdkJsonModel {
   /// The type of the object - subscription
   final String? type;
+
   /// The unique identifier representing the subscription type.
   final String? id;
+
   /// The state of the subscription type.
   final SubscriptionTypeState? state;
+
   /// A translation object contains the localised details of a subscription type.
   final Translation? defaultTranslation;
+
   /// An array of translations objects with the localised version of the subscription type in each available locale
   /// within your translation settings.
   final List<Translation>? translations;
+
   /// Describes the type of consent.
   final SubscriptionTypeConsentType? consentType;
+
   /// The message types that this subscription supports - can contain `email` or `sms_message`.
   final List<SubscriptionTypeContentTypesItem>? contentTypes;
 
@@ -50,49 +56,73 @@ class SubscriptionType implements SdkJsonModel {
     Object? translations = sdkOmittedValue,
     Object? consentType = sdkOmittedValue,
     Object? contentTypes = sdkOmittedValue,
-  }) => SubscriptionType(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as SubscriptionTypeState?,
-    defaultTranslation: identical(
-      defaultTranslation,
-      sdkOmittedValue,
-    ) ? this.defaultTranslation : defaultTranslation as Translation?,
-    translations: identical(translations, sdkOmittedValue) ? this.translations : translations as List<Translation>?,
-    consentType: identical(
-      consentType,
-      sdkOmittedValue,
-    ) ? this.consentType : consentType as SubscriptionTypeConsentType?,
-    contentTypes: identical(
-      contentTypes,
-      sdkOmittedValue,
-    ) ? this.contentTypes : contentTypes as List<SubscriptionTypeContentTypesItem>?,
-  );
+  }) =>
+      SubscriptionType(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as SubscriptionTypeState?,
+        defaultTranslation: identical(
+          defaultTranslation,
+          sdkOmittedValue,
+        )
+            ? this.defaultTranslation
+            : defaultTranslation as Translation?,
+        translations: identical(translations, sdkOmittedValue)
+            ? this.translations
+            : translations as List<Translation>?,
+        consentType: identical(
+          consentType,
+          sdkOmittedValue,
+        )
+            ? this.consentType
+            : consentType as SubscriptionTypeConsentType?,
+        contentTypes: identical(
+          contentTypes,
+          sdkOmittedValue,
+        )
+            ? this.contentTypes
+            : contentTypes as List<SubscriptionTypeContentTypesItem>?,
+      );
 
-  factory SubscriptionType.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SubscriptionType(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-    state: json['state'] != null ? SubscriptionTypeState.fromJson(json['state'] as String) : null,
-    defaultTranslation: json['default_translation'] != null ? Translation.fromJson(
-      json['default_translation'] as Map<String, dynamic>
-    ) : null,
-    translations: (json['translations'] as List?)?.map((e) => Translation.fromJson(e as Map<String, dynamic>)).toList(),
-    consentType: json['consent_type'] != null
-      ? SubscriptionTypeConsentType.fromJson(json['consent_type'] as String)
-      : null,
-    contentTypes: (json['content_types'] as List?)?.map(
-      (e) => SubscriptionTypeContentTypesItem.fromJson(e as String)
-    ).toList(),
-  ), json);
+  factory SubscriptionType.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SubscriptionType(
+            type: json['type'] as String?,
+            id: json['id'] as String?,
+            state: json['state'] != null
+                ? SubscriptionTypeState.fromJson(json['state'] as String)
+                : null,
+            defaultTranslation: json['default_translation'] != null
+                ? Translation.fromJson(
+                    json['default_translation'] as Map<String, dynamic>)
+                : null,
+            translations: (json['translations'] as List?)
+                ?.map((e) => Translation.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            consentType: json['consent_type'] != null
+                ? SubscriptionTypeConsentType.fromJson(
+                    json['consent_type'] as String)
+                : null,
+            contentTypes: (json['content_types'] as List?)
+                ?.map((e) =>
+                    SubscriptionTypeContentTypesItem.fromJson(e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-    if (state case final value?) 'state': value.toJson(),
-    if (defaultTranslation case final value?) 'default_translation': value.toJson(),
-    if (translations case final value?) 'translations': value.map((item) => item.toJson()).toList(),
-    if (consentType case final value?) 'consent_type': value.toJson(),
-    if (contentTypes case final value?) 'content_types': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+        if (state case final value?) 'state': value.toJson(),
+        if (defaultTranslation case final value?)
+          'default_translation': value.toJson(),
+        if (translations case final value?)
+          'translations': value.map((item) => item.toJson()).toList(),
+        if (consentType case final value?) 'consent_type': value.toJson(),
+        if (contentTypes case final value?)
+          'content_types': value.map((item) => item.toJson()).toList(),
+      };
 }

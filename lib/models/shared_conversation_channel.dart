@@ -8,30 +8,40 @@ class ConversationChannel implements SdkJsonModel {
   /// The channel through which the conversation was originally initiated. Possible values include `messenger`,
   /// `zendesk_sunshine`, `zendesk_ticket`, `twitter`, `email`. Returns `null` if channel data is unavailable.
   final String? initial;
+
   /// The current channel of the conversation. May differ from `initial` if the conversation was migrated between
   /// channels. Returns `null` if channel data is unavailable.
   final String? current;
 
   const ConversationChannel({this.initial, this.current});
 
-  ConversationChannel Function({String? initial, String? current}) get copyWith => _copyWith;
+  ConversationChannel Function({String? initial, String? current})
+      get copyWith => _copyWith;
 
   ConversationChannel _copyWith({
     Object? initial = sdkOmittedValue,
     Object? current = sdkOmittedValue,
-  }) => ConversationChannel(
-    initial: identical(initial, sdkOmittedValue) ? this.initial : initial as String?,
-    current: identical(current, sdkOmittedValue) ? this.current : current as String?,
-  );
+  }) =>
+      ConversationChannel(
+        initial: identical(initial, sdkOmittedValue)
+            ? this.initial
+            : initial as String?,
+        current: identical(current, sdkOmittedValue)
+            ? this.current
+            : current as String?,
+      );
 
-  factory ConversationChannel.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConversationChannel(
-    initial: json['initial'] as String?,
-    current: json['current'] as String?,
-  ), json);
+  factory ConversationChannel.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationChannel(
+            initial: json['initial'] as String?,
+            current: json['current'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (initial case final value?) 'initial': value,
-    if (current case final value?) 'current': value,
-  };
+        if (initial case final value?) 'initial': value,
+        if (current case final value?) 'current': value,
+      };
 }

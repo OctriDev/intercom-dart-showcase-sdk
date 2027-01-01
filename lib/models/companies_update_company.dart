@@ -7,17 +7,23 @@ part of 'companies.dart';
 class UpdateCompanyRequest implements SdkJsonModel {
   /// The name of the Company
   final String? name;
+
   /// The name of the plan you have associated with the company.
   final String? plan;
+
   /// The number of employees in this company.
   final int? size;
+
   /// The URL for this company's website. Please note that the value specified here is not validated. Accepts any
   /// string.
   final String? website;
+
   /// The industry that this company operates in.
   final String? industry;
+
   /// A hash of key/value pairs containing any other data about the company you want Intercom to store.
   final Map<String, String>? customAttributes;
+
   /// How much revenue the company generates for your business. Note that this will truncate floats. i.e. it only allow
   /// for whole integers, 155.98 will be truncated to 155. Note that this has an upper limit of 2**31-1 or 2147483647..
   final int? monthlySpend;
@@ -50,41 +56,52 @@ class UpdateCompanyRequest implements SdkJsonModel {
     Object? industry = sdkOmittedValue,
     Object? customAttributes = sdkOmittedValue,
     Object? monthlySpend = sdkOmittedValue,
-  }) => UpdateCompanyRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    plan: identical(plan, sdkOmittedValue) ? this.plan : plan as String?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int?,
-    website: identical(website, sdkOmittedValue) ? this.website : website as String?,
-    industry: identical(industry, sdkOmittedValue) ? this.industry : industry as String?,
-    customAttributes: identical(
-      customAttributes,
-      sdkOmittedValue,
-    ) ? this.customAttributes : customAttributes as Map<String, String>?,
-    monthlySpend: identical(monthlySpend, sdkOmittedValue) ? this.monthlySpend : monthlySpend as int?,
-  );
+  }) =>
+      UpdateCompanyRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        plan: identical(plan, sdkOmittedValue) ? this.plan : plan as String?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int?,
+        website: identical(website, sdkOmittedValue)
+            ? this.website
+            : website as String?,
+        industry: identical(industry, sdkOmittedValue)
+            ? this.industry
+            : industry as String?,
+        customAttributes: identical(
+          customAttributes,
+          sdkOmittedValue,
+        )
+            ? this.customAttributes
+            : customAttributes as Map<String, String>?,
+        monthlySpend: identical(monthlySpend, sdkOmittedValue)
+            ? this.monthlySpend
+            : monthlySpend as int?,
+      );
 
-  factory UpdateCompanyRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateCompanyRequest(
-    name: json['name'] as String?,
-    plan: json['plan'] as String?,
-    size: (json['size'] as num?)?.toInt(),
-    website: json['website'] as String?,
-    industry: json['industry'] as String?,
-    customAttributes: json['custom_attributes'] == null
-      ? null
-      : Map<String, dynamic>.from(json['custom_attributes'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    monthlySpend: (json['monthly_spend'] as num?)?.toInt(),
-  ), json);
+  factory UpdateCompanyRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateCompanyRequest(
+            name: json['name'] as String?,
+            plan: json['plan'] as String?,
+            size: (json['size'] as num?)?.toInt(),
+            website: json['website'] as String?,
+            industry: json['industry'] as String?,
+            customAttributes: json['custom_attributes'] == null
+                ? null
+                : Map<String, dynamic>.from(json['custom_attributes'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            monthlySpend: (json['monthly_spend'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (plan case final value?) 'plan': value,
-    if (size case final value?) 'size': value,
-    if (website case final value?) 'website': value,
-    if (industry case final value?) 'industry': value,
-    if (customAttributes case final value?) 'custom_attributes': value,
-    if (monthlySpend case final value?) 'monthly_spend': value,
-  };
+        if (name case final value?) 'name': value,
+        if (plan case final value?) 'plan': value,
+        if (size case final value?) 'size': value,
+        if (website case final value?) 'website': value,
+        if (industry case final value?) 'industry': value,
+        if (customAttributes case final value?) 'custom_attributes': value,
+        if (monthlySpend case final value?) 'monthly_spend': value,
+      };
 }

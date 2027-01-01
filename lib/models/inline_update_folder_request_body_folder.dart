@@ -7,12 +7,16 @@ part of 'inline.dart';
 class UpdateFolderRequestBodyFolder implements SdkJsonModel {
   /// The name of the folder
   final String? name;
+
   /// The description of the folder
   final String? description;
+
   /// An emoji for the folder
   final String? emoji;
+
   /// The ID of the parent folder
   final int? parentFolderId;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -36,30 +40,38 @@ class UpdateFolderRequestBodyFolder implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? emoji = sdkOmittedValue,
     Object? parentFolderId = sdkOmittedValue,
-  }) => UpdateFolderRequestBodyFolder(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    emoji: identical(emoji, sdkOmittedValue) ? this.emoji : emoji as String?,
-    parentFolderId: identical(parentFolderId, sdkOmittedValue) ? this.parentFolderId : parentFolderId as int?,
-    clear: clear,
-  );
+  }) =>
+      UpdateFolderRequestBodyFolder(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        emoji:
+            identical(emoji, sdkOmittedValue) ? this.emoji : emoji as String?,
+        parentFolderId: identical(parentFolderId, sdkOmittedValue)
+            ? this.parentFolderId
+            : parentFolderId as int?,
+        clear: clear,
+      );
 
   factory UpdateFolderRequestBodyFolder.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateFolderRequestBodyFolder(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    emoji: json['emoji'] as String?,
-    parentFolderId: (json['parent_folder_id'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          UpdateFolderRequestBodyFolder(
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            emoji: json['emoji'] as String?,
+            parentFolderId: (json['parent_folder_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'parent_folder_id'}),
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (emoji case final value?) 'emoji': value,
-    if (parentFolderId case final value?) 'parent_folder_id': value,
-  };
+        ...sdkClearedFields(clear, const {'parent_folder_id'}),
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (emoji case final value?) 'emoji': value,
+        if (parentFolderId case final value?) 'parent_folder_id': value,
+      };
 }
 
 class UpdateFolderRequestBody implements SdkJsonModel {
@@ -67,23 +79,33 @@ class UpdateFolderRequestBody implements SdkJsonModel {
 
   const UpdateFolderRequestBody({required this.folder});
 
-  UpdateFolderRequestBody Function({UpdateFolderRequestBodyFolder folder}) get copyWith => _copyWith;
+  UpdateFolderRequestBody Function({UpdateFolderRequestBodyFolder folder})
+      get copyWith => _copyWith;
 
-  UpdateFolderRequestBody _copyWith({Object? folder = sdkOmittedValue}) => UpdateFolderRequestBody(
-    folder: identical(folder, sdkOmittedValue) ? this.folder : folder as UpdateFolderRequestBodyFolder,
-  );
+  UpdateFolderRequestBody _copyWith({Object? folder = sdkOmittedValue}) =>
+      UpdateFolderRequestBody(
+        folder: identical(folder, sdkOmittedValue)
+            ? this.folder
+            : folder as UpdateFolderRequestBodyFolder,
+      );
 
-  factory UpdateFolderRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateFolderRequestBody(
-    folder: sdkRequired<UpdateFolderRequestBodyFolder>(
-      json['folder'] != null ? UpdateFolderRequestBodyFolder.fromJson(json['folder'] as Map<String, dynamic>) : null,
-      'folder',
-    ),
-  ), json);
+  factory UpdateFolderRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateFolderRequestBody(
+            folder: sdkRequired<UpdateFolderRequestBodyFolder>(
+              json['folder'] != null
+                  ? UpdateFolderRequestBodyFolder.fromJson(
+                      json['folder'] as Map<String, dynamic>)
+                  : null,
+              'folder',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'folder': folder.toJson(),
-  };
+        'folder': folder.toJson(),
+      };
 }
 
 class AttachCompaniesContactRequestBody implements SdkJsonModel {
@@ -92,111 +114,139 @@ class AttachCompaniesContactRequestBody implements SdkJsonModel {
 
   const AttachCompaniesContactRequestBody({required this.id});
 
-  AttachCompaniesContactRequestBody Function({String id}) get copyWith => _copyWith;
+  AttachCompaniesContactRequestBody Function({String id}) get copyWith =>
+      _copyWith;
 
-  AttachCompaniesContactRequestBody _copyWith({Object? id = sdkOmittedValue}) => AttachCompaniesContactRequestBody(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  AttachCompaniesContactRequestBody _copyWith({Object? id = sdkOmittedValue}) =>
+      AttachCompaniesContactRequestBody(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory AttachCompaniesContactRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AttachCompaniesContactRequestBody(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory AttachCompaniesContactRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AttachCompaniesContactRequestBody(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }
 
 class CreateCompanyNoteRequestBody implements SdkJsonModel {
   /// The text of the note.
   final String body;
+
   /// The unique identifier of the admin creating the note. If not provided, defaults to the admin associated with the
   /// access token.
   final String? adminId;
 
   const CreateCompanyNoteRequestBody({required this.body, this.adminId});
 
-  CreateCompanyNoteRequestBody Function({String body, String? adminId}) get copyWith => _copyWith;
+  CreateCompanyNoteRequestBody Function({String body, String? adminId})
+      get copyWith => _copyWith;
 
   CreateCompanyNoteRequestBody _copyWith({
     Object? body = sdkOmittedValue,
     Object? adminId = sdkOmittedValue,
-  }) => CreateCompanyNoteRequestBody(
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-    adminId: identical(adminId, sdkOmittedValue) ? this.adminId : adminId as String?,
-  );
+  }) =>
+      CreateCompanyNoteRequestBody(
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+        adminId: identical(adminId, sdkOmittedValue)
+            ? this.adminId
+            : adminId as String?,
+      );
 
   factory CreateCompanyNoteRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateCompanyNoteRequestBody(
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-    adminId: json['admin_id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          CreateCompanyNoteRequestBody(
+            body: sdkRequired<String>(json['body'] as String?, 'body'),
+            adminId: json['admin_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'body': body,
-    if (adminId case final value?) 'admin_id': value,
-  };
+        'body': body,
+        if (adminId case final value?) 'admin_id': value,
+      };
 }
 
 class CreateNoteRequestBody implements SdkJsonModel {
   /// The text of the note.
   final String body;
+
   /// The unique identifier of a given admin.
   final String? adminId;
 
   const CreateNoteRequestBody({required this.body, this.adminId});
 
-  CreateNoteRequestBody Function({String body, String? adminId}) get copyWith => _copyWith;
+  CreateNoteRequestBody Function({String body, String? adminId}) get copyWith =>
+      _copyWith;
 
   CreateNoteRequestBody _copyWith({
     Object? body = sdkOmittedValue,
     Object? adminId = sdkOmittedValue,
-  }) => CreateNoteRequestBody(
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-    adminId: identical(adminId, sdkOmittedValue) ? this.adminId : adminId as String?,
-  );
+  }) =>
+      CreateNoteRequestBody(
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+        adminId: identical(adminId, sdkOmittedValue)
+            ? this.adminId
+            : adminId as String?,
+      );
 
-  factory CreateNoteRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateNoteRequestBody(
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-    adminId: json['admin_id'] as String?,
-  ), json);
+  factory CreateNoteRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateNoteRequestBody(
+            body: sdkRequired<String>(json['body'] as String?, 'body'),
+            adminId: json['admin_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'body': body,
-    if (adminId case final value?) 'admin_id': value,
-  };
+        'body': body,
+        if (adminId case final value?) 'admin_id': value,
+      };
 }
 
 class UpdateContactResponseAvatar implements SdkJsonModel {
   /// The type of object
   final String? type;
+
   /// An image URL containing the avatar of a contact.
   final String? imageUrl;
 
   const UpdateContactResponseAvatar({this.type, this.imageUrl});
 
-  UpdateContactResponseAvatar Function({String? type, String? imageUrl}) get copyWith => _copyWith;
+  UpdateContactResponseAvatar Function({String? type, String? imageUrl})
+      get copyWith => _copyWith;
 
   UpdateContactResponseAvatar _copyWith({
     Object? type = sdkOmittedValue,
     Object? imageUrl = sdkOmittedValue,
-  }) => UpdateContactResponseAvatar(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    imageUrl: identical(imageUrl, sdkOmittedValue) ? this.imageUrl : imageUrl as String?,
-  );
+  }) =>
+      UpdateContactResponseAvatar(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        imageUrl: identical(imageUrl, sdkOmittedValue)
+            ? this.imageUrl
+            : imageUrl as String?,
+      );
 
-  factory UpdateContactResponseAvatar.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateContactResponseAvatar(
-    type: json['type'] as String?,
-    imageUrl: json['image_url'] as String?,
-  ), json);
+  factory UpdateContactResponseAvatar.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateContactResponseAvatar(
+            type: json['type'] as String?,
+            imageUrl: json['image_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (imageUrl case final value?) 'image_url': value,
-  };
+        if (type case final value?) 'type': value,
+        if (imageUrl case final value?) 'image_url': value,
+      };
 }

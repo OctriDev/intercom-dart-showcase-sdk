@@ -7,26 +7,38 @@ part of 'shared.dart';
 class TagList implements SdkJsonModel {
   /// The type of the object
   final TagListType? type;
+
   /// A list of tags objects associated with the workspace .
   final List<Tag>? data;
 
   const TagList({this.type, this.data});
 
-  TagList Function({TagListType? type, List<Tag>? data}) get copyWith => _copyWith;
+  TagList Function({TagListType? type, List<Tag>? data}) get copyWith =>
+      _copyWith;
 
-  TagList _copyWith({Object? type = sdkOmittedValue, Object? data = sdkOmittedValue}) => TagList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TagListType?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<Tag>?,
-  );
+  TagList _copyWith(
+          {Object? type = sdkOmittedValue, Object? data = sdkOmittedValue}) =>
+      TagList(
+        type:
+            identical(type, sdkOmittedValue) ? this.type : type as TagListType?,
+        data: identical(data, sdkOmittedValue) ? this.data : data as List<Tag>?,
+      );
 
-  factory TagList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TagList(
-    type: json['type'] != null ? TagListType.fromJson(json['type'] as String) : null,
-    data: (json['data'] as List?)?.map((e) => Tag.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory TagList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TagList(
+        type: json['type'] != null
+            ? TagListType.fromJson(json['type'] as String)
+            : null,
+        data: (json['data'] as List?)
+            ?.map((e) => Tag.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

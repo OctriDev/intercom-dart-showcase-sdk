@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class TicketsNamespace {
   final ClientConfig _config;
   TicketsNamespace(ClientConfig config) : _config = config;
+
   /// Submits a reply to a ticket as an admin or on behalf of a contact, or adds an admin note. Choose a supported
   /// `message_type` and provide the author details for the corresponding reply type. Include `body` for comments and
   /// notes, or `reply_options` for quick replies.
@@ -270,5 +271,4 @@ class TicketsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

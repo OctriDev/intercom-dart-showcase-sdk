@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_intercom/octridev_intercom.dart';
-import 'package:octridev_intercom/methods/away_status_reasons.dart' as away_status_reasons_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_intercom/methods/away_status_reasons.dart'
+    as away_status_reasons_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -18,7 +20,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listAwayStatusReasons answers 401 with its declared error body', () async {
+    test('listAwayStatusReasons answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listAwayStatusReasons', '401');
       await example.expectError(
         401,

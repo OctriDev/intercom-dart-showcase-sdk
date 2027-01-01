@@ -60,9 +60,11 @@ Future<Company> createOrUpdateCompany(ClientConfig config,
             'update_last_request_at': SdkUtils.optional(updateLastRequestAt),
             'monthly_spend': SdkUtils.optional(monthlySpend)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createOrUpdateCompany',
-          fromJsonRaw: (value) => Company.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Company.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -105,9 +107,11 @@ Future<CompanyList> retrieveCompany(ClientConfig config,
             'page': page,
             'per_page': perPage
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveCompany',
-          fromJsonRaw: (value) => CompanyList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CompanyList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -130,14 +134,16 @@ Future<Company> retrieveCompaniesById(ClientConfig config,
   return (await sdkRequest<Company>(
           'GET', '/companies/${SdkUtils.pathSegment('company_id', companyId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveCompaniesById',
-          fromJsonRaw: (value) => Company.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Company.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -185,9 +191,11 @@ Future<Company> updateCompany(ClientConfig config,
             'custom_attributes': SdkUtils.optional(customAttributes),
             'monthly_spend': SdkUtils.optional(monthlySpend)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateCompany',
-          fromJsonRaw: (value) => Company.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Company.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -215,14 +223,16 @@ Future<DeletedCompanyObject> deleteCompany(ClientConfig config,
   return (await sdkRequest<DeletedCompanyObject>('DELETE',
           '/companies/${SdkUtils.pathSegment('company_id', companyId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteCompany',
-          fromJsonRaw: (value) => DeletedCompanyObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeletedCompanyObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -239,14 +249,16 @@ Future<CompanyAttachedContacts> listAttachedContacts(ClientConfig config,
   return (await sdkRequest<CompanyAttachedContacts>('GET',
           '/companies/${SdkUtils.pathSegment('company_id', companyId)}/contacts',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listAttachedContacts',
-          fromJsonRaw: (value) => CompanyAttachedContacts.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CompanyAttachedContacts.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -256,22 +268,24 @@ Future<CompanyAttachedContacts> listAttachedContacts(ClientConfig config,
 /// You can fetch a list of all segments that belong to a company.
 ///
 /// [companyId] The unique identifier for the company which is given by Intercom
-Future<CompanyAttachedSegments>
-    listCompaniesAttachedSegments(ClientConfig config,
-        {required String companyId,
-        IntercomVersion? intercomVersion,
-        RequestOptions? requestOptions}) async {
+Future<CompanyAttachedSegments> listCompaniesAttachedSegments(
+    ClientConfig config,
+    {required String companyId,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<CompanyAttachedSegments>('GET',
           '/companies/${SdkUtils.pathSegment('company_id', companyId)}/segments',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listCompaniesAttachedSegments',
-          fromJsonRaw: (value) => CompanyAttachedSegments.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CompanyAttachedSegments.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -312,9 +326,11 @@ Future<CompanyList> searchCompanies(ClientConfig config,
             'pagination': SdkUtils.optional(pagination),
             'sort': SdkUtils.optional(sort)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'searchCompanies',
-          fromJsonRaw: (value) => CompanyList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CompanyList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -350,11 +366,15 @@ Future<CompanyList> listAllCompanies(ClientConfig config,
   return (await sdkRequest<CompanyList>('POST', '/companies/list',
           config: config,
           query: {'page': page, 'per_page': perPage, 'order': order},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listAllCompanies',
-          fromJsonRaw: (value) => CompanyList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CompanyList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -381,11 +401,15 @@ Future<CompanyScroll> scrollOverAllCompanies(ClientConfig config,
   return (await sdkRequest<CompanyScroll>('GET', '/companies/scroll',
           config: config,
           query: {'scroll_param': scrollParam},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'scrollOverAllCompanies',
-          fromJsonRaw: (value) => CompanyScroll.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CompanyScroll.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -405,9 +429,11 @@ Future<Company> attachCompaniesContact(ClientConfig config,
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}/companies',
           config: config,
           body: {'id': id},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'attachCompaniesContact',
-          fromJsonRaw: (value) => Company.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Company.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -429,17 +455,20 @@ Future<Company> detachCompaniesContact(ClientConfig config,
     required String companyId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Company>('DELETE',
+  return (await sdkRequest<Company>(
+          'DELETE',
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}/companies'
               '/${SdkUtils.pathSegment('company_id', companyId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'detachCompaniesContact',
-          fromJsonRaw: (value) => Company.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Company.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

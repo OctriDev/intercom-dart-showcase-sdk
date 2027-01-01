@@ -7,13 +7,17 @@ part of 'conversations.dart';
 class AssignConversationRequest implements SdkJsonModel {
   final AssignConversationRequestMessageType messageType;
   final AssignConversationRequestType type;
+
   /// The id of the admin who is performing the action.
   final String adminId;
+
   /// The `id` of the `admin` or `team` which will be assigned the conversation. A conversation can be assigned both an
   /// admin and a team.\nSet `0` if you want this assign to no admin or team (ie. Unassigned).
   final String assigneeId;
+
   /// Optionally you can send a response in the conversation when it is assigned.
   final String? body;
+
   /// When true, assigning a closed conversation leaves it closed instead of reopening it. No reopen event is recorded,
   /// so the conversation keeps its original close timestamp and the assignment does not count as a new closure in
   /// reporting.
@@ -44,57 +48,83 @@ class AssignConversationRequest implements SdkJsonModel {
     Object? assigneeId = sdkOmittedValue,
     Object? body = sdkOmittedValue,
     Object? skipReopen = sdkOmittedValue,
-  }) => AssignConversationRequest(
-    messageType: identical(
-      messageType,
-      sdkOmittedValue,
-    ) ? this.messageType : messageType as AssignConversationRequestMessageType,
-    type: identical(type, sdkOmittedValue) ? this.type : type as AssignConversationRequestType,
-    adminId: identical(adminId, sdkOmittedValue) ? this.adminId : adminId as String,
-    assigneeId: identical(assigneeId, sdkOmittedValue) ? this.assigneeId : assigneeId as String,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    skipReopen: identical(skipReopen, sdkOmittedValue) ? this.skipReopen : skipReopen as bool?,
-  );
+  }) =>
+      AssignConversationRequest(
+        messageType: identical(
+          messageType,
+          sdkOmittedValue,
+        )
+            ? this.messageType
+            : messageType as AssignConversationRequestMessageType,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AssignConversationRequestType,
+        adminId: identical(adminId, sdkOmittedValue)
+            ? this.adminId
+            : adminId as String,
+        assigneeId: identical(assigneeId, sdkOmittedValue)
+            ? this.assigneeId
+            : assigneeId as String,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        skipReopen: identical(skipReopen, sdkOmittedValue)
+            ? this.skipReopen
+            : skipReopen as bool?,
+      );
 
-  factory AssignConversationRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AssignConversationRequest(
-    messageType: sdkRequired<AssignConversationRequestMessageType>(
-      json['message_type'] != null
-        ? AssignConversationRequestMessageType.fromJson(json['message_type'] as String)
-        : null,
-      'message_type',
-    ),
-    type: sdkRequired<AssignConversationRequestType>(
-      json['type'] != null ? AssignConversationRequestType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    adminId: sdkRequired<String>(json['admin_id'] as String?, 'admin_id'),
-    assigneeId: sdkRequired<String>(json['assignee_id'] as String?, 'assignee_id'),
-    body: json['body'] as String?,
-    skipReopen: json['skip_reopen'] as bool?,
-  ), json);
+  factory AssignConversationRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AssignConversationRequest(
+            messageType: sdkRequired<AssignConversationRequestMessageType>(
+              json['message_type'] != null
+                  ? AssignConversationRequestMessageType.fromJson(
+                      json['message_type'] as String)
+                  : null,
+              'message_type',
+            ),
+            type: sdkRequired<AssignConversationRequestType>(
+              json['type'] != null
+                  ? AssignConversationRequestType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            adminId:
+                sdkRequired<String>(json['admin_id'] as String?, 'admin_id'),
+            assigneeId: sdkRequired<String>(
+                json['assignee_id'] as String?, 'assignee_id'),
+            body: json['body'] as String?,
+            skipReopen: json['skip_reopen'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message_type': messageType.toJson(),
-    'type': type.toJson(),
-    'admin_id': adminId,
-    'assignee_id': assigneeId,
-    if (body case final value?) 'body': value,
-    if (skipReopen case final value?) 'skip_reopen': value,
-  };
+        'message_type': messageType.toJson(),
+        'type': type.toJson(),
+        'admin_id': adminId,
+        'assignee_id': assigneeId,
+        if (body case final value?) 'body': value,
+        if (skipReopen case final value?) 'skip_reopen': value,
+      };
 }
 
 /// Payload of the request to close a conversation
 class CloseConversationRequest implements SdkJsonModel {
   final CloseConversationRequestMessageType messageType;
   final CloseConversationRequestType type;
+
   /// The id of the admin who is performing the action.
   final String adminId;
+
   /// Optionally you can leave a message in the conversation to provide additional context to the user and other
   /// teammates.
   final String? body;
 
-  const CloseConversationRequest({required this.messageType, required this.type, required this.adminId, this.body});
+  const CloseConversationRequest(
+      {required this.messageType,
+      required this.type,
+      required this.adminId,
+      this.body});
 
   CloseConversationRequest Function({
     CloseConversationRequestMessageType messageType,
@@ -108,38 +138,53 @@ class CloseConversationRequest implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? adminId = sdkOmittedValue,
     Object? body = sdkOmittedValue,
-  }) => CloseConversationRequest(
-    messageType: identical(
-      messageType,
-      sdkOmittedValue,
-    ) ? this.messageType : messageType as CloseConversationRequestMessageType,
-    type: identical(type, sdkOmittedValue) ? this.type : type as CloseConversationRequestType,
-    adminId: identical(adminId, sdkOmittedValue) ? this.adminId : adminId as String,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-  );
+  }) =>
+      CloseConversationRequest(
+        messageType: identical(
+          messageType,
+          sdkOmittedValue,
+        )
+            ? this.messageType
+            : messageType as CloseConversationRequestMessageType,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CloseConversationRequestType,
+        adminId: identical(adminId, sdkOmittedValue)
+            ? this.adminId
+            : adminId as String,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+      );
 
-  factory CloseConversationRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CloseConversationRequest(
-    messageType: sdkRequired<CloseConversationRequestMessageType>(
-      json['message_type'] != null
-        ? CloseConversationRequestMessageType.fromJson(json['message_type'] as String)
-        : null,
-      'message_type',
-    ),
-    type: sdkRequired<CloseConversationRequestType>(
-      json['type'] != null ? CloseConversationRequestType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    adminId: sdkRequired<String>(json['admin_id'] as String?, 'admin_id'),
-    body: json['body'] as String?,
-  ), json);
+  factory CloseConversationRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CloseConversationRequest(
+            messageType: sdkRequired<CloseConversationRequestMessageType>(
+              json['message_type'] != null
+                  ? CloseConversationRequestMessageType.fromJson(
+                      json['message_type'] as String)
+                  : null,
+              'message_type',
+            ),
+            type: sdkRequired<CloseConversationRequestType>(
+              json['type'] != null
+                  ? CloseConversationRequestType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            adminId:
+                sdkRequired<String>(json['admin_id'] as String?, 'admin_id'),
+            body: json['body'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message_type': messageType.toJson(),
-    'type': type.toJson(),
-    'admin_id': adminId,
-    if (body case final value?) 'body': value,
-  };
+        'message_type': messageType.toJson(),
+        'type': type.toJson(),
+        'admin_id': adminId,
+        if (body case final value?) 'body': value,
+      };
 }
 
 sealed class ManageConversationBody extends SdkUnion {
@@ -147,21 +192,27 @@ sealed class ManageConversationBody extends SdkUnion {
   factory ManageConversationBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<ManageConversationBody>(json, [
-        () => ManageConversationBodyCloseRequest(CloseConversationRequest.fromJson(json)),
-        () => ManageConversationBodySnoozeRequest(SnoozeConversationRequest.fromJson(json)),
-        () => ManageConversationBodyOpenRequest(OpenConversationRequest.fromJson(json)),
-        () => ManageConversationBodyAssignRequest(AssignConversationRequest.fromJson(json)),
+        () => ManageConversationBodyCloseRequest(
+            CloseConversationRequest.fromJson(json)),
+        () => ManageConversationBodySnoozeRequest(
+            SnoozeConversationRequest.fromJson(json)),
+        () => ManageConversationBodyOpenRequest(
+            OpenConversationRequest.fromJson(json)),
+        () => ManageConversationBodyAssignRequest(
+            AssignConversationRequest.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["message_type"] is String && !const {
-        "close",
-        "snoozed",
-        "open",
-        "assignment",
-      }.contains(json["message_type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["message_type"] is String &&
+        !const {
+          "close",
+          "snoozed",
+          "open",
+          "assignment",
+        }.contains(json["message_type"])) {
       return UnknownManageConversationBody(json);
     }
     throw FormatException("No variant matched for ManageConversationBody");
@@ -171,42 +222,50 @@ sealed class ManageConversationBody extends SdkUnion {
 final class ManageConversationBodyCloseRequest extends ManageConversationBody {
   final CloseConversationRequest value;
   const ManageConversationBodyCloseRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ManageConversationBodySnoozeRequest extends ManageConversationBody {
   final SnoozeConversationRequest value;
   const ManageConversationBodySnoozeRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ManageConversationBodyOpenRequest extends ManageConversationBody {
   final OpenConversationRequest value;
   const ManageConversationBodyOpenRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ManageConversationBodyAssignRequest extends ManageConversationBody {
   final AssignConversationRequest value;
   const ManageConversationBodyAssignRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ManageConversationBody] whose `message_type` names no branch this SDK knows, kept as received.
 final class UnknownManageConversationBody extends ManageConversationBody {
   final Map<String, dynamic> raw;
   const UnknownManageConversationBody(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Payload of the request to open a conversation
 class OpenConversationRequest implements SdkJsonModel {
   final OpenConversationRequestMessageType messageType;
+
   /// The id of the admin who is performing the action.
   final String adminId;
 
-  const OpenConversationRequest({required this.messageType, required this.adminId});
+  const OpenConversationRequest(
+      {required this.messageType, required this.adminId});
 
   OpenConversationRequest Function({
     OpenConversationRequestMessageType messageType,
@@ -216,38 +275,55 @@ class OpenConversationRequest implements SdkJsonModel {
   OpenConversationRequest _copyWith({
     Object? messageType = sdkOmittedValue,
     Object? adminId = sdkOmittedValue,
-  }) => OpenConversationRequest(
-    messageType: identical(
-      messageType,
-      sdkOmittedValue,
-    ) ? this.messageType : messageType as OpenConversationRequestMessageType,
-    adminId: identical(adminId, sdkOmittedValue) ? this.adminId : adminId as String,
-  );
+  }) =>
+      OpenConversationRequest(
+        messageType: identical(
+          messageType,
+          sdkOmittedValue,
+        )
+            ? this.messageType
+            : messageType as OpenConversationRequestMessageType,
+        adminId: identical(adminId, sdkOmittedValue)
+            ? this.adminId
+            : adminId as String,
+      );
 
-  factory OpenConversationRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OpenConversationRequest(
-    messageType: sdkRequired<OpenConversationRequestMessageType>(
-      json['message_type'] != null ? OpenConversationRequestMessageType.fromJson(json['message_type'] as String) : null,
-      'message_type',
-    ),
-    adminId: sdkRequired<String>(json['admin_id'] as String?, 'admin_id'),
-  ), json);
+  factory OpenConversationRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OpenConversationRequest(
+            messageType: sdkRequired<OpenConversationRequestMessageType>(
+              json['message_type'] != null
+                  ? OpenConversationRequestMessageType.fromJson(
+                      json['message_type'] as String)
+                  : null,
+              'message_type',
+            ),
+            adminId:
+                sdkRequired<String>(json['admin_id'] as String?, 'admin_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message_type': messageType.toJson(),
-    'admin_id': adminId,
-  };
+        'message_type': messageType.toJson(),
+        'admin_id': adminId,
+      };
 }
 
 /// Payload of the request to snooze a conversation
 class SnoozeConversationRequest implements SdkJsonModel {
   final SnoozeConversationRequestMessageType messageType;
+
   /// The id of the admin who is performing the action.
   final String adminId;
+
   /// The time you want the conversation to reopen.
   final int snoozedUntil;
 
-  const SnoozeConversationRequest({required this.messageType, required this.adminId, required this.snoozedUntil});
+  const SnoozeConversationRequest(
+      {required this.messageType,
+      required this.adminId,
+      required this.snoozedUntil});
 
   SnoozeConversationRequest Function({
     SnoozeConversationRequestMessageType messageType,
@@ -259,30 +335,43 @@ class SnoozeConversationRequest implements SdkJsonModel {
     Object? messageType = sdkOmittedValue,
     Object? adminId = sdkOmittedValue,
     Object? snoozedUntil = sdkOmittedValue,
-  }) => SnoozeConversationRequest(
-    messageType: identical(
-      messageType,
-      sdkOmittedValue,
-    ) ? this.messageType : messageType as SnoozeConversationRequestMessageType,
-    adminId: identical(adminId, sdkOmittedValue) ? this.adminId : adminId as String,
-    snoozedUntil: identical(snoozedUntil, sdkOmittedValue) ? this.snoozedUntil : snoozedUntil as int,
-  );
+  }) =>
+      SnoozeConversationRequest(
+        messageType: identical(
+          messageType,
+          sdkOmittedValue,
+        )
+            ? this.messageType
+            : messageType as SnoozeConversationRequestMessageType,
+        adminId: identical(adminId, sdkOmittedValue)
+            ? this.adminId
+            : adminId as String,
+        snoozedUntil: identical(snoozedUntil, sdkOmittedValue)
+            ? this.snoozedUntil
+            : snoozedUntil as int,
+      );
 
-  factory SnoozeConversationRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SnoozeConversationRequest(
-    messageType: sdkRequired<SnoozeConversationRequestMessageType>(
-      json['message_type'] != null
-        ? SnoozeConversationRequestMessageType.fromJson(json['message_type'] as String)
-        : null,
-      'message_type',
-    ),
-    adminId: sdkRequired<String>(json['admin_id'] as String?, 'admin_id'),
-    snoozedUntil: sdkRequired<int>((json['snoozed_until'] as num?)?.toInt(), 'snoozed_until'),
-  ), json);
+  factory SnoozeConversationRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SnoozeConversationRequest(
+            messageType: sdkRequired<SnoozeConversationRequestMessageType>(
+              json['message_type'] != null
+                  ? SnoozeConversationRequestMessageType.fromJson(
+                      json['message_type'] as String)
+                  : null,
+              'message_type',
+            ),
+            adminId:
+                sdkRequired<String>(json['admin_id'] as String?, 'admin_id'),
+            snoozedUntil: sdkRequired<int>(
+                (json['snoozed_until'] as num?)?.toInt(), 'snoozed_until'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message_type': messageType.toJson(),
-    'admin_id': adminId,
-    'snoozed_until': snoozedUntil,
-  };
+        'message_type': messageType.toJson(),
+        'admin_id': adminId,
+        'snoozed_until': snoozedUntil,
+      };
 }

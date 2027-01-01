@@ -7,35 +7,45 @@ part of 'shared.dart';
 class CompanyData implements SdkJsonModel {
   /// The unique identifier for the company which is given by Intercom.
   final String? id;
+
   /// The type of the object. Always company.
   final CompanyDataType? type;
+
   /// The relative URL of the company.
   final String? url;
 
   const CompanyData({this.id, this.type, this.url});
 
-  CompanyData Function({String? id, CompanyDataType? type, String? url}) get copyWith => _copyWith;
+  CompanyData Function({String? id, CompanyDataType? type, String? url})
+      get copyWith => _copyWith;
 
   CompanyData _copyWith({
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => CompanyData(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as CompanyDataType?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      CompanyData(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CompanyDataType?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory CompanyData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CompanyData(
-    id: json['id'] as String?,
-    type: json['type'] != null ? CompanyDataType.fromJson(json['type'] as String) : null,
-    url: json['url'] as String?,
-  ), json);
+  factory CompanyData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CompanyData(
+        id: json['id'] as String?,
+        type: json['type'] != null
+            ? CompanyDataType.fromJson(json['type'] as String)
+            : null,
+        url: json['url'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (url case final value?) 'url': value,
-  };
+        if (id case final value?) 'id': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (url case final value?) 'url': value,
+      };
 }

@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class IpAllowlistNamespace {
   final ClientConfig _config;
   IpAllowlistNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves the current IP allowlist configuration for the workspace. Use the returned `enabled` value and
   /// `ip_allowlist` entries to inspect whether the allowlist is active and which IP addresses or ranges are allowed.
   ///
@@ -42,5 +43,4 @@ class IpAllowlistNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -6,43 +6,62 @@ part of 'shared_ticket.dart';
 sealed class TicketCustomAttributesValue extends SdkUnion {
   const TicketCustomAttributesValue();
   factory TicketCustomAttributesValue.fromJson(Object? json) {
-    if (json is String) { return TicketCustomAttributesValueString(json); }
-    if (json is num) { return TicketCustomAttributesValueDouble(json.toDouble()); }
-    if (json is bool) { return TicketCustomAttributesValueBool(json); }
-    if (json is List) { return TicketCustomAttributesValueList(json.map((item) => item).toList()); }
+    if (json is String) {
+      return TicketCustomAttributesValueString(json);
+    }
+    if (json is num) {
+      return TicketCustomAttributesValueDouble(json.toDouble());
+    }
+    if (json is bool) {
+      return TicketCustomAttributesValueBool(json);
+    }
+    if (json is List) {
+      return TicketCustomAttributesValueList(json.map((item) => item).toList());
+    }
     try {
-      return TicketCustomAttributesValueFileAttribute(FileAttribute.fromJson(json as Map<String, dynamic>));
+      return TicketCustomAttributesValueFileAttribute(
+          FileAttribute.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for TicketCustomAttributesValue");
   }
 }
 
-final class TicketCustomAttributesValueString extends TicketCustomAttributesValue {
+final class TicketCustomAttributesValueString
+    extends TicketCustomAttributesValue {
   final String value;
   const TicketCustomAttributesValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class TicketCustomAttributesValueDouble extends TicketCustomAttributesValue {
+final class TicketCustomAttributesValueDouble
+    extends TicketCustomAttributesValue {
   final double value;
   const TicketCustomAttributesValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class TicketCustomAttributesValueBool extends TicketCustomAttributesValue {
+final class TicketCustomAttributesValueBool
+    extends TicketCustomAttributesValue {
   final bool value;
   const TicketCustomAttributesValueBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class TicketCustomAttributesValueList extends TicketCustomAttributesValue {
+final class TicketCustomAttributesValueList
+    extends TicketCustomAttributesValue {
   final List<dynamic> value;
   const TicketCustomAttributesValueList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class TicketCustomAttributesValueFileAttribute extends TicketCustomAttributesValue {
+final class TicketCustomAttributesValueFileAttribute
+    extends TicketCustomAttributesValue {
   final FileAttribute value;
   const TicketCustomAttributesValueFileAttribute(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

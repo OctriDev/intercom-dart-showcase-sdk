@@ -9,16 +9,20 @@ class CompanyScroll implements SdkJsonModel {
   /// The type of object - `list`
   final CompanyScrollType? type;
   final List<Company>? data;
+
   /// Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts of data.
   /// A "cursor" or pointer is used to keep track of the current position in the result set, allowing the API to return
   /// the data in small chunks or "pages" as needed.
   final CursorPages? pages;
+
   /// The total number of companies
   final int? totalCount;
+
   /// The scroll parameter to use in the next request to fetch the next page of results.
   final String? scrollParam;
 
-  const CompanyScroll({this.type, this.data, this.pages, this.totalCount, this.scrollParam});
+  const CompanyScroll(
+      {this.type, this.data, this.pages, this.totalCount, this.scrollParam});
 
   CompanyScroll Function({
     CompanyScrollType? type,
@@ -34,28 +38,48 @@ class CompanyScroll implements SdkJsonModel {
     Object? pages = sdkOmittedValue,
     Object? totalCount = sdkOmittedValue,
     Object? scrollParam = sdkOmittedValue,
-  }) => CompanyScroll(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CompanyScrollType?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<Company>?,
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as CursorPages?,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    scrollParam: identical(scrollParam, sdkOmittedValue) ? this.scrollParam : scrollParam as String?,
-  );
+  }) =>
+      CompanyScroll(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CompanyScrollType?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<Company>?,
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as CursorPages?,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        scrollParam: identical(scrollParam, sdkOmittedValue)
+            ? this.scrollParam
+            : scrollParam as String?,
+      );
 
-  factory CompanyScroll.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CompanyScroll(
-    type: json['type'] != null ? CompanyScrollType.fromJson(json['type'] as String) : null,
-    data: (json['data'] as List?)?.map((e) => Company.fromJson(e as Map<String, dynamic>)).toList(),
-    pages: json['pages'] != null ? CursorPages.fromJson(json['pages'] as Map<String, dynamic>) : null,
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    scrollParam: json['scroll_param'] as String?,
-  ), json);
+  factory CompanyScroll.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CompanyScroll(
+        type: json['type'] != null
+            ? CompanyScrollType.fromJson(json['type'] as String)
+            : null,
+        data: (json['data'] as List?)
+            ?.map((e) => Company.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        pages: json['pages'] != null
+            ? CursorPages.fromJson(json['pages'] as Map<String, dynamic>)
+            : null,
+        totalCount: (json['total_count'] as num?)?.toInt(),
+        scrollParam: json['scroll_param'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (pages case final value?) 'pages': value.toJson(),
-    if (totalCount case final value?) 'total_count': value,
-    if (scrollParam case final value?) 'scroll_param': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (pages case final value?) 'pages': value.toJson(),
+        if (totalCount case final value?) 'total_count': value,
+        if (scrollParam case final value?) 'scroll_param': value,
+      };
 }

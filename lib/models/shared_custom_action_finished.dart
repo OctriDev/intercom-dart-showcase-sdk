@@ -6,6 +6,7 @@ part of 'shared_custom.dart';
 class CustomActionFinishedAction implements SdkJsonModel {
   /// Name of the action
   final String? name;
+
   /// Status of the action
   final CustomActionFinishedActionResult? result;
 
@@ -19,21 +20,30 @@ class CustomActionFinishedAction implements SdkJsonModel {
   CustomActionFinishedAction _copyWith({
     Object? name = sdkOmittedValue,
     Object? result = sdkOmittedValue,
-  }) => CustomActionFinishedAction(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    result: identical(result, sdkOmittedValue) ? this.result : result as CustomActionFinishedActionResult?,
-  );
+  }) =>
+      CustomActionFinishedAction(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        result: identical(result, sdkOmittedValue)
+            ? this.result
+            : result as CustomActionFinishedActionResult?,
+      );
 
-  factory CustomActionFinishedAction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CustomActionFinishedAction(
-    name: json['name'] as String?,
-    result: json['result'] != null ? CustomActionFinishedActionResult.fromJson(json['result'] as String) : null,
-  ), json);
+  factory CustomActionFinishedAction.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CustomActionFinishedAction(
+            name: json['name'] as String?,
+            result: json['result'] != null
+                ? CustomActionFinishedActionResult.fromJson(
+                    json['result'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (result case final value?) 'result': value.toJson(),
-  };
+        if (name case final value?) 'name': value,
+        if (result case final value?) 'result': value.toJson(),
+      };
 }
 
 /// Contains details about final status of the completed action for conversation part type
@@ -43,18 +53,28 @@ class CustomActionFinished implements SdkJsonModel {
 
   const CustomActionFinished({this.action});
 
-  CustomActionFinished Function({CustomActionFinishedAction? action}) get copyWith => _copyWith;
+  CustomActionFinished Function({CustomActionFinishedAction? action})
+      get copyWith => _copyWith;
 
-  CustomActionFinished _copyWith({Object? action = sdkOmittedValue}) => CustomActionFinished(
-    action: identical(action, sdkOmittedValue) ? this.action : action as CustomActionFinishedAction?,
-  );
+  CustomActionFinished _copyWith({Object? action = sdkOmittedValue}) =>
+      CustomActionFinished(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as CustomActionFinishedAction?,
+      );
 
-  factory CustomActionFinished.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CustomActionFinished(
-    action: json['action'] != null ? CustomActionFinishedAction.fromJson(json['action'] as Map<String, dynamic>) : null,
-  ), json);
+  factory CustomActionFinished.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CustomActionFinished(
+            action: json['action'] != null
+                ? CustomActionFinishedAction.fromJson(
+                    json['action'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (action case final value?) 'action': value.toJson(),
-  };
+        if (action case final value?) 'action': value.toJson(),
+      };
 }

@@ -7,6 +7,7 @@ part of 'shared_ticket.dart';
 class TicketTypeAttributeList implements SdkJsonModel {
   /// String representing the object's type. Always has the value `ticket_type_attributes.list`.
   final String? type;
+
   /// A list of ticket type attributes associated with a given ticket type.
   final List<TicketTypeAttribute?>? ticketTypeAttributes;
 
@@ -20,24 +21,34 @@ class TicketTypeAttributeList implements SdkJsonModel {
   TicketTypeAttributeList _copyWith({
     Object? type = sdkOmittedValue,
     Object? ticketTypeAttributes = sdkOmittedValue,
-  }) => TicketTypeAttributeList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    ticketTypeAttributes: identical(
-      ticketTypeAttributes,
-      sdkOmittedValue,
-    ) ? this.ticketTypeAttributes : ticketTypeAttributes as List<TicketTypeAttribute?>?,
-  );
+  }) =>
+      TicketTypeAttributeList(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        ticketTypeAttributes: identical(
+          ticketTypeAttributes,
+          sdkOmittedValue,
+        )
+            ? this.ticketTypeAttributes
+            : ticketTypeAttributes as List<TicketTypeAttribute?>?,
+      );
 
-  factory TicketTypeAttributeList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TicketTypeAttributeList(
-    type: json['type'] as String?,
-    ticketTypeAttributes: (json['ticket_type_attributes'] as List?)?.map(
-      (e) => e == null ? null : TicketTypeAttribute.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory TicketTypeAttributeList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TicketTypeAttributeList(
+            type: json['type'] as String?,
+            ticketTypeAttributes: (json['ticket_type_attributes'] as List?)
+                ?.map((e) => e == null
+                    ? null
+                    : TicketTypeAttribute.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (ticketTypeAttributes case final value?) 'ticket_type_attributes': value.map((item) => item?.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value,
+        if (ticketTypeAttributes case final value?)
+          'ticket_type_attributes':
+              value.map((item) => item?.toJson()).toList(),
+      };
 }

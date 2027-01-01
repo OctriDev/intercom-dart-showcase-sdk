@@ -11,13 +11,14 @@ class CustomAttributesRequest {
 
   const CustomAttributesRequest({this.value = const <String, dynamic>{}});
 
-  factory CustomAttributesRequest.fromJson(Map<String, dynamic> json) => CustomAttributesRequest(
-    value: json.map((key, value) => MapEntry(key, value)),
-  );
+  factory CustomAttributesRequest.fromJson(Map<String, dynamic> json) =>
+      CustomAttributesRequest(
+        value: json.map((key, value) => MapEntry(key, value)),
+      );
 
   Map<String, dynamic> toJson() => value.map(
-    (key, value) => MapEntry(key, value),
-  );
+        (key, value) => MapEntry(key, value),
+      );
 
   dynamic operator [](String key) => value[key];
   Iterable<String> get keys => value.keys;

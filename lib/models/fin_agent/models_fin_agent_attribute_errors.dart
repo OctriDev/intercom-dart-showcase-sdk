@@ -10,22 +10,31 @@ class FinAgentAttributeErrorsUser implements SdkJsonModel {
 
   const FinAgentAttributeErrorsUser({this.attributes});
 
-  FinAgentAttributeErrorsUser Function({Map<String, String>? attributes}) get copyWith => _copyWith;
+  FinAgentAttributeErrorsUser Function({Map<String, String>? attributes})
+      get copyWith => _copyWith;
 
-  FinAgentAttributeErrorsUser _copyWith({Object? attributes = sdkOmittedValue}) => FinAgentAttributeErrorsUser(
-    attributes: identical(attributes, sdkOmittedValue) ? this.attributes : attributes as Map<String, String>?,
-  );
+  FinAgentAttributeErrorsUser _copyWith(
+          {Object? attributes = sdkOmittedValue}) =>
+      FinAgentAttributeErrorsUser(
+        attributes: identical(attributes, sdkOmittedValue)
+            ? this.attributes
+            : attributes as Map<String, String>?,
+      );
 
-  factory FinAgentAttributeErrorsUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FinAgentAttributeErrorsUser(
-    attributes: json['attributes'] == null ? null : Map<String, dynamic>.from(json['attributes'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory FinAgentAttributeErrorsUser.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FinAgentAttributeErrorsUser(
+            attributes: json['attributes'] == null
+                ? null
+                : Map<String, dynamic>.from(json['attributes'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (attributes case final value?) 'attributes': value,
-  };
+        if (attributes case final value?) 'attributes': value,
+      };
 }
 
 /// Conversation-related attribute errors.
@@ -35,31 +44,39 @@ class FinAgentAttributeErrorsConversation implements SdkJsonModel {
 
   const FinAgentAttributeErrorsConversation({this.attributes});
 
-  FinAgentAttributeErrorsConversation Function({Map<String, String>? attributes}) get copyWith => _copyWith;
+  FinAgentAttributeErrorsConversation Function(
+      {Map<String, String>? attributes}) get copyWith => _copyWith;
 
   FinAgentAttributeErrorsConversation _copyWith(
-    {Object? attributes = sdkOmittedValue}
-  ) => FinAgentAttributeErrorsConversation(
-    attributes: identical(attributes, sdkOmittedValue) ? this.attributes : attributes as Map<String, String>?,
-  );
+          {Object? attributes = sdkOmittedValue}) =>
+      FinAgentAttributeErrorsConversation(
+        attributes: identical(attributes, sdkOmittedValue)
+            ? this.attributes
+            : attributes as Map<String, String>?,
+      );
 
-  factory FinAgentAttributeErrorsConversation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FinAgentAttributeErrorsConversation(
-    attributes: json['attributes'] == null ? null : Map<String, dynamic>.from(json['attributes'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory FinAgentAttributeErrorsConversation.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FinAgentAttributeErrorsConversation(
+            attributes: json['attributes'] == null
+                ? null
+                : Map<String, dynamic>.from(json['attributes'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (attributes case final value?) 'attributes': value,
-  };
+        if (attributes case final value?) 'attributes': value,
+      };
 }
 
 /// Contains error details if any user or conversation attribute updates failed.
 class FinAgentAttributeErrors implements SdkJsonModel {
   /// User-related attribute errors.
   final FinAgentAttributeErrorsUser? user;
+
   /// Conversation-related attribute errors.
   final FinAgentAttributeErrorsConversation? conversation;
 
@@ -73,24 +90,36 @@ class FinAgentAttributeErrors implements SdkJsonModel {
   FinAgentAttributeErrors _copyWith({
     Object? user = sdkOmittedValue,
     Object? conversation = sdkOmittedValue,
-  }) => FinAgentAttributeErrors(
-    user: identical(user, sdkOmittedValue) ? this.user : user as FinAgentAttributeErrorsUser?,
-    conversation: identical(
-      conversation,
-      sdkOmittedValue,
-    ) ? this.conversation : conversation as FinAgentAttributeErrorsConversation?,
-  );
+  }) =>
+      FinAgentAttributeErrors(
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as FinAgentAttributeErrorsUser?,
+        conversation: identical(
+          conversation,
+          sdkOmittedValue,
+        )
+            ? this.conversation
+            : conversation as FinAgentAttributeErrorsConversation?,
+      );
 
-  factory FinAgentAttributeErrors.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FinAgentAttributeErrors(
-    user: json['user'] != null ? FinAgentAttributeErrorsUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-    conversation: json['conversation'] != null ? FinAgentAttributeErrorsConversation.fromJson(
-      json['conversation'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory FinAgentAttributeErrors.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FinAgentAttributeErrors(
+            user: json['user'] != null
+                ? FinAgentAttributeErrorsUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+            conversation: json['conversation'] != null
+                ? FinAgentAttributeErrorsConversation.fromJson(
+                    json['conversation'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (user case final value?) 'user': value.toJson(),
-    if (conversation case final value?) 'conversation': value.toJson(),
-  };
+        if (user case final value?) 'user': value.toJson(),
+        if (conversation case final value?) 'conversation': value.toJson(),
+      };
 }

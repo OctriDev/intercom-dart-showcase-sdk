@@ -7,44 +7,60 @@ part of 'companies.dart';
 class CompanySearchRequestSort implements SdkJsonModel {
   /// The field to sort the results on.
   final String? field;
+
   /// The order to sort the results in. Defaults to `descending` when omitted. Values other than `ascending` or
   /// `descending` return a `400` error with code `invalid_sort_order`.
   final CompanySearchRequestSortOrder? order;
 
   const CompanySearchRequestSort({this.field, this.order});
 
-  CompanySearchRequestSort Function({String? field, CompanySearchRequestSortOrder? order}) get copyWith => _copyWith;
+  CompanySearchRequestSort Function(
+      {String? field,
+      CompanySearchRequestSortOrder? order}) get copyWith => _copyWith;
 
   CompanySearchRequestSort _copyWith({
     Object? field = sdkOmittedValue,
     Object? order = sdkOmittedValue,
-  }) => CompanySearchRequestSort(
-    field: identical(field, sdkOmittedValue) ? this.field : field as String?,
-    order: identical(order, sdkOmittedValue) ? this.order : order as CompanySearchRequestSortOrder?,
-  );
+  }) =>
+      CompanySearchRequestSort(
+        field:
+            identical(field, sdkOmittedValue) ? this.field : field as String?,
+        order: identical(order, sdkOmittedValue)
+            ? this.order
+            : order as CompanySearchRequestSortOrder?,
+      );
 
-  factory CompanySearchRequestSort.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CompanySearchRequestSort(
-    field: json['field'] as String?,
-    order: json['order'] != null ? CompanySearchRequestSortOrder.fromJson(json['order'] as String) : null,
-  ), json);
+  factory CompanySearchRequestSort.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CompanySearchRequestSort(
+            field: json['field'] as String?,
+            order: json['order'] != null
+                ? CompanySearchRequestSortOrder.fromJson(
+                    json['order'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (field case final value?) 'field': value,
-    if (order case final value?) 'order': value.toJson(),
-  };
+        if (field case final value?) 'field': value,
+        if (order case final value?) 'order': value.toJson(),
+      };
 }
 
 /// Search for companies using Intercom's Search API.
 class CompanySearchRequest implements SdkJsonModel {
   final CompanySearchRequestQuery query;
   final StartingAfterPaging? pagination;
+
   /// An optional object to sort the results by.
   final CompanySearchRequestSort? sort;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const CompanySearchRequest({required this.query, this.pagination, this.sort, this.clear = const {}});
+  const CompanySearchRequest(
+      {required this.query, this.pagination, this.sort, this.clear = const {}});
 
   CompanySearchRequest Function({
     CompanySearchRequestQuery query,
@@ -56,31 +72,47 @@ class CompanySearchRequest implements SdkJsonModel {
     Object? query = sdkOmittedValue,
     Object? pagination = sdkOmittedValue,
     Object? sort = sdkOmittedValue,
-  }) => CompanySearchRequest(
-    query: identical(query, sdkOmittedValue) ? this.query : query as CompanySearchRequestQuery,
-    pagination: identical(pagination, sdkOmittedValue) ? this.pagination : pagination as StartingAfterPaging?,
-    sort: identical(sort, sdkOmittedValue) ? this.sort : sort as CompanySearchRequestSort?,
-    clear: clear,
-  );
+  }) =>
+      CompanySearchRequest(
+        query: identical(query, sdkOmittedValue)
+            ? this.query
+            : query as CompanySearchRequestQuery,
+        pagination: identical(pagination, sdkOmittedValue)
+            ? this.pagination
+            : pagination as StartingAfterPaging?,
+        sort: identical(sort, sdkOmittedValue)
+            ? this.sort
+            : sort as CompanySearchRequestSort?,
+        clear: clear,
+      );
 
-  factory CompanySearchRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CompanySearchRequest(
-    query: sdkRequired<CompanySearchRequestQuery>(
-      json['query'] != null ? CompanySearchRequestQuery.fromJson(json['query']) : null,
-      'query',
-    ),
-    pagination: json['pagination'] != null ? StartingAfterPaging.fromJson(
-      json['pagination'] as Map<String, dynamic>
-    ) : null,
-    sort: json['sort'] != null ? CompanySearchRequestSort.fromJson(json['sort'] as Map<String, dynamic>) : null,
-  ), json);
+  factory CompanySearchRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CompanySearchRequest(
+            query: sdkRequired<CompanySearchRequestQuery>(
+              json['query'] != null
+                  ? CompanySearchRequestQuery.fromJson(json['query'])
+                  : null,
+              'query',
+            ),
+            pagination: json['pagination'] != null
+                ? StartingAfterPaging.fromJson(
+                    json['pagination'] as Map<String, dynamic>)
+                : null,
+            sort: json['sort'] != null
+                ? CompanySearchRequestSort.fromJson(
+                    json['sort'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'pagination'}),
-    'query': query.toJson(),
-    if (pagination case final value?) 'pagination': value.toJson(),
-    if (sort case final value?) 'sort': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'pagination'}),
+        'query': query.toJson(),
+        if (pagination case final value?) 'pagination': value.toJson(),
+        if (sort case final value?) 'sort': value.toJson(),
+      };
 }
 
 sealed class CompanySearchRequestQuery extends SdkUnion {
@@ -88,23 +120,31 @@ sealed class CompanySearchRequestQuery extends SdkUnion {
   factory CompanySearchRequestQuery.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<CompanySearchRequestQuery>(json, [
-        () => CompanySearchRequestQuerySingleFilter(SingleFilterSearchRequest.fromJson(json)),
-        () => CompanySearchRequestQueryMultipleFilter(MultipleFilterSearchRequest.fromJson(json)),
+        () => CompanySearchRequestQuerySingleFilter(
+            SingleFilterSearchRequest.fromJson(json)),
+        () => CompanySearchRequestQueryMultipleFilter(
+            MultipleFilterSearchRequest.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for CompanySearchRequestQuery");
   }
 }
 
-final class CompanySearchRequestQuerySingleFilter extends CompanySearchRequestQuery {
+final class CompanySearchRequestQuerySingleFilter
+    extends CompanySearchRequestQuery {
   final SingleFilterSearchRequest value;
   const CompanySearchRequestQuerySingleFilter(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CompanySearchRequestQueryMultipleFilter extends CompanySearchRequestQuery {
+final class CompanySearchRequestQueryMultipleFilter
+    extends CompanySearchRequestQuery {
   final MultipleFilterSearchRequest value;
   const CompanySearchRequestQueryMultipleFilter(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

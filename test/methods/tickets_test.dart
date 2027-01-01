@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/tickets.dart' as tickets_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -42,12 +43,18 @@ void main() {
       final actual = await tickets_methods.createTicket(
         config,
         ticketTypeId: '1234',
-        contacts: [CreateTicketRequestContactsItem.fromJson({'id': '6762f2d81bb69f9f2193bc54'})],
+        contacts: [
+          CreateTicketRequestContactsItem.fromJson(
+              {'id': '6762f2d81bb69f9f2193bc54'})
+        ],
         intercomVersion: IntercomVersion.fromJson('2.17'),
         conversationToLinkId: null,
         companyId: null,
         createdAt: null,
-        ticketAttributes: {'_default_title_': 'example', '_default_description_': 'there is a problem'},
+        ticketAttributes: {
+          '_default_title_': 'example',
+          '_default_description_': 'there is a problem'
+        },
         assignment: null,
         channel: CreateTicketRequestBodyChannel.fromJson('email'),
         skipNotifications: null,
@@ -62,12 +69,18 @@ void main() {
         () => tickets_methods.createTicket(
           config,
           ticketTypeId: '1234',
-          contacts: [CreateTicketRequestContactsItem.fromJson({'id': '6762f2d81bb69f9f2193bc54'})],
+          contacts: [
+            CreateTicketRequestContactsItem.fromJson(
+                {'id': '6762f2d81bb69f9f2193bc54'})
+          ],
           intercomVersion: IntercomVersion.fromJson('2.17'),
           conversationToLinkId: null,
           companyId: null,
           createdAt: null,
-          ticketAttributes: {'_default_title_': 'example', '_default_description_': 'there is a problem'},
+          ticketAttributes: {
+            '_default_title_': 'example',
+            '_default_description_': 'there is a problem'
+          },
           assignment: null,
           channel: CreateTicketRequestBodyChannel.fromJson('email'),
           skipNotifications: null,
@@ -102,12 +115,18 @@ void main() {
       final actual = await tickets_methods.enqueueCreateTicket(
         config,
         ticketTypeId: '1234',
-        contacts: [CreateTicketRequestContactsItem.fromJson({'id': '6762f2d81bb69f9f2193bc54'})],
+        contacts: [
+          CreateTicketRequestContactsItem.fromJson(
+              {'id': '6762f2d81bb69f9f2193bc54'})
+        ],
         intercomVersion: IntercomVersion.fromJson('2.17'),
         conversationToLinkId: null,
         companyId: null,
         createdAt: null,
-        ticketAttributes: {'_default_title_': 'example', '_default_description_': 'there is a problem'},
+        ticketAttributes: {
+          '_default_title_': 'example',
+          '_default_description_': 'there is a problem'
+        },
         assignment: null,
         channel: EnqueueCreateTicketRequestBodyChannel.fromJson('email'),
         skipNotifications: null,
@@ -115,19 +134,26 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('enqueueCreateTicket answers 400 with its declared error body', () async {
+    test('enqueueCreateTicket answers 400 with its declared error body',
+        () async {
       final example = MethodExample('enqueueCreateTicket', '400');
       await example.expectError(
         400,
         () => tickets_methods.enqueueCreateTicket(
           config,
           ticketTypeId: '1234',
-          contacts: [CreateTicketRequestContactsItem.fromJson({'id': '6762f2d81bb69f9f2193bc54'})],
+          contacts: [
+            CreateTicketRequestContactsItem.fromJson(
+                {'id': '6762f2d81bb69f9f2193bc54'})
+          ],
           intercomVersion: IntercomVersion.fromJson('2.17'),
           conversationToLinkId: null,
           companyId: null,
           createdAt: null,
-          ticketAttributes: {'_default_title_': 'example', '_default_description_': 'there is a problem'},
+          ticketAttributes: {
+            '_default_title_': 'example',
+            '_default_description_': 'there is a problem'
+          },
           assignment: null,
           channel: EnqueueCreateTicketRequestBodyChannel.fromJson('email'),
           skipNotifications: null,
@@ -168,7 +194,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('linkTicketsConversation answers 400 with its declared error body', () async {
+    test('linkTicketsConversation answers 400 with its declared error body',
+        () async {
       final example = MethodExample('linkTicketsConversation', '400');
       await example.expectError(
         400,
@@ -209,7 +236,8 @@ void main() {
       final example = MethodExample('searchTickets');
       final actual = await tickets_methods.searchTickets(
         config,
-        query: SearchRequestQuery.fromJson((example.argument('query') as Map).cast<String, dynamic>()),
+        query: SearchRequestQuery.fromJson(
+            (example.argument('query') as Map).cast<String, dynamic>()),
         intercomVersion: IntercomVersion.fromJson('2.17'),
         pagination: StartingAfterPaging.fromJson({'per_page': 5}),
       );
@@ -227,7 +255,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('unlinkTicketConversation answers 400 with its declared error body', () async {
+    test('unlinkTicketConversation answers 400 with its declared error body',
+        () async {
       final example = MethodExample('unlinkTicketConversation', '400');
       await example.expectError(
         400,
@@ -246,7 +275,10 @@ void main() {
         config,
         ticketId: 'ticket-1',
         intercomVersion: IntercomVersion.fromJson('2.17'),
-        ticketAttributes: {'_default_title_': 'example', '_default_description_': 'there is a problem'},
+        ticketAttributes: {
+          '_default_title_': 'example',
+          '_default_description_': 'there is a problem'
+        },
         ticketStateId: '123',
         companyId: null,
         open: true,
@@ -267,7 +299,10 @@ void main() {
           config,
           ticketId: 'ticket-1',
           intercomVersion: IntercomVersion.fromJson('2.17'),
-          ticketAttributes: {'_default_title_': 'example', '_default_description_': 'there is a problem'},
+          ticketAttributes: {
+            '_default_title_': 'example',
+            '_default_description_': 'there is a problem'
+          },
           ticketStateId: '123',
           companyId: null,
           open: true,

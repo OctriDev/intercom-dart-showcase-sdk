@@ -7,6 +7,7 @@ part of 'shared.dart';
 class SubscriptionTypeList implements SdkJsonModel {
   /// The type of the object
   final SubscriptionTypeListType? type;
+
   /// A list of subscription type objects associated with the workspace .
   final List<SubscriptionType>? data;
 
@@ -20,19 +21,33 @@ class SubscriptionTypeList implements SdkJsonModel {
   SubscriptionTypeList _copyWith({
     Object? type = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => SubscriptionTypeList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SubscriptionTypeListType?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<SubscriptionType>?,
-  );
+  }) =>
+      SubscriptionTypeList(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SubscriptionTypeListType?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<SubscriptionType>?,
+      );
 
-  factory SubscriptionTypeList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SubscriptionTypeList(
-    type: json['type'] != null ? SubscriptionTypeListType.fromJson(json['type'] as String) : null,
-    data: (json['data'] as List?)?.map((e) => SubscriptionType.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory SubscriptionTypeList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SubscriptionTypeList(
+            type: json['type'] != null
+                ? SubscriptionTypeListType.fromJson(json['type'] as String)
+                : null,
+            data: (json['data'] as List?)
+                ?.map(
+                    (e) => SubscriptionType.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

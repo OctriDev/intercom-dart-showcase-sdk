@@ -7,37 +7,51 @@ part of 'news.dart';
 class DeletedObject implements SdkJsonModel {
   /// The unique identifier for the news item which you provided in the URL.
   final String? id;
+
   /// The type of object which was deleted - news-item.
   final DeletedObjectObject? object;
+
   /// Whether the news item was deleted successfully or not.
   final bool? deleted;
 
   const DeletedObject({this.id, this.object, this.deleted});
 
-  DeletedObject Function({String? id, DeletedObjectObject? object, bool? deleted}) get copyWith => _copyWith;
+  DeletedObject Function(
+      {String? id,
+      DeletedObjectObject? object,
+      bool? deleted}) get copyWith => _copyWith;
 
   DeletedObject _copyWith({
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => DeletedObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as DeletedObjectObject?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-  );
+  }) =>
+      DeletedObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as DeletedObjectObject?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+      );
 
-  factory DeletedObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeletedObject(
-    id: json['id'] as String?,
-    object: json['object'] != null ? DeletedObjectObject.fromJson(json['object'] as String) : null,
-    deleted: json['deleted'] as bool?,
-  ), json);
+  factory DeletedObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DeletedObject(
+        id: json['id'] as String?,
+        object: json['object'] != null
+            ? DeletedObjectObject.fromJson(json['object'] as String)
+            : null,
+        deleted: json['deleted'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value.toJson(),
-    if (deleted case final value?) 'deleted': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value.toJson(),
+        if (deleted case final value?) 'deleted': value,
+      };
 }
 
 /// A News Item is a content type in Intercom enabling you to announce product updates, company news, promotions, events
@@ -45,18 +59,25 @@ class DeletedObject implements SdkJsonModel {
 class NewsItemRequest implements SdkJsonModel {
   /// The title of the news item.
   final String title;
+
   /// The news item body, which may contain HTML.
   final String? body;
+
   /// The id of the sender of the news item. Must be a teammate on the workspace.
   final int senderId;
+
   /// News items will not be visible to your users in the assigned newsfeeds until they are set live.
   final NewsItemRequestState? state;
+
   /// When set to `true`, the news item will appear in the messenger newsfeed without showing a notification badge.
   final bool? deliverSilently;
+
   /// Label names displayed to users to categorize the news item.
   final List<String>? labels;
+
   /// Ordered list of emoji reactions to the news item. When empty, reactions are disabled.
   final List<String?>? reactions;
+
   /// A list of newsfeed_assignments to assign to the specified newsfeed.
   final List<NewsfeedAssignment>? newsfeedAssignments;
 
@@ -91,56 +112,80 @@ class NewsItemRequest implements SdkJsonModel {
     Object? labels = sdkOmittedValue,
     Object? reactions = sdkOmittedValue,
     Object? newsfeedAssignments = sdkOmittedValue,
-  }) => NewsItemRequest(
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    senderId: identical(senderId, sdkOmittedValue) ? this.senderId : senderId as int,
-    state: identical(state, sdkOmittedValue) ? this.state : state as NewsItemRequestState?,
-    deliverSilently: identical(deliverSilently, sdkOmittedValue) ? this.deliverSilently : deliverSilently as bool?,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<String>?,
-    reactions: identical(reactions, sdkOmittedValue) ? this.reactions : reactions as List<String?>?,
-    newsfeedAssignments: identical(
-      newsfeedAssignments,
-      sdkOmittedValue,
-    ) ? this.newsfeedAssignments : newsfeedAssignments as List<NewsfeedAssignment>?,
-  );
+  }) =>
+      NewsItemRequest(
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        senderId: identical(senderId, sdkOmittedValue)
+            ? this.senderId
+            : senderId as int,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as NewsItemRequestState?,
+        deliverSilently: identical(deliverSilently, sdkOmittedValue)
+            ? this.deliverSilently
+            : deliverSilently as bool?,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<String>?,
+        reactions: identical(reactions, sdkOmittedValue)
+            ? this.reactions
+            : reactions as List<String?>?,
+        newsfeedAssignments: identical(
+          newsfeedAssignments,
+          sdkOmittedValue,
+        )
+            ? this.newsfeedAssignments
+            : newsfeedAssignments as List<NewsfeedAssignment>?,
+      );
 
-  factory NewsItemRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NewsItemRequest(
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    body: json['body'] as String?,
-    senderId: sdkRequired<int>((json['sender_id'] as num?)?.toInt(), 'sender_id'),
-    state: json['state'] != null ? NewsItemRequestState.fromJson(json['state'] as String) : null,
-    deliverSilently: json['deliver_silently'] as bool?,
-    labels: (json['labels'] as List?)?.map((e) => e as String).toList(),
-    reactions: (json['reactions'] as List?)?.map((e) => e == null ? null : e as String).toList(),
-    newsfeedAssignments: (json['newsfeed_assignments'] as List?)?.map(
-      (e) => NewsfeedAssignment.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory NewsItemRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NewsItemRequest(
+        title: sdkRequired<String>(json['title'] as String?, 'title'),
+        body: json['body'] as String?,
+        senderId:
+            sdkRequired<int>((json['sender_id'] as num?)?.toInt(), 'sender_id'),
+        state: json['state'] != null
+            ? NewsItemRequestState.fromJson(json['state'] as String)
+            : null,
+        deliverSilently: json['deliver_silently'] as bool?,
+        labels: (json['labels'] as List?)?.map((e) => e as String).toList(),
+        reactions: (json['reactions'] as List?)
+            ?.map((e) => e == null ? null : e as String)
+            .toList(),
+        newsfeedAssignments: (json['newsfeed_assignments'] as List?)
+            ?.map((e) => NewsfeedAssignment.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'title': title,
-    if (body case final value?) 'body': value,
-    'sender_id': senderId,
-    if (state case final value?) 'state': value.toJson(),
-    if (deliverSilently case final value?) 'deliver_silently': value,
-    if (labels case final value?) 'labels': value,
-    if (reactions case final value?) 'reactions': value,
-    if (newsfeedAssignments case final value?) 'newsfeed_assignments': value.map((item) => item.toJson()).toList(),
-  };
+        'title': title,
+        if (body case final value?) 'body': value,
+        'sender_id': senderId,
+        if (state case final value?) 'state': value.toJson(),
+        if (deliverSilently case final value?) 'deliver_silently': value,
+        if (labels case final value?) 'labels': value,
+        if (reactions case final value?) 'reactions': value,
+        if (newsfeedAssignments case final value?)
+          'newsfeed_assignments': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Paginated Response
 class PaginatedResponse implements SdkJsonModel {
   /// The type of object
   final PaginatedResponseType? type;
+
   /// Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts of data.
   /// A "cursor" or pointer is used to keep track of the current position in the result set, allowing the API to return
   /// the data in small chunks or "pages" as needed.
   final CursorPages? pages;
+
   /// A count of the total number of objects.
   final int? totalCount;
+
   /// An array of Objects
   final List<PaginatedResponseDataItem>? data;
 
@@ -158,27 +203,46 @@ class PaginatedResponse implements SdkJsonModel {
     Object? pages = sdkOmittedValue,
     Object? totalCount = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => PaginatedResponse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as PaginatedResponseType?,
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as CursorPages?,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<PaginatedResponseDataItem>?,
-  );
+  }) =>
+      PaginatedResponse(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as PaginatedResponseType?,
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as CursorPages?,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<PaginatedResponseDataItem>?,
+      );
 
-  factory PaginatedResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PaginatedResponse(
-    type: json['type'] != null ? PaginatedResponseType.fromJson(json['type'] as String) : null,
-    pages: json['pages'] != null ? CursorPages.fromJson(json['pages'] as Map<String, dynamic>) : null,
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    data: (json['data'] as List?)?.map((e) => PaginatedResponseDataItem.fromJson(e)).toList(),
-  ), json);
+  factory PaginatedResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PaginatedResponse(
+            type: json['type'] != null
+                ? PaginatedResponseType.fromJson(json['type'] as String)
+                : null,
+            pages: json['pages'] != null
+                ? CursorPages.fromJson(json['pages'] as Map<String, dynamic>)
+                : null,
+            totalCount: (json['total_count'] as num?)?.toInt(),
+            data: (json['data'] as List?)
+                ?.map((e) => PaginatedResponseDataItem.fromJson(e))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (pages case final value?) 'pages': value.toJson(),
-    if (totalCount case final value?) 'total_count': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (pages case final value?) 'pages': value.toJson(),
+        if (totalCount case final value?) 'total_count': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 sealed class PaginatedResponseDataItem extends SdkUnion {
@@ -189,7 +253,9 @@ sealed class PaginatedResponseDataItem extends SdkUnion {
         () => PaginatedResponseDataItemNews(NewsItem.fromJson(json)),
         () => PaginatedResponseDataItemNewsfeed(Newsfeed.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for PaginatedResponseDataItem");
   }
@@ -198,11 +264,14 @@ sealed class PaginatedResponseDataItem extends SdkUnion {
 final class PaginatedResponseDataItemNews extends PaginatedResponseDataItem {
   final NewsItem value;
   const PaginatedResponseDataItemNews(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class PaginatedResponseDataItemNewsfeed extends PaginatedResponseDataItem {
+final class PaginatedResponseDataItemNewsfeed
+    extends PaginatedResponseDataItem {
   final Newsfeed value;
   const PaginatedResponseDataItemNewsfeed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

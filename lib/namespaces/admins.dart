@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class AdminsNamespace {
   final ClientConfig _config;
   AdminsNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves details for the authenticated user and the embedded app workspace. Use this endpoint to identify the
   /// admin associated with the active API authorization; the response includes `email_verified` for custom sign-in
   /// flows. &lt;Callout type="warning"&gt;Do not accept sign-ins from admins whose email address is unverified, because
@@ -18,7 +19,8 @@ class AdminsNamespace {
   Future<AdminWithApp> identify(
       {IntercomVersion? intercomVersion,
       RequestOptions? requestOptions}) async {
-    return admins_methods.identifyAdmin(_config, intercomVersion: intercomVersion, requestOptions: requestOptions);
+    return admins_methods.identifyAdmin(_config,
+        intercomVersion: intercomVersion, requestOptions: requestOptions);
   }
 
   /// Sets an admin's away status for the Inbox. Provide `away_mode_enabled` and `away_mode_reassign` to control the
@@ -134,5 +136,4 @@ class AdminsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

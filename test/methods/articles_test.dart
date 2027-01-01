@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/articles.dart' as articles_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -21,7 +22,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('attachArticlesTag answers 401 with its declared error body', () async {
+    test('attachArticlesTag answers 401 with its declared error body',
+        () async {
       final example = MethodExample('attachArticlesTag', '401');
       await example.expectError(
         401,
@@ -49,8 +51,8 @@ void main() {
         parentId: 145,
         parentType: 'collection',
         translatedContent: ArticleTranslatedContentRequest.fromJson(
-          (example.argument('translatedContent') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('translatedContent') as Map)
+                .cast<String, dynamic>()),
         folderId: null,
         audienceIds: null,
         aiChatbotAvailability: null,
@@ -78,8 +80,8 @@ void main() {
           parentId: 145,
           parentType: 'collection',
           translatedContent: ArticleTranslatedContentRequest.fromJson(
-            (example.argument('translatedContent') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('translatedContent') as Map)
+                  .cast<String, dynamic>()),
           folderId: null,
           audienceIds: null,
           aiChatbotAvailability: null,
@@ -105,7 +107,8 @@ void main() {
       final example = MethodExample('deleteArticle', '401');
       await example.expectError(
         401,
-        () => articles_methods.deleteArticle(config, articleId: 123, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => articles_methods.deleteArticle(config,
+            articleId: 123, intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -120,7 +123,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('detachArticlesTag answers 401 with its declared error body', () async {
+    test('detachArticlesTag answers 401 with its declared error body',
+        () async {
       final example = MethodExample('detachArticlesTag', '401');
       await example.expectError(
         401,
@@ -135,7 +139,8 @@ void main() {
 
     test('listArticles', () async {
       final example = MethodExample('listArticles');
-      final actual = await articles_methods.listArticles(config, intercomVersion: IntercomVersion.fromJson('2.17'));
+      final actual = await articles_methods.listArticles(config,
+          intercomVersion: IntercomVersion.fromJson('2.17'));
       example.expectAnswer(actual);
     });
 
@@ -143,7 +148,8 @@ void main() {
       final example = MethodExample('listArticles', '401');
       await example.expectError(
         401,
-        () => articles_methods.listArticles(config, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => articles_methods.listArticles(config,
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -160,7 +166,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listArticleVersions answers 400 with its declared error body', () async {
+    test('listArticleVersions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listArticleVersions', '400');
       await example.expectError(
         400,
@@ -186,7 +193,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('publishArticleDraft answers 401 with its declared error body', () async {
+    test('publishArticleDraft answers 401 with its declared error body',
+        () async {
       final example = MethodExample('publishArticleDraft', '401');
       await example.expectError(
         401,
@@ -231,11 +239,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveArticleDraft answers 401 with its declared error body', () async {
+    test('retrieveArticleDraft answers 401 with its declared error body',
+        () async {
       final example = MethodExample('retrieveArticleDraft', '401');
       await example.expectError(
         401,
-        () => articles_methods.retrieveArticleDraft(config, id: 123, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => articles_methods.retrieveArticleDraft(config,
+            id: 123, intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -251,7 +261,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveArticleVersion answers 400 with its declared error body', () async {
+    test('retrieveArticleVersion answers 400 with its declared error body',
+        () async {
       final example = MethodExample('retrieveArticleVersion', '400');
       await example.expectError(
         400,
@@ -319,7 +330,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('stageArticleDraft answers 401 with its declared error body', () async {
+    test('stageArticleDraft answers 401 with its declared error body',
+        () async {
       final example = MethodExample('stageArticleDraft', '401');
       await example.expectError(
         401,

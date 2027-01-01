@@ -8,32 +8,39 @@ part of 'contacts.dart';
 class MergePreviewReassignmentsConversations implements SdkJsonModel {
   /// The number of non-ticket conversations on the lead that would be reassigned to the surviving contact.
   final int from;
+
   /// The number of non-ticket conversations the surviving contact already has.
   final int into;
 
-  const MergePreviewReassignmentsConversations({required this.from, required this.into});
+  const MergePreviewReassignmentsConversations(
+      {required this.from, required this.into});
 
-  MergePreviewReassignmentsConversations Function({int from, int into}) get copyWith => _copyWith;
+  MergePreviewReassignmentsConversations Function({int from, int into})
+      get copyWith => _copyWith;
 
   MergePreviewReassignmentsConversations _copyWith({
     Object? from = sdkOmittedValue,
     Object? into = sdkOmittedValue,
-  }) => MergePreviewReassignmentsConversations(
-    from: identical(from, sdkOmittedValue) ? this.from : from as int,
-    into: identical(into, sdkOmittedValue) ? this.into : into as int,
-  );
+  }) =>
+      MergePreviewReassignmentsConversations(
+        from: identical(from, sdkOmittedValue) ? this.from : from as int,
+        into: identical(into, sdkOmittedValue) ? this.into : into as int,
+      );
 
-  factory MergePreviewReassignmentsConversations.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MergePreviewReassignmentsConversations(
-    from: sdkRequired<int>((json['from'] as num?)?.toInt(), 'from'),
-    into: sdkRequired<int>((json['into'] as num?)?.toInt(), 'into'),
-  ), json);
+  factory MergePreviewReassignmentsConversations.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MergePreviewReassignmentsConversations(
+            from: sdkRequired<int>((json['from'] as num?)?.toInt(), 'from'),
+            into: sdkRequired<int>((json['into'] as num?)?.toInt(), 'into'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-    'into': into,
-  };
+        'from': from,
+        'into': into,
+      };
 }
 
 /// Tickets, meaning conversations of any ticket type. Counted separately from `conversations` so a single conversation
@@ -41,128 +48,153 @@ class MergePreviewReassignmentsConversations implements SdkJsonModel {
 class MergePreviewReassignmentsTickets implements SdkJsonModel {
   /// The number of tickets on the lead that would be reassigned to the surviving contact.
   final int from;
+
   /// The number of tickets the surviving contact already has.
   final int into;
 
-  const MergePreviewReassignmentsTickets({required this.from, required this.into});
+  const MergePreviewReassignmentsTickets(
+      {required this.from, required this.into});
 
-  MergePreviewReassignmentsTickets Function({int from, int into}) get copyWith => _copyWith;
+  MergePreviewReassignmentsTickets Function({int from, int into})
+      get copyWith => _copyWith;
 
   MergePreviewReassignmentsTickets _copyWith({
     Object? from = sdkOmittedValue,
     Object? into = sdkOmittedValue,
-  }) => MergePreviewReassignmentsTickets(
-    from: identical(from, sdkOmittedValue) ? this.from : from as int,
-    into: identical(into, sdkOmittedValue) ? this.into : into as int,
-  );
+  }) =>
+      MergePreviewReassignmentsTickets(
+        from: identical(from, sdkOmittedValue) ? this.from : from as int,
+        into: identical(into, sdkOmittedValue) ? this.into : into as int,
+      );
 
-  factory MergePreviewReassignmentsTickets.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MergePreviewReassignmentsTickets(
-    from: sdkRequired<int>((json['from'] as num?)?.toInt(), 'from'),
-    into: sdkRequired<int>((json['into'] as num?)?.toInt(), 'into'),
-  ), json);
+  factory MergePreviewReassignmentsTickets.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MergePreviewReassignmentsTickets(
+            from: sdkRequired<int>((json['from'] as num?)?.toInt(), 'from'),
+            into: sdkRequired<int>((json['into'] as num?)?.toInt(), 'into'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-    'into': into,
-  };
+        'from': from,
+        'into': into,
+      };
 }
 
 /// Phone calls. Present only for phone-lead merges.
 class MergePreviewReassignmentsPhoneCalls implements SdkJsonModel {
   /// The number of phone calls on the lead that would be reassigned to the surviving contact.
   final int from;
+
   /// The number of phone calls the surviving contact already has.
   final int into;
 
-  const MergePreviewReassignmentsPhoneCalls({required this.from, required this.into});
+  const MergePreviewReassignmentsPhoneCalls(
+      {required this.from, required this.into});
 
-  MergePreviewReassignmentsPhoneCalls Function({int from, int into}) get copyWith => _copyWith;
+  MergePreviewReassignmentsPhoneCalls Function({int from, int into})
+      get copyWith => _copyWith;
 
   MergePreviewReassignmentsPhoneCalls _copyWith({
     Object? from = sdkOmittedValue,
     Object? into = sdkOmittedValue,
-  }) => MergePreviewReassignmentsPhoneCalls(
-    from: identical(from, sdkOmittedValue) ? this.from : from as int,
-    into: identical(into, sdkOmittedValue) ? this.into : into as int,
-  );
+  }) =>
+      MergePreviewReassignmentsPhoneCalls(
+        from: identical(from, sdkOmittedValue) ? this.from : from as int,
+        into: identical(into, sdkOmittedValue) ? this.into : into as int,
+      );
 
-  factory MergePreviewReassignmentsPhoneCalls.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MergePreviewReassignmentsPhoneCalls(
-    from: sdkRequired<int>((json['from'] as num?)?.toInt(), 'from'),
-    into: sdkRequired<int>((json['into'] as num?)?.toInt(), 'into'),
-  ), json);
+  factory MergePreviewReassignmentsPhoneCalls.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MergePreviewReassignmentsPhoneCalls(
+            from: sdkRequired<int>((json['from'] as num?)?.toInt(), 'from'),
+            into: sdkRequired<int>((json['into'] as num?)?.toInt(), 'into'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-    'into': into,
-  };
+        'from': from,
+        'into': into,
+      };
 }
 
 /// Tags. `from` counts only tags the surviving contact does not already have.
 class MergePreviewReassignmentsTags implements SdkJsonModel {
   /// The number of tags on the lead that would be added to the surviving contact.
   final int from;
+
   /// The number of tags the surviving contact already has.
   final int into;
 
   const MergePreviewReassignmentsTags({required this.from, required this.into});
 
-  MergePreviewReassignmentsTags Function({int from, int into}) get copyWith => _copyWith;
+  MergePreviewReassignmentsTags Function({int from, int into}) get copyWith =>
+      _copyWith;
 
   MergePreviewReassignmentsTags _copyWith({
     Object? from = sdkOmittedValue,
     Object? into = sdkOmittedValue,
-  }) => MergePreviewReassignmentsTags(
-    from: identical(from, sdkOmittedValue) ? this.from : from as int,
-    into: identical(into, sdkOmittedValue) ? this.into : into as int,
-  );
+  }) =>
+      MergePreviewReassignmentsTags(
+        from: identical(from, sdkOmittedValue) ? this.from : from as int,
+        into: identical(into, sdkOmittedValue) ? this.into : into as int,
+      );
 
   factory MergePreviewReassignmentsTags.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MergePreviewReassignmentsTags(
-    from: sdkRequired<int>((json['from'] as num?)?.toInt(), 'from'),
-    into: sdkRequired<int>((json['into'] as num?)?.toInt(), 'into'),
-  ), json);
+      sdkKeepRawJson(
+          MergePreviewReassignmentsTags(
+            from: sdkRequired<int>((json['from'] as num?)?.toInt(), 'from'),
+            into: sdkRequired<int>((json['into'] as num?)?.toInt(), 'into'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-    'into': into,
-  };
+        'from': from,
+        'into': into,
+      };
 }
 
 /// Notes attached to the contact.
 class MergePreviewReassignmentsNotes implements SdkJsonModel {
   /// The number of notes on the lead that would be reassigned to the surviving contact.
   final int from;
+
   /// The number of notes the surviving contact already has.
   final int into;
 
-  const MergePreviewReassignmentsNotes({required this.from, required this.into});
+  const MergePreviewReassignmentsNotes(
+      {required this.from, required this.into});
 
-  MergePreviewReassignmentsNotes Function({int from, int into}) get copyWith => _copyWith;
+  MergePreviewReassignmentsNotes Function({int from, int into}) get copyWith =>
+      _copyWith;
 
   MergePreviewReassignmentsNotes _copyWith({
     Object? from = sdkOmittedValue,
     Object? into = sdkOmittedValue,
-  }) => MergePreviewReassignmentsNotes(
-    from: identical(from, sdkOmittedValue) ? this.from : from as int,
-    into: identical(into, sdkOmittedValue) ? this.into : into as int,
-  );
+  }) =>
+      MergePreviewReassignmentsNotes(
+        from: identical(from, sdkOmittedValue) ? this.from : from as int,
+        into: identical(into, sdkOmittedValue) ? this.into : into as int,
+      );
 
   factory MergePreviewReassignmentsNotes.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MergePreviewReassignmentsNotes(
-    from: sdkRequired<int>((json['from'] as num?)?.toInt(), 'from'),
-    into: sdkRequired<int>((json['into'] as num?)?.toInt(), 'into'),
-  ), json);
+      sdkKeepRawJson(
+          MergePreviewReassignmentsNotes(
+            from: sdkRequired<int>((json['from'] as num?)?.toInt(), 'from'),
+            into: sdkRequired<int>((json['into'] as num?)?.toInt(), 'into'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-    'into': into,
-  };
+        'from': from,
+        'into': into,
+      };
 }
 
 /// Two counts per object type — `from`, how many are on the lead and would move to the surviving contact, and `into`,
@@ -172,17 +204,26 @@ class MergePreviewReassignments implements SdkJsonModel {
   /// Distinct non-ticket conversations, counting both conversations the contact owns and conversations it participates
   /// in. Tickets are excluded here and reported separately under `tickets`.
   final MergePreviewReassignmentsConversations? conversations;
+
   /// Tickets, meaning conversations of any ticket type. Counted separately from `conversations` so a single
   /// conversation is never counted twice.
   final MergePreviewReassignmentsTickets? tickets;
+
   /// Phone calls. Present only for phone-lead merges.
   final MergePreviewReassignmentsPhoneCalls? phoneCalls;
+
   /// Tags. `from` counts only tags the surviving contact does not already have.
   final MergePreviewReassignmentsTags? tags;
+
   /// Notes attached to the contact.
   final MergePreviewReassignmentsNotes? notes;
 
-  const MergePreviewReassignments({this.conversations, this.tickets, this.phoneCalls, this.tags, this.notes});
+  const MergePreviewReassignments(
+      {this.conversations,
+      this.tickets,
+      this.phoneCalls,
+      this.tags,
+      this.notes});
 
   MergePreviewReassignments Function({
     MergePreviewReassignmentsConversations? conversations,
@@ -198,42 +239,63 @@ class MergePreviewReassignments implements SdkJsonModel {
     Object? phoneCalls = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
     Object? notes = sdkOmittedValue,
-  }) => MergePreviewReassignments(
-    conversations: identical(
-      conversations,
-      sdkOmittedValue,
-    ) ? this.conversations : conversations as MergePreviewReassignmentsConversations?,
-    tickets: identical(tickets, sdkOmittedValue) ? this.tickets : tickets as MergePreviewReassignmentsTickets?,
-    phoneCalls: identical(
-      phoneCalls,
-      sdkOmittedValue,
-    ) ? this.phoneCalls : phoneCalls as MergePreviewReassignmentsPhoneCalls?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as MergePreviewReassignmentsTags?,
-    notes: identical(notes, sdkOmittedValue) ? this.notes : notes as MergePreviewReassignmentsNotes?,
-  );
+  }) =>
+      MergePreviewReassignments(
+        conversations: identical(
+          conversations,
+          sdkOmittedValue,
+        )
+            ? this.conversations
+            : conversations as MergePreviewReassignmentsConversations?,
+        tickets: identical(tickets, sdkOmittedValue)
+            ? this.tickets
+            : tickets as MergePreviewReassignmentsTickets?,
+        phoneCalls: identical(
+          phoneCalls,
+          sdkOmittedValue,
+        )
+            ? this.phoneCalls
+            : phoneCalls as MergePreviewReassignmentsPhoneCalls?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as MergePreviewReassignmentsTags?,
+        notes: identical(notes, sdkOmittedValue)
+            ? this.notes
+            : notes as MergePreviewReassignmentsNotes?,
+      );
 
-  factory MergePreviewReassignments.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MergePreviewReassignments(
-    conversations: json['conversations'] != null ? MergePreviewReassignmentsConversations.fromJson(
-      json['conversations'] as Map<String, dynamic>
-    ) : null,
-    tickets: json['tickets'] != null
-      ? MergePreviewReassignmentsTickets.fromJson(json['tickets'] as Map<String, dynamic>)
-      : null,
-    phoneCalls: json['phone_calls'] != null ? MergePreviewReassignmentsPhoneCalls.fromJson(
-      json['phone_calls'] as Map<String, dynamic>
-    ) : null,
-    tags: json['tags'] != null ? MergePreviewReassignmentsTags.fromJson(json['tags'] as Map<String, dynamic>) : null,
-    notes: json['notes'] != null
-      ? MergePreviewReassignmentsNotes.fromJson(json['notes'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory MergePreviewReassignments.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MergePreviewReassignments(
+            conversations: json['conversations'] != null
+                ? MergePreviewReassignmentsConversations.fromJson(
+                    json['conversations'] as Map<String, dynamic>)
+                : null,
+            tickets: json['tickets'] != null
+                ? MergePreviewReassignmentsTickets.fromJson(
+                    json['tickets'] as Map<String, dynamic>)
+                : null,
+            phoneCalls: json['phone_calls'] != null
+                ? MergePreviewReassignmentsPhoneCalls.fromJson(
+                    json['phone_calls'] as Map<String, dynamic>)
+                : null,
+            tags: json['tags'] != null
+                ? MergePreviewReassignmentsTags.fromJson(
+                    json['tags'] as Map<String, dynamic>)
+                : null,
+            notes: json['notes'] != null
+                ? MergePreviewReassignmentsNotes.fromJson(
+                    json['notes'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (conversations case final value?) 'conversations': value.toJson(),
-    if (tickets case final value?) 'tickets': value.toJson(),
-    if (phoneCalls case final value?) 'phone_calls': value.toJson(),
-    if (tags case final value?) 'tags': value.toJson(),
-    if (notes case final value?) 'notes': value.toJson(),
-  };
+        if (conversations case final value?) 'conversations': value.toJson(),
+        if (tickets case final value?) 'tickets': value.toJson(),
+        if (phoneCalls case final value?) 'phone_calls': value.toJson(),
+        if (tags case final value?) 'tags': value.toJson(),
+        if (notes case final value?) 'notes': value.toJson(),
+      };
 }

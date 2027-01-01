@@ -7,18 +7,25 @@ part of 'conversations.dart';
 class AdminReplyConversationRequest implements SdkJsonModel {
   final AdminReplyConversationRequestMessageType messageType;
   final AdminReplyConversationRequestType type;
+
   /// The text body of the reply. Notes accept some HTML formatting. Must be present for comment and note message types.
   final String? body;
+
   /// The id of the admin who is authoring the comment.
   final String adminId;
+
   /// The time the reply was created. If not provided, the current time will be used.
   final int? createdAt;
+
   /// The quick reply options to display to the end user. Must be present for quick_reply message types.
   final List<QuickReplyOption>? replyOptions;
+
   /// A list of image URLs that will be added as attachments. You can include up to 10 URLs.
   final List<String>? attachmentUrls;
+
   /// A list of files that will be added as attachments. You can include up to 10 files
   final List<ConversationAttachmentFiles>? attachmentFiles;
+
   /// Option to disable notifications when replying to a conversation.
   final bool? skipNotifications;
 
@@ -56,65 +63,95 @@ class AdminReplyConversationRequest implements SdkJsonModel {
     Object? attachmentUrls = sdkOmittedValue,
     Object? attachmentFiles = sdkOmittedValue,
     Object? skipNotifications = sdkOmittedValue,
-  }) => AdminReplyConversationRequest(
-    messageType: identical(
-      messageType,
-      sdkOmittedValue,
-    ) ? this.messageType : messageType as AdminReplyConversationRequestMessageType,
-    type: identical(type, sdkOmittedValue) ? this.type : type as AdminReplyConversationRequestType,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    adminId: identical(adminId, sdkOmittedValue) ? this.adminId : adminId as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    replyOptions: identical(
-      replyOptions,
-      sdkOmittedValue,
-    ) ? this.replyOptions : replyOptions as List<QuickReplyOption>?,
-    attachmentUrls: identical(attachmentUrls, sdkOmittedValue) ? this.attachmentUrls : attachmentUrls as List<String>?,
-    attachmentFiles: identical(
-      attachmentFiles,
-      sdkOmittedValue,
-    ) ? this.attachmentFiles : attachmentFiles as List<ConversationAttachmentFiles>?,
-    skipNotifications: identical(
-      skipNotifications,
-      sdkOmittedValue,
-    ) ? this.skipNotifications : skipNotifications as bool?,
-  );
+  }) =>
+      AdminReplyConversationRequest(
+        messageType: identical(
+          messageType,
+          sdkOmittedValue,
+        )
+            ? this.messageType
+            : messageType as AdminReplyConversationRequestMessageType,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AdminReplyConversationRequestType,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        adminId: identical(adminId, sdkOmittedValue)
+            ? this.adminId
+            : adminId as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        replyOptions: identical(
+          replyOptions,
+          sdkOmittedValue,
+        )
+            ? this.replyOptions
+            : replyOptions as List<QuickReplyOption>?,
+        attachmentUrls: identical(attachmentUrls, sdkOmittedValue)
+            ? this.attachmentUrls
+            : attachmentUrls as List<String>?,
+        attachmentFiles: identical(
+          attachmentFiles,
+          sdkOmittedValue,
+        )
+            ? this.attachmentFiles
+            : attachmentFiles as List<ConversationAttachmentFiles>?,
+        skipNotifications: identical(
+          skipNotifications,
+          sdkOmittedValue,
+        )
+            ? this.skipNotifications
+            : skipNotifications as bool?,
+      );
 
   factory AdminReplyConversationRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AdminReplyConversationRequest(
-    messageType: sdkRequired<AdminReplyConversationRequestMessageType>(
-      json['message_type'] != null
-        ? AdminReplyConversationRequestMessageType.fromJson(json['message_type'] as String)
-        : null,
-      'message_type',
-    ),
-    type: sdkRequired<AdminReplyConversationRequestType>(
-      json['type'] != null ? AdminReplyConversationRequestType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    body: json['body'] as String?,
-    adminId: sdkRequired<String>(json['admin_id'] as String?, 'admin_id'),
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    replyOptions: (json['reply_options'] as List?)?.map(
-      (e) => QuickReplyOption.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    attachmentUrls: (json['attachment_urls'] as List?)?.map((e) => e as String).toList(),
-    attachmentFiles: (json['attachment_files'] as List?)?.map(
-      (e) => ConversationAttachmentFiles.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    skipNotifications: json['skip_notifications'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          AdminReplyConversationRequest(
+            messageType: sdkRequired<AdminReplyConversationRequestMessageType>(
+              json['message_type'] != null
+                  ? AdminReplyConversationRequestMessageType.fromJson(
+                      json['message_type'] as String)
+                  : null,
+              'message_type',
+            ),
+            type: sdkRequired<AdminReplyConversationRequestType>(
+              json['type'] != null
+                  ? AdminReplyConversationRequestType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            body: json['body'] as String?,
+            adminId:
+                sdkRequired<String>(json['admin_id'] as String?, 'admin_id'),
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            replyOptions: (json['reply_options'] as List?)
+                ?.map(
+                    (e) => QuickReplyOption.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            attachmentUrls: (json['attachment_urls'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            attachmentFiles: (json['attachment_files'] as List?)
+                ?.map((e) => ConversationAttachmentFiles.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            skipNotifications: json['skip_notifications'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message_type': messageType.toJson(),
-    'type': type.toJson(),
-    if (body case final value?) 'body': value,
-    'admin_id': adminId,
-    if (createdAt case final value?) 'created_at': value,
-    if (replyOptions case final value?) 'reply_options': value.map((item) => item.toJson()).toList(),
-    if (attachmentUrls case final value?) 'attachment_urls': value,
-    if (attachmentFiles case final value?) 'attachment_files': value.map((item) => item.toJson()).toList(),
-    if (skipNotifications case final value?) 'skip_notifications': value,
-  };
+        'message_type': messageType.toJson(),
+        'type': type.toJson(),
+        if (body case final value?) 'body': value,
+        'admin_id': adminId,
+        if (createdAt case final value?) 'created_at': value,
+        if (replyOptions case final value?)
+          'reply_options': value.map((item) => item.toJson()).toList(),
+        if (attachmentUrls case final value?) 'attachment_urls': value,
+        if (attachmentFiles case final value?)
+          'attachment_files': value.map((item) => item.toJson()).toList(),
+        if (skipNotifications case final value?) 'skip_notifications': value,
+      };
 }

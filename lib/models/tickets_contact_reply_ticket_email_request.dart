@@ -6,47 +6,59 @@ part of 'tickets.dart';
 class ContactReplyTicketEmailRequestReplyOptionsItem implements SdkJsonModel {
   /// The text of the chosen reply option.
   final String text;
+
   /// The unique identifier for the quick reply option selected.
   final String uuid;
 
-  const ContactReplyTicketEmailRequestReplyOptionsItem({required this.text, required this.uuid});
+  const ContactReplyTicketEmailRequestReplyOptionsItem(
+      {required this.text, required this.uuid});
 
-  ContactReplyTicketEmailRequestReplyOptionsItem Function({String text, String uuid}) get copyWith => _copyWith;
+  ContactReplyTicketEmailRequestReplyOptionsItem Function(
+      {String text, String uuid}) get copyWith => _copyWith;
 
   ContactReplyTicketEmailRequestReplyOptionsItem _copyWith({
     Object? text = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ContactReplyTicketEmailRequestReplyOptionsItem(
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String,
-  );
+  }) =>
+      ContactReplyTicketEmailRequestReplyOptionsItem(
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String,
+      );
 
-  factory ContactReplyTicketEmailRequestReplyOptionsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ContactReplyTicketEmailRequestReplyOptionsItem(
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    uuid: sdkRequired<String>(json['uuid'] as String?, 'uuid'),
-  ), json);
+  factory ContactReplyTicketEmailRequestReplyOptionsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContactReplyTicketEmailRequestReplyOptionsItem(
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            uuid: sdkRequired<String>(json['uuid'] as String?, 'uuid'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'text': text,
-    'uuid': uuid,
-  };
+        'text': text,
+        'uuid': uuid,
+      };
 }
 
 /// Payload of the request to reply on behalf of a contact using their `email`
 class ContactReplyTicketEmailRequest implements SdkJsonModel {
   final ContactReplyTicketEmailRequestMessageType messageType;
   final ContactReplyTicketEmailRequestType type;
+
   /// The text body of the comment.
   final String body;
+
   /// The time the reply was created. If not provided, the current time will be used.
   final int? createdAt;
+
   /// A list of image URLs that will be added as attachments. You can include up to 10 URLs.
   final List<String>? attachmentUrls;
+
   /// The quick reply selection the contact wishes to respond with. These map to buttons displayed in the Messenger UI
   /// if sent by a bot, or the reply options sent by an Admin via the API.
   final List<ContactReplyTicketEmailRequestReplyOptionsItem>? replyOptions;
+
   /// The email you have defined for the user.
   final String email;
 
@@ -78,51 +90,74 @@ class ContactReplyTicketEmailRequest implements SdkJsonModel {
     Object? attachmentUrls = sdkOmittedValue,
     Object? replyOptions = sdkOmittedValue,
     Object? email = sdkOmittedValue,
-  }) => ContactReplyTicketEmailRequest(
-    messageType: identical(
-      messageType,
-      sdkOmittedValue,
-    ) ? this.messageType : messageType as ContactReplyTicketEmailRequestMessageType,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContactReplyTicketEmailRequestType,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    attachmentUrls: identical(attachmentUrls, sdkOmittedValue) ? this.attachmentUrls : attachmentUrls as List<String>?,
-    replyOptions: identical(
-      replyOptions,
-      sdkOmittedValue,
-    ) ? this.replyOptions : replyOptions as List<ContactReplyTicketEmailRequestReplyOptionsItem>?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-  );
+  }) =>
+      ContactReplyTicketEmailRequest(
+        messageType: identical(
+          messageType,
+          sdkOmittedValue,
+        )
+            ? this.messageType
+            : messageType as ContactReplyTicketEmailRequestMessageType,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContactReplyTicketEmailRequestType,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        attachmentUrls: identical(attachmentUrls, sdkOmittedValue)
+            ? this.attachmentUrls
+            : attachmentUrls as List<String>?,
+        replyOptions: identical(
+          replyOptions,
+          sdkOmittedValue,
+        )
+            ? this.replyOptions
+            : replyOptions
+                as List<ContactReplyTicketEmailRequestReplyOptionsItem>?,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+      );
 
   factory ContactReplyTicketEmailRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ContactReplyTicketEmailRequest(
-    messageType: sdkRequired<ContactReplyTicketEmailRequestMessageType>(
-      json['message_type'] != null
-        ? ContactReplyTicketEmailRequestMessageType.fromJson(json['message_type'] as String)
-        : null,
-      'message_type',
-    ),
-    type: sdkRequired<ContactReplyTicketEmailRequestType>(
-      json['type'] != null ? ContactReplyTicketEmailRequestType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    attachmentUrls: (json['attachment_urls'] as List?)?.map((e) => e as String).toList(),
-    replyOptions: (json['reply_options'] as List?)?.map(
-      (e) => ContactReplyTicketEmailRequestReplyOptionsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-  ), json);
+      sdkKeepRawJson(
+          ContactReplyTicketEmailRequest(
+            messageType: sdkRequired<ContactReplyTicketEmailRequestMessageType>(
+              json['message_type'] != null
+                  ? ContactReplyTicketEmailRequestMessageType.fromJson(
+                      json['message_type'] as String)
+                  : null,
+              'message_type',
+            ),
+            type: sdkRequired<ContactReplyTicketEmailRequestType>(
+              json['type'] != null
+                  ? ContactReplyTicketEmailRequestType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            body: sdkRequired<String>(json['body'] as String?, 'body'),
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            attachmentUrls: (json['attachment_urls'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            replyOptions: (json['reply_options'] as List?)
+                ?.map((e) =>
+                    ContactReplyTicketEmailRequestReplyOptionsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message_type': messageType.toJson(),
-    'type': type.toJson(),
-    'body': body,
-    if (createdAt case final value?) 'created_at': value,
-    if (attachmentUrls case final value?) 'attachment_urls': value,
-    if (replyOptions case final value?) 'reply_options': value.map((item) => item.toJson()).toList(),
-    'email': email,
-  };
+        'message_type': messageType.toJson(),
+        'type': type.toJson(),
+        'body': body,
+        if (createdAt case final value?) 'created_at': value,
+        if (attachmentUrls case final value?) 'attachment_urls': value,
+        if (replyOptions case final value?)
+          'reply_options': value.map((item) => item.toJson()).toList(),
+        'email': email,
+      };
 }

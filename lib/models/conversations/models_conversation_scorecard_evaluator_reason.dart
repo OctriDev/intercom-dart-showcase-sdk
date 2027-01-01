@@ -10,21 +10,25 @@ class ConversationScorecardEvaluatorReason implements SdkJsonModel {
 
   const ConversationScorecardEvaluatorReason({this.name});
 
-  ConversationScorecardEvaluatorReason Function({String? name}) get copyWith => _copyWith;
+  ConversationScorecardEvaluatorReason Function({String? name}) get copyWith =>
+      _copyWith;
 
   ConversationScorecardEvaluatorReason _copyWith(
-    {Object? name = sdkOmittedValue}
-  ) => ConversationScorecardEvaluatorReason(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+          {Object? name = sdkOmittedValue}) =>
+      ConversationScorecardEvaluatorReason(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory ConversationScorecardEvaluatorReason.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationScorecardEvaluatorReason(
-    name: json['name'] as String?,
-  ), json);
+  factory ConversationScorecardEvaluatorReason.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationScorecardEvaluatorReason(
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-  };
+        if (name case final value?) 'name': value,
+      };
 }

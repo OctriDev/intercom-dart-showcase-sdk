@@ -6,14 +6,19 @@ part of 'models.dart';
 class ContactsBulkJobTasksItem implements SdkJsonModel {
   /// The unique identifier for the task.
   final String? id;
+
   /// The number of items in this task.
   final int? itemCount;
+
   /// The current state of the task.
   final ContactsBulkJobTasksItemState? state;
+
   /// The time the task was created as a Unix timestamp.
   final int? createdAt;
+
   /// The time the task started as a Unix timestamp. Null if not yet started.
   final int? startedAt;
+
   /// The time the task completed as a Unix timestamp. Null if not yet completed.
   final int? completedAt;
 
@@ -42,51 +47,75 @@ class ContactsBulkJobTasksItem implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? startedAt = sdkOmittedValue,
     Object? completedAt = sdkOmittedValue,
-  }) => ContactsBulkJobTasksItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    itemCount: identical(itemCount, sdkOmittedValue) ? this.itemCount : itemCount as int?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as ContactsBulkJobTasksItemState?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as int?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as int?,
-  );
+  }) =>
+      ContactsBulkJobTasksItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        itemCount: identical(itemCount, sdkOmittedValue)
+            ? this.itemCount
+            : itemCount as int?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as ContactsBulkJobTasksItemState?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as int?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as int?,
+      );
 
-  factory ContactsBulkJobTasksItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactsBulkJobTasksItem(
-    id: json['id'] as String?,
-    itemCount: (json['item_count'] as num?)?.toInt(),
-    state: json['state'] != null ? ContactsBulkJobTasksItemState.fromJson(json['state'] as String) : null,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    startedAt: (json['started_at'] as num?)?.toInt(),
-    completedAt: (json['completed_at'] as num?)?.toInt(),
-  ), json);
+  factory ContactsBulkJobTasksItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContactsBulkJobTasksItem(
+            id: json['id'] as String?,
+            itemCount: (json['item_count'] as num?)?.toInt(),
+            state: json['state'] != null
+                ? ContactsBulkJobTasksItemState.fromJson(
+                    json['state'] as String)
+                : null,
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            startedAt: (json['started_at'] as num?)?.toInt(),
+            completedAt: (json['completed_at'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (itemCount case final value?) 'item_count': value,
-    if (state case final value?) 'state': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (startedAt case final value?) 'started_at': value,
-    if (completedAt case final value?) 'completed_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (itemCount case final value?) 'item_count': value,
+        if (state case final value?) 'state': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (startedAt case final value?) 'started_at': value,
+        if (completedAt case final value?) 'completed_at': value,
+      };
 }
 
 /// A bulk job for updating contacts asynchronously. Track the job status using the `state` field.
 class ContactsBulkJob implements SdkJsonModel {
   /// The unique identifier for the bulk job.
   final String? id;
+
   /// The type of the object.
   final ContactsBulkJobType? type;
+
   /// The current state of the job.
   final ContactsBulkJobState? state;
+
   /// The time the job was created as a Unix timestamp.
   final int? createdAt;
+
   /// The time the job was last updated as a Unix timestamp.
   final int? updatedAt;
+
   /// The time the job completed as a Unix timestamp. Null if not yet completed.
   final int? completedAt;
+
   /// The tasks that make up this bulk job.
   final List<ContactsBulkJobTasksItem>? tasks;
+
   /// The URL to check the job status.
   final String? url;
 
@@ -121,37 +150,60 @@ class ContactsBulkJob implements SdkJsonModel {
     Object? completedAt = sdkOmittedValue,
     Object? tasks = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => ContactsBulkJob(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContactsBulkJobType?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as ContactsBulkJobState?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as int?,
-    tasks: identical(tasks, sdkOmittedValue) ? this.tasks : tasks as List<ContactsBulkJobTasksItem>?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      ContactsBulkJob(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContactsBulkJobType?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as ContactsBulkJobState?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as int?,
+        tasks: identical(tasks, sdkOmittedValue)
+            ? this.tasks
+            : tasks as List<ContactsBulkJobTasksItem>?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory ContactsBulkJob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactsBulkJob(
-    id: json['id'] as String?,
-    type: json['type'] != null ? ContactsBulkJobType.fromJson(json['type'] as String) : null,
-    state: json['state'] != null ? ContactsBulkJobState.fromJson(json['state'] as String) : null,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    completedAt: (json['completed_at'] as num?)?.toInt(),
-    tasks: (json['tasks'] as List?)?.map((e) => ContactsBulkJobTasksItem.fromJson(e as Map<String, dynamic>)).toList(),
-    url: json['url'] as String?,
-  ), json);
+  factory ContactsBulkJob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ContactsBulkJob(
+        id: json['id'] as String?,
+        type: json['type'] != null
+            ? ContactsBulkJobType.fromJson(json['type'] as String)
+            : null,
+        state: json['state'] != null
+            ? ContactsBulkJobState.fromJson(json['state'] as String)
+            : null,
+        createdAt: (json['created_at'] as num?)?.toInt(),
+        updatedAt: (json['updated_at'] as num?)?.toInt(),
+        completedAt: (json['completed_at'] as num?)?.toInt(),
+        tasks: (json['tasks'] as List?)
+            ?.map((e) =>
+                ContactsBulkJobTasksItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        url: json['url'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (state case final value?) 'state': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (completedAt case final value?) 'completed_at': value,
-    if (tasks case final value?) 'tasks': value.map((item) => item.toJson()).toList(),
-    if (url case final value?) 'url': value,
-  };
+        if (id case final value?) 'id': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (state case final value?) 'state': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (completedAt case final value?) 'completed_at': value,
+        if (tasks case final value?)
+          'tasks': value.map((item) => item.toJson()).toList(),
+        if (url case final value?) 'url': value,
+      };
 }

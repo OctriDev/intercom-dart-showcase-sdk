@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_intercom/octridev_intercom.dart';
-import 'package:octridev_intercom/methods/help_center.dart' as help_center_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_intercom/methods/help_center.dart'
+    as help_center_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -46,14 +48,16 @@ void main() {
         helpCenterId: '123',
         fromUrl: 'http://help-center.test/lovelyhelpcenter/old-page',
         locale: 'en',
-        targetType: CreateHelpCenterRedirectRequestTargetType.fromJson('article'),
+        targetType:
+            CreateHelpCenterRedirectRequestTargetType.fromJson('article'),
         targetId: '11',
         intercomVersion: IntercomVersion.fromJson('2.17'),
       );
       example.expectAnswer(actual);
     });
 
-    test('createHelpCenterRedirect answers 400 with its declared error body', () async {
+    test('createHelpCenterRedirect answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createHelpCenterRedirect', '400');
       await example.expectError(
         400,
@@ -62,7 +66,8 @@ void main() {
           helpCenterId: '123',
           fromUrl: 'http://help-center.test/lovelyhelpcenter/old-page',
           locale: 'en',
-          targetType: CreateHelpCenterRedirectRequestTargetType.fromJson('article'),
+          targetType:
+              CreateHelpCenterRedirectRequestTargetType.fromJson('article'),
           targetId: '11',
           intercomVersion: IntercomVersion.fromJson('2.17'),
         ),
@@ -102,7 +107,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteHelpCenterRedirect answers 401 with its declared error body', () async {
+    test('deleteHelpCenterRedirect answers 401 with its declared error body',
+        () async {
       final example = MethodExample('deleteHelpCenterRedirect', '401');
       await example.expectError(
         401,
@@ -124,11 +130,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listAllCollections answers 401 with its declared error body', () async {
+    test('listAllCollections answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listAllCollections', '401');
       await example.expectError(
         401,
-        () => help_center_methods.listAllCollections(config, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => help_center_methods.listAllCollections(config,
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -144,7 +152,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listHelpCenterRedirects answers 401 with its declared error body', () async {
+    test('listHelpCenterRedirects answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listHelpCenterRedirects', '401');
       await example.expectError(
         401,
@@ -171,7 +180,8 @@ void main() {
       final example = MethodExample('listHelpCenters', '401');
       await example.expectError(
         401,
-        () => help_center_methods.listHelpCenters(config, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => help_center_methods.listHelpCenters(config,
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -185,7 +195,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveCollection answers 401 with its declared error body', () async {
+    test('retrieveCollection answers 401 with its declared error body',
+        () async {
       final example = MethodExample('retrieveCollection', '401');
       await example.expectError(
         401,
@@ -207,7 +218,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveHelpCenter answers 401 with its declared error body', () async {
+    test('retrieveHelpCenter answers 401 with its declared error body',
+        () async {
       final example = MethodExample('retrieveHelpCenter', '401');
       await example.expectError(
         401,
@@ -230,7 +242,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveHelpCenterRedirect answers 401 with its declared error body', () async {
+    test('retrieveHelpCenterRedirect answers 401 with its declared error body',
+        () async {
       final example = MethodExample('retrieveHelpCenterRedirect', '401');
       await example.expectError(
         401,

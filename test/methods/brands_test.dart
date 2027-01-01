@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/brands.dart' as brands_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +12,8 @@ void main() {
   groupMethodTests('brands', (config) {
     test('listBrands', () async {
       final example = MethodExample('listBrands');
-      final actual = await brands_methods.listBrands(config, intercomVersion: IntercomVersion.fromJson('2.17'));
+      final actual = await brands_methods.listBrands(config,
+          intercomVersion: IntercomVersion.fromJson('2.17'));
       example.expectAnswer(actual);
     });
 
@@ -19,7 +21,8 @@ void main() {
       final example = MethodExample('listBrands', '401');
       await example.expectError(
         401,
-        () => brands_methods.listBrands(config, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => brands_methods.listBrands(config,
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -37,7 +40,8 @@ void main() {
       final example = MethodExample('retrieveBrand', '401');
       await example.expectError(
         401,
-        () => brands_methods.retrieveBrand(config, id: 'id-1', intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => brands_methods.retrieveBrand(config,
+            id: 'id-1', intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
   });

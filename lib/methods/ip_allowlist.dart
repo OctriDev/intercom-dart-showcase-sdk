@@ -14,11 +14,15 @@ Future<IpAllowlist> getIpAllowlist(ClientConfig config,
     {IntercomVersion? intercomVersion, RequestOptions? requestOptions}) async {
   return (await sdkRequest<IpAllowlist>('GET', '/ip_allowlist',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'getIpAllowlist',
-          fromJsonRaw: (value) => IpAllowlist.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              IpAllowlist.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -49,9 +53,11 @@ Future<IpAllowlist> updateIpAllowlist(ClientConfig config,
             'enabled': SdkUtils.optional(enabled),
             'ip_allowlist': SdkUtils.optional(ipAllowlist)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateIpAllowlist',
-          fromJsonRaw: (value) => IpAllowlist.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              IpAllowlist.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),

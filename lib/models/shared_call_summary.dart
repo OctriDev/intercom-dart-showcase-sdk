@@ -18,15 +18,19 @@ class CallSummary implements SdkJsonModel {
   CallSummary Function({String? callId}) get copyWith => _copyWith;
 
   CallSummary _copyWith({Object? callId = sdkOmittedValue}) => CallSummary(
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String?,
-  );
+        callId: identical(callId, sdkOmittedValue)
+            ? this.callId
+            : callId as String?,
+      );
 
-  factory CallSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CallSummary(
-    callId: json['call_id'] as String?,
-  ), json);
+  factory CallSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CallSummary(
+        callId: json['call_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (callId case final value?) 'call_id': value,
-  };
+        if (callId case final value?) 'call_id': value,
+      };
 }

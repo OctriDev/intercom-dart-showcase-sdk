@@ -15,11 +15,15 @@ Future<ContentImportSourcesList> listContentImportSources(ClientConfig config,
   return (await sdkRequest<ContentImportSourcesList>(
           'GET', '/ai/content_import_sources',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listContentImportSources',
-          fromJsonRaw: (value) => ContentImportSourcesList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContentImportSourcesList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -50,11 +54,15 @@ Future<ContentImportSource> createContentImportSource(ClientConfig config,
             'status': SdkUtils.optional(status),
             'audience_ids': SdkUtils.optional(audienceIds)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createContentImportSource',
-          fromJsonRaw: (value) => ContentImportSource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContentImportSource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -70,15 +78,19 @@ Future<void> deleteContentImportSource(ClientConfig config,
     {required String sourceId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/ai/content_import_sources'
               '/${SdkUtils.pathSegment('source_id', sourceId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteContentImportSource',
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -91,15 +103,20 @@ Future<ContentImportSource> getContentImportSource(ClientConfig config,
     {required String sourceId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ContentImportSource>('GET',
+  return (await sdkRequest<ContentImportSource>(
+          'GET',
           '/ai/content_import_sources'
               '/${SdkUtils.pathSegment('source_id', sourceId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'getContentImportSource',
-          fromJsonRaw: (value) => ContentImportSource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContentImportSource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -129,7 +146,8 @@ Future<ContentImportSource> updateContentImportSource(ClientConfig config,
     List<int>? audienceIds,
     bool? applyAudienceToExistingContent,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ContentImportSource>('PUT',
+  return (await sdkRequest<ContentImportSource>(
+          'PUT',
           '/ai/content_import_sources'
               '/${SdkUtils.pathSegment('source_id', sourceId)}',
           config: config,
@@ -138,13 +156,18 @@ Future<ContentImportSource> updateContentImportSource(ClientConfig config,
             'url': url,
             'status': SdkUtils.optional(status),
             'audience_ids': SdkUtils.optional(audienceIds),
-            'apply_audience_to_existing_content': SdkUtils.optional(applyAudienceToExistingContent)
+            'apply_audience_to_existing_content':
+                SdkUtils.optional(applyAudienceToExistingContent)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateContentImportSource',
-          fromJsonRaw: (value) => ContentImportSource.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContentImportSource.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -156,11 +179,15 @@ Future<ExternalPagesList> listExternalPages(ClientConfig config,
     {IntercomVersion? intercomVersion, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ExternalPagesList>('GET', '/ai/external_pages',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listExternalPages',
-          fromJsonRaw: (value) => ExternalPagesList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExternalPagesList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -221,11 +248,15 @@ Future<ExternalPage> createExternalPage(ClientConfig config,
             'ai_copilot_availability': SdkUtils.optional(aiCopilotAvailability),
             'audience_ids': SdkUtils.optional(audienceIds)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createExternalPage',
-          fromJsonRaw: (value) => ExternalPage.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExternalPage.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -244,11 +275,15 @@ Future<ExternalPage> deleteExternalPage(ClientConfig config,
   return (await sdkRequest<ExternalPage>('DELETE',
           '/ai/external_pages/${SdkUtils.pathSegment('page_id', pageId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteExternalPage',
-          fromJsonRaw: (value) => ExternalPage.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExternalPage.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -266,11 +301,15 @@ Future<ExternalPage> getExternalPage(ClientConfig config,
   return (await sdkRequest<ExternalPage>('GET',
           '/ai/external_pages/${SdkUtils.pathSegment('page_id', pageId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'getExternalPage',
-          fromJsonRaw: (value) => ExternalPage.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExternalPage.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -326,10 +365,14 @@ Future<ExternalPage> updateExternalPage(ClientConfig config,
             'external_id': SdkUtils.optional(externalId),
             'audience_ids': SdkUtils.optional(audienceIds)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateExternalPage',
-          fromJsonRaw: (value) => ExternalPage.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExternalPage.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }

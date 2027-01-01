@@ -6,33 +6,37 @@ part of 'inline.dart';
 // Inline operation models
 /// The name of the event.
 final class FinAgentCsatRequestedEventEventName {
-
   final String value;
 
   const FinAgentCsatRequestedEventEventName._(this.value);
 
-  factory FinAgentCsatRequestedEventEventName.fromJson(String value) => FinAgentCsatRequestedEventEventName._(value);
+  factory FinAgentCsatRequestedEventEventName.fromJson(String value) =>
+      FinAgentCsatRequestedEventEventName._(value);
 
-  static const csatRequested = FinAgentCsatRequestedEventEventName._('csat_requested');
+  static const csatRequested =
+      FinAgentCsatRequestedEventEventName._('csat_requested');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FinAgentCsatRequestedEventEventName && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FinAgentCsatRequestedEventEventName && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The author that created the message.
 final class FinAgentMessageAuthor {
-
   final String value;
 
   const FinAgentMessageAuthor._(this.value);
 
-  factory FinAgentMessageAuthor.fromJson(String value) => FinAgentMessageAuthor._(value);
+  factory FinAgentMessageAuthor.fromJson(String value) =>
+      FinAgentMessageAuthor._(value);
 
   static const user = FinAgentMessageAuthor._('user');
   static const agent = FinAgentMessageAuthor._('agent');
@@ -40,78 +44,91 @@ final class FinAgentMessageAuthor {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FinAgentMessageAuthor && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FinAgentMessageAuthor && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The name of the event.
 final class FinAgentRepliedEventEventName {
-
   final String value;
 
   const FinAgentRepliedEventEventName._(this.value);
 
-  factory FinAgentRepliedEventEventName.fromJson(String value) => FinAgentRepliedEventEventName._(value);
+  factory FinAgentRepliedEventEventName.fromJson(String value) =>
+      FinAgentRepliedEventEventName._(value);
 
   static const finReplied = FinAgentRepliedEventEventName._('fin_replied');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FinAgentRepliedEventEventName && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FinAgentRepliedEventEventName && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The author of the message (always 'fin' for this event).
 final class FinAgentRepliedEventMessageAuthor {
-
   final String value;
 
   const FinAgentRepliedEventMessageAuthor._(this.value);
 
-  factory FinAgentRepliedEventMessageAuthor.fromJson(String value) => FinAgentRepliedEventMessageAuthor._(value);
+  factory FinAgentRepliedEventMessageAuthor.fromJson(String value) =>
+      FinAgentRepliedEventMessageAuthor._(value);
 
   static const fin = FinAgentRepliedEventMessageAuthor._('fin');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FinAgentRepliedEventMessageAuthor && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FinAgentRepliedEventMessageAuthor && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Whether the source is an Intercom article or external content.
 final class FinAgentRepliedEventMessageSourcesItemType {
-
   final String value;
 
   const FinAgentRepliedEventMessageSourcesItemType._(this.value);
 
   factory FinAgentRepliedEventMessageSourcesItemType.fromJson(String value) =>
-    FinAgentRepliedEventMessageSourcesItemType._(value);
+      FinAgentRepliedEventMessageSourcesItemType._(value);
 
-  static const article = FinAgentRepliedEventMessageSourcesItemType._('article');
-  static const external_ = FinAgentRepliedEventMessageSourcesItemType._('external');
+  static const article =
+      FinAgentRepliedEventMessageSourcesItemType._('article');
+  static const external_ =
+      FinAgentRepliedEventMessageSourcesItemType._('external');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is FinAgentRepliedEventMessageSourcesItemType && other.value == value;
+  bool operator ==(Object other) =>
+      other is FinAgentRepliedEventMessageSourcesItemType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Fin's current status.
@@ -119,87 +136,102 @@ final class FinAgentRepliedEventMessageSourcesItemType {
 /// - awaiting_user_reply: Legacy status; instead use the fin_status_updated event with 'awaiting_user_reply', which
 ///   fires once Fin's reply is done
 final class FinAgentRepliedEventStatus {
-
   final String value;
 
   const FinAgentRepliedEventStatus._(this.value);
 
-  factory FinAgentRepliedEventStatus.fromJson(String value) => FinAgentRepliedEventStatus._(value);
+  factory FinAgentRepliedEventStatus.fromJson(String value) =>
+      FinAgentRepliedEventStatus._(value);
 
   static const replying = FinAgentRepliedEventStatus._('replying');
-  static const awaitingUserReply = FinAgentRepliedEventStatus._('awaiting_user_reply');
+  static const awaitingUserReply =
+      FinAgentRepliedEventStatus._('awaiting_user_reply');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FinAgentRepliedEventStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FinAgentRepliedEventStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The name of the event.
 final class FinAgentReplyChunkEventEventName {
-
   final String value;
 
   const FinAgentReplyChunkEventEventName._(this.value);
 
-  factory FinAgentReplyChunkEventEventName.fromJson(String value) => FinAgentReplyChunkEventEventName._(value);
+  factory FinAgentReplyChunkEventEventName.fromJson(String value) =>
+      FinAgentReplyChunkEventEventName._(value);
 
-  static const finReplyChunk = FinAgentReplyChunkEventEventName._('fin_reply_chunk');
+  static const finReplyChunk =
+      FinAgentReplyChunkEventEventName._('fin_reply_chunk');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FinAgentReplyChunkEventEventName && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FinAgentReplyChunkEventEventName && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Fin's current status (always 'replying' for this event).
 final class FinAgentReplyChunkEventStatus {
-
   final String value;
 
   const FinAgentReplyChunkEventStatus._(this.value);
 
-  factory FinAgentReplyChunkEventStatus.fromJson(String value) => FinAgentReplyChunkEventStatus._(value);
+  factory FinAgentReplyChunkEventStatus.fromJson(String value) =>
+      FinAgentReplyChunkEventStatus._(value);
 
   static const replying = FinAgentReplyChunkEventStatus._('replying');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FinAgentReplyChunkEventStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FinAgentReplyChunkEventStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The name of the event.
 final class FinAgentStatusUpdatedEventEventName {
-
   final String value;
 
   const FinAgentStatusUpdatedEventEventName._(this.value);
 
-  factory FinAgentStatusUpdatedEventEventName.fromJson(String value) => FinAgentStatusUpdatedEventEventName._(value);
+  factory FinAgentStatusUpdatedEventEventName.fromJson(String value) =>
+      FinAgentStatusUpdatedEventEventName._(value);
 
-  static const finStatusUpdated = FinAgentStatusUpdatedEventEventName._('fin_status_updated');
+  static const finStatusUpdated =
+      FinAgentStatusUpdatedEventEventName._('fin_status_updated');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FinAgentStatusUpdatedEventEventName && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FinAgentStatusUpdatedEventEventName && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Fin's current status.
@@ -209,31 +241,34 @@ final class FinAgentStatusUpdatedEventEventName {
 /// - complete: Fin has completed its workflow. When CSAT is enabled a csat_requested event may follow, in which case
 ///   the SSE stream is held open past complete until it is delivered or the token expires
 final class FinAgentStatusUpdatedEventStatus {
-
   final String value;
 
   const FinAgentStatusUpdatedEventStatus._(this.value);
 
-  factory FinAgentStatusUpdatedEventStatus.fromJson(String value) => FinAgentStatusUpdatedEventStatus._(value);
+  factory FinAgentStatusUpdatedEventStatus.fromJson(String value) =>
+      FinAgentStatusUpdatedEventStatus._(value);
 
-  static const awaitingUserReply = FinAgentStatusUpdatedEventStatus._('awaiting_user_reply');
+  static const awaitingUserReply =
+      FinAgentStatusUpdatedEventStatus._('awaiting_user_reply');
   static const escalated = FinAgentStatusUpdatedEventStatus._('escalated');
   static const resolved = FinAgentStatusUpdatedEventStatus._('resolved');
   static const complete = FinAgentStatusUpdatedEventStatus._('complete');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FinAgentStatusUpdatedEventStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FinAgentStatusUpdatedEventStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of object - `group_content` .
 final class GroupContentType {
-
   final String value;
 
   const GroupContentType._(this.value);
@@ -244,53 +279,63 @@ final class GroupContentType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GroupContentType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GroupContentType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of object - group_translated_content.
 final class GroupTranslatedContentType {
-
   final String value;
 
   const GroupTranslatedContentType._(this.value);
 
-  factory GroupTranslatedContentType.fromJson(String value) => GroupTranslatedContentType._(value);
+  factory GroupTranslatedContentType.fromJson(String value) =>
+      GroupTranslatedContentType._(value);
 
-  static const groupTranslatedContent = GroupTranslatedContentType._('group_translated_content');
+  static const groupTranslatedContent =
+      GroupTranslatedContentType._('group_translated_content');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GroupTranslatedContentType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GroupTranslatedContentType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of handling event
 final class HandlingEventType {
-
   final String value;
 
   const HandlingEventType._(this.value);
 
-  factory HandlingEventType.fromJson(String value) => HandlingEventType._(value);
+  factory HandlingEventType.fromJson(String value) =>
+      HandlingEventType._(value);
 
   static const paused = HandlingEventType._('paused');
   static const resumed = HandlingEventType._('resumed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is HandlingEventType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is HandlingEventType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

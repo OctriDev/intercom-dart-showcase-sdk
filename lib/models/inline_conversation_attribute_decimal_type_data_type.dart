@@ -9,14 +9,18 @@ enum ConversationAttributeDecimalTypeDataType {
 
   static ConversationAttributeDecimalTypeDataType fromJson(String value) {
     switch (value) {
-      case 'decimal': return ConversationAttributeDecimalTypeDataType.decimal;
-      default: throw ArgumentError('Unknown ConversationAttributeDecimalTypeDataType: $value');
+      case 'decimal':
+        return ConversationAttributeDecimalTypeDataType.decimal;
+      default:
+        throw ArgumentError(
+            'Unknown ConversationAttributeDecimalTypeDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ConversationAttributeDecimalTypeDataType.decimal: return 'decimal';
+      case ConversationAttributeDecimalTypeDataType.decimal:
+        return 'decimal';
     }
   }
 
@@ -29,14 +33,18 @@ enum ConversationAttributeFilesTypeDataType {
 
   static ConversationAttributeFilesTypeDataType fromJson(String value) {
     switch (value) {
-      case 'files': return ConversationAttributeFilesTypeDataType.files;
-      default: throw ArgumentError('Unknown ConversationAttributeFilesTypeDataType: $value');
+      case 'files':
+        return ConversationAttributeFilesTypeDataType.files;
+      default:
+        throw ArgumentError(
+            'Unknown ConversationAttributeFilesTypeDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ConversationAttributeFilesTypeDataType.files: return 'files';
+      case ConversationAttributeFilesTypeDataType.files:
+        return 'files';
     }
   }
 
@@ -49,14 +57,18 @@ enum ConversationAttributeIntegerTypeDataType {
 
   static ConversationAttributeIntegerTypeDataType fromJson(String value) {
     switch (value) {
-      case 'integer': return ConversationAttributeIntegerTypeDataType.integer;
-      default: throw ArgumentError('Unknown ConversationAttributeIntegerTypeDataType: $value');
+      case 'integer':
+        return ConversationAttributeIntegerTypeDataType.integer;
+      default:
+        throw ArgumentError(
+            'Unknown ConversationAttributeIntegerTypeDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ConversationAttributeIntegerTypeDataType.integer: return 'integer';
+      case ConversationAttributeIntegerTypeDataType.integer:
+        return 'integer';
     }
   }
 
@@ -66,23 +78,26 @@ enum ConversationAttributeIntegerTypeDataType {
 
 /// The type of the object.
 final class ConversationAttributeListTypeEntry {
-
   final String value;
 
   const ConversationAttributeListTypeEntry._(this.value);
 
-  factory ConversationAttributeListTypeEntry.fromJson(String value) => ConversationAttributeListTypeEntry._(value);
+  factory ConversationAttributeListTypeEntry.fromJson(String value) =>
+      ConversationAttributeListTypeEntry._(value);
 
   static const list = ConversationAttributeListTypeEntry._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ConversationAttributeListTypeEntry && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ConversationAttributeListTypeEntry && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum ConversationAttributeListTypeDataType {
@@ -90,14 +105,18 @@ enum ConversationAttributeListTypeDataType {
 
   static ConversationAttributeListTypeDataType fromJson(String value) {
     switch (value) {
-      case 'list': return ConversationAttributeListTypeDataType.list;
-      default: throw ArgumentError('Unknown ConversationAttributeListTypeDataType: $value');
+      case 'list':
+        return ConversationAttributeListTypeDataType.list;
+      default:
+        throw ArgumentError(
+            'Unknown ConversationAttributeListTypeDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ConversationAttributeListTypeDataType.list: return 'list';
+      case ConversationAttributeListTypeDataType.list:
+        return 'list';
     }
   }
 
@@ -110,14 +129,18 @@ enum ConversationAttributeRelationshipTypeDataType {
 
   static ConversationAttributeRelationshipTypeDataType fromJson(String value) {
     switch (value) {
-      case 'relationship': return ConversationAttributeRelationshipTypeDataType.relationship;
-      default: throw ArgumentError('Unknown ConversationAttributeRelationshipTypeDataType: $value');
+      case 'relationship':
+        return ConversationAttributeRelationshipTypeDataType.relationship;
+      default:
+        throw ArgumentError(
+            'Unknown ConversationAttributeRelationshipTypeDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ConversationAttributeRelationshipTypeDataType.relationship: return 'relationship';
+      case ConversationAttributeRelationshipTypeDataType.relationship:
+        return 'relationship';
     }
   }
 
@@ -127,26 +150,31 @@ enum ConversationAttributeRelationshipTypeDataType {
 
 /// The cardinality of the relationship: `one` or `many`.
 final class ConversationAttributeRelationshipTypeReferenceType {
-
   final String value;
 
   const ConversationAttributeRelationshipTypeReferenceType._(this.value);
 
-  factory ConversationAttributeRelationshipTypeReferenceType.fromJson(String value) =>
-    ConversationAttributeRelationshipTypeReferenceType._(value);
+  factory ConversationAttributeRelationshipTypeReferenceType.fromJson(
+          String value) =>
+      ConversationAttributeRelationshipTypeReferenceType._(value);
 
-  static const one = ConversationAttributeRelationshipTypeReferenceType._('one');
-  static const many = ConversationAttributeRelationshipTypeReferenceType._('many');
+  static const one =
+      ConversationAttributeRelationshipTypeReferenceType._('one');
+  static const many =
+      ConversationAttributeRelationshipTypeReferenceType._('many');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ConversationAttributeRelationshipTypeReferenceType && other.value == value;
+  bool operator ==(Object other) =>
+      other is ConversationAttributeRelationshipTypeReferenceType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum ConversationAttributeStringTypeDataType {
@@ -154,14 +182,18 @@ enum ConversationAttributeStringTypeDataType {
 
   static ConversationAttributeStringTypeDataType fromJson(String value) {
     switch (value) {
-      case 'string': return ConversationAttributeStringTypeDataType.string;
-      default: throw ArgumentError('Unknown ConversationAttributeStringTypeDataType: $value');
+      case 'string':
+        return ConversationAttributeStringTypeDataType.string;
+      default:
+        throw ArgumentError(
+            'Unknown ConversationAttributeStringTypeDataType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ConversationAttributeStringTypeDataType.string: return 'string';
+      case ConversationAttributeStringTypeDataType.string:
+        return 'string';
     }
   }
 
@@ -170,75 +202,84 @@ enum ConversationAttributeStringTypeDataType {
 }
 
 final class ConversationContactsType {
-
   final String value;
 
   const ConversationContactsType._(this.value);
 
-  factory ConversationContactsType.fromJson(String value) => ConversationContactsType._(value);
+  factory ConversationContactsType.fromJson(String value) =>
+      ConversationContactsType._(value);
 
   static const contactList = ConversationContactsType._('contact.list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ConversationContactsType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ConversationContactsType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// always conversation
 final class ConversationDeletedObject {
-
   final String value;
 
   const ConversationDeletedObject._(this.value);
 
-  factory ConversationDeletedObject.fromJson(String value) => ConversationDeletedObject._(value);
+  factory ConversationDeletedObject.fromJson(String value) =>
+      ConversationDeletedObject._(value);
 
   static const conversation = ConversationDeletedObject._('conversation');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ConversationDeletedObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ConversationDeletedObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always conversation.list
 final class ConversationListType {
-
   final String value;
 
   const ConversationListType._(this.value);
 
-  factory ConversationListType.fromJson(String value) => ConversationListType._(value);
+  factory ConversationListType.fromJson(String value) =>
+      ConversationListType._(value);
 
   static const conversationList = ConversationListType._('conversation.list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ConversationListType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ConversationListType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The priority level of the conversation. Returns one of none, low, medium, high, or urgent.
 final class ConversationListItemPriority {
-
   final String value;
 
   const ConversationListItemPriority._(this.value);
 
-  factory ConversationListItemPriority.fromJson(String value) => ConversationListItemPriority._(value);
+  factory ConversationListItemPriority.fromJson(String value) =>
+      ConversationListItemPriority._(value);
 
   static const none = ConversationListItemPriority._('none');
   static const low = ConversationListItemPriority._('low');
@@ -248,22 +289,25 @@ final class ConversationListItemPriority {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ConversationListItemPriority && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ConversationListItemPriority && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Can be set to "open", "closed" or "snoozed".
 final class ConversationListItemState {
-
   final String value;
 
   const ConversationListItemState._(this.value);
 
-  factory ConversationListItemState.fromJson(String value) => ConversationListItemState._(value);
+  factory ConversationListItemState.fromJson(String value) =>
+      ConversationListItemState._(value);
 
   static const open = ConversationListItemState._('open');
   static const closed = ConversationListItemState._('closed');
@@ -271,10 +315,13 @@ final class ConversationListItemState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ConversationListItemState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ConversationListItemState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

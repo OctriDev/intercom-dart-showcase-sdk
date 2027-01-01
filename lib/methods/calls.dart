@@ -22,11 +22,15 @@ Future<CallList> listCalls(ClientConfig config,
   return (await sdkRequest<CallList>('GET', '/calls',
           config: config,
           query: {'page': page, 'per_page': perPage},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listCalls',
-          fromJsonRaw: (value) => CallList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CallList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -42,14 +46,15 @@ Future<Call> showCall(ClientConfig config,
   return (await sdkRequest<Call>(
           'GET', '/calls/${SdkUtils.pathSegment('call_id', callId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'showCall',
           fromJsonRaw: (value) => Call.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -67,13 +72,14 @@ Future<void> showCallRecording(ClientConfig config,
           'GET', '/calls/${SdkUtils.pathSegment('call_id', callId)}/recording',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'showCallRecording',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -91,10 +97,13 @@ Future<String> showCallTranscript(ClientConfig config,
           'GET', '/calls/${SdkUtils.pathSegment('call_id', callId)}/transcript',
           config: config,
           decoder: SdkResponseDecoder.text,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'showCallTranscript',
           options: requestOptions,
-          errors: {'404': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -106,20 +115,22 @@ Future<String> showCallTranscript(ClientConfig config,
 /// `conversation_ids` can be provided. If none are provided or more than 20 are provided, a 400 error is returned.
 ///
 /// [conversationIds] A list of conversation ids to fetch calls for. Maximum 20.
-Future<ListCallsWithTranscriptsResponse>
-    listCallsWithTranscripts(ClientConfig config,
-        {required List<String> conversationIds,
-        IntercomVersion? intercomVersion,
-        RequestOptions? requestOptions}) async {
+Future<ListCallsWithTranscriptsResponse> listCallsWithTranscripts(
+    ClientConfig config,
+    {required List<String> conversationIds,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async {
   validateItems('conversation_ids', conversationIds, min: 1, max: 20);
 
   return (await sdkRequest<ListCallsWithTranscriptsResponse>(
           'POST', '/calls/search',
           config: config,
           body: {'conversation_ids': conversationIds},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listCallsWithTranscripts',
-          fromJsonRaw: (value) => ListCallsWithTranscriptsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListCallsWithTranscriptsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -152,12 +163,14 @@ Future<AiCallResponse> registerFinVoiceCall(ClientConfig config,
             'data': SdkUtils.optional(data)
           },
           operationId: 'registerFinVoiceCall',
-          fromJsonRaw: (value) => AiCallResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AiCallResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -171,12 +184,13 @@ Future<AiCallResponse> collectFinVoiceCallById(ClientConfig config,
           'GET', '/fin_voice/collect/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'collectFinVoiceCallById',
-          fromJsonRaw: (value) => AiCallResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AiCallResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -185,17 +199,19 @@ Future<AiCallResponse> collectFinVoiceCallById(ClientConfig config,
 /// [externalId] The external call identifier from the call provider
 Future<AiCallResponse> collectFinVoiceCallByExternalId(ClientConfig config,
     {required String externalId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AiCallResponse>('GET',
+  return (await sdkRequest<AiCallResponse>(
+          'GET',
           '/fin_voice/external_id'
               '/${SdkUtils.pathSegment('external_id', externalId)}',
           config: config,
           operationId: 'collectFinVoiceCallByExternalId',
-          fromJsonRaw: (value) => AiCallResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AiCallResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -205,18 +221,20 @@ Future<AiCallResponse> collectFinVoiceCallByExternalId(ClientConfig config,
 /// [phoneNumber] Phone number in E.164 format
 Future<AiCallResponse> collectFinVoiceCallByPhoneNumber(ClientConfig config,
     {required String phoneNumber, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AiCallResponse>('GET',
+  return (await sdkRequest<AiCallResponse>(
+          'GET',
           '/fin_voice/phone_number'
               '/${SdkUtils.pathSegment('phone_number', phoneNumber)}',
           config: config,
           operationId: 'collectFinVoiceCallByPhoneNumber',
-          fromJsonRaw: (value) => AiCallResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AiCallResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -224,20 +242,24 @@ Future<AiCallResponse> collectFinVoiceCallByPhoneNumber(ClientConfig config,
 /// conversation ID. A conversation may have multiple associated calls.
 ///
 /// [conversationId] The Intercom conversation identifier
-Future<List<AiCallResponse>> collectFinVoiceCallsByConversationId(ClientConfig config,
-    {required String conversationId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<AiCallResponse>>('GET',
+Future<List<AiCallResponse>> collectFinVoiceCallsByConversationId(
+    ClientConfig config,
+    {required String conversationId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<List<AiCallResponse>>(
+          'GET',
           '/fin_voice/conversation'
               '/${SdkUtils.pathSegment('conversation_id', conversationId)}',
           config: config,
           operationId: 'collectFinVoiceCallsByConversationId',
-          fromJsonRaw: (value) => (value as List).map(
-            (item) => AiCallResponse.fromJson(item as Map<String, dynamic>)
-          ).toList(),
+          fromJsonRaw: (value) => (value as List)
+              .map((item) =>
+                  AiCallResponse.fromJson(item as Map<String, dynamic>))
+              .toList(),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

@@ -9,16 +9,22 @@ part of 'models.dart';
 class Jobs implements SdkJsonModel {
   /// The type of the object
   final JobsType? type;
+
   /// The id of the job that's currently being processed or has completed.
   final String id;
+
   /// API endpoint URL to check the job status.
   final String? url;
+
   /// The status of the job execution.
   final JobsStatus? status;
+
   /// The type of resource created during job execution.
   final String? resourceType;
+
   /// The id of the resource created during job execution (e.g. ticket id)
   final String? resourceId;
+
   /// The url of the resource created during job exeuction. Use this url to fetch the resource.
   final String? resourceUrl;
 
@@ -50,34 +56,49 @@ class Jobs implements SdkJsonModel {
     Object? resourceType = sdkOmittedValue,
     Object? resourceId = sdkOmittedValue,
     Object? resourceUrl = sdkOmittedValue,
-  }) => Jobs(
-    type: identical(type, sdkOmittedValue) ? this.type : type as JobsType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as JobsStatus?,
-    resourceType: identical(resourceType, sdkOmittedValue) ? this.resourceType : resourceType as String?,
-    resourceId: identical(resourceId, sdkOmittedValue) ? this.resourceId : resourceId as String?,
-    resourceUrl: identical(resourceUrl, sdkOmittedValue) ? this.resourceUrl : resourceUrl as String?,
-  );
+  }) =>
+      Jobs(
+        type: identical(type, sdkOmittedValue) ? this.type : type as JobsType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as JobsStatus?,
+        resourceType: identical(resourceType, sdkOmittedValue)
+            ? this.resourceType
+            : resourceType as String?,
+        resourceId: identical(resourceId, sdkOmittedValue)
+            ? this.resourceId
+            : resourceId as String?,
+        resourceUrl: identical(resourceUrl, sdkOmittedValue)
+            ? this.resourceUrl
+            : resourceUrl as String?,
+      );
 
-  factory Jobs.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Jobs(
-    type: json['type'] != null ? JobsType.fromJson(json['type'] as String) : null,
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    url: json['url'] as String?,
-    status: json['status'] != null ? JobsStatus.fromJson(json['status'] as String) : null,
-    resourceType: json['resource_type'] as String?,
-    resourceId: json['resource_id'] as String?,
-    resourceUrl: json['resource_url'] as String?,
-  ), json);
+  factory Jobs.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Jobs(
+        type: json['type'] != null
+            ? JobsType.fromJson(json['type'] as String)
+            : null,
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        url: json['url'] as String?,
+        status: json['status'] != null
+            ? JobsStatus.fromJson(json['status'] as String)
+            : null,
+        resourceType: json['resource_type'] as String?,
+        resourceId: json['resource_id'] as String?,
+        resourceUrl: json['resource_url'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    'id': id,
-    if (url case final value?) 'url': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (resourceType case final value?) 'resource_type': value,
-    if (resourceId case final value?) 'resource_id': value,
-    if (resourceUrl case final value?) 'resource_url': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        'id': id,
+        if (url case final value?) 'url': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (resourceType case final value?) 'resource_type': value,
+        if (resourceId case final value?) 'resource_id': value,
+        if (resourceUrl case final value?) 'resource_url': value,
+      };
 }

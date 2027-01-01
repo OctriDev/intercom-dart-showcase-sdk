@@ -7,14 +7,18 @@ part of 'content.dart';
 class ContentSearchArticleItem implements SdkJsonModel {
   /// Always `article`.
   final ContentSearchArticleItemType type;
+
   /// The unique identifier of the article.
   final String? id;
+
   /// The article's canonical title.
   final String? title;
+
   /// One entry per locale of the article.
   final List<ContentSearchArticleContentItem>? contents;
 
-  const ContentSearchArticleItem({required this.type, this.id, this.title, this.contents});
+  const ContentSearchArticleItem(
+      {required this.type, this.id, this.title, this.contents});
 
   ContentSearchArticleItem Function({
     ContentSearchArticleItemType type,
@@ -28,30 +32,44 @@ class ContentSearchArticleItem implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? contents = sdkOmittedValue,
-  }) => ContentSearchArticleItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContentSearchArticleItemType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    contents: identical(contents, sdkOmittedValue) ? this.contents : contents as List<ContentSearchArticleContentItem>?,
-  );
+  }) =>
+      ContentSearchArticleItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContentSearchArticleItemType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        contents: identical(contents, sdkOmittedValue)
+            ? this.contents
+            : contents as List<ContentSearchArticleContentItem>?,
+      );
 
-  factory ContentSearchArticleItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentSearchArticleItem(
-    type: sdkRequired<ContentSearchArticleItemType>(
-      json['type'] != null ? ContentSearchArticleItemType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: json['id'] as String?,
-    title: json['title'] as String?,
-    contents: (json['contents'] as List?)?.map(
-      (e) => ContentSearchArticleContentItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ContentSearchArticleItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentSearchArticleItem(
+            type: sdkRequired<ContentSearchArticleItemType>(
+              json['type'] != null
+                  ? ContentSearchArticleItemType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: json['id'] as String?,
+            title: json['title'] as String?,
+            contents: (json['contents'] as List?)
+                ?.map((e) => ContentSearchArticleContentItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (id case final value?) 'id': value,
-    if (title case final value?) 'title': value,
-    if (contents case final value?) 'contents': value.map((item) => item.toJson()).toList(),
-  };
+        'type': type.toJson(),
+        if (id case final value?) 'id': value,
+        if (title case final value?) 'title': value,
+        if (contents case final value?)
+          'contents': value.map((item) => item.toJson()).toList(),
+      };
 }

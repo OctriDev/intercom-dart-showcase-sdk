@@ -7,17 +7,21 @@ part of 'conversations.dart';
 class UpdateConversationRequest implements SdkJsonModel {
   /// Mark a conversation as read within Intercom.
   final bool? read;
+
   /// The title given to the conversation
   final String? title;
+
   /// The custom attributes which are set on this object, as key-value pairs. For relationship attributes the value
   /// should be a list of custom object instance models. Only attributes a caller may set are accepted here — attributes
   /// Intercom generates are returned in responses only.
   final Map<String, dynamic>? customAttributes;
+
   /// The ID of the company that the conversation is associated with. The unique identifier for the company which is
   /// given by Intercom. Set to nil to remove company.
   final String? companyId;
 
-  const UpdateConversationRequest({this.read, this.title, this.customAttributes, this.companyId});
+  const UpdateConversationRequest(
+      {this.read, this.title, this.customAttributes, this.companyId});
 
   UpdateConversationRequest Function({
     bool? read,
@@ -31,28 +35,39 @@ class UpdateConversationRequest implements SdkJsonModel {
     Object? title = sdkOmittedValue,
     Object? customAttributes = sdkOmittedValue,
     Object? companyId = sdkOmittedValue,
-  }) => UpdateConversationRequest(
-    read: identical(read, sdkOmittedValue) ? this.read : read as bool?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    customAttributes: identical(
-      customAttributes,
-      sdkOmittedValue,
-    ) ? this.customAttributes : customAttributes as Map<String, dynamic>?,
-    companyId: identical(companyId, sdkOmittedValue) ? this.companyId : companyId as String?,
-  );
+  }) =>
+      UpdateConversationRequest(
+        read: identical(read, sdkOmittedValue) ? this.read : read as bool?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        customAttributes: identical(
+          customAttributes,
+          sdkOmittedValue,
+        )
+            ? this.customAttributes
+            : customAttributes as Map<String, dynamic>?,
+        companyId: identical(companyId, sdkOmittedValue)
+            ? this.companyId
+            : companyId as String?,
+      );
 
-  factory UpdateConversationRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateConversationRequest(
-    read: json['read'] as bool?,
-    title: json['title'] as String?,
-    customAttributes: json['custom_attributes'] == null ? null : json['custom_attributes'] as Map<String, dynamic>,
-    companyId: json['company_id'] as String?,
-  ), json);
+  factory UpdateConversationRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateConversationRequest(
+            read: json['read'] as bool?,
+            title: json['title'] as String?,
+            customAttributes: json['custom_attributes'] == null
+                ? null
+                : json['custom_attributes'] as Map<String, dynamic>,
+            companyId: json['company_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (read case final value?) 'read': value,
-    if (title case final value?) 'title': value,
-    if (customAttributes case final value?) 'custom_attributes': value,
-    if (companyId case final value?) 'company_id': value,
-  };
+        if (read case final value?) 'read': value,
+        if (title case final value?) 'title': value,
+        if (customAttributes case final value?) 'custom_attributes': value,
+        if (companyId case final value?) 'company_id': value,
+      };
 }

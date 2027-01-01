@@ -4,21 +4,24 @@
 part of 'content.dart';
 
 final class SearchContentFolderEntityType {
-
   final String value;
 
   const SearchContentFolderEntityType._(this.value);
 
-  factory SearchContentFolderEntityType.fromJson(String value) => SearchContentFolderEntityType._(value);
+  factory SearchContentFolderEntityType.fromJson(String value) =>
+      SearchContentFolderEntityType._(value);
 
   static const folder = SearchContentFolderEntityType._('folder');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SearchContentFolderEntityType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SearchContentFolderEntityType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

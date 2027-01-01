@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class DataAttributesNamespace {
   final ClientConfig _config;
   DataAttributesNamespace(ClientConfig config) : _config = config;
+
   /// Lists data attributes belonging to the workspace for contacts or companies. Use `model` to select one of those
   /// models and `include_archived` to include archived attributes. Conversation attributes are not returned here;
   /// retrieve them from `GET /conversations/attributes` instead.
@@ -74,5 +75,4 @@ class DataAttributesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -6,7 +6,6 @@ part of 'inline.dart';
 // Inline operation models
 /// The role associated to the contact - `user` or `lead`.
 final class RecipientType {
-
   final String value;
 
   const RecipientType._(this.value);
@@ -18,28 +17,38 @@ final class RecipientType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RecipientType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RecipientType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of resource being redacted.
 enum RedactConversationRequestRedactConversationPartRequestType {
   conversationPart;
 
-  static RedactConversationRequestRedactConversationPartRequestType fromJson(String value) {
+  static RedactConversationRequestRedactConversationPartRequestType fromJson(
+      String value) {
     switch (value) {
-      case 'conversation_part': return RedactConversationRequestRedactConversationPartRequestType.conversationPart;
-      default: throw ArgumentError('Unknown RedactConversationRequestRedactConversationPartRequestType: $value');
+      case 'conversation_part':
+        return RedactConversationRequestRedactConversationPartRequestType
+            .conversationPart;
+      default:
+        throw ArgumentError(
+            'Unknown RedactConversationRequestRedactConversationPartRequestType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RedactConversationRequestRedactConversationPartRequestType.conversationPart: return 'conversation_part';
+      case RedactConversationRequestRedactConversationPartRequestType
+            .conversationPart:
+        return 'conversation_part';
     }
   }
 
@@ -51,16 +60,22 @@ enum RedactConversationRequestRedactConversationPartRequestType {
 enum RedactConversationRequestRedactConversationSourceRequestType {
   source;
 
-  static RedactConversationRequestRedactConversationSourceRequestType fromJson(String value) {
+  static RedactConversationRequestRedactConversationSourceRequestType fromJson(
+      String value) {
     switch (value) {
-      case 'source': return RedactConversationRequestRedactConversationSourceRequestType.source;
-      default: throw ArgumentError('Unknown RedactConversationRequestRedactConversationSourceRequestType: $value');
+      case 'source':
+        return RedactConversationRequestRedactConversationSourceRequestType
+            .source;
+      default:
+        throw ArgumentError(
+            'Unknown RedactConversationRequestRedactConversationSourceRequestType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case RedactConversationRequestRedactConversationSourceRequestType.source: return 'source';
+      case RedactConversationRequestRedactConversationSourceRequestType.source:
+        return 'source';
     }
   }
 
@@ -70,12 +85,12 @@ enum RedactConversationRequestRedactConversationSourceRequestType {
 
 /// Source of the call. Can be "five9", "zoom_phone", or defaults to "aws_connect"
 final class RegisterFinVoiceCallRequestSource {
-
   final String value;
 
   const RegisterFinVoiceCallRequestSource._(this.value);
 
-  factory RegisterFinVoiceCallRequestSource.fromJson(String value) => RegisterFinVoiceCallRequestSource._(value);
+  factory RegisterFinVoiceCallRequestSource.fromJson(String value) =>
+      RegisterFinVoiceCallRequestSource._(value);
 
   static const five9 = RegisterFinVoiceCallRequestSource._('five9');
   static const zoomPhone = RegisterFinVoiceCallRequestSource._('zoom_phone');
@@ -83,22 +98,25 @@ final class RegisterFinVoiceCallRequestSource {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RegisterFinVoiceCallRequestSource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RegisterFinVoiceCallRequestSource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The fixed outcome of the sales agent interaction, used for billing and tracking.
 final class SalesAgentOutcome {
-
   final String value;
 
   const SalesAgentOutcome._(this.value);
 
-  factory SalesAgentOutcome.fromJson(String value) => SalesAgentOutcome._(value);
+  factory SalesAgentOutcome.fromJson(String value) =>
+      SalesAgentOutcome._(value);
 
   static const qualified = SalesAgentOutcome._('qualified');
   static const disqualified = SalesAgentOutcome._('disqualified');
@@ -108,39 +126,44 @@ final class SalesAgentOutcome {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SalesAgentOutcome && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SalesAgentOutcome && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Type of the contact: contact (lead) or user.
 final class SegmentPersonType {
-
   final String value;
 
   const SegmentPersonType._(this.value);
 
-  factory SegmentPersonType.fromJson(String value) => SegmentPersonType._(value);
+  factory SegmentPersonType.fromJson(String value) =>
+      SegmentPersonType._(value);
 
   static const contact = SegmentPersonType._('contact');
   static const user = SegmentPersonType._('user');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SegmentPersonType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SegmentPersonType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of object.
 final class SegmentType {
-
   final String value;
 
   const SegmentType._(this.value);
@@ -151,17 +174,19 @@ final class SegmentType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SegmentType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SegmentType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the object
 final class SegmentListType {
-
   final String value;
 
   const SegmentListType._(this.value);
@@ -172,53 +197,63 @@ final class SegmentListType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SegmentListType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SegmentListType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class SideConversationListPagesType {
-
   final String value;
 
   const SideConversationListPagesType._(this.value);
 
-  factory SideConversationListPagesType.fromJson(String value) => SideConversationListPagesType._(value);
+  factory SideConversationListPagesType.fromJson(String value) =>
+      SideConversationListPagesType._(value);
 
   static const pages = SideConversationListPagesType._('pages');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SideConversationListPagesType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SideConversationListPagesType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the response object.
 final class SideConversationListType {
-
   final String value;
 
   const SideConversationListType._(this.value);
 
-  factory SideConversationListType.fromJson(String value) => SideConversationListType._(value);
+  factory SideConversationListType.fromJson(String value) =>
+      SideConversationListType._(value);
 
-  static const sideConversationList = SideConversationListType._('side_conversation.list');
+  static const sideConversationList =
+      SideConversationListType._('side_conversation.list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SideConversationListType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SideConversationListType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The accepted operators you can use to define how you want to search for the value. Operator support depends on the
@@ -231,12 +266,12 @@ final class SideConversationListType {
 /// - `date` fields (all standard timestamp attributes and date custom attributes): `=`, `&lt;`, `&gt;` only. `!=`,
 ///   `&lt;=`, `&gt;=`, `IN`, and `NIN` are not supported and return an error.
 final class SingleFilterSearchRequestOperator {
-
   final String value;
 
   const SingleFilterSearchRequestOperator._(this.value);
 
-  factory SingleFilterSearchRequestOperator.fromJson(String value) => SingleFilterSearchRequestOperator._(value);
+  factory SingleFilterSearchRequestOperator.fromJson(String value) =>
+      SingleFilterSearchRequestOperator._(value);
 
   static const unknown = SingleFilterSearchRequestOperator._('=');
   static const unknown2 = SingleFilterSearchRequestOperator._('!=');
@@ -253,12 +288,15 @@ final class SingleFilterSearchRequestOperator {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SingleFilterSearchRequestOperator && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SingleFilterSearchRequestOperator && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// SLA statuses:
@@ -270,12 +308,12 @@ final class SingleFilterSearchRequestOperator {
 ///             - `active`: An SLA has been applied to a conversation, but has not yet been fulfilled. SLA status is
 ///               active only if there are no “hit, “missed”, or “canceled” events.
 final class SlaAppliedSlaStatus {
-
   final String value;
 
   const SlaAppliedSlaStatus._(this.value);
 
-  factory SlaAppliedSlaStatus.fromJson(String value) => SlaAppliedSlaStatus._(value);
+  factory SlaAppliedSlaStatus.fromJson(String value) =>
+      SlaAppliedSlaStatus._(value);
 
   static const hit = SlaAppliedSlaStatus._('hit');
   static const missed = SlaAppliedSlaStatus._('missed');
@@ -284,10 +322,13 @@ final class SlaAppliedSlaStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SlaAppliedSlaStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SlaAppliedSlaStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

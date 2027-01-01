@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_intercom/octridev_intercom.dart';
-import 'package:octridev_intercom/methods/custom_object_instances.dart' as custom_object_instances_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_intercom/methods/custom_object_instances.dart'
+    as custom_object_instances_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,19 +13,24 @@ void main() {
   groupMethodTests('custom_object_instances', (config) {
     test('createCustomObjectInstances', () async {
       final example = MethodExample('createCustomObjectInstances');
-      final actual = await custom_object_instances_methods.createCustomObjectInstances(
+      final actual =
+          await custom_object_instances_methods.createCustomObjectInstances(
         config,
         customObjectTypeIdentifier: 'Order',
         intercomVersion: IntercomVersion.fromJson('2.17'),
         externalId: '123',
         externalCreatedAt: 1392036272,
         externalUpdatedAt: 1392036272,
-        customAttributes: {'order_number': 'ORDER-12345', 'total_amount': 'total_amount'},
+        customAttributes: {
+          'order_number': 'ORDER-12345',
+          'total_amount': 'total_amount'
+        },
       );
       example.expectAnswer(actual);
     });
 
-    test('createCustomObjectInstances answers 401 with its declared error body', () async {
+    test('createCustomObjectInstances answers 401 with its declared error body',
+        () async {
       final example = MethodExample('createCustomObjectInstances', '401');
       await example.expectError(
         401,
@@ -34,14 +41,18 @@ void main() {
           externalId: '123',
           externalCreatedAt: 1392036272,
           externalUpdatedAt: 1392036272,
-          customAttributes: {'order_number': 'ORDER-12345', 'total_amount': 'total_amount'},
+          customAttributes: {
+            'order_number': 'ORDER-12345',
+            'total_amount': 'total_amount'
+          },
         ),
       );
     });
 
     test('deleteCustomObjectInstancesByExternalId', () async {
       final example = MethodExample('deleteCustomObjectInstancesByExternalId');
-      final actual = await custom_object_instances_methods.deleteCustomObjectInstancesByExternalId(
+      final actual = await custom_object_instances_methods
+          .deleteCustomObjectInstancesByExternalId(
         config,
         customObjectTypeIdentifier: 'Order',
         customObjectInstanceId: 'custom_object_instance-1',
@@ -50,11 +61,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteCustomObjectInstancesByExternalId answers 401 with its declared error body', () async {
-      final example = MethodExample('deleteCustomObjectInstancesByExternalId', '401');
+    test(
+        'deleteCustomObjectInstancesByExternalId answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('deleteCustomObjectInstancesByExternalId', '401');
       await example.expectError(
         401,
-        () => custom_object_instances_methods.deleteCustomObjectInstancesByExternalId(
+        () => custom_object_instances_methods
+            .deleteCustomObjectInstancesByExternalId(
           config,
           customObjectTypeIdentifier: 'Order',
           customObjectInstanceId: 'custom_object_instance-1',
@@ -65,7 +80,8 @@ void main() {
 
     test('deleteCustomObjectInstancesById', () async {
       final example = MethodExample('deleteCustomObjectInstancesById');
-      final actual = await custom_object_instances_methods.deleteCustomObjectInstancesById(
+      final actual =
+          await custom_object_instances_methods.deleteCustomObjectInstancesById(
         config,
         customObjectTypeIdentifier: 'Order',
         externalId: 'external-1',
@@ -74,7 +90,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteCustomObjectInstancesById answers 401 with its declared error body', () async {
+    test(
+        'deleteCustomObjectInstancesById answers 401 with its declared error body',
+        () async {
       final example = MethodExample('deleteCustomObjectInstancesById', '401');
       await example.expectError(
         401,
@@ -89,7 +107,8 @@ void main() {
 
     test('getCustomObjectInstancesById', () async {
       final example = MethodExample('getCustomObjectInstancesById');
-      final actual = await custom_object_instances_methods.getCustomObjectInstancesById(
+      final actual =
+          await custom_object_instances_methods.getCustomObjectInstancesById(
         config,
         customObjectTypeIdentifier: 'Order',
         customObjectInstanceId: 'custom_object_instance-1',
@@ -98,7 +117,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('getCustomObjectInstancesById answers 401 with its declared error body', () async {
+    test(
+        'getCustomObjectInstancesById answers 401 with its declared error body',
+        () async {
       final example = MethodExample('getCustomObjectInstancesById', '401');
       await example.expectError(
         401,
@@ -113,7 +134,8 @@ void main() {
 
     test('listCustomObjectInstances', () async {
       final example = MethodExample('listCustomObjectInstances');
-      final actual = await custom_object_instances_methods.listCustomObjectInstances(
+      final actual =
+          await custom_object_instances_methods.listCustomObjectInstances(
         config,
         customObjectTypeIdentifier: 'Order',
         referencesContactId: 'references_contact-1',
@@ -126,7 +148,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listCustomObjectInstances answers 401 with its declared error body', () async {
+    test('listCustomObjectInstances answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listCustomObjectInstances', '401');
       await example.expectError(
         401,

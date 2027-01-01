@@ -9,6 +9,7 @@ part of 'models.dart';
 class ConversationScorecardSubmittedBy implements SdkJsonModel {
   /// The kind of submitter. `ai` if Fin submitted the review; `admin` if a teammate did.
   final ConversationScorecardSubmittedByType? type;
+
   /// The id of the admin who submitted the review. Present only when `type` is `admin`.
   final String? adminId;
 
@@ -22,20 +23,31 @@ class ConversationScorecardSubmittedBy implements SdkJsonModel {
   ConversationScorecardSubmittedBy _copyWith({
     Object? type = sdkOmittedValue,
     Object? adminId = sdkOmittedValue,
-  }) => ConversationScorecardSubmittedBy(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ConversationScorecardSubmittedByType?,
-    adminId: identical(adminId, sdkOmittedValue) ? this.adminId : adminId as String?,
-  );
+  }) =>
+      ConversationScorecardSubmittedBy(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ConversationScorecardSubmittedByType?,
+        adminId: identical(adminId, sdkOmittedValue)
+            ? this.adminId
+            : adminId as String?,
+      );
 
-  factory ConversationScorecardSubmittedBy.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationScorecardSubmittedBy(
-    type: json['type'] != null ? ConversationScorecardSubmittedByType.fromJson(json['type'] as String) : null,
-    adminId: json['admin_id'] as String?,
-  ), json);
+  factory ConversationScorecardSubmittedBy.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationScorecardSubmittedBy(
+            type: json['type'] != null
+                ? ConversationScorecardSubmittedByType.fromJson(
+                    json['type'] as String)
+                : null,
+            adminId: json['admin_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (adminId case final value?) 'admin_id': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (adminId case final value?) 'admin_id': value,
+      };
 }

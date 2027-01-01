@@ -8,6 +8,7 @@ part of 'models.dart';
 class ConversationScorecardReviewer implements SdkJsonModel {
   /// The kind of reviewer. `ai` if the review is assigned to Fin; `admin` if it is assigned to a teammate.
   final ConversationScorecardReviewerType? type;
+
   /// The id of the admin the review is assigned to. Present only when `type` is `admin`.
   final String? adminId;
 
@@ -21,20 +22,30 @@ class ConversationScorecardReviewer implements SdkJsonModel {
   ConversationScorecardReviewer _copyWith({
     Object? type = sdkOmittedValue,
     Object? adminId = sdkOmittedValue,
-  }) => ConversationScorecardReviewer(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ConversationScorecardReviewerType?,
-    adminId: identical(adminId, sdkOmittedValue) ? this.adminId : adminId as String?,
-  );
+  }) =>
+      ConversationScorecardReviewer(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ConversationScorecardReviewerType?,
+        adminId: identical(adminId, sdkOmittedValue)
+            ? this.adminId
+            : adminId as String?,
+      );
 
   factory ConversationScorecardReviewer.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationScorecardReviewer(
-    type: json['type'] != null ? ConversationScorecardReviewerType.fromJson(json['type'] as String) : null,
-    adminId: json['admin_id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ConversationScorecardReviewer(
+            type: json['type'] != null
+                ? ConversationScorecardReviewerType.fromJson(
+                    json['type'] as String)
+                : null,
+            adminId: json['admin_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (adminId case final value?) 'admin_id': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (adminId case final value?) 'admin_id': value,
+      };
 }

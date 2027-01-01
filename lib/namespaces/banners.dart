@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class BannersNamespace {
   final ClientConfig _config;
   BannersNamespace(ClientConfig config) : _config = config;
+
   /// Lists the banners that a contact currently matches so you can display them outside the Messenger. Call this
   /// endpoint when you are about to show the banners, because requesting them records an impression for each returned
   /// banner. Use each banner's `view_id` with the dismiss endpoint to record a dismissal.
@@ -47,5 +48,4 @@ class BannersNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

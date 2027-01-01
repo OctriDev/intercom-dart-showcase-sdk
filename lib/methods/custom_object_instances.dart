@@ -31,7 +31,8 @@ Future<CustomObjectInstance> createCustomObjectInstances(ClientConfig config,
     int? externalUpdatedAt,
     Map<String, String>? customAttributes,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CustomObjectInstance>('POST',
+  return (await sdkRequest<CustomObjectInstance>(
+          'POST',
           '/custom_object_instances'
               '/${SdkUtils.pathSegment('custom_object_type_identifier', customObjectTypeIdentifier)}',
           config: config,
@@ -41,9 +42,11 @@ Future<CustomObjectInstance> createCustomObjectInstances(ClientConfig config,
             'external_updated_at': SdkUtils.optional(externalUpdatedAt),
             'custom_attributes': SdkUtils.optional(customAttributes)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createCustomObjectInstances',
-          fromJsonRaw: (value) => CustomObjectInstance.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CustomObjectInstance.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -70,21 +73,22 @@ Future<CustomObjectInstance> createCustomObjectInstances(ClientConfig config,
 ///   provided, the response is a single object rather than a list.
 /// [page] Page number of results to fetch.
 /// [perPage] Number of results per page. Maximum 150.
-Future<CustomObjectInstancesPaginatedList>
-    listCustomObjectInstances(ClientConfig config,
-        {required String customObjectTypeIdentifier,
-        String? referencesContactId,
-        String? referencesConversationId,
-        String? externalId,
-        int? page,
-        int? perPage,
-        IntercomVersion? intercomVersion,
-        RequestOptions? requestOptions}) async {
+Future<CustomObjectInstancesPaginatedList> listCustomObjectInstances(
+    ClientConfig config,
+    {required String customObjectTypeIdentifier,
+    String? referencesContactId,
+    String? referencesConversationId,
+    String? externalId,
+    int? page,
+    int? perPage,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async {
   if (perPage != null) {
     validateRange('per_page', perPage, max: 150);
   }
 
-  return (await sdkRequest<CustomObjectInstancesPaginatedList>('GET',
+  return (await sdkRequest<CustomObjectInstancesPaginatedList>(
+          'GET',
           '/custom_object_instances'
               '/${SdkUtils.pathSegment('custom_object_type_identifier', customObjectTypeIdentifier)}',
           config: config,
@@ -95,9 +99,11 @@ Future<CustomObjectInstancesPaginatedList>
             'page': page,
             'per_page': perPage
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listCustomObjectInstances',
-          fromJsonRaw: (value) => CustomObjectInstancesPaginatedList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CustomObjectInstancesPaginatedList.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -113,20 +119,23 @@ Future<CustomObjectInstancesPaginatedList>
 ///
 /// [customObjectTypeIdentifier] The unique identifier of the custom object type
 ///   that defines the structure of the custom object instance.
-Future<CustomObjectInstanceDeleted>
-    deleteCustomObjectInstancesById(ClientConfig config,
-        {required String customObjectTypeIdentifier,
-        required String externalId,
-        IntercomVersion? intercomVersion,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CustomObjectInstanceDeleted>('DELETE',
+Future<CustomObjectInstanceDeleted> deleteCustomObjectInstancesById(
+    ClientConfig config,
+    {required String customObjectTypeIdentifier,
+    required String externalId,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CustomObjectInstanceDeleted>(
+          'DELETE',
           '/custom_object_instances'
               '/${SdkUtils.pathSegment('custom_object_type_identifier', customObjectTypeIdentifier)}',
           config: config,
           query: {'external_id': externalId},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteCustomObjectInstancesById',
-          fromJsonRaw: (value) => CustomObjectInstanceDeleted.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CustomObjectInstanceDeleted.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -148,19 +157,22 @@ Future<CustomObjectInstance> getCustomObjectInstancesById(ClientConfig config,
     required String customObjectInstanceId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CustomObjectInstance>('GET',
+  return (await sdkRequest<CustomObjectInstance>(
+          'GET',
           '/custom_object_instances'
               '/${SdkUtils.pathSegment('custom_object_type_identifier', customObjectTypeIdentifier)}'
               '/${SdkUtils.pathSegment('custom_object_instance_id', customObjectInstanceId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'getCustomObjectInstancesById',
-          fromJsonRaw: (value) => CustomObjectInstance.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CustomObjectInstance.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -173,24 +185,27 @@ Future<CustomObjectInstance> getCustomObjectInstancesById(ClientConfig config,
 ///   that defines the structure of the custom object instance.
 /// [customObjectInstanceId] The Intercom defined id of the custom object
 ///   instance
-Future<CustomObjectInstanceDeleted>
-    deleteCustomObjectInstancesByExternalId(ClientConfig config,
-        {required String customObjectTypeIdentifier,
-        required String customObjectInstanceId,
-        IntercomVersion? intercomVersion,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CustomObjectInstanceDeleted>('DELETE',
+Future<CustomObjectInstanceDeleted> deleteCustomObjectInstancesByExternalId(
+    ClientConfig config,
+    {required String customObjectTypeIdentifier,
+    required String customObjectInstanceId,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CustomObjectInstanceDeleted>(
+          'DELETE',
           '/custom_object_instances'
               '/${SdkUtils.pathSegment('custom_object_type_identifier', customObjectTypeIdentifier)}'
               '/${SdkUtils.pathSegment('custom_object_instance_id', customObjectInstanceId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteCustomObjectInstancesByExternalId',
-          fromJsonRaw: (value) => CustomObjectInstanceDeleted.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CustomObjectInstanceDeleted.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

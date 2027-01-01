@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class ConversationsAttributesNamespace {
   final ClientConfig _config;
   ConversationsAttributesNamespace(ClientConfig config) : _config = config;
+
   /// Lists conversation attributes belonging to the workspace. Set `include_archived` to include archived attributes;
   /// it defaults to false when omitted.
   ///
@@ -155,5 +156,4 @@ class ConversationsAttributesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

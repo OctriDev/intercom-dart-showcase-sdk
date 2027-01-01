@@ -7,61 +7,74 @@ part of 'models.dart';
 class DataConnectorVersionAuthor implements SdkJsonModel {
   /// The unique identifier of the teammate.
   final int? id;
+
   /// The name of the teammate.
   final String? name;
 
   const DataConnectorVersionAuthor({this.id, this.name});
 
-  DataConnectorVersionAuthor Function({int? id, String? name}) get copyWith => _copyWith;
+  DataConnectorVersionAuthor Function({int? id, String? name}) get copyWith =>
+      _copyWith;
 
   DataConnectorVersionAuthor _copyWith({
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => DataConnectorVersionAuthor(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      DataConnectorVersionAuthor(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory DataConnectorVersionAuthor.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DataConnectorVersionAuthor(
-    id: (json['id'] as num?)?.toInt(),
-    name: json['name'] as String?,
-  ), json);
+  factory DataConnectorVersionAuthor.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DataConnectorVersionAuthor(
+            id: (json['id'] as num?)?.toInt(),
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 class DataConnectorVersionDefinitionHeadersItem implements SdkJsonModel {
   final String? name;
+
   /// Always `"****"` in responses.
   final String? value;
 
   const DataConnectorVersionDefinitionHeadersItem({this.name, this.value});
 
-  DataConnectorVersionDefinitionHeadersItem Function({String? name, String? value}) get copyWith => _copyWith;
+  DataConnectorVersionDefinitionHeadersItem Function(
+      {String? name, String? value}) get copyWith => _copyWith;
 
   DataConnectorVersionDefinitionHeadersItem _copyWith({
     Object? name = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => DataConnectorVersionDefinitionHeadersItem(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String?,
-  );
+  }) =>
+      DataConnectorVersionDefinitionHeadersItem(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        value:
+            identical(value, sdkOmittedValue) ? this.value : value as String?,
+      );
 
-  factory DataConnectorVersionDefinitionHeadersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DataConnectorVersionDefinitionHeadersItem(
-    name: json['name'] as String?,
-    value: json['value'] as String?,
-  ), json);
+  factory DataConnectorVersionDefinitionHeadersItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DataConnectorVersionDefinitionHeadersItem(
+            name: json['name'] as String?,
+            value: json['value'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (value case final value?) 'value': value,
-  };
+        if (name case final value?) 'name': value,
+        if (value case final value?) 'value': value,
+      };
 }
 
 class DataConnectorVersionDefinitionDataInputsItem implements SdkJsonModel {
@@ -93,31 +106,41 @@ class DataConnectorVersionDefinitionDataInputsItem implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? required_ = sdkOmittedValue,
     Object? defaultValue = sdkOmittedValue,
-  }) => DataConnectorVersionDefinitionDataInputsItem(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    required_: identical(required_, sdkOmittedValue) ? this.required_ : required_ as bool?,
-    defaultValue: identical(defaultValue, sdkOmittedValue) ? this.defaultValue : defaultValue as dynamic,
-  );
+  }) =>
+      DataConnectorVersionDefinitionDataInputsItem(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        required_: identical(required_, sdkOmittedValue)
+            ? this.required_
+            : required_ as bool?,
+        defaultValue: identical(defaultValue, sdkOmittedValue)
+            ? this.defaultValue
+            : defaultValue as dynamic,
+      );
 
-  factory DataConnectorVersionDefinitionDataInputsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DataConnectorVersionDefinitionDataInputsItem(
-    name: json['name'] as String?,
-    type: json['type'] as String?,
-    description: json['description'] as String?,
-    required_: json['required'] as bool?,
-    defaultValue: json['default_value'],
-  ), json);
+  factory DataConnectorVersionDefinitionDataInputsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DataConnectorVersionDefinitionDataInputsItem(
+            name: json['name'] as String?,
+            type: json['type'] as String?,
+            description: json['description'] as String?,
+            required_: json['required'] as bool?,
+            defaultValue: json['default_value'],
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (type case final value?) 'type': value,
-    if (description case final value?) 'description': value,
-    if (required_ case final value?) 'required': value,
-    if (defaultValue case final value?) 'default_value': value,
-  };
+        if (name case final value?) 'name': value,
+        if (type case final value?) 'type': value,
+        if (description case final value?) 'description': value,
+        if (required_ case final value?) 'required': value,
+        if (defaultValue case final value?) 'default_value': value,
+      };
 }
 
 class DataConnectorVersionDefinitionResponseFieldsItem implements SdkJsonModel {
@@ -126,7 +149,8 @@ class DataConnectorVersionDefinitionResponseFieldsItem implements SdkJsonModel {
   final dynamic exampleValue;
   final bool? redacted;
 
-  const DataConnectorVersionDefinitionResponseFieldsItem({this.path, this.type, this.exampleValue, this.redacted});
+  const DataConnectorVersionDefinitionResponseFieldsItem(
+      {this.path, this.type, this.exampleValue, this.redacted});
 
   DataConnectorVersionDefinitionResponseFieldsItem Function({
     String? path,
@@ -140,31 +164,40 @@ class DataConnectorVersionDefinitionResponseFieldsItem implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? exampleValue = sdkOmittedValue,
     Object? redacted = sdkOmittedValue,
-  }) => DataConnectorVersionDefinitionResponseFieldsItem(
-    path: identical(path, sdkOmittedValue) ? this.path : path as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    exampleValue: identical(exampleValue, sdkOmittedValue) ? this.exampleValue : exampleValue as dynamic,
-    redacted: identical(redacted, sdkOmittedValue) ? this.redacted : redacted as bool?,
-  );
+  }) =>
+      DataConnectorVersionDefinitionResponseFieldsItem(
+        path: identical(path, sdkOmittedValue) ? this.path : path as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        exampleValue: identical(exampleValue, sdkOmittedValue)
+            ? this.exampleValue
+            : exampleValue as dynamic,
+        redacted: identical(redacted, sdkOmittedValue)
+            ? this.redacted
+            : redacted as bool?,
+      );
 
-  factory DataConnectorVersionDefinitionResponseFieldsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DataConnectorVersionDefinitionResponseFieldsItem(
-    path: json['path'] as String?,
-    type: json['type'] as String?,
-    exampleValue: json['example_value'],
-    redacted: json['redacted'] as bool?,
-  ), json);
+  factory DataConnectorVersionDefinitionResponseFieldsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DataConnectorVersionDefinitionResponseFieldsItem(
+            path: json['path'] as String?,
+            type: json['type'] as String?,
+            exampleValue: json['example_value'],
+            redacted: json['redacted'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (path case final value?) 'path': value,
-    if (type case final value?) 'type': value,
-    if (exampleValue case final value?) 'example_value': value,
-    if (redacted case final value?) 'redacted': value,
-  };
+        if (path case final value?) 'path': value,
+        if (type case final value?) 'type': value,
+        if (exampleValue case final value?) 'example_value': value,
+        if (redacted case final value?) 'redacted': value,
+      };
 }
 
-class DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem implements SdkJsonModel {
+class DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem
+    implements SdkJsonModel {
   final String? responseAttributePath;
   final String? intercomAttributeIdentifier;
   final String? mappingType;
@@ -175,44 +208,60 @@ class DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem impl
     this.mappingType,
   });
 
-  DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem Function({
+  DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem
+      Function({
     String? responseAttributePath,
     String? intercomAttributeIdentifier,
     String? mappingType,
   }) get copyWith => _copyWith;
 
-  DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem _copyWith({
+  DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem
+      _copyWith({
     Object? responseAttributePath = sdkOmittedValue,
     Object? intercomAttributeIdentifier = sdkOmittedValue,
     Object? mappingType = sdkOmittedValue,
-  }) => DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem(
-    responseAttributePath: identical(
-      responseAttributePath,
-      sdkOmittedValue,
-    ) ? this.responseAttributePath : responseAttributePath as String?,
-    intercomAttributeIdentifier: identical(
-      intercomAttributeIdentifier,
-      sdkOmittedValue,
-    ) ? this.intercomAttributeIdentifier : intercomAttributeIdentifier as String?,
-    mappingType: identical(mappingType, sdkOmittedValue) ? this.mappingType : mappingType as String?,
-  );
+  }) =>
+          DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem(
+            responseAttributePath: identical(
+              responseAttributePath,
+              sdkOmittedValue,
+            )
+                ? this.responseAttributePath
+                : responseAttributePath as String?,
+            intercomAttributeIdentifier: identical(
+              intercomAttributeIdentifier,
+              sdkOmittedValue,
+            )
+                ? this.intercomAttributeIdentifier
+                : intercomAttributeIdentifier as String?,
+            mappingType: identical(mappingType, sdkOmittedValue)
+                ? this.mappingType
+                : mappingType as String?,
+          );
 
-  factory DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem(
-    responseAttributePath: json['response_attribute_path'] as String?,
-    intercomAttributeIdentifier: json['intercom_attribute_identifier'] as String?,
-    mappingType: json['mapping_type'] as String?,
-  ), json);
+  factory DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem(
+            responseAttributePath: json['response_attribute_path'] as String?,
+            intercomAttributeIdentifier:
+                json['intercom_attribute_identifier'] as String?,
+            mappingType: json['mapping_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (responseAttributePath case final value?) 'response_attribute_path': value,
-    if (intercomAttributeIdentifier case final value?) 'intercom_attribute_identifier': value,
-    if (mappingType case final value?) 'mapping_type': value,
-  };
+        if (responseAttributePath case final value?)
+          'response_attribute_path': value,
+        if (intercomAttributeIdentifier case final value?)
+          'intercom_attribute_identifier': value,
+        if (mappingType case final value?) 'mapping_type': value,
+      };
 }
 
-class DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem implements SdkJsonModel {
+class DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem
+    implements SdkJsonModel {
   final String? intercomObjectType;
   final String? intercomAttributeIdentifier;
 
@@ -221,43 +270,59 @@ class DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem impl
     this.intercomAttributeIdentifier,
   });
 
-  DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem Function({
+  DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem
+      Function({
     String? intercomObjectType,
     String? intercomAttributeIdentifier,
   }) get copyWith => _copyWith;
 
-  DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem _copyWith({
+  DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem
+      _copyWith({
     Object? intercomObjectType = sdkOmittedValue,
     Object? intercomAttributeIdentifier = sdkOmittedValue,
-  }) => DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem(
-    intercomObjectType: identical(
-      intercomObjectType,
-      sdkOmittedValue,
-    ) ? this.intercomObjectType : intercomObjectType as String?,
-    intercomAttributeIdentifier: identical(
-      intercomAttributeIdentifier,
-      sdkOmittedValue,
-    ) ? this.intercomAttributeIdentifier : intercomAttributeIdentifier as String?,
-  );
+  }) =>
+          DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem(
+            intercomObjectType: identical(
+              intercomObjectType,
+              sdkOmittedValue,
+            )
+                ? this.intercomObjectType
+                : intercomObjectType as String?,
+            intercomAttributeIdentifier: identical(
+              intercomAttributeIdentifier,
+              sdkOmittedValue,
+            )
+                ? this.intercomAttributeIdentifier
+                : intercomAttributeIdentifier as String?,
+          );
 
-  factory DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem(
-    intercomObjectType: json['intercom_object_type'] as String?,
-    intercomAttributeIdentifier: json['intercom_attribute_identifier'] as String?,
-  ), json);
+  factory DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem(
+            intercomObjectType: json['intercom_object_type'] as String?,
+            intercomAttributeIdentifier:
+                json['intercom_attribute_identifier'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (intercomObjectType case final value?) 'intercom_object_type': value,
-    if (intercomAttributeIdentifier case final value?) 'intercom_attribute_identifier': value,
-  };
+        if (intercomObjectType case final value?) 'intercom_object_type': value,
+        if (intercomAttributeIdentifier case final value?)
+          'intercom_attribute_identifier': value,
+      };
 }
 
 class DataConnectorVersionDefinitionObjectMappingsItem implements SdkJsonModel {
   final String? responseObjectPath;
   final String? intercomObjectType;
-  final List<DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem>? attributeMappings;
-  final List<DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem>? referenceMappings;
+  final List<
+          DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem>?
+      attributeMappings;
+  final List<
+          DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem>?
+      referenceMappings;
 
   const DataConnectorVersionDefinitionObjectMappingsItem({
     this.responseObjectPath,
@@ -269,8 +334,10 @@ class DataConnectorVersionDefinitionObjectMappingsItem implements SdkJsonModel {
   DataConnectorVersionDefinitionObjectMappingsItem Function({
     String? responseObjectPath,
     String? intercomObjectType,
-    List<DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem>? attributeMappings,
-    List<DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem>? referenceMappings,
+    List<DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem>?
+        attributeMappings,
+    List<DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem>?
+        referenceMappings,
   }) get copyWith => _copyWith;
 
   DataConnectorVersionDefinitionObjectMappingsItem _copyWith({
@@ -278,46 +345,62 @@ class DataConnectorVersionDefinitionObjectMappingsItem implements SdkJsonModel {
     Object? intercomObjectType = sdkOmittedValue,
     Object? attributeMappings = sdkOmittedValue,
     Object? referenceMappings = sdkOmittedValue,
-  }) => DataConnectorVersionDefinitionObjectMappingsItem(
-    responseObjectPath: identical(
-      responseObjectPath,
-      sdkOmittedValue,
-    ) ? this.responseObjectPath : responseObjectPath as String?,
-    intercomObjectType: identical(
-      intercomObjectType,
-      sdkOmittedValue,
-    ) ? this.intercomObjectType : intercomObjectType as String?,
-    attributeMappings: identical(
-      attributeMappings,
-      sdkOmittedValue,
-    )
-      ? this.attributeMappings
-      : attributeMappings as List<DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem>?,
-    referenceMappings: identical(
-      referenceMappings,
-      sdkOmittedValue,
-    )
-      ? this.referenceMappings
-      : referenceMappings as List<DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem>?,
-  );
+  }) =>
+      DataConnectorVersionDefinitionObjectMappingsItem(
+        responseObjectPath: identical(
+          responseObjectPath,
+          sdkOmittedValue,
+        )
+            ? this.responseObjectPath
+            : responseObjectPath as String?,
+        intercomObjectType: identical(
+          intercomObjectType,
+          sdkOmittedValue,
+        )
+            ? this.intercomObjectType
+            : intercomObjectType as String?,
+        attributeMappings: identical(
+          attributeMappings,
+          sdkOmittedValue,
+        )
+            ? this.attributeMappings
+            : attributeMappings as List<
+                DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem>?,
+        referenceMappings: identical(
+          referenceMappings,
+          sdkOmittedValue,
+        )
+            ? this.referenceMappings
+            : referenceMappings as List<
+                DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem>?,
+      );
 
-  factory DataConnectorVersionDefinitionObjectMappingsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DataConnectorVersionDefinitionObjectMappingsItem(
-    responseObjectPath: json['response_object_path'] as String?,
-    intercomObjectType: json['intercom_object_type'] as String?,
-    attributeMappings: (json['attribute_mappings'] as List?)?.map(
-      (e) => DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    referenceMappings: (json['reference_mappings'] as List?)?.map(
-      (e) => DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory DataConnectorVersionDefinitionObjectMappingsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DataConnectorVersionDefinitionObjectMappingsItem(
+            responseObjectPath: json['response_object_path'] as String?,
+            intercomObjectType: json['intercom_object_type'] as String?,
+            attributeMappings: (json['attribute_mappings'] as List?)
+                ?.map((e) =>
+                    DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            referenceMappings: (json['reference_mappings'] as List?)
+                ?.map((e) =>
+                    DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (responseObjectPath case final value?) 'response_object_path': value,
-    if (intercomObjectType case final value?) 'intercom_object_type': value,
-    if (attributeMappings case final value?) 'attribute_mappings': value.map((item) => item.toJson()).toList(),
-    if (referenceMappings case final value?) 'reference_mappings': value.map((item) => item.toJson()).toList(),
-  };
+        if (responseObjectPath case final value?) 'response_object_path': value,
+        if (intercomObjectType case final value?) 'intercom_object_type': value,
+        if (attributeMappings case final value?)
+          'attribute_mappings': value.map((item) => item.toJson()).toList(),
+        if (referenceMappings case final value?)
+          'reference_mappings': value.map((item) => item.toJson()).toList(),
+      };
 }

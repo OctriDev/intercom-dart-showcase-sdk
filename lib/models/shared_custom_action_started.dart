@@ -11,18 +11,22 @@ class CustomActionStartedAction implements SdkJsonModel {
 
   CustomActionStartedAction Function({String? name}) get copyWith => _copyWith;
 
-  CustomActionStartedAction _copyWith({Object? name = sdkOmittedValue}) => CustomActionStartedAction(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  CustomActionStartedAction _copyWith({Object? name = sdkOmittedValue}) =>
+      CustomActionStartedAction(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory CustomActionStartedAction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CustomActionStartedAction(
-    name: json['name'] as String?,
-  ), json);
+  factory CustomActionStartedAction.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CustomActionStartedAction(
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-  };
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// Contains details about name of the action that was initiated for conversation part type
@@ -32,18 +36,28 @@ class CustomActionStarted implements SdkJsonModel {
 
   const CustomActionStarted({this.action});
 
-  CustomActionStarted Function({CustomActionStartedAction? action}) get copyWith => _copyWith;
+  CustomActionStarted Function({CustomActionStartedAction? action})
+      get copyWith => _copyWith;
 
-  CustomActionStarted _copyWith({Object? action = sdkOmittedValue}) => CustomActionStarted(
-    action: identical(action, sdkOmittedValue) ? this.action : action as CustomActionStartedAction?,
-  );
+  CustomActionStarted _copyWith({Object? action = sdkOmittedValue}) =>
+      CustomActionStarted(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as CustomActionStartedAction?,
+      );
 
-  factory CustomActionStarted.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CustomActionStarted(
-    action: json['action'] != null ? CustomActionStartedAction.fromJson(json['action'] as Map<String, dynamic>) : null,
-  ), json);
+  factory CustomActionStarted.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CustomActionStarted(
+            action: json['action'] != null
+                ? CustomActionStartedAction.fromJson(
+                    json['action'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (action case final value?) 'action': value.toJson(),
-  };
+        if (action case final value?) 'action': value.toJson(),
+      };
 }

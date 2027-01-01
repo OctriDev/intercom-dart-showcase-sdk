@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class MacrosNamespace {
   final ClientConfig _config;
   MacrosNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves a macro (saved reply) by its ID. The macro is visible only when its `visible_to` setting permits access
   /// to the authenticated user, and placeholders in `body` are transformed to an XML-like format.
   ///
@@ -21,7 +22,10 @@ class MacrosNamespace {
       {required String id,
       IntercomVersion? intercomVersion,
       RequestOptions? requestOptions}) async {
-    return macros_methods.getMacro(_config, id: id, intercomVersion: intercomVersion, requestOptions: requestOptions);
+    return macros_methods.getMacro(_config,
+        id: id,
+        intercomVersion: intercomVersion,
+        requestOptions: requestOptions);
   }
 
   /// Lists macros (saved replies) in the workspace, ordered by `updated_at` from newest to oldest. Use `starting_after`
@@ -49,5 +53,4 @@ class MacrosNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

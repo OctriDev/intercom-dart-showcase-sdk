@@ -7,13 +7,18 @@ part of 'tickets.dart';
 class ChangeTicketTypeRequest implements SdkJsonModel {
   /// The ID of the new ticket type. Must be in the same category as the current type.
   final String ticketTypeId;
+
   /// The ID of the ticket state for the new ticket type.
   final String ticketStateId;
+
   /// The attributes to set on the ticket for the new type. Attributes matching by name and type are transferred
   /// automatically from the old type; values provided here override the transferred values.
   final Map<String, dynamic>? ticketAttributes;
 
-  const ChangeTicketTypeRequest({required this.ticketTypeId, required this.ticketStateId, this.ticketAttributes});
+  const ChangeTicketTypeRequest(
+      {required this.ticketTypeId,
+      required this.ticketStateId,
+      this.ticketAttributes});
 
   ChangeTicketTypeRequest Function({
     String ticketTypeId,
@@ -25,25 +30,39 @@ class ChangeTicketTypeRequest implements SdkJsonModel {
     Object? ticketTypeId = sdkOmittedValue,
     Object? ticketStateId = sdkOmittedValue,
     Object? ticketAttributes = sdkOmittedValue,
-  }) => ChangeTicketTypeRequest(
-    ticketTypeId: identical(ticketTypeId, sdkOmittedValue) ? this.ticketTypeId : ticketTypeId as String,
-    ticketStateId: identical(ticketStateId, sdkOmittedValue) ? this.ticketStateId : ticketStateId as String,
-    ticketAttributes: identical(
-      ticketAttributes,
-      sdkOmittedValue,
-    ) ? this.ticketAttributes : ticketAttributes as Map<String, dynamic>?,
-  );
+  }) =>
+      ChangeTicketTypeRequest(
+        ticketTypeId: identical(ticketTypeId, sdkOmittedValue)
+            ? this.ticketTypeId
+            : ticketTypeId as String,
+        ticketStateId: identical(ticketStateId, sdkOmittedValue)
+            ? this.ticketStateId
+            : ticketStateId as String,
+        ticketAttributes: identical(
+          ticketAttributes,
+          sdkOmittedValue,
+        )
+            ? this.ticketAttributes
+            : ticketAttributes as Map<String, dynamic>?,
+      );
 
-  factory ChangeTicketTypeRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChangeTicketTypeRequest(
-    ticketTypeId: sdkRequired<String>(json['ticket_type_id'] as String?, 'ticket_type_id'),
-    ticketStateId: sdkRequired<String>(json['ticket_state_id'] as String?, 'ticket_state_id'),
-    ticketAttributes: json['ticket_attributes'] == null ? null : json['ticket_attributes'] as Map<String, dynamic>,
-  ), json);
+  factory ChangeTicketTypeRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChangeTicketTypeRequest(
+            ticketTypeId: sdkRequired<String>(
+                json['ticket_type_id'] as String?, 'ticket_type_id'),
+            ticketStateId: sdkRequired<String>(
+                json['ticket_state_id'] as String?, 'ticket_state_id'),
+            ticketAttributes: json['ticket_attributes'] == null
+                ? null
+                : json['ticket_attributes'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ticket_type_id': ticketTypeId,
-    'ticket_state_id': ticketStateId,
-    if (ticketAttributes case final value?) 'ticket_attributes': value,
-  };
+        'ticket_type_id': ticketTypeId,
+        'ticket_state_id': ticketStateId,
+        if (ticketAttributes case final value?) 'ticket_attributes': value,
+      };
 }

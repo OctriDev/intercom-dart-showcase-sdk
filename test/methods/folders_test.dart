@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/folders.dart' as folders_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -13,7 +14,8 @@ void main() {
       final example = MethodExample('createFolder');
       final actual = await folders_methods.createFolder(
         config,
-        folder: CreateFolderRequestBodyFolder.fromJson((example.argument('folder') as Map).cast<String, dynamic>()),
+        folder: CreateFolderRequestBodyFolder.fromJson(
+            (example.argument('folder') as Map).cast<String, dynamic>()),
         intercomVersion: IntercomVersion.fromJson('2.17'),
       );
       example.expectAnswer(actual);
@@ -25,7 +27,8 @@ void main() {
         400,
         () => folders_methods.createFolder(
           config,
-          folder: CreateFolderRequestBodyFolder.fromJson((example.argument('folder') as Map).cast<String, dynamic>()),
+          folder: CreateFolderRequestBodyFolder.fromJson(
+              (example.argument('folder') as Map).cast<String, dynamic>()),
           intercomVersion: IntercomVersion.fromJson('2.17'),
         ),
       );
@@ -45,7 +48,8 @@ void main() {
       final example = MethodExample('deleteFolder', '401');
       await example.expectError(
         401,
-        () => folders_methods.deleteFolder(config, id: 6, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => folders_methods.deleteFolder(config,
+            id: 6, intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -89,7 +93,8 @@ void main() {
       final example = MethodExample('retrieveFolder', '401');
       await example.expectError(
         401,
-        () => folders_methods.retrieveFolder(config, id: 6, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => folders_methods.retrieveFolder(config,
+            id: 6, intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -98,7 +103,8 @@ void main() {
       final actual = await folders_methods.updateFolder(
         config,
         id: 6,
-        folder: UpdateFolderRequestBodyFolder.fromJson({'name': 'Updated Product Documentation', 'emoji': '📖'}),
+        folder: UpdateFolderRequestBodyFolder.fromJson(
+            {'name': 'Updated Product Documentation', 'emoji': '📖'}),
         intercomVersion: IntercomVersion.fromJson('2.17'),
       );
       example.expectAnswer(actual);
@@ -111,7 +117,8 @@ void main() {
         () => folders_methods.updateFolder(
           config,
           id: 6,
-          folder: UpdateFolderRequestBodyFolder.fromJson({'name': 'Updated Product Documentation', 'emoji': '📖'}),
+          folder: UpdateFolderRequestBodyFolder.fromJson(
+              {'name': 'Updated Product Documentation', 'emoji': '📖'}),
           intercomVersion: IntercomVersion.fromJson('2.17'),
         ),
       );

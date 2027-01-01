@@ -7,14 +7,18 @@ part of 'content.dart';
 class ContentSearchArticleContentItem implements SdkJsonModel {
   /// Always `article_content`.
   final ContentSearchArticleContentItemType? type;
+
   /// The unique identifier of the article content.
   final String? id;
+
   /// The localized title of the article.
   final String? title;
+
   /// The locale of this article content.
   final String? locale;
 
-  const ContentSearchArticleContentItem({this.type, this.id, this.title, this.locale});
+  const ContentSearchArticleContentItem(
+      {this.type, this.id, this.title, this.locale});
 
   ContentSearchArticleContentItem Function({
     ContentSearchArticleContentItemType? type,
@@ -28,26 +32,37 @@ class ContentSearchArticleContentItem implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? locale = sdkOmittedValue,
-  }) => ContentSearchArticleContentItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContentSearchArticleContentItemType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    locale: identical(locale, sdkOmittedValue) ? this.locale : locale as String?,
-  );
+  }) =>
+      ContentSearchArticleContentItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContentSearchArticleContentItemType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        locale: identical(locale, sdkOmittedValue)
+            ? this.locale
+            : locale as String?,
+      );
 
   factory ContentSearchArticleContentItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ContentSearchArticleContentItem(
-    type: json['type'] != null ? ContentSearchArticleContentItemType.fromJson(json['type'] as String) : null,
-    id: json['id'] as String?,
-    title: json['title'] as String?,
-    locale: json['locale'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ContentSearchArticleContentItem(
+            type: json['type'] != null
+                ? ContentSearchArticleContentItemType.fromJson(
+                    json['type'] as String)
+                : null,
+            id: json['id'] as String?,
+            title: json['title'] as String?,
+            locale: json['locale'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (title case final value?) 'title': value,
-    if (locale case final value?) 'locale': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (title case final value?) 'title': value,
+        if (locale case final value?) 'locale': value,
+      };
 }

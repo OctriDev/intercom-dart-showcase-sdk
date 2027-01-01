@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/contacts.dart' as contacts_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -33,24 +34,27 @@ void main() {
       final example = MethodExample('BulkCreateContacts');
       final actual = await contacts_methods.bulkCreateContacts(
         config,
-        contacts: (example.argument('contacts') as List).map(
-          (element) => BulkCreateContactsRequestContactsItem.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        contacts: (example.argument('contacts') as List)
+            .map((element) => BulkCreateContactsRequestContactsItem.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         intercomVersion: IntercomVersion.fromJson('2.17'),
         job: null,
       );
       example.expectAnswer(actual);
     });
 
-    test('bulkCreateContacts answers 401 with its declared error body', () async {
+    test('bulkCreateContacts answers 401 with its declared error body',
+        () async {
       final example = MethodExample('BulkCreateContacts', '401');
       await example.expectError(
         401,
         () => contacts_methods.bulkCreateContacts(
           config,
-          contacts: (example.argument('contacts') as List).map(
-            (element) => BulkCreateContactsRequestContactsItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          contacts: (example.argument('contacts') as List)
+              .map((element) => BulkCreateContactsRequestContactsItem.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           intercomVersion: IntercomVersion.fromJson('2.17'),
           job: null,
         ),
@@ -61,24 +65,27 @@ void main() {
       final example = MethodExample('BulkDeleteContacts');
       final actual = await contacts_methods.bulkDeleteContacts(
         config,
-        contacts: (example.argument('contacts') as List).map(
-          (element) => BulkDeleteContactsRequestContactsItem.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        contacts: (example.argument('contacts') as List)
+            .map((element) => BulkDeleteContactsRequestContactsItem.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         intercomVersion: IntercomVersion.fromJson('2.17'),
         job: null,
       );
       example.expectAnswer(actual);
     });
 
-    test('bulkDeleteContacts answers 401 with its declared error body', () async {
+    test('bulkDeleteContacts answers 401 with its declared error body',
+        () async {
       final example = MethodExample('BulkDeleteContacts', '401');
       await example.expectError(
         401,
         () => contacts_methods.bulkDeleteContacts(
           config,
-          contacts: (example.argument('contacts') as List).map(
-            (element) => BulkDeleteContactsRequestContactsItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          contacts: (example.argument('contacts') as List)
+              .map((element) => BulkDeleteContactsRequestContactsItem.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           intercomVersion: IntercomVersion.fromJson('2.17'),
           job: null,
         ),
@@ -89,24 +96,27 @@ void main() {
       final example = MethodExample('BulkUpdateContacts');
       final actual = await contacts_methods.bulkUpdateContacts(
         config,
-        contacts: (example.argument('contacts') as List).map(
-          (element) => BulkUpdateContactsRequestContactsItem.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        contacts: (example.argument('contacts') as List)
+            .map((element) => BulkUpdateContactsRequestContactsItem.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         intercomVersion: IntercomVersion.fromJson('2.17'),
         job: null,
       );
       example.expectAnswer(actual);
     });
 
-    test('bulkUpdateContacts answers 401 with its declared error body', () async {
+    test('bulkUpdateContacts answers 401 with its declared error body',
+        () async {
       final example = MethodExample('BulkUpdateContacts', '401');
       await example.expectError(
         401,
         () => contacts_methods.bulkUpdateContacts(
           config,
-          contacts: (example.argument('contacts') as List).map(
-            (element) => BulkUpdateContactsRequestContactsItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          contacts: (example.argument('contacts') as List)
+              .map((element) => BulkUpdateContactsRequestContactsItem.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           intercomVersion: IntercomVersion.fromJson('2.17'),
           job: null,
         ),
@@ -130,7 +140,8 @@ void main() {
         () => contacts_methods.createContact(
           config,
           intercomVersion: IntercomVersion.fromJson('2.17'),
-          body: CreateContactRequest.fromJson({'email': 'joebloggs@intercom.io'}),
+          body:
+              CreateContactRequest.fromJson({'email': 'joebloggs@intercom.io'}),
         ),
       );
     });
@@ -168,7 +179,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listContactActivities answers 401 with its declared error body', () async {
+    test('listContactActivities answers 401 with its declared error body',
+        () async {
       final example = MethodExample('ListContactActivities', '401');
       await example.expectError(
         401,
@@ -194,7 +206,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listContactMergeHistory answers 401 with its declared error body', () async {
+    test('listContactMergeHistory answers 401 with its declared error body',
+        () async {
       final example = MethodExample('ListContactMergeHistory', '401');
       await example.expectError(
         401,
@@ -241,7 +254,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listContactsCompanies answers 401 with its declared error body', () async {
+    test('listContactsCompanies answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listContactsCompanies', '401');
       await example.expectError(
         401,
@@ -263,7 +277,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listContactsSegments answers 401 with its declared error body', () async {
+    test('listContactsSegments answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listContactsSegments', '401');
       await example.expectError(
         401,
@@ -285,7 +300,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listContactsSubscriptions answers 401 with its declared error body', () async {
+    test('listContactsSubscriptions answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listContactsSubscriptions', '401');
       await example.expectError(
         401,
@@ -330,7 +346,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listDeletedContacts answers 400 with its declared error body', () async {
+    test('listDeletedContacts answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listDeletedContacts', '400');
       await example.expectError(
         400,
@@ -384,7 +401,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('previewMergeContact answers 401 with its declared error body', () async {
+    test('previewMergeContact answers 401 with its declared error body',
+        () async {
       final example = MethodExample('PreviewMergeContact', '401');
       await example.expectError(
         401,
@@ -403,11 +421,13 @@ void main() {
       final example = MethodExample('SearchContacts');
       final actual = await contacts_methods.searchContacts(
         config,
-        query: ContactSearchRequestQuery.fromJson((example.argument('query') as Map).cast<String, dynamic>()),
+        query: ContactSearchRequestQuery.fromJson(
+            (example.argument('query') as Map).cast<String, dynamic>()),
         includeMergeHistory: false,
         intercomVersion: IntercomVersion.fromJson('2.17'),
         pagination: StartingAfterPaging.fromJson({'per_page': 5}),
-        sort: ContactSearchRequestSort.fromJson({'field': 'created_at', 'order': 'ascending'}),
+        sort: ContactSearchRequestSort.fromJson(
+            {'field': 'created_at', 'order': 'ascending'}),
       );
       example.expectAnswer(actual);
     });
@@ -418,11 +438,13 @@ void main() {
         400,
         () => contacts_methods.searchContacts(
           config,
-          query: ContactSearchRequestQuery.fromJson((example.argument('query') as Map).cast<String, dynamic>()),
+          query: ContactSearchRequestQuery.fromJson(
+              (example.argument('query') as Map).cast<String, dynamic>()),
           includeMergeHistory: false,
           intercomVersion: IntercomVersion.fromJson('2.17'),
           pagination: StartingAfterPaging.fromJson({'per_page': 5}),
-          sort: ContactSearchRequestSort.fromJson({'field': 'created_at', 'order': 'ascending'}),
+          sort: ContactSearchRequestSort.fromJson(
+              {'field': 'created_at', 'order': 'ascending'}),
         ),
       );
     });
@@ -437,7 +459,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('showBulkUpdateContactsJob answers 401 with its declared error body', () async {
+    test('showBulkUpdateContactsJob answers 401 with its declared error body',
+        () async {
       final example = MethodExample('ShowBulkUpdateContactsJob', '401');
       await example.expectError(
         401,
@@ -484,7 +507,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('showContactByExternalId answers 401 with its declared error body', () async {
+    test('showContactByExternalId answers 401 with its declared error body',
+        () async {
       final example = MethodExample('ShowContactByExternalId', '401');
       await example.expectError(
         401,
@@ -514,7 +538,8 @@ void main() {
         contactId: '63a07ddf05a32042dffac965',
         includeMergeHistory: false,
         intercomVersion: IntercomVersion.fromJson('2.17'),
-        body: UpdateContactRequest.fromJson({'email': 'joebloggs@intercom.io', 'name': 'joe bloggs'}),
+        body: UpdateContactRequest.fromJson(
+            {'email': 'joebloggs@intercom.io', 'name': 'joe bloggs'}),
       );
       example.expectAnswer(actual);
     });
@@ -528,7 +553,8 @@ void main() {
           contactId: '63a07ddf05a32042dffac965',
           includeMergeHistory: false,
           intercomVersion: IntercomVersion.fromJson('2.17'),
-          body: UpdateContactRequest.fromJson({'email': 'joebloggs@intercom.io', 'name': 'joe bloggs'}),
+          body: UpdateContactRequest.fromJson(
+              {'email': 'joebloggs@intercom.io', 'name': 'joe bloggs'}),
         ),
       );
     });

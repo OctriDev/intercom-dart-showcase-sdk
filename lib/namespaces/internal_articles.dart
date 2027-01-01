@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class InternalArticlesNamespace {
   final ClientConfig _config;
   InternalArticlesNamespace(ClientConfig config) : _config = config;
+
   /// Lists internal articles available to the authenticated user. Use the `pages` metadata to navigate the cursor-based
   /// results and `total_count` to see the number of articles.
   ///
@@ -189,5 +190,4 @@ class InternalArticlesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

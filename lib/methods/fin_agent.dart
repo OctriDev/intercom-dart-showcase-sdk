@@ -57,9 +57,11 @@ Future<StartFinConversationResponse> startFinConversation(ClientConfig config,
             'conversation_metadata': SdkUtils.optional(conversationMetadata),
             'environment': SdkUtils.optional(environment)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'startFinConversation',
-          fromJsonRaw: (value) => StartFinConversationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => StartFinConversationResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -101,9 +103,11 @@ Future<ReplyToFinResponse> replyToFin(ClientConfig config,
             'user': user,
             'attachments': SdkUtils.optional(attachments)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'replyToFin',
-          fromJsonRaw: (value) => ReplyToFinResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ReplyToFinResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -146,13 +150,16 @@ Future<SubmitFinCsatResponse> submitFinCsat(ClientConfig config,
             'rating': rating,
             'remark': SdkUtils.optional(remark)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'submitFinCsat',
-          fromJsonRaw: (value) => SubmitFinCsatResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SubmitFinCsatResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => SubmitFinCsatUnprocessableEntityError.fromJson(value as Map<String, dynamic>),
+            '422': (value) => SubmitFinCsatUnprocessableEntityError.fromJson(
+                value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -180,9 +187,11 @@ Future<ListFinCapabilitiesResponse> listFinCapabilities(ClientConfig config,
           'POST', '/fin/capabilities',
           config: config,
           body: {'user': user},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listFinCapabilities',
-          fromJsonRaw: (value) => ListFinCapabilitiesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListFinCapabilitiesResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -242,9 +251,11 @@ Future<AskFinResponse> askFin(ClientConfig config,
             'attachments': SdkUtils.optional(attachments),
             'environment': SdkUtils.optional(environment)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'askFin',
-          fromJsonRaw: (value) => AskFinResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AskFinResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -287,7 +298,8 @@ Future<RunFinProcedureResponse> runFinProcedure(ClientConfig config,
     RunFinProcedureRequestBodyConversationMetadata? conversationMetadata,
     String? environment,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RunFinProcedureResponse>('POST',
+  return (await sdkRequest<RunFinProcedureResponse>(
+          'POST',
           '/fin/procedures/${SdkUtils.pathSegment('procedure_id', procedureId)}'
               '/run',
           config: config,
@@ -298,9 +310,11 @@ Future<RunFinProcedureResponse> runFinProcedure(ClientConfig config,
             'conversation_metadata': SdkUtils.optional(conversationMetadata),
             'environment': SdkUtils.optional(environment)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'runFinProcedure',
-          fromJsonRaw: (value) => RunFinProcedureResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RunFinProcedureResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -344,13 +358,13 @@ Future<RunFinProcedureResponse> runFinProcedure(ClientConfig config,
 ///   and is never shown to the end user. Not surfaced on Fin for Platforms. Avoid
 ///   including credentials or unnecessary personal data — it is visible to any
 ///   teammate with access to the conversation.
-Future<EscalateFinConversationResponse>
-    escalateFinConversation(ClientConfig config,
-        {IntercomVersion? intercomVersion,
-        String? conversationId,
-        FinAgentUser? user,
-        String? context,
-        RequestOptions? requestOptions}) async {
+Future<EscalateFinConversationResponse> escalateFinConversation(
+    ClientConfig config,
+    {IntercomVersion? intercomVersion,
+    String? conversationId,
+    FinAgentUser? user,
+    String? context,
+    RequestOptions? requestOptions}) async {
   if (context != null) {
     validateLength('context', context, max: 10000);
   }
@@ -363,9 +377,11 @@ Future<EscalateFinConversationResponse>
             'user': SdkUtils.optional(user),
             'context': SdkUtils.optional(context)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'escalateFinConversation',
-          fromJsonRaw: (value) => EscalateFinConversationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => EscalateFinConversationResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),

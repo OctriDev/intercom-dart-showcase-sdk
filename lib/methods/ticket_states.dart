@@ -14,10 +14,14 @@ Future<TicketStateList> listTicketStates(ClientConfig config,
     {IntercomVersion? intercomVersion, RequestOptions? requestOptions}) async {
   return (await sdkRequest<TicketStateList>('GET', '/ticket_states',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listTicketStates',
-          fromJsonRaw: (value) => TicketStateList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TicketStateList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }

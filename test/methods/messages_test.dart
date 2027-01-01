@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/messages.dart' as messages_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -18,7 +19,8 @@ void main() {
         subject: null,
         body: 'heyy',
         template: null,
-        from: CreateMessageRequestFrom.fromJson({'type': 'admin', 'id': 394051}),
+        from:
+            CreateMessageRequestFrom.fromJson({'type': 'admin', 'id': 394051}),
         to: null,
         cc: null,
         bcc: null,
@@ -39,7 +41,8 @@ void main() {
           subject: null,
           body: 'heyy',
           template: null,
-          from: CreateMessageRequestFrom.fromJson({'type': 'admin', 'id': 394051}),
+          from: CreateMessageRequestFrom.fromJson(
+              {'type': 'admin', 'id': 394051}),
           to: null,
           cc: null,
           bcc: null,
@@ -61,7 +64,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('getWhatsAppMessageStatus answers 401 with its declared error body', () async {
+    test('getWhatsAppMessageStatus answers 401 with its declared error body',
+        () async {
       final example = MethodExample('getWhatsAppMessageStatus', '401');
       await example.expectError(
         401,
@@ -85,7 +89,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveWhatsAppMessageStatus answers 401 with its declared error body', () async {
+    test(
+        'retrieveWhatsAppMessageStatus answers 401 with its declared error body',
+        () async {
       final example = MethodExample('RetrieveWhatsAppMessageStatus', '401');
       await example.expectError(
         401,

@@ -20,9 +20,11 @@ Future<AdminWithApp> identifyAdmin(ClientConfig config,
     {IntercomVersion? intercomVersion, RequestOptions? requestOptions}) async {
   return (await sdkRequest<AdminWithApp>('GET', '/me',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'identifyAdmin',
-          fromJsonRaw: (value) => AdminWithApp.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AdminWithApp.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -53,7 +55,8 @@ Future<Admin> setAwayAdmin(ClientConfig config,
             'away_mode_reassign': awayModeReassign,
             'away_status_reason_id': SdkUtils.optional(awayStatusReasonId)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'setAwayAdmin',
           fromJsonRaw: (value) => Admin.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
@@ -84,11 +87,15 @@ Future<ActivityLogList> listActivityLogs(ClientConfig config,
             'created_at_after': createdAtAfter,
             'created_at_before': createdAtBefore
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listActivityLogs',
-          fromJsonRaw: (value) => ActivityLogList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActivityLogList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -129,11 +136,15 @@ Future<ActivityLogList> searchActivityLogs(ClientConfig config,
             'page': SdkUtils.optional(page),
             'per_page': SdkUtils.optional(perPage)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'searchActivityLogs',
-          fromJsonRaw: (value) => ActivityLogList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActivityLogList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -147,11 +158,15 @@ Future<ActivityLogEventTypeList> listActivityLogEventTypes(ClientConfig config,
   return (await sdkRequest<ActivityLogEventTypeList>(
           'GET', '/admins/activity_log_event_types',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listActivityLogEventTypes',
-          fromJsonRaw: (value) => ActivityLogEventTypeList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActivityLogEventTypeList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -169,11 +184,15 @@ Future<AdminList> listAdmins(ClientConfig config,
   return (await sdkRequest<AdminList>('GET', '/admins',
           config: config,
           query: {'display_avatar': displayAvatar},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listAdmins',
-          fromJsonRaw: (value) => AdminList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AdminList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -190,13 +209,14 @@ Future<Admin> retrieveAdmin(ClientConfig config,
   return (await sdkRequest<Admin>(
           'GET', '/admins/${SdkUtils.pathSegment('admin_id', adminId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveAdmin',
           fromJsonRaw: (value) => Admin.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

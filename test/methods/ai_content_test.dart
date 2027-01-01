@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_intercom/octridev_intercom.dart';
-import 'package:octridev_intercom/methods/ai_content.dart' as ai_content_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_intercom/methods/ai_content.dart'
+    as ai_content_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -13,7 +15,8 @@ void main() {
       final example = MethodExample('createContentImportSource');
       final actual = await ai_content_methods.createContentImportSource(
         config,
-        syncBehavior: CreateContentImportSourceRequestSyncBehavior.fromJson('api'),
+        syncBehavior:
+            CreateContentImportSourceRequestSyncBehavior.fromJson('api'),
         url: 'https://www.example.com',
         intercomVersion: IntercomVersion.fromJson('2.17'),
         status: null,
@@ -22,13 +25,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createContentImportSource answers 401 with its declared error body', () async {
+    test('createContentImportSource answers 401 with its declared error body',
+        () async {
       final example = MethodExample('createContentImportSource', '401');
       await example.expectError(
         401,
         () => ai_content_methods.createContentImportSource(
           config,
-          syncBehavior: CreateContentImportSourceRequestSyncBehavior.fromJson('api'),
+          syncBehavior:
+              CreateContentImportSourceRequestSyncBehavior.fromJson('api'),
           url: 'https://www.example.com',
           intercomVersion: IntercomVersion.fromJson('2.17'),
           status: null,
@@ -50,12 +55,15 @@ void main() {
         url: 'https://www.example.com',
         aiAgentAvailability: null,
         aiCopilotAvailability: null,
-        audienceIds: (example.argument('audienceIds') as List).map((element) => (element as num).toInt()).toList(),
+        audienceIds: (example.argument('audienceIds') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('createExternalPage answers 401 with its declared error body', () async {
+    test('createExternalPage answers 401 with its declared error body',
+        () async {
       final example = MethodExample('createExternalPage', '401');
       await example.expectError(
         401,
@@ -70,7 +78,9 @@ void main() {
           url: 'https://www.example.com',
           aiAgentAvailability: null,
           aiCopilotAvailability: null,
-          audienceIds: (example.argument('audienceIds') as List).map((element) => (element as num).toInt()).toList(),
+          audienceIds: (example.argument('audienceIds') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
         ),
       );
     });
@@ -83,7 +93,8 @@ void main() {
       );
     });
 
-    test('deleteContentImportSource answers 401 with its declared error body', () async {
+    test('deleteContentImportSource answers 401 with its declared error body',
+        () async {
       final example = MethodExample('deleteContentImportSource', '401');
       await example.expectError(
         401,
@@ -105,7 +116,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteExternalPage answers 401 with its declared error body', () async {
+    test('deleteExternalPage answers 401 with its declared error body',
+        () async {
       final example = MethodExample('deleteExternalPage', '401');
       await example.expectError(
         401,
@@ -127,7 +139,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('getContentImportSource answers 401 with its declared error body', () async {
+    test('getContentImportSource answers 401 with its declared error body',
+        () async {
       final example = MethodExample('getContentImportSource', '401');
       await example.expectError(
         401,
@@ -170,11 +183,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listContentImportSources answers 401 with its declared error body', () async {
+    test('listContentImportSources answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listContentImportSources', '401');
       await example.expectError(
         401,
-        () => ai_content_methods.listContentImportSources(config, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => ai_content_methods.listContentImportSources(config,
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -187,11 +202,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listExternalPages answers 401 with its declared error body', () async {
+    test('listExternalPages answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listExternalPages', '401');
       await example.expectError(
         401,
-        () => ai_content_methods.listExternalPages(config, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => ai_content_methods.listExternalPages(config,
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -200,7 +217,8 @@ void main() {
       final actual = await ai_content_methods.updateContentImportSource(
         config,
         sourceId: 'source-1',
-        syncBehavior: UpdateContentImportSourceRequestSyncBehavior.fromJson('api'),
+        syncBehavior:
+            UpdateContentImportSourceRequestSyncBehavior.fromJson('api'),
         url: 'https://www.example.com',
         intercomVersion: IntercomVersion.fromJson('2.17'),
         status: null,
@@ -210,14 +228,16 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateContentImportSource answers 401 with its declared error body', () async {
+    test('updateContentImportSource answers 401 with its declared error body',
+        () async {
       final example = MethodExample('updateContentImportSource', '401');
       await example.expectError(
         401,
         () => ai_content_methods.updateContentImportSource(
           config,
           sourceId: 'source-1',
-          syncBehavior: UpdateContentImportSourceRequestSyncBehavior.fromJson('api'),
+          syncBehavior:
+              UpdateContentImportSourceRequestSyncBehavior.fromJson('api'),
           url: 'https://www.example.com',
           intercomVersion: IntercomVersion.fromJson('2.17'),
           status: null,
@@ -240,12 +260,15 @@ void main() {
         intercomVersion: IntercomVersion.fromJson('2.17'),
         finAvailability: null,
         externalId: '5678',
-        audienceIds: (example.argument('audienceIds') as List).map((element) => (element as num).toInt()).toList(),
+        audienceIds: (example.argument('audienceIds') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('updateExternalPage answers 401 with its declared error body', () async {
+    test('updateExternalPage answers 401 with its declared error body',
+        () async {
       final example = MethodExample('updateExternalPage', '401');
       await example.expectError(
         401,
@@ -260,7 +283,9 @@ void main() {
           intercomVersion: IntercomVersion.fromJson('2.17'),
           finAvailability: null,
           externalId: '5678',
-          audienceIds: (example.argument('audienceIds') as List).map((element) => (element as num).toInt()).toList(),
+          audienceIds: (example.argument('audienceIds') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
         ),
       );
     });

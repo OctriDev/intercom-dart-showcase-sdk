@@ -7,10 +7,12 @@ part of 'admins.dart';
 class ActivityLogList implements SdkJsonModel {
   /// String representing the object's type. Always has the value `activity_log.list`.
   final String? type;
+
   /// Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts of data.
   /// A "cursor" or pointer is used to keep track of the current position in the result set, allowing the API to return
   /// the data in small chunks or "pages" as needed.
   final CursorPages? pages;
+
   /// An array of activity logs
   final List<ActivityLog?>? activityLogs;
 
@@ -26,24 +28,36 @@ class ActivityLogList implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? pages = sdkOmittedValue,
     Object? activityLogs = sdkOmittedValue,
-  }) => ActivityLogList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as CursorPages?,
-    activityLogs: identical(activityLogs, sdkOmittedValue) ? this.activityLogs : activityLogs as List<ActivityLog?>?,
-  );
+  }) =>
+      ActivityLogList(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as CursorPages?,
+        activityLogs: identical(activityLogs, sdkOmittedValue)
+            ? this.activityLogs
+            : activityLogs as List<ActivityLog?>?,
+      );
 
-  factory ActivityLogList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ActivityLogList(
-    type: json['type'] as String?,
-    pages: json['pages'] != null ? CursorPages.fromJson(json['pages'] as Map<String, dynamic>) : null,
-    activityLogs: (json['activity_logs'] as List?)?.map(
-      (e) => e == null ? null : ActivityLog.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ActivityLogList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ActivityLogList(
+        type: json['type'] as String?,
+        pages: json['pages'] != null
+            ? CursorPages.fromJson(json['pages'] as Map<String, dynamic>)
+            : null,
+        activityLogs: (json['activity_logs'] as List?)
+            ?.map((e) => e == null
+                ? null
+                : ActivityLog.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (pages case final value?) 'pages': value.toJson(),
-    if (activityLogs case final value?) 'activity_logs': value.map((item) => item?.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value,
+        if (pages case final value?) 'pages': value.toJson(),
+        if (activityLogs case final value?)
+          'activity_logs': value.map((item) => item?.toJson()).toList(),
+      };
 }

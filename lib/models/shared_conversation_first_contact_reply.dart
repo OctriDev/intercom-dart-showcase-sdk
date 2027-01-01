@@ -12,29 +12,35 @@ class ConversationFirstContactReply implements SdkJsonModel {
 
   const ConversationFirstContactReply({this.createdAt, this.type, this.url});
 
-  ConversationFirstContactReply Function({int? createdAt, String? type, String? url}) get copyWith => _copyWith;
+  ConversationFirstContactReply Function(
+      {int? createdAt, String? type, String? url}) get copyWith => _copyWith;
 
   ConversationFirstContactReply _copyWith({
     Object? createdAt = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => ConversationFirstContactReply(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      ConversationFirstContactReply(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
   factory ConversationFirstContactReply.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationFirstContactReply(
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    type: json['type'] as String?,
-    url: json['url'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ConversationFirstContactReply(
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            type: json['type'] as String?,
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (createdAt case final value?) 'created_at': value,
-    if (type case final value?) 'type': value,
-    if (url case final value?) 'url': value,
-  };
+        if (createdAt case final value?) 'created_at': value,
+        if (type case final value?) 'type': value,
+        if (url case final value?) 'url': value,
+      };
 }

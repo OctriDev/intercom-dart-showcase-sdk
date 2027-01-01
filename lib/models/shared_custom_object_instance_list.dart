@@ -6,31 +6,43 @@ part of 'shared_custom.dart';
 /// The list of associated custom object instances for a given reference attribute on the parent object.
 class CustomObjectInstanceList implements SdkJsonModel {
   final String? type;
+
   /// The list of associated custom object instances for a given reference attribute on the parent object.
   final List<CustomObjectInstance?>? instances;
 
   const CustomObjectInstanceList({this.type, this.instances});
 
-  CustomObjectInstanceList Function({String? type, List<CustomObjectInstance?>? instances}) get copyWith => _copyWith;
+  CustomObjectInstanceList Function(
+      {String? type,
+      List<CustomObjectInstance?>? instances}) get copyWith => _copyWith;
 
   CustomObjectInstanceList _copyWith({
     Object? type = sdkOmittedValue,
     Object? instances = sdkOmittedValue,
-  }) => CustomObjectInstanceList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    instances: identical(instances, sdkOmittedValue) ? this.instances : instances as List<CustomObjectInstance?>?,
-  );
+  }) =>
+      CustomObjectInstanceList(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        instances: identical(instances, sdkOmittedValue)
+            ? this.instances
+            : instances as List<CustomObjectInstance?>?,
+      );
 
-  factory CustomObjectInstanceList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CustomObjectInstanceList(
-    type: json['type'] as String?,
-    instances: (json['instances'] as List?)?.map(
-      (e) => e == null ? null : CustomObjectInstance.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory CustomObjectInstanceList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CustomObjectInstanceList(
+            type: json['type'] as String?,
+            instances: (json['instances'] as List?)
+                ?.map((e) => e == null
+                    ? null
+                    : CustomObjectInstance.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (instances case final value?) 'instances': value.map((item) => item?.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value,
+        if (instances case final value?)
+          'instances': value.map((item) => item?.toJson()).toList(),
+      };
 }

@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class ContactsNamespace {
   final ClientConfig _config;
   ContactsNamespace(ClientConfig config) : _config = config;
+
   /// Lists the companies associated with a contact identified by `contact_id`. Use this endpoint to inspect the
   /// contact's company associations; the response includes company records and pagination metadata.
   ///
@@ -558,5 +559,4 @@ class ContactsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

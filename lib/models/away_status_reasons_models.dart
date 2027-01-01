@@ -5,18 +5,25 @@ part of 'away_status_reasons.dart';
 
 class AwayStatusReason implements SdkJsonModel {
   final String? type;
+
   /// The unique identifier for the away status reason
   final String? id;
+
   /// The display text for the away status reason
   final String? label;
+
   /// The emoji associated with the status reason
   final String? emoji;
+
   /// The display order of the status reason
   final int? order;
+
   /// Whether the status reason has been soft deleted
   final bool? deleted;
+
   /// The Unix timestamp when the status reason was created
   final int? createdAt;
+
   /// The Unix timestamp when the status reason was last updated
   final int? updatedAt;
 
@@ -51,45 +58,58 @@ class AwayStatusReason implements SdkJsonModel {
     Object? deleted = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => AwayStatusReason(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    label: identical(label, sdkOmittedValue) ? this.label : label as String?,
-    emoji: identical(emoji, sdkOmittedValue) ? this.emoji : emoji as String?,
-    order: identical(order, sdkOmittedValue) ? this.order : order as int?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-  );
+  }) =>
+      AwayStatusReason(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        label:
+            identical(label, sdkOmittedValue) ? this.label : label as String?,
+        emoji:
+            identical(emoji, sdkOmittedValue) ? this.emoji : emoji as String?,
+        order: identical(order, sdkOmittedValue) ? this.order : order as int?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+      );
 
-  factory AwayStatusReason.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AwayStatusReason(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-    label: json['label'] as String?,
-    emoji: json['emoji'] as String?,
-    order: (json['order'] as num?)?.toInt(),
-    deleted: json['deleted'] as bool?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-  ), json);
+  factory AwayStatusReason.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AwayStatusReason(
+            type: json['type'] as String?,
+            id: json['id'] as String?,
+            label: json['label'] as String?,
+            emoji: json['emoji'] as String?,
+            order: (json['order'] as num?)?.toInt(),
+            deleted: json['deleted'] as bool?,
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            updatedAt: (json['updated_at'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-    if (label case final value?) 'label': value,
-    if (emoji case final value?) 'emoji': value,
-    if (order case final value?) 'order': value,
-    if (deleted case final value?) 'deleted': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+        if (label case final value?) 'label': value,
+        if (emoji case final value?) 'emoji': value,
+        if (order case final value?) 'order': value,
+        if (deleted case final value?) 'deleted': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 /// A list of away status reasons.
 class AwayStatusReasonList implements SdkJsonModel {
   /// The type of the object
   final AwayStatusReasonListType? type;
+
   /// A list of away status reason objects.
   final List<AwayStatusReason>? data;
 
@@ -103,19 +123,33 @@ class AwayStatusReasonList implements SdkJsonModel {
   AwayStatusReasonList _copyWith({
     Object? type = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => AwayStatusReasonList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AwayStatusReasonListType?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<AwayStatusReason>?,
-  );
+  }) =>
+      AwayStatusReasonList(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AwayStatusReasonListType?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<AwayStatusReason>?,
+      );
 
-  factory AwayStatusReasonList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AwayStatusReasonList(
-    type: json['type'] != null ? AwayStatusReasonListType.fromJson(json['type'] as String) : null,
-    data: (json['data'] as List?)?.map((e) => AwayStatusReason.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory AwayStatusReasonList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AwayStatusReasonList(
+            type: json['type'] != null
+                ? AwayStatusReasonListType.fromJson(json['type'] as String)
+                : null,
+            data: (json['data'] as List?)
+                ?.map(
+                    (e) => AwayStatusReason.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

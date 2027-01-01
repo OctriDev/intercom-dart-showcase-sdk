@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class DataEventsNamespace {
   final ClientConfig _config;
   DataEventsNamespace(ClientConfig config) : _config = config;
+
   /// Submits an event associated with a user, lead, or visitor for tracking. Include `event_name`, `created_at`, and
   /// one contact identifier: `id`, `user_id`, or `email`; event metadata supports up to 10 flat keys. Use an access
   /// token with write permissions and send the request as JSON.
@@ -99,5 +100,4 @@ class DataEventsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

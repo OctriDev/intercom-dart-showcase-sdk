@@ -10,31 +10,36 @@ class ConversationExternalReference implements SdkJsonModel {
   /// `zendesk_sunshine_conversation`, `salesforce_case`, `salesforce_in_app_message_conversation`, `freshdesk_ticket`,
   /// `freshchat_conversation`, `hubspot_conversation`, `custom_helpdesk_conversation`, `api_conversation`.
   final String? type;
+
   /// The identifier of the record in the external system. Always serialized as a string, since some external IDs exceed
   /// 32-bit integer range.
   final String? id;
 
   const ConversationExternalReference({this.type, this.id});
 
-  ConversationExternalReference Function({String? type, String? id}) get copyWith => _copyWith;
+  ConversationExternalReference Function({String? type, String? id})
+      get copyWith => _copyWith;
 
   ConversationExternalReference _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => ConversationExternalReference(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  }) =>
+      ConversationExternalReference(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
   factory ConversationExternalReference.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationExternalReference(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ConversationExternalReference(
+            type: json['type'] as String?,
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+      };
 }

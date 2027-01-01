@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_intercom/octridev_intercom.dart';
-import 'package:octridev_intercom/methods/ticket_states.dart' as ticket_states_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_intercom/methods/ticket_states.dart'
+    as ticket_states_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -22,7 +24,8 @@ void main() {
       final example = MethodExample('listTicketStates', '401');
       await example.expectError(
         401,
-        () => ticket_states_methods.listTicketStates(config, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => ticket_states_methods.listTicketStates(config,
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
   });

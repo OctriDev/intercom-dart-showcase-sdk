@@ -7,18 +7,25 @@ part of 'models.dart';
 class Brand implements SdkJsonModel {
   /// The type of object
   final String? type;
+
   /// Unique brand identifier. For default brand, matches the workspace ID
   final String? id;
+
   /// Display name of the brand
   final String? name;
+
   /// Whether this is the workspace's default brand
   final bool? isDefault;
+
   /// Unix timestamp of brand creation
   final int? createdAt;
+
   /// Unix timestamp of last modification
   final int? updatedAt;
+
   /// Associated help center identifier
   final String? helpCenterId;
+
   /// Default email settings ID for this brand
   final String? defaultAddressSettingsId;
 
@@ -53,42 +60,57 @@ class Brand implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? helpCenterId = sdkOmittedValue,
     Object? defaultAddressSettingsId = sdkOmittedValue,
-  }) => Brand(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    isDefault: identical(isDefault, sdkOmittedValue) ? this.isDefault : isDefault as bool?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    helpCenterId: identical(helpCenterId, sdkOmittedValue) ? this.helpCenterId : helpCenterId as String?,
-    defaultAddressSettingsId: identical(
-      defaultAddressSettingsId,
-      sdkOmittedValue,
-    ) ? this.defaultAddressSettingsId : defaultAddressSettingsId as String?,
-  );
+  }) =>
+      Brand(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        isDefault: identical(isDefault, sdkOmittedValue)
+            ? this.isDefault
+            : isDefault as bool?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        helpCenterId: identical(helpCenterId, sdkOmittedValue)
+            ? this.helpCenterId
+            : helpCenterId as String?,
+        defaultAddressSettingsId: identical(
+          defaultAddressSettingsId,
+          sdkOmittedValue,
+        )
+            ? this.defaultAddressSettingsId
+            : defaultAddressSettingsId as String?,
+      );
 
-  factory Brand.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Brand(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    isDefault: json['is_default'] as bool?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    helpCenterId: json['help_center_id'] as String?,
-    defaultAddressSettingsId: json['default_address_settings_id'] as String?,
-  ), json);
+  factory Brand.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Brand(
+        type: json['type'] as String?,
+        id: json['id'] as String?,
+        name: json['name'] as String?,
+        isDefault: json['is_default'] as bool?,
+        createdAt: (json['created_at'] as num?)?.toInt(),
+        updatedAt: (json['updated_at'] as num?)?.toInt(),
+        helpCenterId: json['help_center_id'] as String?,
+        defaultAddressSettingsId:
+            json['default_address_settings_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (isDefault case final value?) 'is_default': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (helpCenterId case final value?) 'help_center_id': value,
-    if (defaultAddressSettingsId case final value?) 'default_address_settings_id': value,
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (isDefault case final value?) 'is_default': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (helpCenterId case final value?) 'help_center_id': value,
+        if (defaultAddressSettingsId case final value?)
+          'default_address_settings_id': value,
+      };
 }
 
 /// A list of brands
@@ -99,21 +121,30 @@ class BrandList implements SdkJsonModel {
 
   const BrandList({this.type, this.data});
 
-  BrandList Function({String? type, List<Brand>? data}) get copyWith => _copyWith;
+  BrandList Function({String? type, List<Brand>? data}) get copyWith =>
+      _copyWith;
 
-  BrandList _copyWith({Object? type = sdkOmittedValue, Object? data = sdkOmittedValue}) => BrandList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<Brand>?,
-  );
+  BrandList _copyWith(
+          {Object? type = sdkOmittedValue, Object? data = sdkOmittedValue}) =>
+      BrandList(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        data:
+            identical(data, sdkOmittedValue) ? this.data : data as List<Brand>?,
+      );
 
-  factory BrandList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BrandList(
-    type: json['type'] as String?,
-    data: (json['data'] as List?)?.map((e) => Brand.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory BrandList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BrandList(
+        type: json['type'] as String?,
+        data: (json['data'] as List?)
+            ?.map((e) => Brand.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

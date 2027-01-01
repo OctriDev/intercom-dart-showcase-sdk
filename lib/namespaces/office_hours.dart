@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class OfficeHoursNamespace {
   final ClientConfig _config;
   OfficeHoursNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves a specific office hours exception from an office hours schedule. Use `office_hours_schedule_id` and `id`
   /// to identify the schedule and exception. The response includes the exception date, type, and any replacement time
   /// intervals.
@@ -97,7 +98,8 @@ class OfficeHoursNamespace {
   Future<OfficeHoursException> createException(
       {required String officeHoursScheduleId,
       required String exceptionDate,
-      required CreateOfficeHoursExceptionRequestRequestExceptionType exceptionType,
+      required CreateOfficeHoursExceptionRequestRequestExceptionType
+          exceptionType,
       IntercomVersion? intercomVersion,
       String? name,
       List<OfficeHoursTimeIntervalRequest>? timeIntervals,
@@ -205,5 +207,4 @@ class OfficeHoursNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

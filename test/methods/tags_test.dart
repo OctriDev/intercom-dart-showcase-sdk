@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/tags.dart' as tags_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -20,7 +21,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('attachTagToContact answers 401 with its declared error body', () async {
+    test('attachTagToContact answers 401 with its declared error body',
+        () async {
       final example = MethodExample('attachTagToContact', '401');
       await example.expectError(
         401,
@@ -45,7 +47,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('attachTagToConversation answers 401 with its declared error body', () async {
+    test('attachTagToConversation answers 401 with its declared error body',
+        () async {
       final example = MethodExample('attachTagToConversation', '401');
       await example.expectError(
         401,
@@ -71,7 +74,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('attachTagToTicket answers 401 with its declared error body', () async {
+    test('attachTagToTicket answers 401 with its declared error body',
+        () async {
       final example = MethodExample('attachTagToTicket', '401');
       await example.expectError(
         401,
@@ -108,14 +112,16 @@ void main() {
     });
 
     test('deleteTag', () async {
-      await tags_methods.deleteTag(config, tagId: '123', intercomVersion: IntercomVersion.fromJson('2.17'));
+      await tags_methods.deleteTag(config,
+          tagId: '123', intercomVersion: IntercomVersion.fromJson('2.17'));
     });
 
     test('deleteTag answers 400 with its declared error body', () async {
       final example = MethodExample('deleteTag', '400');
       await example.expectError(
         400,
-        () => tags_methods.deleteTag(config, tagId: '123', intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => tags_methods.deleteTag(config,
+            tagId: '123', intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -130,7 +136,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('detachTagFromContact answers 401 with its declared error body', () async {
+    test('detachTagFromContact answers 401 with its declared error body',
+        () async {
       final example = MethodExample('detachTagFromContact', '401');
       await example.expectError(
         401,
@@ -155,7 +162,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('detachTagFromConversation answers 401 with its declared error body', () async {
+    test('detachTagFromConversation answers 401 with its declared error body',
+        () async {
       final example = MethodExample('detachTagFromConversation', '401');
       await example.expectError(
         401,
@@ -181,7 +189,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('detachTagFromTicket answers 401 with its declared error body', () async {
+    test('detachTagFromTicket answers 401 with its declared error body',
+        () async {
       final example = MethodExample('detachTagFromTicket', '401');
       await example.expectError(
         401,
@@ -209,13 +218,15 @@ void main() {
       final example = MethodExample('findTag', '401');
       await example.expectError(
         401,
-        () => tags_methods.findTag(config, tagId: '123', intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => tags_methods.findTag(config,
+            tagId: '123', intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
     test('listTags', () async {
       final example = MethodExample('listTags');
-      final actual = await tags_methods.listTags(config, intercomVersion: IntercomVersion.fromJson('2.17'));
+      final actual = await tags_methods.listTags(config,
+          intercomVersion: IntercomVersion.fromJson('2.17'));
       example.expectAnswer(actual);
     });
 
@@ -223,7 +234,8 @@ void main() {
       final example = MethodExample('listTags', '401');
       await example.expectError(
         401,
-        () => tags_methods.listTags(config, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => tags_methods.listTags(config,
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
   });

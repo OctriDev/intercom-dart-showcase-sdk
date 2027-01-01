@@ -7,8 +7,10 @@ part of 'companies.dart';
 class DeletedCompanyObject implements SdkJsonModel {
   /// The unique identifier for the company which is given by Intercom.
   final String? id;
+
   /// The type of object which was deleted. - `company`
   final DeletedCompanyObjectObject? object;
+
   /// Whether the company was deleted successfully or not.
   final bool? deleted;
 
@@ -24,22 +26,32 @@ class DeletedCompanyObject implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => DeletedCompanyObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as DeletedCompanyObjectObject?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-  );
+  }) =>
+      DeletedCompanyObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as DeletedCompanyObjectObject?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+      );
 
-  factory DeletedCompanyObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeletedCompanyObject(
-    id: json['id'] as String?,
-    object: json['object'] != null ? DeletedCompanyObjectObject.fromJson(json['object'] as String) : null,
-    deleted: json['deleted'] as bool?,
-  ), json);
+  factory DeletedCompanyObject.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeletedCompanyObject(
+            id: json['id'] as String?,
+            object: json['object'] != null
+                ? DeletedCompanyObjectObject.fromJson(json['object'] as String)
+                : null,
+            deleted: json['deleted'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value.toJson(),
-    if (deleted case final value?) 'deleted': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value.toJson(),
+        if (deleted case final value?) 'deleted': value,
+      };
 }

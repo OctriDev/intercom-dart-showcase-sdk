@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_intercom/octridev_intercom.dart';
-import 'package:octridev_intercom/methods/conversations.dart' as conversations_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_intercom/methods/conversations.dart'
+    as conversations_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -16,12 +18,14 @@ void main() {
         conversationId: '123',
         intercomVersion: IntercomVersion.fromJson('2.17'),
         adminId: '12345',
-        customer: AttachContactToConversationRequestCustomer.fromJson({'intercom_user_id': '6762f19b1bb69f9f2193bbd4'}),
+        customer: AttachContactToConversationRequestCustomer.fromJson(
+            {'intercom_user_id': '6762f19b1bb69f9f2193bbd4'}),
       );
       example.expectAnswer(actual);
     });
 
-    test('attachConversationsContact answers 401 with its declared error body', () async {
+    test('attachConversationsContact answers 401 with its declared error body',
+        () async {
       final example = MethodExample('attachConversationsContact', '401');
       await example.expectError(
         401,
@@ -30,9 +34,8 @@ void main() {
           conversationId: '123',
           intercomVersion: IntercomVersion.fromJson('2.17'),
           adminId: '12345',
-          customer: AttachContactToConversationRequestCustomer.fromJson({
-            'intercom_user_id': '6762f19b1bb69f9f2193bbd4'
-          }),
+          customer: AttachContactToConversationRequestCustomer.fromJson(
+              {'intercom_user_id': '6762f19b1bb69f9f2193bbd4'}),
         ),
       );
     });
@@ -50,7 +53,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('convertConversationToTicket answers 400 with its declared error body', () async {
+    test('convertConversationToTicket answers 400 with its declared error body',
+        () async {
       final example = MethodExample('convertConversationToTicket', '400');
       await example.expectError(
         400,
@@ -69,7 +73,8 @@ void main() {
       final example = MethodExample('createConversation');
       final actual = await conversations_methods.createConversation(
         config,
-        from: CreateConversationRequestFrom.fromJson({'type': 'user', 'id': '6762f11b1bb69f9f2193bba3'}),
+        from: CreateConversationRequestFrom.fromJson(
+            {'type': 'user', 'id': '6762f11b1bb69f9f2193bba3'}),
         body: 'Hello there',
         intercomVersion: IntercomVersion.fromJson('2.17'),
         subject: null,
@@ -80,13 +85,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createConversation answers 401 with its declared error body', () async {
+    test('createConversation answers 401 with its declared error body',
+        () async {
       final example = MethodExample('createConversation', '401');
       await example.expectError(
         401,
         () => conversations_methods.createConversation(
           config,
-          from: CreateConversationRequestFrom.fromJson({'type': 'user', 'id': '6762f11b1bb69f9f2193bba3'}),
+          from: CreateConversationRequestFrom.fromJson(
+              {'type': 'user', 'id': '6762f11b1bb69f9f2193bba3'}),
           body: 'Hello there',
           intercomVersion: IntercomVersion.fromJson('2.17'),
           subject: null,
@@ -108,7 +115,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteConversation answers 401 with its declared error body', () async {
+    test('deleteConversation answers 401 with its declared error body',
+        () async {
       final example = MethodExample('deleteConversation', '401');
       await example.expectError(
         401,
@@ -133,7 +141,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('detachConversationsContact answers 401 with its declared error body', () async {
+    test('detachConversationsContact answers 401 with its declared error body',
+        () async {
       final example = MethodExample('detachConversationsContact', '401');
       await example.expectError(
         401,
@@ -160,7 +169,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listConversations answers 401 with its declared error body', () async {
+    test('listConversations answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listConversations', '401');
       await example.expectError(
         401,
@@ -187,7 +197,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listDeletedConversationIds answers 400 with its declared error body', () async {
+    test('listDeletedConversationIds answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listDeletedConversationIds', '400');
       await example.expectError(
         400,
@@ -211,7 +222,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listHandlingEvents answers 401 with its declared error body', () async {
+    test('listHandlingEvents answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listHandlingEvents', '401');
       await example.expectError(
         401,
@@ -257,7 +269,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listSideConversations answers 401 with its declared error body', () async {
+    test('listSideConversations answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listSideConversations', '401');
       await example.expectError(
         401,
@@ -287,7 +300,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('manageConversation answers 401 with its declared error body', () async {
+    test('manageConversation answers 401 with its declared error body',
+        () async {
       final example = MethodExample('manageConversation', '401');
       await example.expectError(
         401,
@@ -316,7 +330,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('mergeConversation answers 400 with its declared error body', () async {
+    test('mergeConversation answers 400 with its declared error body',
+        () async {
       final example = MethodExample('mergeConversation', '400');
       await example.expectError(
         400,
@@ -334,19 +349,22 @@ void main() {
       final actual = await conversations_methods.redactConversation(
         config,
         intercomVersion: IntercomVersion.fromJson('2.17'),
-        body: RedactConversationRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: RedactConversationRequest.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('redactConversation answers 401 with its declared error body', () async {
+    test('redactConversation answers 401 with its declared error body',
+        () async {
       final example = MethodExample('redactConversation', '401');
       await example.expectError(
         401,
         () => conversations_methods.redactConversation(
           config,
           intercomVersion: IntercomVersion.fromJson('2.17'),
-          body: RedactConversationRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: RedactConversationRequest.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });
@@ -357,12 +375,14 @@ void main() {
         config,
         conversationId: '123 or "last"',
         intercomVersion: IntercomVersion.fromJson('2.17'),
-        body: ReplyConversationRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: ReplyConversationRequest.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('replyConversation answers 401 with its declared error body', () async {
+    test('replyConversation answers 401 with its declared error body',
+        () async {
       final example = MethodExample('replyConversation', '401');
       await example.expectError(
         401,
@@ -370,7 +390,8 @@ void main() {
           config,
           conversationId: '123 or "last"',
           intercomVersion: IntercomVersion.fromJson('2.17'),
-          body: ReplyConversationRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: ReplyConversationRequest.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });
@@ -389,7 +410,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveConversation answers 401 with its declared error body', () async {
+    test('retrieveConversation answers 401 with its declared error body',
+        () async {
       final example = MethodExample('retrieveConversation', '401');
       await example.expectError(
         401,
@@ -409,7 +431,8 @@ void main() {
       final example = MethodExample('searchConversations');
       final actual = await conversations_methods.searchConversations(
         config,
-        query: SearchRequestQuery.fromJson((example.argument('query') as Map).cast<String, dynamic>()),
+        query: SearchRequestQuery.fromJson(
+            (example.argument('query') as Map).cast<String, dynamic>()),
         includeMonitors: true,
         includeScorecards: true,
         intercomVersion: IntercomVersion.fromJson('2.17'),
@@ -433,7 +456,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateConversation answers 401 with its declared error body', () async {
+    test('updateConversation answers 401 with its declared error body',
+        () async {
       final example = MethodExample('updateConversation', '401');
       await example.expectError(
         401,

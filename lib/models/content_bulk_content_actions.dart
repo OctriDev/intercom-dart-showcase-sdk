@@ -8,12 +8,15 @@ part of 'content.dart';
 class ContentBulkActionRequestAvailability implements SdkJsonModel {
   /// Toggle Fin AI Agent availability.
   final bool? aiAgent;
+
   /// Toggle Copilot availability.
   final bool? copilot;
+
   /// Toggle Sales Agent availability.
   final bool? salesAgent;
 
-  const ContentBulkActionRequestAvailability({this.aiAgent, this.copilot, this.salesAgent});
+  const ContentBulkActionRequestAvailability(
+      {this.aiAgent, this.copilot, this.salesAgent});
 
   ContentBulkActionRequestAvailability Function({
     bool? aiAgent,
@@ -25,37 +28,50 @@ class ContentBulkActionRequestAvailability implements SdkJsonModel {
     Object? aiAgent = sdkOmittedValue,
     Object? copilot = sdkOmittedValue,
     Object? salesAgent = sdkOmittedValue,
-  }) => ContentBulkActionRequestAvailability(
-    aiAgent: identical(aiAgent, sdkOmittedValue) ? this.aiAgent : aiAgent as bool?,
-    copilot: identical(copilot, sdkOmittedValue) ? this.copilot : copilot as bool?,
-    salesAgent: identical(salesAgent, sdkOmittedValue) ? this.salesAgent : salesAgent as bool?,
-  );
+  }) =>
+      ContentBulkActionRequestAvailability(
+        aiAgent: identical(aiAgent, sdkOmittedValue)
+            ? this.aiAgent
+            : aiAgent as bool?,
+        copilot: identical(copilot, sdkOmittedValue)
+            ? this.copilot
+            : copilot as bool?,
+        salesAgent: identical(salesAgent, sdkOmittedValue)
+            ? this.salesAgent
+            : salesAgent as bool?,
+      );
 
-  factory ContentBulkActionRequestAvailability.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ContentBulkActionRequestAvailability(
-    aiAgent: json['ai_agent'] as bool?,
-    copilot: json['copilot'] as bool?,
-    salesAgent: json['sales_agent'] as bool?,
-  ), json);
+  factory ContentBulkActionRequestAvailability.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentBulkActionRequestAvailability(
+            aiAgent: json['ai_agent'] as bool?,
+            copilot: json['copilot'] as bool?,
+            salesAgent: json['sales_agent'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (aiAgent case final value?) 'ai_agent': value,
-    if (copilot case final value?) 'copilot': value,
-    if (salesAgent case final value?) 'sales_agent': value,
-  };
+        if (aiAgent case final value?) 'ai_agent': value,
+        if (copilot case final value?) 'copilot': value,
+        if (salesAgent case final value?) 'sales_agent': value,
+      };
 }
 
 /// Required when `action` is `set_audience`. Manages segment membership.
 class ContentBulkActionRequestAudience implements SdkJsonModel {
   /// Segment IDs to assign to the selected content.
   final List<int>? addSegmentIds;
+
   /// Segment IDs to remove from the selected content.
   final List<int>? removeSegmentIds;
+
   /// When `true`, removes all segments from the selected content.
   final bool? removeAll;
 
-  const ContentBulkActionRequestAudience({this.addSegmentIds, this.removeSegmentIds, this.removeAll});
+  const ContentBulkActionRequestAudience(
+      {this.addSegmentIds, this.removeSegmentIds, this.removeAll});
 
   ContentBulkActionRequestAudience Function({
     List<int>? addSegmentIds,
@@ -67,28 +83,42 @@ class ContentBulkActionRequestAudience implements SdkJsonModel {
     Object? addSegmentIds = sdkOmittedValue,
     Object? removeSegmentIds = sdkOmittedValue,
     Object? removeAll = sdkOmittedValue,
-  }) => ContentBulkActionRequestAudience(
-    addSegmentIds: identical(addSegmentIds, sdkOmittedValue) ? this.addSegmentIds : addSegmentIds as List<int>?,
-    removeSegmentIds: identical(
-      removeSegmentIds,
-      sdkOmittedValue,
-    ) ? this.removeSegmentIds : removeSegmentIds as List<int>?,
-    removeAll: identical(removeAll, sdkOmittedValue) ? this.removeAll : removeAll as bool?,
-  );
+  }) =>
+      ContentBulkActionRequestAudience(
+        addSegmentIds: identical(addSegmentIds, sdkOmittedValue)
+            ? this.addSegmentIds
+            : addSegmentIds as List<int>?,
+        removeSegmentIds: identical(
+          removeSegmentIds,
+          sdkOmittedValue,
+        )
+            ? this.removeSegmentIds
+            : removeSegmentIds as List<int>?,
+        removeAll: identical(removeAll, sdkOmittedValue)
+            ? this.removeAll
+            : removeAll as bool?,
+      );
 
-  factory ContentBulkActionRequestAudience.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ContentBulkActionRequestAudience(
-    addSegmentIds: (json['add_segment_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    removeSegmentIds: (json['remove_segment_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    removeAll: json['remove_all'] as bool?,
-  ), json);
+  factory ContentBulkActionRequestAudience.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentBulkActionRequestAudience(
+            addSegmentIds: (json['add_segment_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+            removeSegmentIds: (json['remove_segment_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+            removeAll: json['remove_all'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (addSegmentIds case final value?) 'add_segment_ids': value,
-    if (removeSegmentIds case final value?) 'remove_segment_ids': value,
-    if (removeAll case final value?) 'remove_all': value,
-  };
+        if (addSegmentIds case final value?) 'add_segment_ids': value,
+        if (removeSegmentIds case final value?) 'remove_segment_ids': value,
+        if (removeAll case final value?) 'remove_all': value,
+      };
 }
 
 /// Required when `action` is `update_tags`. Applies and/or removes existing tags.
@@ -99,39 +129,54 @@ class ContentBulkActionRequestAudience implements SdkJsonModel {
 class ContentBulkActionRequestTags implements SdkJsonModel {
   /// Tag IDs to apply to the selected content.
   final List<int>? addTagIds;
+
   /// Tag IDs to remove from the selected content.
   final List<int>? removeTagIds;
 
   const ContentBulkActionRequestTags({this.addTagIds, this.removeTagIds});
 
-  ContentBulkActionRequestTags Function({List<int>? addTagIds, List<int>? removeTagIds}) get copyWith => _copyWith;
+  ContentBulkActionRequestTags Function(
+      {List<int>? addTagIds,
+      List<int>? removeTagIds}) get copyWith => _copyWith;
 
   ContentBulkActionRequestTags _copyWith({
     Object? addTagIds = sdkOmittedValue,
     Object? removeTagIds = sdkOmittedValue,
-  }) => ContentBulkActionRequestTags(
-    addTagIds: identical(addTagIds, sdkOmittedValue) ? this.addTagIds : addTagIds as List<int>?,
-    removeTagIds: identical(removeTagIds, sdkOmittedValue) ? this.removeTagIds : removeTagIds as List<int>?,
-  );
+  }) =>
+      ContentBulkActionRequestTags(
+        addTagIds: identical(addTagIds, sdkOmittedValue)
+            ? this.addTagIds
+            : addTagIds as List<int>?,
+        removeTagIds: identical(removeTagIds, sdkOmittedValue)
+            ? this.removeTagIds
+            : removeTagIds as List<int>?,
+      );
 
   factory ContentBulkActionRequestTags.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ContentBulkActionRequestTags(
-    addTagIds: (json['add_tag_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    removeTagIds: (json['remove_tag_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ContentBulkActionRequestTags(
+            addTagIds: (json['add_tag_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+            removeTagIds: (json['remove_tag_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (addTagIds case final value?) 'add_tag_ids': value,
-    if (removeTagIds case final value?) 'remove_tag_ids': value,
-  };
+        if (addTagIds case final value?) 'add_tag_ids': value,
+        if (removeTagIds case final value?) 'remove_tag_ids': value,
+      };
 }
 
 class ContentBulkActionRequestContentIdsItem implements SdkJsonModel {
   final ContentBulkActionRequestContentIdsItemType type;
   final String id;
 
-  const ContentBulkActionRequestContentIdsItem({required this.type, required this.id});
+  const ContentBulkActionRequestContentIdsItem(
+      {required this.type, required this.id});
 
   ContentBulkActionRequestContentIdsItem Function({
     ContentBulkActionRequestContentIdsItemType type,
@@ -141,25 +186,34 @@ class ContentBulkActionRequestContentIdsItem implements SdkJsonModel {
   ContentBulkActionRequestContentIdsItem _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => ContentBulkActionRequestContentIdsItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContentBulkActionRequestContentIdsItemType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  }) =>
+      ContentBulkActionRequestContentIdsItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContentBulkActionRequestContentIdsItemType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory ContentBulkActionRequestContentIdsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ContentBulkActionRequestContentIdsItem(
-    type: sdkRequired<ContentBulkActionRequestContentIdsItemType>(
-      json['type'] != null ? ContentBulkActionRequestContentIdsItemType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory ContentBulkActionRequestContentIdsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentBulkActionRequestContentIdsItem(
+            type: sdkRequired<ContentBulkActionRequestContentIdsItemType>(
+              json['type'] != null
+                  ? ContentBulkActionRequestContentIdsItemType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-  };
+        'type': type.toJson(),
+        'id': id,
+      };
 }
 
 class ContentBulkActionRequest implements SdkJsonModel {
@@ -171,13 +225,17 @@ class ContentBulkActionRequest implements SdkJsonModel {
   ///   * `update_tags`: `article` (the parent Article id, not `article_content`), `content_snippet`,
   ///     `external_content`, `file_source_content`, `internal_article`
   final ContentBulkActionRequestAction action;
+
   /// Up to 1,000 content items to apply the action to.
   final List<ContentBulkActionRequestContentIdsItem> contentIds;
+
   /// Required when `action` is `set_availability`. Each field is optional — only the
   /// properties present in the request are toggled.
   final ContentBulkActionRequestAvailability? availability;
+
   /// Required when `action` is `set_audience`. Manages segment membership.
   final ContentBulkActionRequestAudience? audience;
+
   /// Required when `action` is `update_tags`. Applies and/or removes existing tags.
   /// Supply at least one of `add_tag_ids` / `remove_tag_ids`. At most 100 distinct tag IDs
   /// may be supplied across `add_tag_ids` and `remove_tag_ids` combined. Tag IDs must
@@ -207,48 +265,72 @@ class ContentBulkActionRequest implements SdkJsonModel {
     Object? availability = sdkOmittedValue,
     Object? audience = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
-  }) => ContentBulkActionRequest(
-    action: identical(action, sdkOmittedValue) ? this.action : action as ContentBulkActionRequestAction,
-    contentIds: identical(
-      contentIds,
-      sdkOmittedValue,
-    ) ? this.contentIds : contentIds as List<ContentBulkActionRequestContentIdsItem>,
-    availability: identical(
-      availability,
-      sdkOmittedValue,
-    ) ? this.availability : availability as ContentBulkActionRequestAvailability?,
-    audience: identical(audience, sdkOmittedValue) ? this.audience : audience as ContentBulkActionRequestAudience?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as ContentBulkActionRequestTags?,
-  );
+  }) =>
+      ContentBulkActionRequest(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as ContentBulkActionRequestAction,
+        contentIds: identical(
+          contentIds,
+          sdkOmittedValue,
+        )
+            ? this.contentIds
+            : contentIds as List<ContentBulkActionRequestContentIdsItem>,
+        availability: identical(
+          availability,
+          sdkOmittedValue,
+        )
+            ? this.availability
+            : availability as ContentBulkActionRequestAvailability?,
+        audience: identical(audience, sdkOmittedValue)
+            ? this.audience
+            : audience as ContentBulkActionRequestAudience?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as ContentBulkActionRequestTags?,
+      );
 
-  factory ContentBulkActionRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentBulkActionRequest(
-    action: sdkRequired<ContentBulkActionRequestAction>(
-      json['action'] != null ? ContentBulkActionRequestAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    contentIds: sdkRequired<List<ContentBulkActionRequestContentIdsItem>>(
-      (json['content_ids'] as List?)?.map(
-        (e) => ContentBulkActionRequestContentIdsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'content_ids',
-    ),
-    availability: json['availability'] != null ? ContentBulkActionRequestAvailability.fromJson(
-      json['availability'] as Map<String, dynamic>
-    ) : null,
-    audience: json['audience'] != null ? ContentBulkActionRequestAudience.fromJson(
-      json['audience'] as Map<String, dynamic>
-    ) : null,
-    tags: json['tags'] != null ? ContentBulkActionRequestTags.fromJson(json['tags'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ContentBulkActionRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentBulkActionRequest(
+            action: sdkRequired<ContentBulkActionRequestAction>(
+              json['action'] != null
+                  ? ContentBulkActionRequestAction.fromJson(
+                      json['action'] as String)
+                  : null,
+              'action',
+            ),
+            contentIds:
+                sdkRequired<List<ContentBulkActionRequestContentIdsItem>>(
+              (json['content_ids'] as List?)
+                  ?.map((e) => ContentBulkActionRequestContentIdsItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'content_ids',
+            ),
+            availability: json['availability'] != null
+                ? ContentBulkActionRequestAvailability.fromJson(
+                    json['availability'] as Map<String, dynamic>)
+                : null,
+            audience: json['audience'] != null
+                ? ContentBulkActionRequestAudience.fromJson(
+                    json['audience'] as Map<String, dynamic>)
+                : null,
+            tags: json['tags'] != null
+                ? ContentBulkActionRequestTags.fromJson(
+                    json['tags'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-    'content_ids': contentIds.map((item) => item.toJson()).toList(),
-    if (availability case final value?) 'availability': value.toJson(),
-    if (audience case final value?) 'audience': value.toJson(),
-    if (tags case final value?) 'tags': value.toJson(),
-  };
+        'action': action.toJson(),
+        'content_ids': contentIds.map((item) => item.toJson()).toList(),
+        if (availability case final value?) 'availability': value.toJson(),
+        if (audience case final value?) 'audience': value.toJson(),
+        if (tags case final value?) 'tags': value.toJson(),
+      };
 }
 
 /// Phase 1 envelope returned immediately after the request is enqueued. A future
@@ -260,24 +342,31 @@ class ContentBulkActionResponse implements SdkJsonModel {
 
   const ContentBulkActionResponse({this.type, this.status});
 
-  ContentBulkActionResponse Function({String? type, String? status}) get copyWith => _copyWith;
+  ContentBulkActionResponse Function({String? type, String? status})
+      get copyWith => _copyWith;
 
   ContentBulkActionResponse _copyWith({
     Object? type = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => ContentBulkActionResponse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-  );
+  }) =>
+      ContentBulkActionResponse(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+      );
 
-  factory ContentBulkActionResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentBulkActionResponse(
-    type: json['type'] as String?,
-    status: json['status'] as String?,
-  ), json);
+  factory ContentBulkActionResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentBulkActionResponse(
+            type: json['type'] as String?,
+            status: json['status'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (status case final value?) 'status': value,
-  };
+        if (type case final value?) 'type': value,
+        if (status case final value?) 'status': value,
+      };
 }

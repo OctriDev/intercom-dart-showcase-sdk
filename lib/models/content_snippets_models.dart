@@ -8,22 +8,30 @@ part of 'content_snippets.dart';
 class ContentSnippetCreateRequest implements SdkJsonModel {
   /// The title of the content snippet.
   final String title;
+
   /// The content blocks that make up the body of the snippet. Mutually exclusive with `body_markdown`.
   final List<Map<String, dynamic>>? jsonBlocks;
+
   /// The content of the snippet in markdown. An alternative to `json_blocks` — you can provide content as markdown
   /// instead of structured blocks. Mutually exclusive with `json_blocks`.
   final String? bodyMarkdown;
+
   /// The locale of the content snippet. Defaults to `en`.
   final String? locale;
+
   /// The list of audience IDs to target this content snippet to for Fin AI Agent. Pass an empty array or omit the field
   /// for no audience targeting. Unknown audience IDs return a `404` error with no partial commit.
   final List<int>? audienceIds;
+
   /// Whether the content snippet should be available for AI Chatbot (Fin). Defaults to false.
   final bool? aiChatbotAvailability;
+
   /// Whether the content snippet should be available for AI Copilot. Defaults to false.
   final bool? aiCopilotAvailability;
+
   /// Whether the content snippet should be available for AI Sales Agent. Defaults to false.
   final bool? aiSalesAgentAvailability;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -59,67 +67,104 @@ class ContentSnippetCreateRequest implements SdkJsonModel {
     Object? aiChatbotAvailability = sdkOmittedValue,
     Object? aiCopilotAvailability = sdkOmittedValue,
     Object? aiSalesAgentAvailability = sdkOmittedValue,
-  }) => ContentSnippetCreateRequest(
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    jsonBlocks: identical(jsonBlocks, sdkOmittedValue) ? this.jsonBlocks : jsonBlocks as List<Map<String, dynamic>>?,
-    bodyMarkdown: identical(bodyMarkdown, sdkOmittedValue) ? this.bodyMarkdown : bodyMarkdown as String?,
-    locale: identical(locale, sdkOmittedValue) ? this.locale : locale as String?,
-    audienceIds: identical(audienceIds, sdkOmittedValue) ? this.audienceIds : audienceIds as List<int>?,
-    aiChatbotAvailability: identical(
-      aiChatbotAvailability,
-      sdkOmittedValue,
-    ) ? this.aiChatbotAvailability : aiChatbotAvailability as bool?,
-    aiCopilotAvailability: identical(
-      aiCopilotAvailability,
-      sdkOmittedValue,
-    ) ? this.aiCopilotAvailability : aiCopilotAvailability as bool?,
-    aiSalesAgentAvailability: identical(
-      aiSalesAgentAvailability,
-      sdkOmittedValue,
-    ) ? this.aiSalesAgentAvailability : aiSalesAgentAvailability as bool?,
-    clear: clear,
-  );
+  }) =>
+      ContentSnippetCreateRequest(
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        jsonBlocks: identical(jsonBlocks, sdkOmittedValue)
+            ? this.jsonBlocks
+            : jsonBlocks as List<Map<String, dynamic>>?,
+        bodyMarkdown: identical(bodyMarkdown, sdkOmittedValue)
+            ? this.bodyMarkdown
+            : bodyMarkdown as String?,
+        locale: identical(locale, sdkOmittedValue)
+            ? this.locale
+            : locale as String?,
+        audienceIds: identical(audienceIds, sdkOmittedValue)
+            ? this.audienceIds
+            : audienceIds as List<int>?,
+        aiChatbotAvailability: identical(
+          aiChatbotAvailability,
+          sdkOmittedValue,
+        )
+            ? this.aiChatbotAvailability
+            : aiChatbotAvailability as bool?,
+        aiCopilotAvailability: identical(
+          aiCopilotAvailability,
+          sdkOmittedValue,
+        )
+            ? this.aiCopilotAvailability
+            : aiCopilotAvailability as bool?,
+        aiSalesAgentAvailability: identical(
+          aiSalesAgentAvailability,
+          sdkOmittedValue,
+        )
+            ? this.aiSalesAgentAvailability
+            : aiSalesAgentAvailability as bool?,
+        clear: clear,
+      );
 
-  factory ContentSnippetCreateRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentSnippetCreateRequest(
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    jsonBlocks: (json['json_blocks'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-    bodyMarkdown: json['body_markdown'] as String?,
-    locale: json['locale'] as String?,
-    audienceIds: (json['audience_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    aiChatbotAvailability: json['ai_chatbot_availability'] as bool?,
-    aiCopilotAvailability: json['ai_copilot_availability'] as bool?,
-    aiSalesAgentAvailability: json['ai_sales_agent_availability'] as bool?,
-  ), json);
+  factory ContentSnippetCreateRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentSnippetCreateRequest(
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            jsonBlocks: (json['json_blocks'] as List?)
+                ?.map((e) => e as Map<String, dynamic>)
+                .toList(),
+            bodyMarkdown: json['body_markdown'] as String?,
+            locale: json['locale'] as String?,
+            audienceIds: (json['audience_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+            aiChatbotAvailability: json['ai_chatbot_availability'] as bool?,
+            aiCopilotAvailability: json['ai_copilot_availability'] as bool?,
+            aiSalesAgentAvailability:
+                json['ai_sales_agent_availability'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'audience_ids'}),
-    'title': title,
-    if (jsonBlocks case final value?) 'json_blocks': value,
-    if (bodyMarkdown case final value?) 'body_markdown': value,
-    if (locale case final value?) 'locale': value,
-    if (audienceIds case final value?) 'audience_ids': value,
-    if (aiChatbotAvailability case final value?) 'ai_chatbot_availability': value,
-    if (aiCopilotAvailability case final value?) 'ai_copilot_availability': value,
-    if (aiSalesAgentAvailability case final value?) 'ai_sales_agent_availability': value,
-  };
+        ...sdkClearedFields(clear, const {'audience_ids'}),
+        'title': title,
+        if (jsonBlocks case final value?) 'json_blocks': value,
+        if (bodyMarkdown case final value?) 'body_markdown': value,
+        if (locale case final value?) 'locale': value,
+        if (audienceIds case final value?) 'audience_ids': value,
+        if (aiChatbotAvailability case final value?)
+          'ai_chatbot_availability': value,
+        if (aiCopilotAvailability case final value?)
+          'ai_copilot_availability': value,
+        if (aiSalesAgentAvailability case final value?)
+          'ai_sales_agent_availability': value,
+      };
 }
 
 /// A paginated list of content snippets.
 class ContentSnippetList implements SdkJsonModel {
   final ContentSnippetListType? type;
+
   /// An array of content snippet objects.
   final List<ContentSnippet>? data;
+
   /// The total number of content snippets.
   final int? totalCount;
+
   /// The current page number.
   final int? page;
+
   /// The number of results per page.
   final int? perPage;
+
   /// The total number of pages.
   final int? totalPages;
 
-  const ContentSnippetList({this.type, this.data, this.totalCount, this.page, this.perPage, this.totalPages});
+  const ContentSnippetList(
+      {this.type,
+      this.data,
+      this.totalCount,
+      this.page,
+      this.perPage,
+      this.totalPages});
 
   ContentSnippetList Function({
     ContentSnippetListType? type,
@@ -137,33 +182,52 @@ class ContentSnippetList implements SdkJsonModel {
     Object? page = sdkOmittedValue,
     Object? perPage = sdkOmittedValue,
     Object? totalPages = sdkOmittedValue,
-  }) => ContentSnippetList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContentSnippetListType?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ContentSnippet>?,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    perPage: identical(perPage, sdkOmittedValue) ? this.perPage : perPage as int?,
-    totalPages: identical(totalPages, sdkOmittedValue) ? this.totalPages : totalPages as int?,
-  );
+  }) =>
+      ContentSnippetList(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContentSnippetListType?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ContentSnippet>?,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        perPage: identical(perPage, sdkOmittedValue)
+            ? this.perPage
+            : perPage as int?,
+        totalPages: identical(totalPages, sdkOmittedValue)
+            ? this.totalPages
+            : totalPages as int?,
+      );
 
-  factory ContentSnippetList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentSnippetList(
-    type: json['type'] != null ? ContentSnippetListType.fromJson(json['type'] as String) : null,
-    data: (json['data'] as List?)?.map((e) => ContentSnippet.fromJson(e as Map<String, dynamic>)).toList(),
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    page: (json['page'] as num?)?.toInt(),
-    perPage: (json['per_page'] as num?)?.toInt(),
-    totalPages: (json['total_pages'] as num?)?.toInt(),
-  ), json);
+  factory ContentSnippetList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentSnippetList(
+            type: json['type'] != null
+                ? ContentSnippetListType.fromJson(json['type'] as String)
+                : null,
+            data: (json['data'] as List?)
+                ?.map((e) => ContentSnippet.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            totalCount: (json['total_count'] as num?)?.toInt(),
+            page: (json['page'] as num?)?.toInt(),
+            perPage: (json['per_page'] as num?)?.toInt(),
+            totalPages: (json['total_pages'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (totalCount case final value?) 'total_count': value,
-    if (page case final value?) 'page': value,
-    if (perPage case final value?) 'per_page': value,
-    if (totalPages case final value?) 'total_pages': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (totalCount case final value?) 'total_count': value,
+        if (page case final value?) 'page': value,
+        if (perPage case final value?) 'per_page': value,
+        if (totalPages case final value?) 'total_pages': value,
+      };
 }
 
 /// The request payload for updating a content snippet. All fields are optional — only provided fields will be updated.
@@ -171,23 +235,31 @@ class ContentSnippetList implements SdkJsonModel {
 class ContentSnippetUpdateRequest implements SdkJsonModel {
   /// The title of the content snippet.
   final String? title;
+
   /// The content blocks that make up the body of the snippet. Mutually exclusive with `body_markdown`.
   final List<Map<String, dynamic>>? jsonBlocks;
+
   /// The content of the snippet in markdown. An alternative to `json_blocks` — you can provide content as markdown
   /// instead of structured blocks. Mutually exclusive with `json_blocks`.
   final String? bodyMarkdown;
+
   /// The locale of the content snippet.
   final String? locale;
+
   /// The list of audience IDs to target this content snippet to for Fin AI Agent. Omitting the field leaves existing
   /// audience memberships unchanged (PATCH semantics). Pass `[]` to clear all audience memberships. Unknown audience
   /// IDs return a `404` error with no partial commit.
   final List<int>? audienceIds;
+
   /// Whether the content snippet should be available for AI Chatbot (Fin).
   final bool? aiChatbotAvailability;
+
   /// Whether the content snippet should be available for AI Copilot.
   final bool? aiCopilotAvailability;
+
   /// Whether the content snippet should be available for AI Sales Agent.
   final bool? aiSalesAgentAvailability;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -223,48 +295,75 @@ class ContentSnippetUpdateRequest implements SdkJsonModel {
     Object? aiChatbotAvailability = sdkOmittedValue,
     Object? aiCopilotAvailability = sdkOmittedValue,
     Object? aiSalesAgentAvailability = sdkOmittedValue,
-  }) => ContentSnippetUpdateRequest(
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    jsonBlocks: identical(jsonBlocks, sdkOmittedValue) ? this.jsonBlocks : jsonBlocks as List<Map<String, dynamic>>?,
-    bodyMarkdown: identical(bodyMarkdown, sdkOmittedValue) ? this.bodyMarkdown : bodyMarkdown as String?,
-    locale: identical(locale, sdkOmittedValue) ? this.locale : locale as String?,
-    audienceIds: identical(audienceIds, sdkOmittedValue) ? this.audienceIds : audienceIds as List<int>?,
-    aiChatbotAvailability: identical(
-      aiChatbotAvailability,
-      sdkOmittedValue,
-    ) ? this.aiChatbotAvailability : aiChatbotAvailability as bool?,
-    aiCopilotAvailability: identical(
-      aiCopilotAvailability,
-      sdkOmittedValue,
-    ) ? this.aiCopilotAvailability : aiCopilotAvailability as bool?,
-    aiSalesAgentAvailability: identical(
-      aiSalesAgentAvailability,
-      sdkOmittedValue,
-    ) ? this.aiSalesAgentAvailability : aiSalesAgentAvailability as bool?,
-    clear: clear,
-  );
+  }) =>
+      ContentSnippetUpdateRequest(
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        jsonBlocks: identical(jsonBlocks, sdkOmittedValue)
+            ? this.jsonBlocks
+            : jsonBlocks as List<Map<String, dynamic>>?,
+        bodyMarkdown: identical(bodyMarkdown, sdkOmittedValue)
+            ? this.bodyMarkdown
+            : bodyMarkdown as String?,
+        locale: identical(locale, sdkOmittedValue)
+            ? this.locale
+            : locale as String?,
+        audienceIds: identical(audienceIds, sdkOmittedValue)
+            ? this.audienceIds
+            : audienceIds as List<int>?,
+        aiChatbotAvailability: identical(
+          aiChatbotAvailability,
+          sdkOmittedValue,
+        )
+            ? this.aiChatbotAvailability
+            : aiChatbotAvailability as bool?,
+        aiCopilotAvailability: identical(
+          aiCopilotAvailability,
+          sdkOmittedValue,
+        )
+            ? this.aiCopilotAvailability
+            : aiCopilotAvailability as bool?,
+        aiSalesAgentAvailability: identical(
+          aiSalesAgentAvailability,
+          sdkOmittedValue,
+        )
+            ? this.aiSalesAgentAvailability
+            : aiSalesAgentAvailability as bool?,
+        clear: clear,
+      );
 
-  factory ContentSnippetUpdateRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentSnippetUpdateRequest(
-    title: json['title'] as String?,
-    jsonBlocks: (json['json_blocks'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-    bodyMarkdown: json['body_markdown'] as String?,
-    locale: json['locale'] as String?,
-    audienceIds: (json['audience_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    aiChatbotAvailability: json['ai_chatbot_availability'] as bool?,
-    aiCopilotAvailability: json['ai_copilot_availability'] as bool?,
-    aiSalesAgentAvailability: json['ai_sales_agent_availability'] as bool?,
-  ), json);
+  factory ContentSnippetUpdateRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentSnippetUpdateRequest(
+            title: json['title'] as String?,
+            jsonBlocks: (json['json_blocks'] as List?)
+                ?.map((e) => e as Map<String, dynamic>)
+                .toList(),
+            bodyMarkdown: json['body_markdown'] as String?,
+            locale: json['locale'] as String?,
+            audienceIds: (json['audience_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+            aiChatbotAvailability: json['ai_chatbot_availability'] as bool?,
+            aiCopilotAvailability: json['ai_copilot_availability'] as bool?,
+            aiSalesAgentAvailability:
+                json['ai_sales_agent_availability'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'audience_ids'}),
-    if (title case final value?) 'title': value,
-    if (jsonBlocks case final value?) 'json_blocks': value,
-    if (bodyMarkdown case final value?) 'body_markdown': value,
-    if (locale case final value?) 'locale': value,
-    if (audienceIds case final value?) 'audience_ids': value,
-    if (aiChatbotAvailability case final value?) 'ai_chatbot_availability': value,
-    if (aiCopilotAvailability case final value?) 'ai_copilot_availability': value,
-    if (aiSalesAgentAvailability case final value?) 'ai_sales_agent_availability': value,
-  };
+        ...sdkClearedFields(clear, const {'audience_ids'}),
+        if (title case final value?) 'title': value,
+        if (jsonBlocks case final value?) 'json_blocks': value,
+        if (bodyMarkdown case final value?) 'body_markdown': value,
+        if (locale case final value?) 'locale': value,
+        if (audienceIds case final value?) 'audience_ids': value,
+        if (aiChatbotAvailability case final value?)
+          'ai_chatbot_availability': value,
+        if (aiCopilotAvailability case final value?)
+          'ai_copilot_availability': value,
+        if (aiSalesAgentAvailability case final value?)
+          'ai_sales_agent_availability': value,
+      };
 }

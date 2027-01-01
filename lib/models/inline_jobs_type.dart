@@ -6,7 +6,6 @@ part of 'inline.dart';
 // Inline operation models
 /// The type of the object
 final class JobsType {
-
   final String value;
 
   const JobsType._(this.value);
@@ -17,22 +16,24 @@ final class JobsType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is JobsType && other.value == value;
+  @override
+  bool operator ==(Object other) => other is JobsType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Category of the Linked Ticket Object.
 final class LinkedObjectCategory {
-
   final String value;
 
   const LinkedObjectCategory._(this.value);
 
-  factory LinkedObjectCategory.fromJson(String value) => LinkedObjectCategory._(value);
+  factory LinkedObjectCategory.fromJson(String value) =>
+      LinkedObjectCategory._(value);
 
   static const customer = LinkedObjectCategory._('Customer');
   static const backOffice = LinkedObjectCategory._('Back-office');
@@ -40,17 +41,19 @@ final class LinkedObjectCategory {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LinkedObjectCategory && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LinkedObjectCategory && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// ticket or conversation
 final class LinkedObjectType {
-
   final String value;
 
   const LinkedObjectType._(this.value);
@@ -62,59 +65,67 @@ final class LinkedObjectType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LinkedObjectType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LinkedObjectType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always list.
 final class LinkedObjectListType {
-
   final String value;
 
   const LinkedObjectListType._(this.value);
 
-  factory LinkedObjectListType.fromJson(String value) => LinkedObjectListType._(value);
+  factory LinkedObjectListType.fromJson(String value) =>
+      LinkedObjectListType._(value);
 
   static const list = LinkedObjectListType._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LinkedObjectListType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LinkedObjectListType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class MacroAvailableOnItem {
-
   final String value;
 
   const MacroAvailableOnItem._(this.value);
 
-  factory MacroAvailableOnItem.fromJson(String value) => MacroAvailableOnItem._(value);
+  factory MacroAvailableOnItem.fromJson(String value) =>
+      MacroAvailableOnItem._(value);
 
   static const inbox = MacroAvailableOnItem._('inbox');
   static const messenger = MacroAvailableOnItem._('messenger');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MacroAvailableOnItem && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MacroAvailableOnItem && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// String representing the object's type. Always has the value `macro`.
 final class MacroType {
-
   final String value;
 
   const MacroType._(this.value);
@@ -125,17 +136,18 @@ final class MacroType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MacroType && other.value == value;
+  @override
+  bool operator ==(Object other) => other is MacroType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Who can view this macro.
 final class MacroVisibleTo {
-
   final String value;
 
   const MacroVisibleTo._(this.value);
@@ -147,38 +159,43 @@ final class MacroVisibleTo {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MacroVisibleTo && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MacroVisibleTo && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of pagination
 final class MacroListPagesType {
-
   final String value;
 
   const MacroListPagesType._(this.value);
 
-  factory MacroListPagesType.fromJson(String value) => MacroListPagesType._(value);
+  factory MacroListPagesType.fromJson(String value) =>
+      MacroListPagesType._(value);
 
   static const pages = MacroListPagesType._('pages');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MacroListPagesType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MacroListPagesType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always list
 final class MacroListType {
-
   final String value;
 
   const MacroListType._(this.value);
@@ -189,87 +206,99 @@ final class MacroListType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MacroListType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MacroListType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The role of the contact that was merged in.
 final class MergeHistoryItemSourceContactRole {
-
   final String value;
 
   const MergeHistoryItemSourceContactRole._(this.value);
 
-  factory MergeHistoryItemSourceContactRole.fromJson(String value) => MergeHistoryItemSourceContactRole._(value);
+  factory MergeHistoryItemSourceContactRole.fromJson(String value) =>
+      MergeHistoryItemSourceContactRole._(value);
 
   static const lead = MergeHistoryItemSourceContactRole._('lead');
   static const user = MergeHistoryItemSourceContactRole._('user');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MergeHistoryItemSourceContactRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MergeHistoryItemSourceContactRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of object.
 final class MergeHistoryListType {
-
   final String value;
 
   const MergeHistoryListType._(this.value);
 
-  factory MergeHistoryListType.fromJson(String value) => MergeHistoryListType._(value);
+  factory MergeHistoryListType.fromJson(String value) =>
+      MergeHistoryListType._(value);
 
   static const list = MergeHistoryListType._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MergeHistoryListType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MergeHistoryListType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always true. The merge is allowed.
 final class MergePreviewAllowedAllowed {
-
   final bool value;
 
   const MergePreviewAllowedAllowed._(this.value);
 
-  factory MergePreviewAllowedAllowed.fromJson(bool value) => MergePreviewAllowedAllowed._(value);
+  factory MergePreviewAllowedAllowed.fromJson(bool value) =>
+      MergePreviewAllowedAllowed._(value);
 
   static const true_ = MergePreviewAllowedAllowed._(true);
 
   bool toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MergePreviewAllowedAllowed && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MergePreviewAllowedAllowed && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// How the value is resolved. adopted = the source's value is taken; discarded = the source's value is dropped and the
 /// target's kept; merged = the two values are combined.
 final class MergePreviewAttributeChangeOutcome {
-
   final String value;
 
   const MergePreviewAttributeChangeOutcome._(this.value);
 
-  factory MergePreviewAttributeChangeOutcome.fromJson(String value) => MergePreviewAttributeChangeOutcome._(value);
+  factory MergePreviewAttributeChangeOutcome.fromJson(String value) =>
+      MergePreviewAttributeChangeOutcome._(value);
 
   static const adopted = MergePreviewAttributeChangeOutcome._('adopted');
   static const discarded = MergePreviewAttributeChangeOutcome._('discarded');
@@ -277,10 +306,13 @@ final class MergePreviewAttributeChangeOutcome {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MergePreviewAttributeChangeOutcome && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MergePreviewAttributeChangeOutcome && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

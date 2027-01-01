@@ -6,33 +6,45 @@ part of 'shared.dart';
 class StartingAfterPaging implements SdkJsonModel {
   /// The number of results to fetch per page.
   final int? perPage;
+
   /// The cursor to use in the next request to get the next page of results.
   final String? startingAfter;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const StartingAfterPaging({this.perPage, this.startingAfter, this.clear = const {}});
+  const StartingAfterPaging(
+      {this.perPage, this.startingAfter, this.clear = const {}});
 
-  StartingAfterPaging Function({int? perPage, String? startingAfter}) get copyWith => _copyWith;
+  StartingAfterPaging Function({int? perPage, String? startingAfter})
+      get copyWith => _copyWith;
 
   StartingAfterPaging _copyWith({
     Object? perPage = sdkOmittedValue,
     Object? startingAfter = sdkOmittedValue,
-  }) => StartingAfterPaging(
-    perPage: identical(perPage, sdkOmittedValue) ? this.perPage : perPage as int?,
-    startingAfter: identical(startingAfter, sdkOmittedValue) ? this.startingAfter : startingAfter as String?,
-    clear: clear,
-  );
+  }) =>
+      StartingAfterPaging(
+        perPage: identical(perPage, sdkOmittedValue)
+            ? this.perPage
+            : perPage as int?,
+        startingAfter: identical(startingAfter, sdkOmittedValue)
+            ? this.startingAfter
+            : startingAfter as String?,
+        clear: clear,
+      );
 
-  factory StartingAfterPaging.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(StartingAfterPaging(
-    perPage: (json['per_page'] as num?)?.toInt(),
-    startingAfter: json['starting_after'] as String?,
-  ), json);
+  factory StartingAfterPaging.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          StartingAfterPaging(
+            perPage: (json['per_page'] as num?)?.toInt(),
+            startingAfter: json['starting_after'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'starting_after'}),
-    if (perPage case final value?) 'per_page': value,
-    if (startingAfter case final value?) 'starting_after': value,
-  };
+        ...sdkClearedFields(clear, const {'starting_after'}),
+        if (perPage case final value?) 'per_page': value,
+        if (startingAfter case final value?) 'starting_after': value,
+      };
 }

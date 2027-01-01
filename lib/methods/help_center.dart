@@ -23,14 +23,17 @@ Future<HelpCenterRedirectList> listHelpCenterRedirects(ClientConfig config,
     int? perPage,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<HelpCenterRedirectList>('GET',
+  return (await sdkRequest<HelpCenterRedirectList>(
+          'GET',
           '/help_center/help_centers'
               '/${SdkUtils.pathSegment('help_center_id', helpCenterId)}/redirects',
           config: config,
           query: {'page': page, 'per_page': perPage},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listHelpCenterRedirects',
-          fromJsonRaw: (value) => HelpCenterRedirectList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              HelpCenterRedirectList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -63,7 +66,8 @@ Future<HelpCenterRedirect> createHelpCenterRedirect(ClientConfig config,
     required String targetId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<HelpCenterRedirect>('POST',
+  return (await sdkRequest<HelpCenterRedirect>(
+          'POST',
           '/help_center/help_centers'
               '/${SdkUtils.pathSegment('help_center_id', helpCenterId)}/redirects',
           config: config,
@@ -73,9 +77,11 @@ Future<HelpCenterRedirect> createHelpCenterRedirect(ClientConfig config,
             'target_type': targetType,
             'target_id': targetId
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createHelpCenterRedirect',
-          fromJsonRaw: (value) => HelpCenterRedirect.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              HelpCenterRedirect.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -101,19 +107,22 @@ Future<HelpCenterRedirect> retrieveHelpCenterRedirect(ClientConfig config,
     required String id,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<HelpCenterRedirect>('GET',
+  return (await sdkRequest<HelpCenterRedirect>(
+          'GET',
           '/help_center/help_centers'
               '/${SdkUtils.pathSegment('help_center_id', helpCenterId)}/redirects'
               '/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveHelpCenterRedirect',
-          fromJsonRaw: (value) => HelpCenterRedirect.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              HelpCenterRedirect.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -126,25 +135,28 @@ Future<HelpCenterRedirect> retrieveHelpCenterRedirect(ClientConfig config,
 ///
 /// [helpCenterId] The unique identifier for the help center.
 /// [id] The unique identifier for the redirect.
-Future<DeletedHelpCenterRedirectObject>
-    deleteHelpCenterRedirect(ClientConfig config,
-        {required String helpCenterId,
-        required String id,
-        IntercomVersion? intercomVersion,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeletedHelpCenterRedirectObject>('DELETE',
+Future<DeletedHelpCenterRedirectObject> deleteHelpCenterRedirect(
+    ClientConfig config,
+    {required String helpCenterId,
+    required String id,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<DeletedHelpCenterRedirectObject>(
+          'DELETE',
           '/help_center/help_centers'
               '/${SdkUtils.pathSegment('help_center_id', helpCenterId)}/redirects'
               '/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteHelpCenterRedirect',
-          fromJsonRaw: (value) => DeletedHelpCenterRedirectObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DeletedHelpCenterRedirectObject.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -159,11 +171,15 @@ Future<CollectionList> listAllCollections(ClientConfig config,
     {IntercomVersion? intercomVersion, RequestOptions? requestOptions}) async {
   return (await sdkRequest<CollectionList>('GET', '/help_center/collections',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listAllCollections',
-          fromJsonRaw: (value) => CollectionList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CollectionList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -200,9 +216,11 @@ Future<Collection> createCollection(ClientConfig config,
             'parent_id': SdkUtils.optional(parentId),
             'help_center_id': SdkUtils.optional(helpCenterId)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createCollection',
-          fromJsonRaw: (value) => Collection.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Collection.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -223,18 +241,21 @@ Future<Collection> retrieveCollection(ClientConfig config,
     {required int collectionId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Collection>('GET',
+  return (await sdkRequest<Collection>(
+          'GET',
           '/help_center/collections'
               '/${SdkUtils.pathSegment('collection_id', collectionId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveCollection',
-          fromJsonRaw: (value) => Collection.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Collection.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -263,7 +284,8 @@ Future<Collection> updateCollection(ClientConfig config,
     GroupTranslatedContent? translatedContent,
     String? parentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Collection>('PUT',
+  return (await sdkRequest<Collection>(
+          'PUT',
           '/help_center/collections'
               '/${SdkUtils.pathSegment('collection_id', collectionId)}',
           config: config,
@@ -273,9 +295,11 @@ Future<Collection> updateCollection(ClientConfig config,
             'translated_content': SdkUtils.optional(translatedContent),
             'parent_id': SdkUtils.optional(parentId)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateCollection',
-          fromJsonRaw: (value) => Collection.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Collection.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -295,18 +319,21 @@ Future<DeletedCollectionObject> deleteCollection(ClientConfig config,
     {required int collectionId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeletedCollectionObject>('DELETE',
+  return (await sdkRequest<DeletedCollectionObject>(
+          'DELETE',
           '/help_center/collections'
               '/${SdkUtils.pathSegment('collection_id', collectionId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteCollection',
-          fromJsonRaw: (value) => DeletedCollectionObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeletedCollectionObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -322,18 +349,21 @@ Future<HelpCenter> retrieveHelpCenter(ClientConfig config,
     {required int helpCenterId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<HelpCenter>('GET',
+  return (await sdkRequest<HelpCenter>(
+          'GET',
           '/help_center/help_centers'
               '/${SdkUtils.pathSegment('help_center_id', helpCenterId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveHelpCenter',
-          fromJsonRaw: (value) => HelpCenter.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              HelpCenter.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -345,10 +375,14 @@ Future<HelpCenterList> listHelpCenters(ClientConfig config,
     {IntercomVersion? intercomVersion, RequestOptions? requestOptions}) async {
   return (await sdkRequest<HelpCenterList>('GET', '/help_center/help_centers',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listHelpCenters',
-          fromJsonRaw: (value) => HelpCenterList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              HelpCenterList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }

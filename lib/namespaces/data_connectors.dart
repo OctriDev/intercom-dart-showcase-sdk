@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class DataConnectorsNamespace {
   final ClientConfig _config;
   DataConnectorsNamespace(ClientConfig config) : _config = config;
+
   /// Lists the workspace's data connectors, ordered by most recently updated first. Use `per_page` to control the page
   /// size and `starting_after` to continue from a previous response's pagination cursor. Data connectors let workflows
   /// and AI agents make HTTP requests to external APIs.
@@ -274,5 +275,4 @@ class DataConnectorsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

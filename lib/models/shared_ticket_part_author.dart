@@ -7,10 +7,13 @@ part of 'shared_ticket.dart';
 class TicketPartAuthor implements SdkJsonModel {
   /// The type of the author
   final TicketPartAuthorType? type;
+
   /// The id of the author
   final String? id;
+
   /// The name of the author
   final String? name;
+
   /// The email of the author
   final String? email;
 
@@ -28,25 +31,34 @@ class TicketPartAuthor implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? email = sdkOmittedValue,
-  }) => TicketPartAuthor(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TicketPartAuthorType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-  );
+  }) =>
+      TicketPartAuthor(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TicketPartAuthorType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+      );
 
-  factory TicketPartAuthor.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TicketPartAuthor(
-    type: json['type'] != null ? TicketPartAuthorType.fromJson(json['type'] as String) : null,
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    email: json['email'] as String?,
-  ), json);
+  factory TicketPartAuthor.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TicketPartAuthor(
+            type: json['type'] != null
+                ? TicketPartAuthorType.fromJson(json['type'] as String)
+                : null,
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            email: json['email'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (email case final value?) 'email': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (email case final value?) 'email': value,
+      };
 }

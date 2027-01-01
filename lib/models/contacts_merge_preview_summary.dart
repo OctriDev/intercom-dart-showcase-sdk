@@ -7,6 +7,7 @@ part of 'contacts.dart';
 class MergePreviewSummary implements SdkJsonModel {
   /// The attribute changes the merge would make to the surviving contact.
   final MergePreviewAttributeChanges? attributeChanges;
+
   /// Two counts per object type — `from`, how many are on the lead and would move to the surviving contact, and `into`,
   /// how many the surviving contact already has. Only types with reassignments are included, and both counts are always
   /// present on a type that is included.
@@ -22,29 +23,40 @@ class MergePreviewSummary implements SdkJsonModel {
   MergePreviewSummary _copyWith({
     Object? attributeChanges = sdkOmittedValue,
     Object? reassignments = sdkOmittedValue,
-  }) => MergePreviewSummary(
-    attributeChanges: identical(
-      attributeChanges,
-      sdkOmittedValue,
-    ) ? this.attributeChanges : attributeChanges as MergePreviewAttributeChanges?,
-    reassignments: identical(
-      reassignments,
-      sdkOmittedValue,
-    ) ? this.reassignments : reassignments as MergePreviewReassignments?,
-  );
+  }) =>
+      MergePreviewSummary(
+        attributeChanges: identical(
+          attributeChanges,
+          sdkOmittedValue,
+        )
+            ? this.attributeChanges
+            : attributeChanges as MergePreviewAttributeChanges?,
+        reassignments: identical(
+          reassignments,
+          sdkOmittedValue,
+        )
+            ? this.reassignments
+            : reassignments as MergePreviewReassignments?,
+      );
 
-  factory MergePreviewSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MergePreviewSummary(
-    attributeChanges: json['attribute_changes'] != null ? MergePreviewAttributeChanges.fromJson(
-      json['attribute_changes'] as Map<String, dynamic>
-    ) : null,
-    reassignments: json['reassignments'] != null ? MergePreviewReassignments.fromJson(
-      json['reassignments'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory MergePreviewSummary.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MergePreviewSummary(
+            attributeChanges: json['attribute_changes'] != null
+                ? MergePreviewAttributeChanges.fromJson(
+                    json['attribute_changes'] as Map<String, dynamic>)
+                : null,
+            reassignments: json['reassignments'] != null
+                ? MergePreviewReassignments.fromJson(
+                    json['reassignments'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (attributeChanges case final value?) 'attribute_changes': value.toJson(),
-    if (reassignments case final value?) 'reassignments': value.toJson(),
-  };
+        if (attributeChanges case final value?)
+          'attribute_changes': value.toJson(),
+        if (reassignments case final value?) 'reassignments': value.toJson(),
+      };
 }

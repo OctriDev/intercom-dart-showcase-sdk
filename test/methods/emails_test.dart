@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/emails.dart' as emails_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +12,8 @@ void main() {
   groupMethodTests('emails', (config) {
     test('listEmails', () async {
       final example = MethodExample('listEmails');
-      final actual = await emails_methods.listEmails(config, intercomVersion: IntercomVersion.fromJson('2.17'));
+      final actual = await emails_methods.listEmails(config,
+          intercomVersion: IntercomVersion.fromJson('2.17'));
       example.expectAnswer(actual);
     });
 
@@ -19,7 +21,8 @@ void main() {
       final example = MethodExample('listEmails', '401');
       await example.expectError(
         401,
-        () => emails_methods.listEmails(config, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => emails_methods.listEmails(config,
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -37,7 +40,8 @@ void main() {
       final example = MethodExample('retrieveEmail', '401');
       await example.expectError(
         401,
-        () => emails_methods.retrieveEmail(config, id: 'id-1', intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => emails_methods.retrieveEmail(config,
+            id: 'id-1', intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
   });

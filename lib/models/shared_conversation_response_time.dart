@@ -7,35 +7,50 @@ part of 'shared_conversation.dart';
 class ConversationResponseTime implements SdkJsonModel {
   /// Id of the assigned team.
   final int? teamId;
+
   /// Name of the assigned Team, null if team does not exist, Unassigned if no team is assigned.
   final String? teamName;
+
   /// First response time of assigned team in seconds.
   final int? responseTime;
 
-  const ConversationResponseTime({this.teamId, this.teamName, this.responseTime});
+  const ConversationResponseTime(
+      {this.teamId, this.teamName, this.responseTime});
 
-  ConversationResponseTime Function({int? teamId, String? teamName, int? responseTime}) get copyWith => _copyWith;
+  ConversationResponseTime Function(
+      {int? teamId,
+      String? teamName,
+      int? responseTime}) get copyWith => _copyWith;
 
   ConversationResponseTime _copyWith({
     Object? teamId = sdkOmittedValue,
     Object? teamName = sdkOmittedValue,
     Object? responseTime = sdkOmittedValue,
-  }) => ConversationResponseTime(
-    teamId: identical(teamId, sdkOmittedValue) ? this.teamId : teamId as int?,
-    teamName: identical(teamName, sdkOmittedValue) ? this.teamName : teamName as String?,
-    responseTime: identical(responseTime, sdkOmittedValue) ? this.responseTime : responseTime as int?,
-  );
+  }) =>
+      ConversationResponseTime(
+        teamId:
+            identical(teamId, sdkOmittedValue) ? this.teamId : teamId as int?,
+        teamName: identical(teamName, sdkOmittedValue)
+            ? this.teamName
+            : teamName as String?,
+        responseTime: identical(responseTime, sdkOmittedValue)
+            ? this.responseTime
+            : responseTime as int?,
+      );
 
-  factory ConversationResponseTime.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConversationResponseTime(
-    teamId: (json['team_id'] as num?)?.toInt(),
-    teamName: json['team_name'] as String?,
-    responseTime: (json['response_time'] as num?)?.toInt(),
-  ), json);
+  factory ConversationResponseTime.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationResponseTime(
+            teamId: (json['team_id'] as num?)?.toInt(),
+            teamName: json['team_name'] as String?,
+            responseTime: (json['response_time'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (teamId case final value?) 'team_id': value,
-    if (teamName case final value?) 'team_name': value,
-    if (responseTime case final value?) 'response_time': value,
-  };
+        if (teamId case final value?) 'team_id': value,
+        if (teamName case final value?) 'team_name': value,
+        if (responseTime case final value?) 'response_time': value,
+      };
 }

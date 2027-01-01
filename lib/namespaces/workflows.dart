@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class WorkflowsNamespace {
   final ClientConfig _config;
   WorkflowsNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves a workflow configuration by its unique identifier. Use the `id` path parameter to export the complete
   /// workflow definition, including its steps, targeting rules, and attributes. Use this export for EU Data Act
   /// compliance.
@@ -24,5 +25,4 @@ class WorkflowsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

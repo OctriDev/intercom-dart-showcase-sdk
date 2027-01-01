@@ -8,29 +8,35 @@ class CreateOrUpdateTagRequest implements SdkJsonModel {
   /// The name of the tag, which will be created if not found, or the new name for the tag if this is an update request.
   /// Names are case insensitive.
   final String name;
+
   /// The id of tag to updates.
   final String? id;
 
   const CreateOrUpdateTagRequest({required this.name, this.id});
 
-  CreateOrUpdateTagRequest Function({String name, String? id}) get copyWith => _copyWith;
+  CreateOrUpdateTagRequest Function({String name, String? id}) get copyWith =>
+      _copyWith;
 
   CreateOrUpdateTagRequest _copyWith({
     Object? name = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => CreateOrUpdateTagRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  }) =>
+      CreateOrUpdateTagRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory CreateOrUpdateTagRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateOrUpdateTagRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    id: json['id'] as String?,
-  ), json);
+  factory CreateOrUpdateTagRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateOrUpdateTagRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (id case final value?) 'id': value,
-  };
+        'name': name,
+        if (id case final value?) 'id': value,
+      };
 }

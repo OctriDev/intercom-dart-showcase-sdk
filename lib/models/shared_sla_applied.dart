@@ -9,8 +9,10 @@ part of 'shared.dart';
 class SlaApplied implements SdkJsonModel {
   /// object type
   final String? type;
+
   /// The name of the SLA as given by the teammate when it was created.
   final String? slaName;
+
   /// SLA statuses:
   ///             - `hit`: If there’s at least one hit event in the underlying sla_events table, and no “missed” or
   ///               “canceled” events for the conversation.
@@ -23,28 +25,40 @@ class SlaApplied implements SdkJsonModel {
 
   const SlaApplied({this.type, this.slaName, this.slaStatus});
 
-  SlaApplied Function({String? type, String? slaName, SlaAppliedSlaStatus? slaStatus}) get copyWith => _copyWith;
+  SlaApplied Function(
+      {String? type,
+      String? slaName,
+      SlaAppliedSlaStatus? slaStatus}) get copyWith => _copyWith;
 
   SlaApplied _copyWith({
     Object? type = sdkOmittedValue,
     Object? slaName = sdkOmittedValue,
     Object? slaStatus = sdkOmittedValue,
-  }) => SlaApplied(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    slaName: identical(slaName, sdkOmittedValue) ? this.slaName : slaName as String?,
-    slaStatus: identical(slaStatus, sdkOmittedValue) ? this.slaStatus : slaStatus as SlaAppliedSlaStatus?,
-  );
+  }) =>
+      SlaApplied(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        slaName: identical(slaName, sdkOmittedValue)
+            ? this.slaName
+            : slaName as String?,
+        slaStatus: identical(slaStatus, sdkOmittedValue)
+            ? this.slaStatus
+            : slaStatus as SlaAppliedSlaStatus?,
+      );
 
-  factory SlaApplied.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SlaApplied(
-    type: json['type'] as String?,
-    slaName: json['sla_name'] as String?,
-    slaStatus: json['sla_status'] != null ? SlaAppliedSlaStatus.fromJson(json['sla_status'] as String) : null,
-  ), json);
+  factory SlaApplied.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SlaApplied(
+        type: json['type'] as String?,
+        slaName: json['sla_name'] as String?,
+        slaStatus: json['sla_status'] != null
+            ? SlaAppliedSlaStatus.fromJson(json['sla_status'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (slaName case final value?) 'sla_name': value,
-    if (slaStatus case final value?) 'sla_status': value.toJson(),
-  };
+        if (type case final value?) 'type': value,
+        if (slaName case final value?) 'sla_name': value,
+        if (slaStatus case final value?) 'sla_status': value.toJson(),
+      };
 }

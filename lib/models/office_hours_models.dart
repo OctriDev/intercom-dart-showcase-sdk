@@ -7,14 +7,19 @@ part of 'office_hours.dart';
 class CreateOfficeHoursExceptionRequestRequest implements SdkJsonModel {
   /// The date the exception applies to, in `YYYY-MM-DD` format.
   final String exceptionDate;
+
   /// The type of exception.
   final CreateOfficeHoursExceptionRequestRequestExceptionType exceptionType;
+
   /// An optional name for the exception.
   final String? name;
+
   /// The open intervals for the exception date. Required for `custom_hours`; omit for `closed`.
   final List<OfficeHoursTimeIntervalRequest>? timeIntervals;
+
   /// Whether the exception repeats every year on the same date.
   final bool? recurringAnnually;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -41,57 +46,77 @@ class CreateOfficeHoursExceptionRequestRequest implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? timeIntervals = sdkOmittedValue,
     Object? recurringAnnually = sdkOmittedValue,
-  }) => CreateOfficeHoursExceptionRequestRequest(
-    exceptionDate: identical(exceptionDate, sdkOmittedValue) ? this.exceptionDate : exceptionDate as String,
-    exceptionType: identical(
-      exceptionType,
-      sdkOmittedValue,
-    ) ? this.exceptionType : exceptionType as CreateOfficeHoursExceptionRequestRequestExceptionType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    timeIntervals: identical(
-      timeIntervals,
-      sdkOmittedValue,
-    ) ? this.timeIntervals : timeIntervals as List<OfficeHoursTimeIntervalRequest>?,
-    recurringAnnually: identical(
-      recurringAnnually,
-      sdkOmittedValue,
-    ) ? this.recurringAnnually : recurringAnnually as bool?,
-    clear: clear,
-  );
+  }) =>
+      CreateOfficeHoursExceptionRequestRequest(
+        exceptionDate: identical(exceptionDate, sdkOmittedValue)
+            ? this.exceptionDate
+            : exceptionDate as String,
+        exceptionType: identical(
+          exceptionType,
+          sdkOmittedValue,
+        )
+            ? this.exceptionType
+            : exceptionType
+                as CreateOfficeHoursExceptionRequestRequestExceptionType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        timeIntervals: identical(
+          timeIntervals,
+          sdkOmittedValue,
+        )
+            ? this.timeIntervals
+            : timeIntervals as List<OfficeHoursTimeIntervalRequest>?,
+        recurringAnnually: identical(
+          recurringAnnually,
+          sdkOmittedValue,
+        )
+            ? this.recurringAnnually
+            : recurringAnnually as bool?,
+        clear: clear,
+      );
 
-  factory CreateOfficeHoursExceptionRequestRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateOfficeHoursExceptionRequestRequest(
-    exceptionDate: sdkRequired<String>(json['exception_date'] as String?, 'exception_date'),
-    exceptionType: sdkRequired<CreateOfficeHoursExceptionRequestRequestExceptionType>(
-      json['exception_type'] != null
-        ? CreateOfficeHoursExceptionRequestRequestExceptionType.fromJson(json['exception_type'] as String)
-        : null,
-      'exception_type',
-    ),
-    name: json['name'] as String?,
-    timeIntervals: (json['time_intervals'] as List?)?.map(
-      (e) => OfficeHoursTimeIntervalRequest.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    recurringAnnually: json['recurring_annually'] as bool?,
-  ), json);
+  factory CreateOfficeHoursExceptionRequestRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateOfficeHoursExceptionRequestRequest(
+            exceptionDate: sdkRequired<String>(
+                json['exception_date'] as String?, 'exception_date'),
+            exceptionType: sdkRequired<
+                CreateOfficeHoursExceptionRequestRequestExceptionType>(
+              json['exception_type'] != null
+                  ? CreateOfficeHoursExceptionRequestRequestExceptionType
+                      .fromJson(json['exception_type'] as String)
+                  : null,
+              'exception_type',
+            ),
+            name: json['name'] as String?,
+            timeIntervals: (json['time_intervals'] as List?)
+                ?.map((e) => OfficeHoursTimeIntervalRequest.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            recurringAnnually: json['recurring_annually'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'time_intervals'}),
-    'exception_date': exceptionDate,
-    'exception_type': exceptionType.toJson(),
-    if (name case final value?) 'name': value,
-    if (timeIntervals case final value?) 'time_intervals': value.map((item) => item.toJson()).toList(),
-    if (recurringAnnually case final value?) 'recurring_annually': value,
-  };
+        ...sdkClearedFields(clear, const {'time_intervals'}),
+        'exception_date': exceptionDate,
+        'exception_type': exceptionType.toJson(),
+        if (name case final value?) 'name': value,
+        if (timeIntervals case final value?)
+          'time_intervals': value.map((item) => item.toJson()).toList(),
+        if (recurringAnnually case final value?) 'recurring_annually': value,
+      };
 }
 
 /// The request payload for creating an office hours schedule.
 class CreateOfficeHoursScheduleRequestRequest implements SdkJsonModel {
   /// The name of the office hours schedule.
   final String name;
+
   /// The IANA time zone the schedule's hours are evaluated in.
   final String timeZoneName;
+
   /// The open intervals for the schedule. `start_minute` and `end_minute` must be on a 15-minute boundary.
   final List<OfficeHoursTimeIntervalRequest> timeIntervals;
 
@@ -111,109 +136,150 @@ class CreateOfficeHoursScheduleRequestRequest implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? timeZoneName = sdkOmittedValue,
     Object? timeIntervals = sdkOmittedValue,
-  }) => CreateOfficeHoursScheduleRequestRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    timeZoneName: identical(timeZoneName, sdkOmittedValue) ? this.timeZoneName : timeZoneName as String,
-    timeIntervals: identical(
-      timeIntervals,
-      sdkOmittedValue,
-    ) ? this.timeIntervals : timeIntervals as List<OfficeHoursTimeIntervalRequest>,
-  );
+  }) =>
+      CreateOfficeHoursScheduleRequestRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        timeZoneName: identical(timeZoneName, sdkOmittedValue)
+            ? this.timeZoneName
+            : timeZoneName as String,
+        timeIntervals: identical(
+          timeIntervals,
+          sdkOmittedValue,
+        )
+            ? this.timeIntervals
+            : timeIntervals as List<OfficeHoursTimeIntervalRequest>,
+      );
 
-  factory CreateOfficeHoursScheduleRequestRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateOfficeHoursScheduleRequestRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    timeZoneName: sdkRequired<String>(json['time_zone_name'] as String?, 'time_zone_name'),
-    timeIntervals: sdkRequired<List<OfficeHoursTimeIntervalRequest>>(
-      (json['time_intervals'] as List?)?.map(
-        (e) => OfficeHoursTimeIntervalRequest.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'time_intervals',
-    ),
-  ), json);
+  factory CreateOfficeHoursScheduleRequestRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateOfficeHoursScheduleRequestRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            timeZoneName: sdkRequired<String>(
+                json['time_zone_name'] as String?, 'time_zone_name'),
+            timeIntervals: sdkRequired<List<OfficeHoursTimeIntervalRequest>>(
+              (json['time_intervals'] as List?)
+                  ?.map((e) => OfficeHoursTimeIntervalRequest.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'time_intervals',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'time_zone_name': timeZoneName,
-    'time_intervals': timeIntervals.map((item) => item.toJson()).toList(),
-  };
+        'name': name,
+        'time_zone_name': timeZoneName,
+        'time_intervals': timeIntervals.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// A list of office hours exceptions.
 class OfficeHoursExceptionList implements SdkJsonModel {
   /// The type of the object - always `office_hours_exception.list`.
   final String? type;
+
   /// An array of office hours exceptions.
   final List<OfficeHoursException>? data;
 
   const OfficeHoursExceptionList({this.type, this.data});
 
-  OfficeHoursExceptionList Function({String? type, List<OfficeHoursException>? data}) get copyWith => _copyWith;
+  OfficeHoursExceptionList Function(
+      {String? type,
+      List<OfficeHoursException>? data}) get copyWith => _copyWith;
 
   OfficeHoursExceptionList _copyWith({
     Object? type = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => OfficeHoursExceptionList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<OfficeHoursException>?,
-  );
+  }) =>
+      OfficeHoursExceptionList(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<OfficeHoursException>?,
+      );
 
-  factory OfficeHoursExceptionList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OfficeHoursExceptionList(
-    type: json['type'] as String?,
-    data: (json['data'] as List?)?.map((e) => OfficeHoursException.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory OfficeHoursExceptionList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OfficeHoursExceptionList(
+            type: json['type'] as String?,
+            data: (json['data'] as List?)
+                ?.map((e) =>
+                    OfficeHoursException.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// A list of office hours schedules.
 class OfficeHoursScheduleList implements SdkJsonModel {
   /// The type of the object - always `office_hours_schedule.list`.
   final String? type;
+
   /// An array of office hours schedules.
   final List<OfficeHoursSchedule>? data;
 
   const OfficeHoursScheduleList({this.type, this.data});
 
-  OfficeHoursScheduleList Function({String? type, List<OfficeHoursSchedule>? data}) get copyWith => _copyWith;
+  OfficeHoursScheduleList Function(
+      {String? type,
+      List<OfficeHoursSchedule>? data}) get copyWith => _copyWith;
 
   OfficeHoursScheduleList _copyWith({
     Object? type = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => OfficeHoursScheduleList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<OfficeHoursSchedule>?,
-  );
+  }) =>
+      OfficeHoursScheduleList(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<OfficeHoursSchedule>?,
+      );
 
-  factory OfficeHoursScheduleList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OfficeHoursScheduleList(
-    type: json['type'] as String?,
-    data: (json['data'] as List?)?.map((e) => OfficeHoursSchedule.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory OfficeHoursScheduleList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OfficeHoursScheduleList(
+            type: json['type'] as String?,
+            data: (json['data'] as List?)
+                ?.map((e) =>
+                    OfficeHoursSchedule.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// The request payload for updating an office hours exception. Only the provided fields are updated.
 class UpdateOfficeHoursExceptionRequestRequest implements SdkJsonModel {
   /// The date the exception applies to, in `YYYY-MM-DD` format.
   final String? exceptionDate;
+
   /// The type of exception.
   final UpdateOfficeHoursExceptionRequestRequestExceptionType? exceptionType;
+
   /// An optional name for the exception.
   final String? name;
+
   /// The open intervals for the exception date. Required for `custom_hours`; omit for `closed`.
   final List<OfficeHoursTimeIntervalRequest>? timeIntervals;
+
   /// Whether the exception repeats every year on the same date.
   final bool? recurringAnnually;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -240,58 +306,77 @@ class UpdateOfficeHoursExceptionRequestRequest implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? timeIntervals = sdkOmittedValue,
     Object? recurringAnnually = sdkOmittedValue,
-  }) => UpdateOfficeHoursExceptionRequestRequest(
-    exceptionDate: identical(exceptionDate, sdkOmittedValue) ? this.exceptionDate : exceptionDate as String?,
-    exceptionType: identical(
-      exceptionType,
-      sdkOmittedValue,
-    ) ? this.exceptionType : exceptionType as UpdateOfficeHoursExceptionRequestRequestExceptionType?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    timeIntervals: identical(
-      timeIntervals,
-      sdkOmittedValue,
-    ) ? this.timeIntervals : timeIntervals as List<OfficeHoursTimeIntervalRequest>?,
-    recurringAnnually: identical(
-      recurringAnnually,
-      sdkOmittedValue,
-    ) ? this.recurringAnnually : recurringAnnually as bool?,
-    clear: clear,
-  );
+  }) =>
+      UpdateOfficeHoursExceptionRequestRequest(
+        exceptionDate: identical(exceptionDate, sdkOmittedValue)
+            ? this.exceptionDate
+            : exceptionDate as String?,
+        exceptionType: identical(
+          exceptionType,
+          sdkOmittedValue,
+        )
+            ? this.exceptionType
+            : exceptionType
+                as UpdateOfficeHoursExceptionRequestRequestExceptionType?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        timeIntervals: identical(
+          timeIntervals,
+          sdkOmittedValue,
+        )
+            ? this.timeIntervals
+            : timeIntervals as List<OfficeHoursTimeIntervalRequest>?,
+        recurringAnnually: identical(
+          recurringAnnually,
+          sdkOmittedValue,
+        )
+            ? this.recurringAnnually
+            : recurringAnnually as bool?,
+        clear: clear,
+      );
 
-  factory UpdateOfficeHoursExceptionRequestRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateOfficeHoursExceptionRequestRequest(
-    exceptionDate: json['exception_date'] as String?,
-    exceptionType: json['exception_type'] != null
-      ? UpdateOfficeHoursExceptionRequestRequestExceptionType.fromJson(json['exception_type'] as String)
-      : null,
-    name: json['name'] as String?,
-    timeIntervals: (json['time_intervals'] as List?)?.map(
-      (e) => OfficeHoursTimeIntervalRequest.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    recurringAnnually: json['recurring_annually'] as bool?,
-  ), json);
+  factory UpdateOfficeHoursExceptionRequestRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateOfficeHoursExceptionRequestRequest(
+            exceptionDate: json['exception_date'] as String?,
+            exceptionType: json['exception_type'] != null
+                ? UpdateOfficeHoursExceptionRequestRequestExceptionType
+                    .fromJson(json['exception_type'] as String)
+                : null,
+            name: json['name'] as String?,
+            timeIntervals: (json['time_intervals'] as List?)
+                ?.map((e) => OfficeHoursTimeIntervalRequest.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            recurringAnnually: json['recurring_annually'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'time_intervals'}),
-    if (exceptionDate case final value?) 'exception_date': value,
-    if (exceptionType case final value?) 'exception_type': value.toJson(),
-    if (name case final value?) 'name': value,
-    if (timeIntervals case final value?) 'time_intervals': value.map((item) => item.toJson()).toList(),
-    if (recurringAnnually case final value?) 'recurring_annually': value,
-  };
+        ...sdkClearedFields(clear, const {'time_intervals'}),
+        if (exceptionDate case final value?) 'exception_date': value,
+        if (exceptionType case final value?) 'exception_type': value.toJson(),
+        if (name case final value?) 'name': value,
+        if (timeIntervals case final value?)
+          'time_intervals': value.map((item) => item.toJson()).toList(),
+        if (recurringAnnually case final value?) 'recurring_annually': value,
+      };
 }
 
 /// The request payload for updating an office hours schedule. Only the provided fields are updated.
 class UpdateOfficeHoursScheduleRequestRequest implements SdkJsonModel {
   /// The name of the office hours schedule.
   final String? name;
+
   /// The IANA time zone the schedule's hours are evaluated in.
   final String? timeZoneName;
+
   /// The open intervals for the schedule. `start_minute` and `end_minute` must be on a 15-minute boundary.
   final List<OfficeHoursTimeIntervalRequest>? timeIntervals;
 
-  const UpdateOfficeHoursScheduleRequestRequest({this.name, this.timeZoneName, this.timeIntervals});
+  const UpdateOfficeHoursScheduleRequestRequest(
+      {this.name, this.timeZoneName, this.timeIntervals});
 
   UpdateOfficeHoursScheduleRequestRequest Function({
     String? name,
@@ -303,28 +388,38 @@ class UpdateOfficeHoursScheduleRequestRequest implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? timeZoneName = sdkOmittedValue,
     Object? timeIntervals = sdkOmittedValue,
-  }) => UpdateOfficeHoursScheduleRequestRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    timeZoneName: identical(timeZoneName, sdkOmittedValue) ? this.timeZoneName : timeZoneName as String?,
-    timeIntervals: identical(
-      timeIntervals,
-      sdkOmittedValue,
-    ) ? this.timeIntervals : timeIntervals as List<OfficeHoursTimeIntervalRequest>?,
-  );
+  }) =>
+      UpdateOfficeHoursScheduleRequestRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        timeZoneName: identical(timeZoneName, sdkOmittedValue)
+            ? this.timeZoneName
+            : timeZoneName as String?,
+        timeIntervals: identical(
+          timeIntervals,
+          sdkOmittedValue,
+        )
+            ? this.timeIntervals
+            : timeIntervals as List<OfficeHoursTimeIntervalRequest>?,
+      );
 
-  factory UpdateOfficeHoursScheduleRequestRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateOfficeHoursScheduleRequestRequest(
-    name: json['name'] as String?,
-    timeZoneName: json['time_zone_name'] as String?,
-    timeIntervals: (json['time_intervals'] as List?)?.map(
-      (e) => OfficeHoursTimeIntervalRequest.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory UpdateOfficeHoursScheduleRequestRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateOfficeHoursScheduleRequestRequest(
+            name: json['name'] as String?,
+            timeZoneName: json['time_zone_name'] as String?,
+            timeIntervals: (json['time_intervals'] as List?)
+                ?.map((e) => OfficeHoursTimeIntervalRequest.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (timeZoneName case final value?) 'time_zone_name': value,
-    if (timeIntervals case final value?) 'time_intervals': value.map((item) => item.toJson()).toList(),
-  };
+        if (name case final value?) 'name': value,
+        if (timeZoneName case final value?) 'time_zone_name': value,
+        if (timeIntervals case final value?)
+          'time_intervals': value.map((item) => item.toJson()).toList(),
+      };
 }

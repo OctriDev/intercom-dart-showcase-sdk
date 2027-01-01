@@ -8,30 +8,42 @@ sealed class ContactReplyConversationRequest extends SdkUnion {
   factory ContactReplyConversationRequest.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<ContactReplyConversationRequest>(json, [
-        () => ContactReplyConversationRequestIntercomUserId(ContactReplyIntercomUserIdRequest.fromJson(json)),
-        () => ContactReplyConversationRequestEmail(ContactReplyEmailRequest.fromJson(json)),
-        () => ContactReplyConversationRequestUserId(ContactReplyUserIdRequest.fromJson(json)),
+        () => ContactReplyConversationRequestIntercomUserId(
+            ContactReplyIntercomUserIdRequest.fromJson(json)),
+        () => ContactReplyConversationRequestEmail(
+            ContactReplyEmailRequest.fromJson(json)),
+        () => ContactReplyConversationRequestUserId(
+            ContactReplyUserIdRequest.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    throw FormatException("No variant matched for ContactReplyConversationRequest");
+    throw FormatException(
+        "No variant matched for ContactReplyConversationRequest");
   }
 }
 
-final class ContactReplyConversationRequestIntercomUserId extends ContactReplyConversationRequest {
+final class ContactReplyConversationRequestIntercomUserId
+    extends ContactReplyConversationRequest {
   final ContactReplyIntercomUserIdRequest value;
   const ContactReplyConversationRequestIntercomUserId(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ContactReplyConversationRequestEmail extends ContactReplyConversationRequest {
+final class ContactReplyConversationRequestEmail
+    extends ContactReplyConversationRequest {
   final ContactReplyEmailRequest value;
   const ContactReplyConversationRequestEmail(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ContactReplyConversationRequestUserId extends ContactReplyConversationRequest {
+final class ContactReplyConversationRequestUserId
+    extends ContactReplyConversationRequest {
   final ContactReplyUserIdRequest value;
   const ContactReplyConversationRequestUserId(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

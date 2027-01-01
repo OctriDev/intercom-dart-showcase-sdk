@@ -7,29 +7,40 @@ part of 'shared_conversation.dart';
 class ConversationTeammates implements SdkJsonModel {
   /// The type of the object - `admin.list`.
   final String? type;
+
   /// The list of teammates who participated in the conversation (wrote at least one conversation part).
   final List<Reference>? teammates;
 
   const ConversationTeammates({this.type, this.teammates});
 
-  ConversationTeammates Function({String? type, List<Reference>? teammates}) get copyWith => _copyWith;
+  ConversationTeammates Function({String? type, List<Reference>? teammates})
+      get copyWith => _copyWith;
 
   ConversationTeammates _copyWith({
     Object? type = sdkOmittedValue,
     Object? teammates = sdkOmittedValue,
-  }) => ConversationTeammates(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    teammates: identical(teammates, sdkOmittedValue) ? this.teammates : teammates as List<Reference>?,
-  );
+  }) =>
+      ConversationTeammates(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        teammates: identical(teammates, sdkOmittedValue)
+            ? this.teammates
+            : teammates as List<Reference>?,
+      );
 
-  factory ConversationTeammates.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConversationTeammates(
-    type: json['type'] as String?,
-    teammates: (json['teammates'] as List?)?.map((e) => Reference.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ConversationTeammates.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationTeammates(
+            type: json['type'] as String?,
+            teammates: (json['teammates'] as List?)
+                ?.map((e) => Reference.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (teammates case final value?) 'teammates': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value,
+        if (teammates case final value?)
+          'teammates': value.map((item) => item.toJson()).toList(),
+      };
 }

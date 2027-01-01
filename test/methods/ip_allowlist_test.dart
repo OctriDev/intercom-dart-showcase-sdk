@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_intercom/octridev_intercom.dart';
-import 'package:octridev_intercom/methods/ip_allowlist.dart' as ip_allowlist_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_intercom/methods/ip_allowlist.dart'
+    as ip_allowlist_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -22,7 +24,8 @@ void main() {
       final example = MethodExample('getIpAllowlist', '401');
       await example.expectError(
         401,
-        () => ip_allowlist_methods.getIpAllowlist(config, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => ip_allowlist_methods.getIpAllowlist(config,
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -38,7 +41,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateIpAllowlist answers 401 with its declared error body', () async {
+    test('updateIpAllowlist answers 401 with its declared error body',
+        () async {
       final example = MethodExample('updateIpAllowlist', '401');
       await example.expectError(
         401,

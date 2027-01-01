@@ -7,35 +7,45 @@ part of 'shared.dart';
 class Translation implements SdkJsonModel {
   /// The localised name of the subscription type.
   final String? name;
+
   /// The localised description of the subscription type.
   final String? description;
+
   /// The two character identifier for the language of the translation object.
   final String? locale;
 
   const Translation({this.name, this.description, this.locale});
 
-  Translation Function({String? name, String? description, String? locale}) get copyWith => _copyWith;
+  Translation Function({String? name, String? description, String? locale})
+      get copyWith => _copyWith;
 
   Translation _copyWith({
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? locale = sdkOmittedValue,
-  }) => Translation(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    locale: identical(locale, sdkOmittedValue) ? this.locale : locale as String?,
-  );
+  }) =>
+      Translation(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        locale: identical(locale, sdkOmittedValue)
+            ? this.locale
+            : locale as String?,
+      );
 
-  factory Translation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Translation(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    locale: json['locale'] as String?,
-  ), json);
+  factory Translation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Translation(
+        name: json['name'] as String?,
+        description: json['description'] as String?,
+        locale: json['locale'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (locale case final value?) 'locale': value,
-  };
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (locale case final value?) 'locale': value,
+      };
 }

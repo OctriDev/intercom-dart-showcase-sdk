@@ -10,21 +10,25 @@ class UpdateConversationAttributeOptionRequest implements SdkJsonModel {
 
   const UpdateConversationAttributeOptionRequest({required this.label});
 
-  UpdateConversationAttributeOptionRequest Function({String label}) get copyWith => _copyWith;
+  UpdateConversationAttributeOptionRequest Function({String label})
+      get copyWith => _copyWith;
 
   UpdateConversationAttributeOptionRequest _copyWith(
-    {Object? label = sdkOmittedValue}
-  ) => UpdateConversationAttributeOptionRequest(
-    label: identical(label, sdkOmittedValue) ? this.label : label as String,
-  );
+          {Object? label = sdkOmittedValue}) =>
+      UpdateConversationAttributeOptionRequest(
+        label: identical(label, sdkOmittedValue) ? this.label : label as String,
+      );
 
-  factory UpdateConversationAttributeOptionRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateConversationAttributeOptionRequest(
-    label: sdkRequired<String>(json['label'] as String?, 'label'),
-  ), json);
+  factory UpdateConversationAttributeOptionRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateConversationAttributeOptionRequest(
+            label: sdkRequired<String>(json['label'] as String?, 'label'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'label': label,
-  };
+        'label': label,
+      };
 }

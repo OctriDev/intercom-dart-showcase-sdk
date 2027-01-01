@@ -7,77 +7,106 @@ sealed class CreateTicketReplyWithCommentRequest extends SdkUnion {
   const CreateTicketReplyWithCommentRequest();
   factory CreateTicketReplyWithCommentRequest.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<CreateTicketReplyWithCommentRequest>(json, [
-        () => CreateTicketReplyWithCommentRequestContact(ContactReplyTicketRequest.fromJson(json)),
-        () => CreateTicketReplyWithCommentRequestAdmin(AdminReplyTicketRequest.fromJson(json)),
+      final closest =
+          sdkClosestMember<CreateTicketReplyWithCommentRequest>(json, [
+        () => CreateTicketReplyWithCommentRequestContact(
+            ContactReplyTicketRequest.fromJson(json)),
+        () => CreateTicketReplyWithCommentRequestAdmin(
+            AdminReplyTicketRequest.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    try { return CreateTicketReplyWithCommentRequestContact(ContactReplyTicketRequest.fromJson(json)); } catch (_) {}
-    throw FormatException("No variant matched for CreateTicketReplyWithCommentRequest");
+    try {
+      return CreateTicketReplyWithCommentRequestContact(
+          ContactReplyTicketRequest.fromJson(json));
+    } catch (_) {}
+    throw FormatException(
+        "No variant matched for CreateTicketReplyWithCommentRequest");
   }
 }
 
-final class CreateTicketReplyWithCommentRequestContact extends CreateTicketReplyWithCommentRequest {
+final class CreateTicketReplyWithCommentRequestContact
+    extends CreateTicketReplyWithCommentRequest {
   final ContactReplyTicketRequest value;
   const CreateTicketReplyWithCommentRequestContact(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateTicketReplyWithCommentRequestAdmin extends CreateTicketReplyWithCommentRequest {
+final class CreateTicketReplyWithCommentRequestAdmin
+    extends CreateTicketReplyWithCommentRequest {
   final AdminReplyTicketRequest value;
   const CreateTicketReplyWithCommentRequestAdmin(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 class CreateTicketRequestAssignment implements SdkJsonModel {
   /// The ID of the admin to which the ticket is assigned. If not provided, the ticket will be unassigned.
   final String? adminAssigneeId;
+
   /// The ID of the team to which the ticket is assigned. If not provided, the ticket will be unassigned.
   final String? teamAssigneeId;
 
-  const CreateTicketRequestAssignment({this.adminAssigneeId, this.teamAssigneeId});
+  const CreateTicketRequestAssignment(
+      {this.adminAssigneeId, this.teamAssigneeId});
 
-  CreateTicketRequestAssignment Function({String? adminAssigneeId, String? teamAssigneeId}) get copyWith => _copyWith;
+  CreateTicketRequestAssignment Function(
+      {String? adminAssigneeId,
+      String? teamAssigneeId}) get copyWith => _copyWith;
 
   CreateTicketRequestAssignment _copyWith({
     Object? adminAssigneeId = sdkOmittedValue,
     Object? teamAssigneeId = sdkOmittedValue,
-  }) => CreateTicketRequestAssignment(
-    adminAssigneeId: identical(adminAssigneeId, sdkOmittedValue) ? this.adminAssigneeId : adminAssigneeId as String?,
-    teamAssigneeId: identical(teamAssigneeId, sdkOmittedValue) ? this.teamAssigneeId : teamAssigneeId as String?,
-  );
+  }) =>
+      CreateTicketRequestAssignment(
+        adminAssigneeId: identical(adminAssigneeId, sdkOmittedValue)
+            ? this.adminAssigneeId
+            : adminAssigneeId as String?,
+        teamAssigneeId: identical(teamAssigneeId, sdkOmittedValue)
+            ? this.teamAssigneeId
+            : teamAssigneeId as String?,
+      );
 
   factory CreateTicketRequestAssignment.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateTicketRequestAssignment(
-    adminAssigneeId: json['admin_assignee_id'] as String?,
-    teamAssigneeId: json['team_assignee_id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          CreateTicketRequestAssignment(
+            adminAssigneeId: json['admin_assignee_id'] as String?,
+            teamAssigneeId: json['team_assignee_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (adminAssigneeId case final value?) 'admin_assignee_id': value,
-    if (teamAssigneeId case final value?) 'team_assignee_id': value,
-  };
+        if (adminAssigneeId case final value?) 'admin_assignee_id': value,
+        if (teamAssigneeId case final value?) 'team_assignee_id': value,
+      };
 }
 
 /// You can create a Ticket
 class CreateTicketRequest implements SdkJsonModel {
   /// The ID of the type of ticket you want to create
   final String ticketTypeId;
+
   /// The list of contacts (users or leads) affected by this ticket. Currently only one is allowed
   final List<CreateTicketRequestContactsItem> contacts;
+
   /// The ID of the conversation you want to link to the ticket. Here are the valid ways of linking two tickets:
   ///  - conversation | back-office ticket
   ///  - customer tickets | non-shared back-office ticket
   ///  - conversation | tracker ticket
   ///  - customer ticket | tracker ticket
   final String? conversationToLinkId;
+
   /// The ID of the company that the ticket is associated with. The unique identifier for the company which is given by
   /// Intercom
   final String? companyId;
+
   /// The time the ticket was created. If not provided, the current time will be used.
   final int? createdAt;
+
   /// The attributes set on the ticket. When setting the default title and description attributes, the attribute keys
   /// that should be used are `_default_title_` and `_default_description_`. When setting ticket type attributes of the
   /// list attribute type, the key should be the attribute name and the value of the attribute should be the list item
@@ -86,6 +115,7 @@ class CreateTicketRequest implements SdkJsonModel {
   /// the guid of the list item (e.g. `de1825a0-0164-4070-8ca6-13e22462fa7e`).
   final Map<String, dynamic>? ticketAttributes;
   final CreateTicketRequestAssignment? assignment;
+
   /// The channel for the ticket. Only supported for customer ticket types. Defaults to messenger if not provided.
   final CreateTicketRequestChannel? channel;
 
@@ -120,48 +150,77 @@ class CreateTicketRequest implements SdkJsonModel {
     Object? ticketAttributes = sdkOmittedValue,
     Object? assignment = sdkOmittedValue,
     Object? channel = sdkOmittedValue,
-  }) => CreateTicketRequest(
-    ticketTypeId: identical(ticketTypeId, sdkOmittedValue) ? this.ticketTypeId : ticketTypeId as String,
-    contacts: identical(contacts, sdkOmittedValue) ? this.contacts : contacts as List<CreateTicketRequestContactsItem>,
-    conversationToLinkId: identical(
-      conversationToLinkId,
-      sdkOmittedValue,
-    ) ? this.conversationToLinkId : conversationToLinkId as String?,
-    companyId: identical(companyId, sdkOmittedValue) ? this.companyId : companyId as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    ticketAttributes: identical(
-      ticketAttributes,
-      sdkOmittedValue,
-    ) ? this.ticketAttributes : ticketAttributes as Map<String, dynamic>?,
-    assignment: identical(assignment, sdkOmittedValue) ? this.assignment : assignment as CreateTicketRequestAssignment?,
-    channel: identical(channel, sdkOmittedValue) ? this.channel : channel as CreateTicketRequestChannel?,
-  );
+  }) =>
+      CreateTicketRequest(
+        ticketTypeId: identical(ticketTypeId, sdkOmittedValue)
+            ? this.ticketTypeId
+            : ticketTypeId as String,
+        contacts: identical(contacts, sdkOmittedValue)
+            ? this.contacts
+            : contacts as List<CreateTicketRequestContactsItem>,
+        conversationToLinkId: identical(
+          conversationToLinkId,
+          sdkOmittedValue,
+        )
+            ? this.conversationToLinkId
+            : conversationToLinkId as String?,
+        companyId: identical(companyId, sdkOmittedValue)
+            ? this.companyId
+            : companyId as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        ticketAttributes: identical(
+          ticketAttributes,
+          sdkOmittedValue,
+        )
+            ? this.ticketAttributes
+            : ticketAttributes as Map<String, dynamic>?,
+        assignment: identical(assignment, sdkOmittedValue)
+            ? this.assignment
+            : assignment as CreateTicketRequestAssignment?,
+        channel: identical(channel, sdkOmittedValue)
+            ? this.channel
+            : channel as CreateTicketRequestChannel?,
+      );
 
-  factory CreateTicketRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateTicketRequest(
-    ticketTypeId: sdkRequired<String>(json['ticket_type_id'] as String?, 'ticket_type_id'),
-    contacts: sdkRequired<List<CreateTicketRequestContactsItem>>(
-      (json['contacts'] as List?)?.map((e) => CreateTicketRequestContactsItem.fromJson(e)).toList(),
-      'contacts',
-    ),
-    conversationToLinkId: json['conversation_to_link_id'] as String?,
-    companyId: json['company_id'] as String?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    ticketAttributes: json['ticket_attributes'] == null ? null : json['ticket_attributes'] as Map<String, dynamic>,
-    assignment: json['assignment'] != null ? CreateTicketRequestAssignment.fromJson(
-      json['assignment'] as Map<String, dynamic>
-    ) : null,
-    channel: json['channel'] != null ? CreateTicketRequestChannel.fromJson(json['channel'] as String) : null,
-  ), json);
+  factory CreateTicketRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTicketRequest(
+            ticketTypeId: sdkRequired<String>(
+                json['ticket_type_id'] as String?, 'ticket_type_id'),
+            contacts: sdkRequired<List<CreateTicketRequestContactsItem>>(
+              (json['contacts'] as List?)
+                  ?.map((e) => CreateTicketRequestContactsItem.fromJson(e))
+                  .toList(),
+              'contacts',
+            ),
+            conversationToLinkId: json['conversation_to_link_id'] as String?,
+            companyId: json['company_id'] as String?,
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            ticketAttributes: json['ticket_attributes'] == null
+                ? null
+                : json['ticket_attributes'] as Map<String, dynamic>,
+            assignment: json['assignment'] != null
+                ? CreateTicketRequestAssignment.fromJson(
+                    json['assignment'] as Map<String, dynamic>)
+                : null,
+            channel: json['channel'] != null
+                ? CreateTicketRequestChannel.fromJson(json['channel'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ticket_type_id': ticketTypeId,
-    'contacts': contacts.map((item) => item.toJson()).toList(),
-    if (conversationToLinkId case final value?) 'conversation_to_link_id': value,
-    if (companyId case final value?) 'company_id': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (ticketAttributes case final value?) 'ticket_attributes': value,
-    if (assignment case final value?) 'assignment': value.toJson(),
-    if (channel case final value?) 'channel': value.toJson(),
-  };
+        'ticket_type_id': ticketTypeId,
+        'contacts': contacts.map((item) => item.toJson()).toList(),
+        if (conversationToLinkId case final value?)
+          'conversation_to_link_id': value,
+        if (companyId case final value?) 'company_id': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (ticketAttributes case final value?) 'ticket_attributes': value,
+        if (assignment case final value?) 'assignment': value.toJson(),
+        if (channel case final value?) 'channel': value.toJson(),
+      };
 }

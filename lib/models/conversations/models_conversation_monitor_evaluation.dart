@@ -8,14 +8,19 @@ part of 'models.dart';
 class ConversationMonitorEvaluation implements SdkJsonModel {
   /// The unique identifier of the monitor that produced this evaluation.
   final String? monitorId;
+
   /// The name of the monitor at the time of evaluation. Null if the monitor has since been deleted.
   final String? monitorName;
+
   /// The type of the monitor. Null if the monitor has since been deleted.
   final String? monitorType;
+
   /// The evaluation outcome reported by the monitor.
   final String? result;
+
   /// The reasoning provided by the monitor for its result. May be null if no reasoning was generated.
   final String? explanation;
+
   /// The time the monitor evaluated this conversation. Null in the rare case the underlying record's timestamp is not
   /// yet set.
   final int? evaluatedAt;
@@ -45,32 +50,47 @@ class ConversationMonitorEvaluation implements SdkJsonModel {
     Object? result = sdkOmittedValue,
     Object? explanation = sdkOmittedValue,
     Object? evaluatedAt = sdkOmittedValue,
-  }) => ConversationMonitorEvaluation(
-    monitorId: identical(monitorId, sdkOmittedValue) ? this.monitorId : monitorId as String?,
-    monitorName: identical(monitorName, sdkOmittedValue) ? this.monitorName : monitorName as String?,
-    monitorType: identical(monitorType, sdkOmittedValue) ? this.monitorType : monitorType as String?,
-    result: identical(result, sdkOmittedValue) ? this.result : result as String?,
-    explanation: identical(explanation, sdkOmittedValue) ? this.explanation : explanation as String?,
-    evaluatedAt: identical(evaluatedAt, sdkOmittedValue) ? this.evaluatedAt : evaluatedAt as int?,
-  );
+  }) =>
+      ConversationMonitorEvaluation(
+        monitorId: identical(monitorId, sdkOmittedValue)
+            ? this.monitorId
+            : monitorId as String?,
+        monitorName: identical(monitorName, sdkOmittedValue)
+            ? this.monitorName
+            : monitorName as String?,
+        monitorType: identical(monitorType, sdkOmittedValue)
+            ? this.monitorType
+            : monitorType as String?,
+        result: identical(result, sdkOmittedValue)
+            ? this.result
+            : result as String?,
+        explanation: identical(explanation, sdkOmittedValue)
+            ? this.explanation
+            : explanation as String?,
+        evaluatedAt: identical(evaluatedAt, sdkOmittedValue)
+            ? this.evaluatedAt
+            : evaluatedAt as int?,
+      );
 
   factory ConversationMonitorEvaluation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationMonitorEvaluation(
-    monitorId: json['monitor_id'] as String?,
-    monitorName: json['monitor_name'] as String?,
-    monitorType: json['monitor_type'] as String?,
-    result: json['result'] as String?,
-    explanation: json['explanation'] as String?,
-    evaluatedAt: (json['evaluated_at'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          ConversationMonitorEvaluation(
+            monitorId: json['monitor_id'] as String?,
+            monitorName: json['monitor_name'] as String?,
+            monitorType: json['monitor_type'] as String?,
+            result: json['result'] as String?,
+            explanation: json['explanation'] as String?,
+            evaluatedAt: (json['evaluated_at'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (monitorId case final value?) 'monitor_id': value,
-    if (monitorName case final value?) 'monitor_name': value,
-    if (monitorType case final value?) 'monitor_type': value,
-    if (result case final value?) 'result': value,
-    if (explanation case final value?) 'explanation': value,
-    if (evaluatedAt case final value?) 'evaluated_at': value,
-  };
+        if (monitorId case final value?) 'monitor_id': value,
+        if (monitorName case final value?) 'monitor_name': value,
+        if (monitorType case final value?) 'monitor_type': value,
+        if (result case final value?) 'result': value,
+        if (explanation case final value?) 'explanation': value,
+        if (evaluatedAt case final value?) 'evaluated_at': value,
+      };
 }

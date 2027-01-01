@@ -7,22 +7,31 @@ part of 'contacts.dart';
 class ContactActivity implements SdkJsonModel {
   /// Always contact_activity
   final ContactActivityType? type;
+
   /// The unique identifier for the activity event.
   final String? id;
+
   /// The type of activity event.
   final ContactActivityEventType? eventType;
+
   /// The unique identifier for the contact the event relates to.
   final String? contactId;
+
   /// The external identifier of the contact, if one is set.
   final String? externalId;
+
   /// The role of the contact at the time of the event, either user, lead, or visitor.
   final String? role;
+
   /// For merge events, the identifier of the contact that was merged away.
   final String? mergeSourceId;
+
   /// For merge events, the identifier of the contact that was merged into.
   final String? mergeTargetId;
+
   /// For failed events, the reason the activity did not succeed.
   final String? failureReason;
+
   /// The time the activity event occurred, as a Unix timestamp in seconds.
   final int? createdAt;
 
@@ -63,45 +72,68 @@ class ContactActivity implements SdkJsonModel {
     Object? mergeTargetId = sdkOmittedValue,
     Object? failureReason = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => ContactActivity(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContactActivityType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    eventType: identical(eventType, sdkOmittedValue) ? this.eventType : eventType as ContactActivityEventType?,
-    contactId: identical(contactId, sdkOmittedValue) ? this.contactId : contactId as String?,
-    externalId: identical(externalId, sdkOmittedValue) ? this.externalId : externalId as String?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as String?,
-    mergeSourceId: identical(mergeSourceId, sdkOmittedValue) ? this.mergeSourceId : mergeSourceId as String?,
-    mergeTargetId: identical(mergeTargetId, sdkOmittedValue) ? this.mergeTargetId : mergeTargetId as String?,
-    failureReason: identical(failureReason, sdkOmittedValue) ? this.failureReason : failureReason as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-  );
+  }) =>
+      ContactActivity(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContactActivityType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        eventType: identical(eventType, sdkOmittedValue)
+            ? this.eventType
+            : eventType as ContactActivityEventType?,
+        contactId: identical(contactId, sdkOmittedValue)
+            ? this.contactId
+            : contactId as String?,
+        externalId: identical(externalId, sdkOmittedValue)
+            ? this.externalId
+            : externalId as String?,
+        role: identical(role, sdkOmittedValue) ? this.role : role as String?,
+        mergeSourceId: identical(mergeSourceId, sdkOmittedValue)
+            ? this.mergeSourceId
+            : mergeSourceId as String?,
+        mergeTargetId: identical(mergeTargetId, sdkOmittedValue)
+            ? this.mergeTargetId
+            : mergeTargetId as String?,
+        failureReason: identical(failureReason, sdkOmittedValue)
+            ? this.failureReason
+            : failureReason as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+      );
 
-  factory ContactActivity.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactActivity(
-    type: json['type'] != null ? ContactActivityType.fromJson(json['type'] as String) : null,
-    id: json['id'] as String?,
-    eventType: json['event_type'] != null ? ContactActivityEventType.fromJson(json['event_type'] as String) : null,
-    contactId: json['contact_id'] as String?,
-    externalId: json['external_id'] as String?,
-    role: json['role'] as String?,
-    mergeSourceId: json['merge_source_id'] as String?,
-    mergeTargetId: json['merge_target_id'] as String?,
-    failureReason: json['failure_reason'] as String?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-  ), json);
+  factory ContactActivity.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ContactActivity(
+        type: json['type'] != null
+            ? ContactActivityType.fromJson(json['type'] as String)
+            : null,
+        id: json['id'] as String?,
+        eventType: json['event_type'] != null
+            ? ContactActivityEventType.fromJson(json['event_type'] as String)
+            : null,
+        contactId: json['contact_id'] as String?,
+        externalId: json['external_id'] as String?,
+        role: json['role'] as String?,
+        mergeSourceId: json['merge_source_id'] as String?,
+        mergeTargetId: json['merge_target_id'] as String?,
+        failureReason: json['failure_reason'] as String?,
+        createdAt: (json['created_at'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (eventType case final value?) 'event_type': value.toJson(),
-    if (contactId case final value?) 'contact_id': value,
-    if (externalId case final value?) 'external_id': value,
-    if (role case final value?) 'role': value,
-    if (mergeSourceId case final value?) 'merge_source_id': value,
-    if (mergeTargetId case final value?) 'merge_target_id': value,
-    if (failureReason case final value?) 'failure_reason': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (eventType case final value?) 'event_type': value.toJson(),
+        if (contactId case final value?) 'contact_id': value,
+        if (externalId case final value?) 'external_id': value,
+        if (role case final value?) 'role': value,
+        if (mergeSourceId case final value?) 'merge_source_id': value,
+        if (mergeTargetId case final value?) 'merge_target_id': value,
+        if (failureReason case final value?) 'failure_reason': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 /// Cursor for the next page of results.
@@ -111,28 +143,37 @@ class ContactActivityListPagesNext implements SdkJsonModel {
 
   const ContactActivityListPagesNext({this.startingAfter});
 
-  ContactActivityListPagesNext Function({String? startingAfter}) get copyWith => _copyWith;
+  ContactActivityListPagesNext Function({String? startingAfter}) get copyWith =>
+      _copyWith;
 
-  ContactActivityListPagesNext _copyWith({Object? startingAfter = sdkOmittedValue}) => ContactActivityListPagesNext(
-    startingAfter: identical(startingAfter, sdkOmittedValue) ? this.startingAfter : startingAfter as String?,
-  );
+  ContactActivityListPagesNext _copyWith(
+          {Object? startingAfter = sdkOmittedValue}) =>
+      ContactActivityListPagesNext(
+        startingAfter: identical(startingAfter, sdkOmittedValue)
+            ? this.startingAfter
+            : startingAfter as String?,
+      );
 
   factory ContactActivityListPagesNext.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ContactActivityListPagesNext(
-    startingAfter: json['starting_after'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ContactActivityListPagesNext(
+            startingAfter: json['starting_after'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (startingAfter case final value?) 'starting_after': value,
-  };
+        if (startingAfter case final value?) 'starting_after': value,
+      };
 }
 
 /// Pagination information.
 class ContactActivityListPages implements SdkJsonModel {
   final ContactActivityListPagesType? type;
+
   /// The number of results per page.
   final int? perPage;
+
   /// Cursor for the next page of results.
   final ContactActivityListPagesNext? next;
 
@@ -148,32 +189,49 @@ class ContactActivityListPages implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? perPage = sdkOmittedValue,
     Object? next = sdkOmittedValue,
-  }) => ContactActivityListPages(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContactActivityListPagesType?,
-    perPage: identical(perPage, sdkOmittedValue) ? this.perPage : perPage as int?,
-    next: identical(next, sdkOmittedValue) ? this.next : next as ContactActivityListPagesNext?,
-  );
+  }) =>
+      ContactActivityListPages(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContactActivityListPagesType?,
+        perPage: identical(perPage, sdkOmittedValue)
+            ? this.perPage
+            : perPage as int?,
+        next: identical(next, sdkOmittedValue)
+            ? this.next
+            : next as ContactActivityListPagesNext?,
+      );
 
-  factory ContactActivityListPages.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactActivityListPages(
-    type: json['type'] != null ? ContactActivityListPagesType.fromJson(json['type'] as String) : null,
-    perPage: (json['per_page'] as num?)?.toInt(),
-    next: json['next'] != null ? ContactActivityListPagesNext.fromJson(json['next'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ContactActivityListPages.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContactActivityListPages(
+            type: json['type'] != null
+                ? ContactActivityListPagesType.fromJson(json['type'] as String)
+                : null,
+            perPage: (json['per_page'] as num?)?.toInt(),
+            next: json['next'] != null
+                ? ContactActivityListPagesNext.fromJson(
+                    json['next'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (perPage case final value?) 'per_page': value,
-    if (next case final value?) 'next': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (perPage case final value?) 'per_page': value,
+        if (next case final value?) 'next': value.toJson(),
+      };
 }
 
 /// A paginated list of contact activity events.
 class ContactActivityList implements SdkJsonModel {
   /// Always list
   final ContactActivityListType? type;
+
   /// The list of contact activity objects.
   final List<ContactActivity>? data;
+
   /// Pagination information.
   final ContactActivityListPages? pages;
 
@@ -189,22 +247,41 @@ class ContactActivityList implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? data = sdkOmittedValue,
     Object? pages = sdkOmittedValue,
-  }) => ContactActivityList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContactActivityListType?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ContactActivity>?,
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as ContactActivityListPages?,
-  );
+  }) =>
+      ContactActivityList(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContactActivityListType?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ContactActivity>?,
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as ContactActivityListPages?,
+      );
 
-  factory ContactActivityList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactActivityList(
-    type: json['type'] != null ? ContactActivityListType.fromJson(json['type'] as String) : null,
-    data: (json['data'] as List?)?.map((e) => ContactActivity.fromJson(e as Map<String, dynamic>)).toList(),
-    pages: json['pages'] != null ? ContactActivityListPages.fromJson(json['pages'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ContactActivityList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContactActivityList(
+            type: json['type'] != null
+                ? ContactActivityListType.fromJson(json['type'] as String)
+                : null,
+            data: (json['data'] as List?)
+                ?.map(
+                    (e) => ContactActivity.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            pages: json['pages'] != null
+                ? ContactActivityListPages.fromJson(
+                    json['pages'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (pages case final value?) 'pages': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (pages case final value?) 'pages': value.toJson(),
+      };
 }

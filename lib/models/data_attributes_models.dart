@@ -3,37 +3,45 @@
 
 part of 'data_attributes.dart';
 
-class CreateDataAttributeRequestListAttributeOptionsItem implements SdkJsonModel {
+class CreateDataAttributeRequestListAttributeOptionsItem
+    implements SdkJsonModel {
   final String? value;
 
   const CreateDataAttributeRequestListAttributeOptionsItem({this.value});
 
-  CreateDataAttributeRequestListAttributeOptionsItem Function({String? value}) get copyWith => _copyWith;
+  CreateDataAttributeRequestListAttributeOptionsItem Function({String? value})
+      get copyWith => _copyWith;
 
   CreateDataAttributeRequestListAttributeOptionsItem _copyWith(
-    {Object? value = sdkOmittedValue}
-  ) => CreateDataAttributeRequestListAttributeOptionsItem(
-    value: identical(value, sdkOmittedValue) ? this.value : value as String?,
-  );
+          {Object? value = sdkOmittedValue}) =>
+      CreateDataAttributeRequestListAttributeOptionsItem(
+        value:
+            identical(value, sdkOmittedValue) ? this.value : value as String?,
+      );
 
-  factory CreateDataAttributeRequestListAttributeOptionsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateDataAttributeRequestListAttributeOptionsItem(
-    value: json['value'] as String?,
-  ), json);
+  factory CreateDataAttributeRequestListAttributeOptionsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateDataAttributeRequestListAttributeOptionsItem(
+            value: json['value'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (value case final value?) 'value': value,
-  };
+        if (value case final value?) 'value': value,
+      };
 }
 
 class CreateDataAttributeRequestListAttribute implements SdkJsonModel {
   final CreateDataAttributeRequestListAttributeDataType? dataType;
+
   /// Array of objects representing the options of the list, with `value` as the key and the option as the value. At
   /// least two options are required.
   final List<CreateDataAttributeRequestListAttributeOptionsItem> options;
 
-  const CreateDataAttributeRequestListAttribute({this.dataType, required this.options});
+  const CreateDataAttributeRequestListAttribute(
+      {this.dataType, required this.options});
 
   CreateDataAttributeRequestListAttribute Function({
     CreateDataAttributeRequestListAttributeDataType? dataType,
@@ -43,35 +51,48 @@ class CreateDataAttributeRequestListAttribute implements SdkJsonModel {
   CreateDataAttributeRequestListAttribute _copyWith({
     Object? dataType = sdkOmittedValue,
     Object? options = sdkOmittedValue,
-  }) => CreateDataAttributeRequestListAttribute(
-    dataType: identical(
-      dataType,
-      sdkOmittedValue,
-    ) ? this.dataType : dataType as CreateDataAttributeRequestListAttributeDataType?,
-    options: identical(
-      options,
-      sdkOmittedValue,
-    ) ? this.options : options as List<CreateDataAttributeRequestListAttributeOptionsItem>,
-  );
+  }) =>
+      CreateDataAttributeRequestListAttribute(
+        dataType: identical(
+          dataType,
+          sdkOmittedValue,
+        )
+            ? this.dataType
+            : dataType as CreateDataAttributeRequestListAttributeDataType?,
+        options: identical(
+          options,
+          sdkOmittedValue,
+        )
+            ? this.options
+            : options
+                as List<CreateDataAttributeRequestListAttributeOptionsItem>,
+      );
 
-  factory CreateDataAttributeRequestListAttribute.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateDataAttributeRequestListAttribute(
-    dataType: json['data_type'] != null
-      ? CreateDataAttributeRequestListAttributeDataType.fromJson(json['data_type'] as String)
-      : null,
-    options: sdkRequired<List<CreateDataAttributeRequestListAttributeOptionsItem>>(
-      (json['options'] as List?)?.map(
-        (e) => CreateDataAttributeRequestListAttributeOptionsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'options',
-    ),
-  ), json);
+  factory CreateDataAttributeRequestListAttribute.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateDataAttributeRequestListAttribute(
+            dataType: json['data_type'] != null
+                ? CreateDataAttributeRequestListAttributeDataType.fromJson(
+                    json['data_type'] as String)
+                : null,
+            options: sdkRequired<
+                List<CreateDataAttributeRequestListAttributeOptionsItem>>(
+              (json['options'] as List?)
+                  ?.map((e) =>
+                      CreateDataAttributeRequestListAttributeOptionsItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'options',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (dataType case final value?) 'data_type': value.toJson(),
-    'options': options.map((item) => item.toJson()).toList(),
-  };
+        if (dataType case final value?) 'data_type': value.toJson(),
+        'options': options.map((item) => item.toJson()).toList(),
+      };
 }
 
 class CreateDataAttributeRequestOtherType implements SdkJsonModel {
@@ -79,30 +100,36 @@ class CreateDataAttributeRequestOtherType implements SdkJsonModel {
 
   const CreateDataAttributeRequestOtherType({this.dataType});
 
-  CreateDataAttributeRequestOtherType Function({
-    CreateDataAttributeRequestOtherTypeDataType? dataType
-  }) get copyWith => _copyWith;
+  CreateDataAttributeRequestOtherType Function(
+          {CreateDataAttributeRequestOtherTypeDataType? dataType})
+      get copyWith => _copyWith;
 
   CreateDataAttributeRequestOtherType _copyWith(
-    {Object? dataType = sdkOmittedValue}
-  ) => CreateDataAttributeRequestOtherType(
-    dataType: identical(
-      dataType,
-      sdkOmittedValue,
-    ) ? this.dataType : dataType as CreateDataAttributeRequestOtherTypeDataType?,
-  );
+          {Object? dataType = sdkOmittedValue}) =>
+      CreateDataAttributeRequestOtherType(
+        dataType: identical(
+          dataType,
+          sdkOmittedValue,
+        )
+            ? this.dataType
+            : dataType as CreateDataAttributeRequestOtherTypeDataType?,
+      );
 
-  factory CreateDataAttributeRequestOtherType.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateDataAttributeRequestOtherType(
-    dataType: json['data_type'] != null
-      ? CreateDataAttributeRequestOtherTypeDataType.fromJson(json['data_type'] as String)
-      : null,
-  ), json);
+  factory CreateDataAttributeRequestOtherType.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateDataAttributeRequestOtherType(
+            dataType: json['data_type'] != null
+                ? CreateDataAttributeRequestOtherTypeDataType.fromJson(
+                    json['data_type'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (dataType case final value?) 'data_type': value.toJson(),
-  };
+        if (dataType case final value?) 'data_type': value.toJson(),
+      };
 }
 
 sealed class CreateDataAttributeRequest extends SdkUnion {
@@ -110,10 +137,14 @@ sealed class CreateDataAttributeRequest extends SdkUnion {
   factory CreateDataAttributeRequest.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<CreateDataAttributeRequest>(json, [
-        () => CreateDataAttributeRequestList(CreateDataAttributeRequestListAttribute.fromJson(json)),
-        () => CreateDataAttributeRequestOtherTypeModel(CreateDataAttributeRequestOtherType.fromJson(json)),
+        () => CreateDataAttributeRequestList(
+            CreateDataAttributeRequestListAttribute.fromJson(json)),
+        () => CreateDataAttributeRequestOtherTypeModel(
+            CreateDataAttributeRequestOtherType.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for CreateDataAttributeRequest");
   }
@@ -122,86 +153,115 @@ sealed class CreateDataAttributeRequest extends SdkUnion {
 final class CreateDataAttributeRequestList extends CreateDataAttributeRequest {
   final CreateDataAttributeRequestListAttribute value;
   const CreateDataAttributeRequestList(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateDataAttributeRequestOtherTypeModel extends CreateDataAttributeRequest {
+final class CreateDataAttributeRequestOtherTypeModel
+    extends CreateDataAttributeRequest {
   final CreateDataAttributeRequestOtherType value;
   const CreateDataAttributeRequestOtherTypeModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A list of all data attributes belonging to a workspace for contacts or companies.
 class DataAttributeList implements SdkJsonModel {
   /// The type of the object
   final DataAttributeListType? type;
+
   /// A list of data attributes
   final List<DataAttribute>? data;
 
   const DataAttributeList({this.type, this.data});
 
-  DataAttributeList Function({DataAttributeListType? type, List<DataAttribute>? data}) get copyWith => _copyWith;
+  DataAttributeList Function(
+      {DataAttributeListType? type,
+      List<DataAttribute>? data}) get copyWith => _copyWith;
 
-  DataAttributeList _copyWith({Object? type = sdkOmittedValue, Object? data = sdkOmittedValue}) => DataAttributeList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DataAttributeListType?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<DataAttribute>?,
-  );
+  DataAttributeList _copyWith(
+          {Object? type = sdkOmittedValue, Object? data = sdkOmittedValue}) =>
+      DataAttributeList(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DataAttributeListType?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<DataAttribute>?,
+      );
 
-  factory DataAttributeList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DataAttributeList(
-    type: json['type'] != null ? DataAttributeListType.fromJson(json['type'] as String) : null,
-    data: (json['data'] as List?)?.map((e) => DataAttribute.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory DataAttributeList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DataAttributeList(
+            type: json['type'] != null
+                ? DataAttributeListType.fromJson(json['type'] as String)
+                : null,
+            data: (json['data'] as List?)
+                ?.map((e) => DataAttribute.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 final class ListDataAttributesModel {
-
   final String value;
 
   const ListDataAttributesModel._(this.value);
 
-  factory ListDataAttributesModel.fromJson(String value) => ListDataAttributesModel._(value);
+  factory ListDataAttributesModel.fromJson(String value) =>
+      ListDataAttributesModel._(value);
 
   static const contact = ListDataAttributesModel._('contact');
   static const company = ListDataAttributesModel._('company');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListDataAttributesModel && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListDataAttributesModel && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
-class UpdateDataAttributeRequestListAttributeOptionsItem implements SdkJsonModel {
+class UpdateDataAttributeRequestListAttributeOptionsItem
+    implements SdkJsonModel {
   final String? value;
 
   const UpdateDataAttributeRequestListAttributeOptionsItem({this.value});
 
-  UpdateDataAttributeRequestListAttributeOptionsItem Function({String? value}) get copyWith => _copyWith;
+  UpdateDataAttributeRequestListAttributeOptionsItem Function({String? value})
+      get copyWith => _copyWith;
 
   UpdateDataAttributeRequestListAttributeOptionsItem _copyWith(
-    {Object? value = sdkOmittedValue}
-  ) => UpdateDataAttributeRequestListAttributeOptionsItem(
-    value: identical(value, sdkOmittedValue) ? this.value : value as String?,
-  );
+          {Object? value = sdkOmittedValue}) =>
+      UpdateDataAttributeRequestListAttributeOptionsItem(
+        value:
+            identical(value, sdkOmittedValue) ? this.value : value as String?,
+      );
 
-  factory UpdateDataAttributeRequestListAttributeOptionsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateDataAttributeRequestListAttributeOptionsItem(
-    value: json['value'] as String?,
-  ), json);
+  factory UpdateDataAttributeRequestListAttributeOptionsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateDataAttributeRequestListAttributeOptionsItem(
+            value: json['value'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (value case final value?) 'value': value,
-  };
+        if (value case final value?) 'value': value,
+      };
 }
 
 class UpdateDataAttributeRequestListAttribute implements SdkJsonModel {
@@ -211,33 +271,42 @@ class UpdateDataAttributeRequestListAttribute implements SdkJsonModel {
 
   const UpdateDataAttributeRequestListAttribute({required this.options});
 
-  UpdateDataAttributeRequestListAttribute Function({
-    List<UpdateDataAttributeRequestListAttributeOptionsItem> options
-  }) get copyWith => _copyWith;
+  UpdateDataAttributeRequestListAttribute Function(
+          {List<UpdateDataAttributeRequestListAttributeOptionsItem> options})
+      get copyWith => _copyWith;
 
   UpdateDataAttributeRequestListAttribute _copyWith(
-    {Object? options = sdkOmittedValue}
-  ) => UpdateDataAttributeRequestListAttribute(
-    options: identical(
-      options,
-      sdkOmittedValue,
-    ) ? this.options : options as List<UpdateDataAttributeRequestListAttributeOptionsItem>,
-  );
+          {Object? options = sdkOmittedValue}) =>
+      UpdateDataAttributeRequestListAttribute(
+        options: identical(
+          options,
+          sdkOmittedValue,
+        )
+            ? this.options
+            : options
+                as List<UpdateDataAttributeRequestListAttributeOptionsItem>,
+      );
 
-  factory UpdateDataAttributeRequestListAttribute.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateDataAttributeRequestListAttribute(
-    options: sdkRequired<List<UpdateDataAttributeRequestListAttributeOptionsItem>>(
-      (json['options'] as List?)?.map(
-        (e) => UpdateDataAttributeRequestListAttributeOptionsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'options',
-    ),
-  ), json);
+  factory UpdateDataAttributeRequestListAttribute.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateDataAttributeRequestListAttribute(
+            options: sdkRequired<
+                List<UpdateDataAttributeRequestListAttributeOptionsItem>>(
+              (json['options'] as List?)
+                  ?.map((e) =>
+                      UpdateDataAttributeRequestListAttributeOptionsItem
+                          .fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'options',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'options': options.map((item) => item.toJson()).toList(),
-  };
+        'options': options.map((item) => item.toJson()).toList(),
+      };
 }
 
 sealed class UpdateDataAttributeRequest extends SdkUnion {
@@ -245,8 +314,8 @@ sealed class UpdateDataAttributeRequest extends SdkUnion {
   factory UpdateDataAttributeRequest.fromJson(Object? json) {
     try {
       return UpdateDataAttributeRequestList(
-        UpdateDataAttributeRequestListAttribute.fromJson(json as Map<String, dynamic>)
-      );
+          UpdateDataAttributeRequestListAttribute.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for UpdateDataAttributeRequest");
   }
@@ -255,5 +324,6 @@ sealed class UpdateDataAttributeRequest extends SdkUnion {
 final class UpdateDataAttributeRequestList extends UpdateDataAttributeRequest {
   final UpdateDataAttributeRequestListAttribute value;
   const UpdateDataAttributeRequestList(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

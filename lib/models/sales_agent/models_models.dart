@@ -7,8 +7,10 @@ part of 'models.dart';
 class SalesAgent implements SdkJsonModel {
   /// The fixed outcome of the sales agent interaction, used for billing and tracking.
   final SalesAgentOutcome? outcome;
+
   /// The identifier of the user-defined routing outcome selected by the sales agent.
   final String? routingOutcome;
+
   /// A flat key-value map of memory fields collected by the sales agent during the conversation.
   final Map<String, String>? collectedData;
 
@@ -24,27 +26,39 @@ class SalesAgent implements SdkJsonModel {
     Object? outcome = sdkOmittedValue,
     Object? routingOutcome = sdkOmittedValue,
     Object? collectedData = sdkOmittedValue,
-  }) => SalesAgent(
-    outcome: identical(outcome, sdkOmittedValue) ? this.outcome : outcome as SalesAgentOutcome?,
-    routingOutcome: identical(routingOutcome, sdkOmittedValue) ? this.routingOutcome : routingOutcome as String?,
-    collectedData: identical(
-      collectedData,
-      sdkOmittedValue,
-    ) ? this.collectedData : collectedData as Map<String, String>?,
-  );
+  }) =>
+      SalesAgent(
+        outcome: identical(outcome, sdkOmittedValue)
+            ? this.outcome
+            : outcome as SalesAgentOutcome?,
+        routingOutcome: identical(routingOutcome, sdkOmittedValue)
+            ? this.routingOutcome
+            : routingOutcome as String?,
+        collectedData: identical(
+          collectedData,
+          sdkOmittedValue,
+        )
+            ? this.collectedData
+            : collectedData as Map<String, String>?,
+      );
 
-  factory SalesAgent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SalesAgent(
-    outcome: json['outcome'] != null ? SalesAgentOutcome.fromJson(json['outcome'] as String) : null,
-    routingOutcome: json['routing_outcome'] as String?,
-    collectedData: json['collected_data'] == null ? null : Map<String, dynamic>.from(json['collected_data'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory SalesAgent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SalesAgent(
+        outcome: json['outcome'] != null
+            ? SalesAgentOutcome.fromJson(json['outcome'] as String)
+            : null,
+        routingOutcome: json['routing_outcome'] as String?,
+        collectedData: json['collected_data'] == null
+            ? null
+            : Map<String, dynamic>.from(json['collected_data'] as Map)
+                .map((key, value) => MapEntry(key, value as String)),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (outcome case final value?) 'outcome': value.toJson(),
-    if (routingOutcome case final value?) 'routing_outcome': value,
-    if (collectedData case final value?) 'collected_data': value,
-  };
+        if (outcome case final value?) 'outcome': value.toJson(),
+        if (routingOutcome case final value?) 'routing_outcome': value,
+        if (collectedData case final value?) 'collected_data': value,
+      };
 }

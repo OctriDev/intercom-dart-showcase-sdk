@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class NewsNamespace {
   final ClientConfig _config;
   NewsNamespace(ClientConfig config) : _config = config;
+
   /// Lists news items across the workspace in a paginated response. Use the cursor-based page metadata to navigate
   /// through the results. Each response includes a total count and an array of news item objects.
   ///
@@ -13,7 +14,8 @@ class NewsNamespace {
   Future<PaginatedResponse> listItems(
       {IntercomVersion? intercomVersion,
       RequestOptions? requestOptions}) async {
-    return news_methods.listNewsItems(_config, intercomVersion: intercomVersion, requestOptions: requestOptions);
+    return news_methods.listNewsItems(_config,
+        intercomVersion: intercomVersion, requestOptions: requestOptions);
   }
 
   /// Creates a news item for announcing product updates, company news, promotions, events, or other content to
@@ -133,7 +135,8 @@ class NewsNamespace {
   Future<PaginatedResponse> listNewsfeeds(
       {IntercomVersion? intercomVersion,
       RequestOptions? requestOptions}) async {
-    return news_methods.listNewsfeeds(_config, intercomVersion: intercomVersion, requestOptions: requestOptions);
+    return news_methods.listNewsfeeds(_config,
+        intercomVersion: intercomVersion, requestOptions: requestOptions);
   }
 
   /// Retrieves the details of a single newsfeed. Use `newsfeed_id` to identify the feed. Newsfeeds cannot be edited
@@ -151,5 +154,4 @@ class NewsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

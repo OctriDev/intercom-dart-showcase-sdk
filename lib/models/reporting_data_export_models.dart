@@ -4,21 +4,25 @@
 part of 'reporting_data_export.dart';
 
 final class GetDownloadReportingDataAccept {
-
   final String value;
 
   const GetDownloadReportingDataAccept._(this.value);
 
-  factory GetDownloadReportingDataAccept.fromJson(String value) => GetDownloadReportingDataAccept._(value);
+  factory GetDownloadReportingDataAccept.fromJson(String value) =>
+      GetDownloadReportingDataAccept._(value);
 
-  static const applicationOctetStream = GetDownloadReportingDataAccept._('application/octet-stream');
+  static const applicationOctetStream =
+      GetDownloadReportingDataAccept._('application/octet-stream');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GetDownloadReportingDataAccept && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GetDownloadReportingDataAccept && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -11,45 +11,64 @@ class EmailList implements SdkJsonModel {
 
   const EmailList({this.type, this.data});
 
-  EmailList Function({String? type, List<EmailSetting>? data}) get copyWith => _copyWith;
+  EmailList Function({String? type, List<EmailSetting>? data}) get copyWith =>
+      _copyWith;
 
-  EmailList _copyWith({Object? type = sdkOmittedValue, Object? data = sdkOmittedValue}) => EmailList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<EmailSetting>?,
-  );
+  EmailList _copyWith(
+          {Object? type = sdkOmittedValue, Object? data = sdkOmittedValue}) =>
+      EmailList(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<EmailSetting>?,
+      );
 
-  factory EmailList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmailList(
-    type: json['type'] as String?,
-    data: (json['data'] as List?)?.map((e) => EmailSetting.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory EmailList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      EmailList(
+        type: json['type'] as String?,
+        data: (json['data'] as List?)
+            ?.map((e) => EmailSetting.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Represents a sender email address configuration
 class EmailSetting implements SdkJsonModel {
   /// The type of object
   final String? type;
+
   /// Unique email setting identifier
   final String? id;
+
   /// Full sender email address
   final String? email;
+
   /// Whether the email address has been verified
   final bool? verified;
+
   /// Domain portion of the email address
   final String? domain;
+
   /// Associated brand identifier
   final String? brandId;
+
   /// Whether email forwarding is active
   final bool? forwardingEnabled;
+
   /// Unix timestamp of last forwarded email received (null if never)
   final int? forwardedEmailLastReceivedAt;
+
   /// Unix timestamp of creation
   final int? createdAt;
+
   /// Unix timestamp of last modification
   final int? updatedAt;
 
@@ -90,49 +109,69 @@ class EmailSetting implements SdkJsonModel {
     Object? forwardedEmailLastReceivedAt = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => EmailSetting(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    verified: identical(verified, sdkOmittedValue) ? this.verified : verified as bool?,
-    domain: identical(domain, sdkOmittedValue) ? this.domain : domain as String?,
-    brandId: identical(brandId, sdkOmittedValue) ? this.brandId : brandId as String?,
-    forwardingEnabled: identical(
-      forwardingEnabled,
-      sdkOmittedValue,
-    ) ? this.forwardingEnabled : forwardingEnabled as bool?,
-    forwardedEmailLastReceivedAt: identical(
-      forwardedEmailLastReceivedAt,
-      sdkOmittedValue,
-    ) ? this.forwardedEmailLastReceivedAt : forwardedEmailLastReceivedAt as int?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-  );
+  }) =>
+      EmailSetting(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        verified: identical(verified, sdkOmittedValue)
+            ? this.verified
+            : verified as bool?,
+        domain: identical(domain, sdkOmittedValue)
+            ? this.domain
+            : domain as String?,
+        brandId: identical(brandId, sdkOmittedValue)
+            ? this.brandId
+            : brandId as String?,
+        forwardingEnabled: identical(
+          forwardingEnabled,
+          sdkOmittedValue,
+        )
+            ? this.forwardingEnabled
+            : forwardingEnabled as bool?,
+        forwardedEmailLastReceivedAt: identical(
+          forwardedEmailLastReceivedAt,
+          sdkOmittedValue,
+        )
+            ? this.forwardedEmailLastReceivedAt
+            : forwardedEmailLastReceivedAt as int?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+      );
 
-  factory EmailSetting.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmailSetting(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-    email: json['email'] as String?,
-    verified: json['verified'] as bool?,
-    domain: json['domain'] as String?,
-    brandId: json['brand_id'] as String?,
-    forwardingEnabled: json['forwarding_enabled'] as bool?,
-    forwardedEmailLastReceivedAt: (json['forwarded_email_last_received_at'] as num?)?.toInt(),
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-  ), json);
+  factory EmailSetting.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      EmailSetting(
+        type: json['type'] as String?,
+        id: json['id'] as String?,
+        email: json['email'] as String?,
+        verified: json['verified'] as bool?,
+        domain: json['domain'] as String?,
+        brandId: json['brand_id'] as String?,
+        forwardingEnabled: json['forwarding_enabled'] as bool?,
+        forwardedEmailLastReceivedAt:
+            (json['forwarded_email_last_received_at'] as num?)?.toInt(),
+        createdAt: (json['created_at'] as num?)?.toInt(),
+        updatedAt: (json['updated_at'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-    if (email case final value?) 'email': value,
-    if (verified case final value?) 'verified': value,
-    if (domain case final value?) 'domain': value,
-    if (brandId case final value?) 'brand_id': value,
-    if (forwardingEnabled case final value?) 'forwarding_enabled': value,
-    if (forwardedEmailLastReceivedAt case final value?) 'forwarded_email_last_received_at': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+        if (email case final value?) 'email': value,
+        if (verified case final value?) 'verified': value,
+        if (domain case final value?) 'domain': value,
+        if (brandId case final value?) 'brand_id': value,
+        if (forwardingEnabled case final value?) 'forwarding_enabled': value,
+        if (forwardedEmailLastReceivedAt case final value?)
+          'forwarded_email_last_received_at': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }

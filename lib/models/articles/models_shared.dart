@@ -8,78 +8,106 @@ part of 'models.dart';
 class Article implements SdkJsonModel {
   /// The type of object - `article`.
   final ArticleType? type;
+
   /// The unique identifier for the article which is given by Intercom.
   final String? id;
+
   /// The id of the workspace which the article belongs to.
   final String? workspaceId;
+
   /// The title of the article. For multilingual articles, this will be the title of the default language's content.
   final String? title;
+
   /// The description of the article. For multilingual articles, this will be the description of the default language's
   /// content.
   final String? description;
+
   /// The body of the article in HTML. For multilingual articles, this will be the body of the default language's
   /// content.
   final String? body;
+
   /// The body of the article in markdown. For multilingual articles, this will be the body of the default language's
   /// content.
   final String? bodyMarkdown;
+
   /// The id of the author of the article. For multilingual articles, this will be the id of the author of the default
   /// language's content. Must be a teammate on the help center's workspace.
   final int? authorId;
+
   /// Whether the article is `published` or is a `draft`. For multilingual articles, this will be the state of the
   /// default language's content.
   final ArticleState? state;
+
   /// The time when the article was created. For multilingual articles, this will be the timestamp of creation of the
   /// default language's content in seconds.
   final int? createdAt;
+
   /// The time when the article was last updated. For multilingual articles, this will be the timestamp of last update
   /// of the default language's content in seconds.
   final int? updatedAt;
+
   /// Whether the published article has unpublished changes staged as a draft on top of its live content. For
   /// multilingual articles this reflects the default language's content; a pure draft (never published) reports
   /// `false`.
   final bool? hasUnpublishedChanges;
+
   /// The time, in seconds, when the staged draft was last edited, or `null` when there is no staged draft.
   final int? draftUpdatedAt;
+
   /// The URL of the article. For multilingual articles, this will be the URL of the default language's content.
   final String? url;
+
   /// The ids of the article's parent collections or sections. An article without this field stands alone.
   final List<int>? parentIds;
+
   /// Whether the article is available for AI Chatbot. For multilingual articles, this will be the value of the default
   /// language's content.
   final bool? aiChatbotAvailability;
+
   /// Whether the article is available for AI Copilot. For multilingual articles, this will be the value of the default
   /// language's content.
   final bool? aiCopilotAvailability;
+
   /// Whether the article is available for AI Sales Agent. For multilingual articles, this will be the value of the
   /// default language's content.
   final bool? aiSalesAgentAvailability;
+
   /// The ID of the teammate who created the article. For multilingual articles, this will be the creator of the default
   /// language's content.
   final int? createdById;
+
   /// The ID of the teammate who last updated the article. For multilingual articles, this will be the last editor of
   /// the default language's content.
   final int? updatedById;
+
   /// Whether the article is excluded from Fin AI Agent article suggestions.
   final bool? excludeFromArticleSuggestions;
+
   /// The audience that can view this article in the Help Center. `everyone` means all users and visitors can view it;
   /// `restricted` indicates a custom audience ruleset. For multilingual articles, this is the article-level audience.
   final ArticleHelpCenterAudience? helpCenterAudience;
+
   /// The Unix timestamp (in seconds) at which the article is scheduled to be published. `null` when no publish is
   /// scheduled. Mutually exclusive with `scheduled_unpublish_at` — at most one pending schedule exists per article.
   final int? scheduledPublishAt;
+
   /// The Unix timestamp (in seconds) at which the article is scheduled to be unpublished. `null` when no unpublish is
   /// scheduled. Mutually exclusive with `scheduled_publish_at` — at most one pending schedule exists per article.
   final int? scheduledUnpublishAt;
+
   /// The default locale of the help center. This field is only returned for multilingual help centers.
   final String? defaultLocale;
+
   /// The Translated Content of an Article. The keys are the locale codes and the values are the translated content of
   /// the article.
   final ArticleTranslatedContent? translatedContent;
+
   /// A list of tags objects associated with a conversation
   final Tags? tags;
+
   /// The ID of the folder this article belongs to, or null if not in a folder.
   final int? folderId;
+
   /// The statistics of an article.
   final ArticleStatistics? statistics;
 
@@ -177,168 +205,253 @@ class Article implements SdkJsonModel {
     Object? tags = sdkOmittedValue,
     Object? folderId = sdkOmittedValue,
     Object? statistics = sdkOmittedValue,
-  }) => Article(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ArticleType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    bodyMarkdown: identical(bodyMarkdown, sdkOmittedValue) ? this.bodyMarkdown : bodyMarkdown as String?,
-    authorId: identical(authorId, sdkOmittedValue) ? this.authorId : authorId as int?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as ArticleState?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    hasUnpublishedChanges: identical(
-      hasUnpublishedChanges,
-      sdkOmittedValue,
-    ) ? this.hasUnpublishedChanges : hasUnpublishedChanges as bool?,
-    draftUpdatedAt: identical(draftUpdatedAt, sdkOmittedValue) ? this.draftUpdatedAt : draftUpdatedAt as int?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    parentIds: identical(parentIds, sdkOmittedValue) ? this.parentIds : parentIds as List<int>?,
-    aiChatbotAvailability: identical(
-      aiChatbotAvailability,
-      sdkOmittedValue,
-    ) ? this.aiChatbotAvailability : aiChatbotAvailability as bool?,
-    aiCopilotAvailability: identical(
-      aiCopilotAvailability,
-      sdkOmittedValue,
-    ) ? this.aiCopilotAvailability : aiCopilotAvailability as bool?,
-    aiSalesAgentAvailability: identical(
-      aiSalesAgentAvailability,
-      sdkOmittedValue,
-    ) ? this.aiSalesAgentAvailability : aiSalesAgentAvailability as bool?,
-    createdById: identical(createdById, sdkOmittedValue) ? this.createdById : createdById as int?,
-    updatedById: identical(updatedById, sdkOmittedValue) ? this.updatedById : updatedById as int?,
-    excludeFromArticleSuggestions: identical(
-      excludeFromArticleSuggestions,
-      sdkOmittedValue,
-    ) ? this.excludeFromArticleSuggestions : excludeFromArticleSuggestions as bool?,
-    helpCenterAudience: identical(
-      helpCenterAudience,
-      sdkOmittedValue,
-    ) ? this.helpCenterAudience : helpCenterAudience as ArticleHelpCenterAudience?,
-    scheduledPublishAt: identical(
-      scheduledPublishAt,
-      sdkOmittedValue,
-    ) ? this.scheduledPublishAt : scheduledPublishAt as int?,
-    scheduledUnpublishAt: identical(
-      scheduledUnpublishAt,
-      sdkOmittedValue,
-    ) ? this.scheduledUnpublishAt : scheduledUnpublishAt as int?,
-    defaultLocale: identical(defaultLocale, sdkOmittedValue) ? this.defaultLocale : defaultLocale as String?,
-    translatedContent: identical(
-      translatedContent,
-      sdkOmittedValue,
-    ) ? this.translatedContent : translatedContent as ArticleTranslatedContent?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as Tags?,
-    folderId: identical(folderId, sdkOmittedValue) ? this.folderId : folderId as int?,
-    statistics: identical(statistics, sdkOmittedValue) ? this.statistics : statistics as ArticleStatistics?,
-  );
+  }) =>
+      Article(
+        type:
+            identical(type, sdkOmittedValue) ? this.type : type as ArticleType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        bodyMarkdown: identical(bodyMarkdown, sdkOmittedValue)
+            ? this.bodyMarkdown
+            : bodyMarkdown as String?,
+        authorId: identical(authorId, sdkOmittedValue)
+            ? this.authorId
+            : authorId as int?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as ArticleState?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        hasUnpublishedChanges: identical(
+          hasUnpublishedChanges,
+          sdkOmittedValue,
+        )
+            ? this.hasUnpublishedChanges
+            : hasUnpublishedChanges as bool?,
+        draftUpdatedAt: identical(draftUpdatedAt, sdkOmittedValue)
+            ? this.draftUpdatedAt
+            : draftUpdatedAt as int?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        parentIds: identical(parentIds, sdkOmittedValue)
+            ? this.parentIds
+            : parentIds as List<int>?,
+        aiChatbotAvailability: identical(
+          aiChatbotAvailability,
+          sdkOmittedValue,
+        )
+            ? this.aiChatbotAvailability
+            : aiChatbotAvailability as bool?,
+        aiCopilotAvailability: identical(
+          aiCopilotAvailability,
+          sdkOmittedValue,
+        )
+            ? this.aiCopilotAvailability
+            : aiCopilotAvailability as bool?,
+        aiSalesAgentAvailability: identical(
+          aiSalesAgentAvailability,
+          sdkOmittedValue,
+        )
+            ? this.aiSalesAgentAvailability
+            : aiSalesAgentAvailability as bool?,
+        createdById: identical(createdById, sdkOmittedValue)
+            ? this.createdById
+            : createdById as int?,
+        updatedById: identical(updatedById, sdkOmittedValue)
+            ? this.updatedById
+            : updatedById as int?,
+        excludeFromArticleSuggestions: identical(
+          excludeFromArticleSuggestions,
+          sdkOmittedValue,
+        )
+            ? this.excludeFromArticleSuggestions
+            : excludeFromArticleSuggestions as bool?,
+        helpCenterAudience: identical(
+          helpCenterAudience,
+          sdkOmittedValue,
+        )
+            ? this.helpCenterAudience
+            : helpCenterAudience as ArticleHelpCenterAudience?,
+        scheduledPublishAt: identical(
+          scheduledPublishAt,
+          sdkOmittedValue,
+        )
+            ? this.scheduledPublishAt
+            : scheduledPublishAt as int?,
+        scheduledUnpublishAt: identical(
+          scheduledUnpublishAt,
+          sdkOmittedValue,
+        )
+            ? this.scheduledUnpublishAt
+            : scheduledUnpublishAt as int?,
+        defaultLocale: identical(defaultLocale, sdkOmittedValue)
+            ? this.defaultLocale
+            : defaultLocale as String?,
+        translatedContent: identical(
+          translatedContent,
+          sdkOmittedValue,
+        )
+            ? this.translatedContent
+            : translatedContent as ArticleTranslatedContent?,
+        tags: identical(tags, sdkOmittedValue) ? this.tags : tags as Tags?,
+        folderId: identical(folderId, sdkOmittedValue)
+            ? this.folderId
+            : folderId as int?,
+        statistics: identical(statistics, sdkOmittedValue)
+            ? this.statistics
+            : statistics as ArticleStatistics?,
+      );
 
-  factory Article.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Article(
-    type: json['type'] != null ? ArticleType.fromJson(json['type'] as String) : null,
-    id: json['id'] as String?,
-    workspaceId: json['workspace_id'] as String?,
-    title: json['title'] as String?,
-    description: json['description'] as String?,
-    body: json['body'] as String?,
-    bodyMarkdown: json['body_markdown'] as String?,
-    authorId: (json['author_id'] as num?)?.toInt(),
-    state: json['state'] != null ? ArticleState.fromJson(json['state'] as String) : null,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    hasUnpublishedChanges: json['has_unpublished_changes'] as bool?,
-    draftUpdatedAt: (json['draft_updated_at'] as num?)?.toInt(),
-    url: json['url'] as String?,
-    parentIds: (json['parent_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    aiChatbotAvailability: json['ai_chatbot_availability'] as bool?,
-    aiCopilotAvailability: json['ai_copilot_availability'] as bool?,
-    aiSalesAgentAvailability: json['ai_sales_agent_availability'] as bool?,
-    createdById: (json['created_by_id'] as num?)?.toInt(),
-    updatedById: (json['updated_by_id'] as num?)?.toInt(),
-    excludeFromArticleSuggestions: json['exclude_from_article_suggestions'] as bool?,
-    helpCenterAudience: json['help_center_audience'] != null
-      ? ArticleHelpCenterAudience.fromJson(json['help_center_audience'] as String)
-      : null,
-    scheduledPublishAt: (json['scheduled_publish_at'] as num?)?.toInt(),
-    scheduledUnpublishAt: (json['scheduled_unpublish_at'] as num?)?.toInt(),
-    defaultLocale: json['default_locale'] as String?,
-    translatedContent: json['translated_content'] != null ? ArticleTranslatedContent.fromJson(
-      json['translated_content'] as Map<String, dynamic>
-    ) : null,
-    tags: json['tags'] != null ? Tags.fromJson(json['tags'] as Map<String, dynamic>) : null,
-    folderId: (json['folder_id'] as num?)?.toInt(),
-    statistics: json['statistics'] != null ? ArticleStatistics.fromJson(
-      json['statistics'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory Article.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Article(
+        type: json['type'] != null
+            ? ArticleType.fromJson(json['type'] as String)
+            : null,
+        id: json['id'] as String?,
+        workspaceId: json['workspace_id'] as String?,
+        title: json['title'] as String?,
+        description: json['description'] as String?,
+        body: json['body'] as String?,
+        bodyMarkdown: json['body_markdown'] as String?,
+        authorId: (json['author_id'] as num?)?.toInt(),
+        state: json['state'] != null
+            ? ArticleState.fromJson(json['state'] as String)
+            : null,
+        createdAt: (json['created_at'] as num?)?.toInt(),
+        updatedAt: (json['updated_at'] as num?)?.toInt(),
+        hasUnpublishedChanges: json['has_unpublished_changes'] as bool?,
+        draftUpdatedAt: (json['draft_updated_at'] as num?)?.toInt(),
+        url: json['url'] as String?,
+        parentIds: (json['parent_ids'] as List?)
+            ?.map((e) => (e as num).toInt())
+            .toList(),
+        aiChatbotAvailability: json['ai_chatbot_availability'] as bool?,
+        aiCopilotAvailability: json['ai_copilot_availability'] as bool?,
+        aiSalesAgentAvailability: json['ai_sales_agent_availability'] as bool?,
+        createdById: (json['created_by_id'] as num?)?.toInt(),
+        updatedById: (json['updated_by_id'] as num?)?.toInt(),
+        excludeFromArticleSuggestions:
+            json['exclude_from_article_suggestions'] as bool?,
+        helpCenterAudience: json['help_center_audience'] != null
+            ? ArticleHelpCenterAudience.fromJson(
+                json['help_center_audience'] as String)
+            : null,
+        scheduledPublishAt: (json['scheduled_publish_at'] as num?)?.toInt(),
+        scheduledUnpublishAt: (json['scheduled_unpublish_at'] as num?)?.toInt(),
+        defaultLocale: json['default_locale'] as String?,
+        translatedContent: json['translated_content'] != null
+            ? ArticleTranslatedContent.fromJson(
+                json['translated_content'] as Map<String, dynamic>)
+            : null,
+        tags: json['tags'] != null
+            ? Tags.fromJson(json['tags'] as Map<String, dynamic>)
+            : null,
+        folderId: (json['folder_id'] as num?)?.toInt(),
+        statistics: json['statistics'] != null
+            ? ArticleStatistics.fromJson(
+                json['statistics'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (workspaceId case final value?) 'workspace_id': value,
-    if (title case final value?) 'title': value,
-    if (description case final value?) 'description': value,
-    if (body case final value?) 'body': value,
-    if (bodyMarkdown case final value?) 'body_markdown': value,
-    if (authorId case final value?) 'author_id': value,
-    if (state case final value?) 'state': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (hasUnpublishedChanges case final value?) 'has_unpublished_changes': value,
-    if (draftUpdatedAt case final value?) 'draft_updated_at': value,
-    if (url case final value?) 'url': value,
-    if (parentIds case final value?) 'parent_ids': value,
-    if (aiChatbotAvailability case final value?) 'ai_chatbot_availability': value,
-    if (aiCopilotAvailability case final value?) 'ai_copilot_availability': value,
-    if (aiSalesAgentAvailability case final value?) 'ai_sales_agent_availability': value,
-    if (createdById case final value?) 'created_by_id': value,
-    if (updatedById case final value?) 'updated_by_id': value,
-    if (excludeFromArticleSuggestions case final value?) 'exclude_from_article_suggestions': value,
-    if (helpCenterAudience case final value?) 'help_center_audience': value.toJson(),
-    if (scheduledPublishAt case final value?) 'scheduled_publish_at': value,
-    if (scheduledUnpublishAt case final value?) 'scheduled_unpublish_at': value,
-    if (defaultLocale case final value?) 'default_locale': value,
-    if (translatedContent case final value?) 'translated_content': value.toJson(),
-    if (tags case final value?) 'tags': value.toJson(),
-    if (folderId case final value?) 'folder_id': value,
-    if (statistics case final value?) 'statistics': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (workspaceId case final value?) 'workspace_id': value,
+        if (title case final value?) 'title': value,
+        if (description case final value?) 'description': value,
+        if (body case final value?) 'body': value,
+        if (bodyMarkdown case final value?) 'body_markdown': value,
+        if (authorId case final value?) 'author_id': value,
+        if (state case final value?) 'state': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (hasUnpublishedChanges case final value?)
+          'has_unpublished_changes': value,
+        if (draftUpdatedAt case final value?) 'draft_updated_at': value,
+        if (url case final value?) 'url': value,
+        if (parentIds case final value?) 'parent_ids': value,
+        if (aiChatbotAvailability case final value?)
+          'ai_chatbot_availability': value,
+        if (aiCopilotAvailability case final value?)
+          'ai_copilot_availability': value,
+        if (aiSalesAgentAvailability case final value?)
+          'ai_sales_agent_availability': value,
+        if (createdById case final value?) 'created_by_id': value,
+        if (updatedById case final value?) 'updated_by_id': value,
+        if (excludeFromArticleSuggestions case final value?)
+          'exclude_from_article_suggestions': value,
+        if (helpCenterAudience case final value?)
+          'help_center_audience': value.toJson(),
+        if (scheduledPublishAt case final value?) 'scheduled_publish_at': value,
+        if (scheduledUnpublishAt case final value?)
+          'scheduled_unpublish_at': value,
+        if (defaultLocale case final value?) 'default_locale': value,
+        if (translatedContent case final value?)
+          'translated_content': value.toJson(),
+        if (tags case final value?) 'tags': value.toJson(),
+        if (folderId case final value?) 'folder_id': value,
+        if (statistics case final value?) 'statistics': value.toJson(),
+      };
 }
 
 /// The Internal Articles API is a central place to gather all information and take actions on your internal articles.
 class InternalArticle implements SdkJsonModel {
   /// The type of object - `internal_article`.
   final InternalArticleListItemType? type;
+
   /// The unique identifier for the article which is given by Intercom.
   final String? id;
+
   /// The title of the article.
   final String? title;
+
   /// The body of the article in HTML.
   final String? body;
+
   /// The body of the article in markdown.
   final String? bodyMarkdown;
+
   /// The id of the owner of the article.
   final int? ownerId;
+
   /// The id of the author of the article.
   final int? authorId;
+
   /// The time when the article was created.
   final int? createdAt;
+
   /// The time when the article was last updated.
   final int? updatedAt;
+
   /// The default locale of the article.
   final String? locale;
+
   /// The ID of the folder this article belongs to, or null if not in a folder.
   final int? folderId;
+
   /// The list of audience IDs this internal article is targeted to for Fin AI Agent. Empty array means no audience
   /// targeting is set.
   final List<int>? audienceIds;
+
   /// Whether the internal article is available for AI Chatbot (Fin).
   final bool? aiChatbotAvailability;
+
   /// Whether the internal article is available for AI Copilot.
   final bool? aiCopilotAvailability;
+
   /// Whether the internal article is available for AI Sales Agent.
   final bool? aiSalesAgentAvailability;
 
@@ -394,67 +507,102 @@ class InternalArticle implements SdkJsonModel {
     Object? aiChatbotAvailability = sdkOmittedValue,
     Object? aiCopilotAvailability = sdkOmittedValue,
     Object? aiSalesAgentAvailability = sdkOmittedValue,
-  }) => InternalArticle(
-    type: identical(type, sdkOmittedValue) ? this.type : type as InternalArticleListItemType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    bodyMarkdown: identical(bodyMarkdown, sdkOmittedValue) ? this.bodyMarkdown : bodyMarkdown as String?,
-    ownerId: identical(ownerId, sdkOmittedValue) ? this.ownerId : ownerId as int?,
-    authorId: identical(authorId, sdkOmittedValue) ? this.authorId : authorId as int?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    locale: identical(locale, sdkOmittedValue) ? this.locale : locale as String?,
-    folderId: identical(folderId, sdkOmittedValue) ? this.folderId : folderId as int?,
-    audienceIds: identical(audienceIds, sdkOmittedValue) ? this.audienceIds : audienceIds as List<int>?,
-    aiChatbotAvailability: identical(
-      aiChatbotAvailability,
-      sdkOmittedValue,
-    ) ? this.aiChatbotAvailability : aiChatbotAvailability as bool?,
-    aiCopilotAvailability: identical(
-      aiCopilotAvailability,
-      sdkOmittedValue,
-    ) ? this.aiCopilotAvailability : aiCopilotAvailability as bool?,
-    aiSalesAgentAvailability: identical(
-      aiSalesAgentAvailability,
-      sdkOmittedValue,
-    ) ? this.aiSalesAgentAvailability : aiSalesAgentAvailability as bool?,
-  );
+  }) =>
+      InternalArticle(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InternalArticleListItemType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        bodyMarkdown: identical(bodyMarkdown, sdkOmittedValue)
+            ? this.bodyMarkdown
+            : bodyMarkdown as String?,
+        ownerId: identical(ownerId, sdkOmittedValue)
+            ? this.ownerId
+            : ownerId as int?,
+        authorId: identical(authorId, sdkOmittedValue)
+            ? this.authorId
+            : authorId as int?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        locale: identical(locale, sdkOmittedValue)
+            ? this.locale
+            : locale as String?,
+        folderId: identical(folderId, sdkOmittedValue)
+            ? this.folderId
+            : folderId as int?,
+        audienceIds: identical(audienceIds, sdkOmittedValue)
+            ? this.audienceIds
+            : audienceIds as List<int>?,
+        aiChatbotAvailability: identical(
+          aiChatbotAvailability,
+          sdkOmittedValue,
+        )
+            ? this.aiChatbotAvailability
+            : aiChatbotAvailability as bool?,
+        aiCopilotAvailability: identical(
+          aiCopilotAvailability,
+          sdkOmittedValue,
+        )
+            ? this.aiCopilotAvailability
+            : aiCopilotAvailability as bool?,
+        aiSalesAgentAvailability: identical(
+          aiSalesAgentAvailability,
+          sdkOmittedValue,
+        )
+            ? this.aiSalesAgentAvailability
+            : aiSalesAgentAvailability as bool?,
+      );
 
-  factory InternalArticle.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InternalArticle(
-    type: json['type'] != null ? InternalArticleListItemType.fromJson(json['type'] as String) : null,
-    id: json['id'] as String?,
-    title: json['title'] as String?,
-    body: json['body'] as String?,
-    bodyMarkdown: json['body_markdown'] as String?,
-    ownerId: (json['owner_id'] as num?)?.toInt(),
-    authorId: (json['author_id'] as num?)?.toInt(),
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    locale: json['locale'] as String?,
-    folderId: (json['folder_id'] as num?)?.toInt(),
-    audienceIds: (json['audience_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    aiChatbotAvailability: json['ai_chatbot_availability'] as bool?,
-    aiCopilotAvailability: json['ai_copilot_availability'] as bool?,
-    aiSalesAgentAvailability: json['ai_sales_agent_availability'] as bool?,
-  ), json);
+  factory InternalArticle.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      InternalArticle(
+        type: json['type'] != null
+            ? InternalArticleListItemType.fromJson(json['type'] as String)
+            : null,
+        id: json['id'] as String?,
+        title: json['title'] as String?,
+        body: json['body'] as String?,
+        bodyMarkdown: json['body_markdown'] as String?,
+        ownerId: (json['owner_id'] as num?)?.toInt(),
+        authorId: (json['author_id'] as num?)?.toInt(),
+        createdAt: (json['created_at'] as num?)?.toInt(),
+        updatedAt: (json['updated_at'] as num?)?.toInt(),
+        locale: json['locale'] as String?,
+        folderId: (json['folder_id'] as num?)?.toInt(),
+        audienceIds: (json['audience_ids'] as List?)
+            ?.map((e) => (e as num).toInt())
+            .toList(),
+        aiChatbotAvailability: json['ai_chatbot_availability'] as bool?,
+        aiCopilotAvailability: json['ai_copilot_availability'] as bool?,
+        aiSalesAgentAvailability: json['ai_sales_agent_availability'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (title case final value?) 'title': value,
-    if (body case final value?) 'body': value,
-    if (bodyMarkdown case final value?) 'body_markdown': value,
-    if (ownerId case final value?) 'owner_id': value,
-    if (authorId case final value?) 'author_id': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (locale case final value?) 'locale': value,
-    if (folderId case final value?) 'folder_id': value,
-    if (audienceIds case final value?) 'audience_ids': value,
-    if (aiChatbotAvailability case final value?) 'ai_chatbot_availability': value,
-    if (aiCopilotAvailability case final value?) 'ai_copilot_availability': value,
-    if (aiSalesAgentAvailability case final value?) 'ai_sales_agent_availability': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (title case final value?) 'title': value,
+        if (body case final value?) 'body': value,
+        if (bodyMarkdown case final value?) 'body_markdown': value,
+        if (ownerId case final value?) 'owner_id': value,
+        if (authorId case final value?) 'author_id': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (locale case final value?) 'locale': value,
+        if (folderId case final value?) 'folder_id': value,
+        if (audienceIds case final value?) 'audience_ids': value,
+        if (aiChatbotAvailability case final value?)
+          'ai_chatbot_availability': value,
+        if (aiCopilotAvailability case final value?)
+          'ai_copilot_availability': value,
+        if (aiSalesAgentAvailability case final value?)
+          'ai_sales_agent_availability': value,
+      };
 }

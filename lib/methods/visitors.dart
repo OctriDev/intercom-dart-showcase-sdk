@@ -32,9 +32,11 @@ Future<Visitor> updateVisitor(ClientConfig config,
             'name': SdkUtils.optional(name),
             'custom_attributes': SdkUtils.optional(customAttributes)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateVisitor',
-          fromJsonRaw: (value) => Visitor.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Visitor.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -56,9 +58,11 @@ Future<Visitor> retrieveVisitorWithUserId(ClientConfig config,
   return (await sdkRequest<Visitor>('GET', '/visitors',
           config: config,
           query: {'user_id': userId},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveVisitorWithUserId',
-          fromJsonRaw: (value) => Visitor.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Visitor.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -88,10 +92,14 @@ Future<Contact> convertVisitor(ClientConfig config,
   return (await sdkRequest<Contact>('POST', '/visitors/convert',
           config: config,
           body: {'type': type, 'user': user, 'visitor': visitor},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'convertVisitor',
-          fromJsonRaw: (value) => Contact.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Contact.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_intercom/octridev_intercom.dart';
-import 'package:octridev_intercom/methods/data_attributes.dart' as data_attributes_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_intercom/methods/data_attributes.dart'
+    as data_attributes_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -22,7 +24,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createDataAttribute answers 400 with its declared error body', () async {
+    test('createDataAttribute answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createDataAttribute', '400');
       await example.expectError(
         400,
@@ -48,7 +51,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listDataAttributes answers 401 with its declared error body', () async {
+    test('listDataAttributes answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listDataAttributes', '401');
       await example.expectError(
         401,
@@ -74,7 +78,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateDataAttribute answers 400 with its declared error body', () async {
+    test('updateDataAttribute answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateDataAttribute', '400');
       await example.expectError(
         400,

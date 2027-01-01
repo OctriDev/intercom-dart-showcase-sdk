@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class ContentNamespace {
   final ClientConfig _config;
   ContentNamespace(ClientConfig config) : _config = config;
+
   /// Triggers a bulk action on up to 1,000 Knowledge Hub content items, including publishing, deleting, changing
   /// availability or audiences, and updating tags. Supply `action` and `content_ids`; include the action-specific
   /// `audience`, `availability`, or `tags` object when required. Work is enqueued asynchronously, and the 202 response
@@ -100,5 +101,4 @@ class ContentNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

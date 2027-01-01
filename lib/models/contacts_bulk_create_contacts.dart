@@ -12,19 +12,22 @@ class BulkCreateContactsRequestJob implements SdkJsonModel {
 
   BulkCreateContactsRequestJob Function({String? id}) get copyWith => _copyWith;
 
-  BulkCreateContactsRequestJob _copyWith({Object? id = sdkOmittedValue}) => BulkCreateContactsRequestJob(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  BulkCreateContactsRequestJob _copyWith({Object? id = sdkOmittedValue}) =>
+      BulkCreateContactsRequestJob(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
   factory BulkCreateContactsRequestJob.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BulkCreateContactsRequestJob(
-    id: json['id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          BulkCreateContactsRequestJob(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 class BulkCreateContactsRequestContactsItemTagsAddItem implements SdkJsonModel {
@@ -33,23 +36,27 @@ class BulkCreateContactsRequestContactsItemTagsAddItem implements SdkJsonModel {
 
   const BulkCreateContactsRequestContactsItemTagsAddItem({required this.id});
 
-  BulkCreateContactsRequestContactsItemTagsAddItem Function({String id}) get copyWith => _copyWith;
+  BulkCreateContactsRequestContactsItemTagsAddItem Function({String id})
+      get copyWith => _copyWith;
 
   BulkCreateContactsRequestContactsItemTagsAddItem _copyWith(
-    {Object? id = sdkOmittedValue}
-  ) => BulkCreateContactsRequestContactsItemTagsAddItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+          {Object? id = sdkOmittedValue}) =>
+      BulkCreateContactsRequestContactsItemTagsAddItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory BulkCreateContactsRequestContactsItemTagsAddItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BulkCreateContactsRequestContactsItemTagsAddItem(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory BulkCreateContactsRequestContactsItemTagsAddItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BulkCreateContactsRequestContactsItemTagsAddItem(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }
 
 /// Tags to add to the contact. Each tag is identified by its `id`, which must be a positive integer for a tag that
@@ -61,36 +68,47 @@ class BulkCreateContactsRequestContactsItemTags implements SdkJsonModel {
 
   const BulkCreateContactsRequestContactsItemTags({this.add});
 
-  BulkCreateContactsRequestContactsItemTags Function({
-    List<BulkCreateContactsRequestContactsItemTagsAddItem>? add
-  }) get copyWith => _copyWith;
+  BulkCreateContactsRequestContactsItemTags Function(
+          {List<BulkCreateContactsRequestContactsItemTagsAddItem>? add})
+      get copyWith => _copyWith;
 
   BulkCreateContactsRequestContactsItemTags _copyWith(
-    {Object? add = sdkOmittedValue}
-  ) => BulkCreateContactsRequestContactsItemTags(
-    add: identical(add, sdkOmittedValue) ? this.add : add as List<BulkCreateContactsRequestContactsItemTagsAddItem>?,
-  );
+          {Object? add = sdkOmittedValue}) =>
+      BulkCreateContactsRequestContactsItemTags(
+        add: identical(add, sdkOmittedValue)
+            ? this.add
+            : add as List<BulkCreateContactsRequestContactsItemTagsAddItem>?,
+      );
 
-  factory BulkCreateContactsRequestContactsItemTags.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BulkCreateContactsRequestContactsItemTags(
-    add: (json['add'] as List?)?.map(
-      (e) => BulkCreateContactsRequestContactsItemTagsAddItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory BulkCreateContactsRequestContactsItemTags.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BulkCreateContactsRequestContactsItemTags(
+            add: (json['add'] as List?)
+                ?.map((e) =>
+                    BulkCreateContactsRequestContactsItemTagsAddItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (add case final value?) 'add': value.map((item) => item.toJson()).toList(),
-  };
+        if (add case final value?)
+          'add': value.map((item) => item.toJson()).toList(),
+      };
 }
 
-class BulkCreateContactsRequestContactsItemCompaniesItem implements SdkJsonModel {
+class BulkCreateContactsRequestContactsItemCompaniesItem
+    implements SdkJsonModel {
   /// The company ID you have defined for the company.
   final String companyId;
+
   /// The name of the company.
   final String? name;
 
-  const BulkCreateContactsRequestContactsItemCompaniesItem({required this.companyId, this.name});
+  const BulkCreateContactsRequestContactsItemCompaniesItem(
+      {required this.companyId, this.name});
 
   BulkCreateContactsRequestContactsItemCompaniesItem Function({
     String companyId,
@@ -100,62 +118,84 @@ class BulkCreateContactsRequestContactsItemCompaniesItem implements SdkJsonModel
   BulkCreateContactsRequestContactsItemCompaniesItem _copyWith({
     Object? companyId = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => BulkCreateContactsRequestContactsItemCompaniesItem(
-    companyId: identical(companyId, sdkOmittedValue) ? this.companyId : companyId as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      BulkCreateContactsRequestContactsItemCompaniesItem(
+        companyId: identical(companyId, sdkOmittedValue)
+            ? this.companyId
+            : companyId as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory BulkCreateContactsRequestContactsItemCompaniesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BulkCreateContactsRequestContactsItemCompaniesItem(
-    companyId: sdkRequired<String>(json['company_id'] as String?, 'company_id'),
-    name: json['name'] as String?,
-  ), json);
+  factory BulkCreateContactsRequestContactsItemCompaniesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BulkCreateContactsRequestContactsItemCompaniesItem(
+            companyId: sdkRequired<String>(
+                json['company_id'] as String?, 'company_id'),
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'company_id': companyId,
-    if (name case final value?) 'name': value,
-  };
+        'company_id': companyId,
+        if (name case final value?) 'name': value,
+      };
 }
 
 class BulkCreateContactsRequestContactsItem implements SdkJsonModel {
   /// A unique identifier for the contact which you have defined.
   final String? externalId;
+
   /// The contact's email address.
   final String? email;
+
   /// Whether the contact has proved they own this email address, for example through a confirmation link or one-time
   /// code you sent. Send it together with `email`. `email_verified` without `email` is rejected.
   /// Changing a contact's email resets it to not verified. Intercom reuses leads with a verified email when an inbound
   /// email, conversation or ticket matches the address.
   final bool? emailVerified;
+
   /// The contact's name.
   final String? name;
+
   /// The contact's role. One of `user` or `lead`. Leads are exempt from the uniqueness check described above.
   final String? role;
+
   /// The contact's phone number.
   final String? phone;
+
   /// An image URL containing the avatar of the contact.
   final String? avatar;
+
   /// A preferred language setting for the contact, used by the Intercom Messenger.
   final String? languageOverride;
+
   /// Custom attributes to set on the contact.
   final Map<String, dynamic>? customAttributes;
+
   /// The time the contact signed up, in Unix timestamp format.
   final int? signedUpAt;
+
   /// The time the contact was last seen, in Unix timestamp format.
   final int? lastSeenAt;
+
   /// The ID of an admin that has been assigned account ownership of the contact.
   final String? ownerId;
+
   /// Whether the contact is unsubscribed from emails.
   final bool? unsubscribedFromEmails;
+
   /// A list of companies to associate with the contact. Each company is identified by the `company_id` you have
   /// defined. A company that does not exist is created, and one that already exists has the supplied attributes applied
   /// to it.
   final List<BulkCreateContactsRequestContactsItemCompaniesItem>? companies;
+
   /// Tags to add to the contact. Each tag is identified by its `id`, which must be a positive integer for a tag that
   /// already exists in your workspace. Tag application is best-effort: unknown tag IDs are skipped while the rest of
   /// the contact create still applies. Per-tag results are not yet returned in the job status.
   final BulkCreateContactsRequestContactsItemTags? tags;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -212,85 +252,122 @@ class BulkCreateContactsRequestContactsItem implements SdkJsonModel {
     Object? unsubscribedFromEmails = sdkOmittedValue,
     Object? companies = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
-  }) => BulkCreateContactsRequestContactsItem(
-    externalId: identical(externalId, sdkOmittedValue) ? this.externalId : externalId as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    emailVerified: identical(emailVerified, sdkOmittedValue) ? this.emailVerified : emailVerified as bool?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as String?,
-    phone: identical(phone, sdkOmittedValue) ? this.phone : phone as String?,
-    avatar: identical(avatar, sdkOmittedValue) ? this.avatar : avatar as String?,
-    languageOverride: identical(
-      languageOverride,
-      sdkOmittedValue,
-    ) ? this.languageOverride : languageOverride as String?,
-    customAttributes: identical(
-      customAttributes,
-      sdkOmittedValue,
-    ) ? this.customAttributes : customAttributes as Map<String, dynamic>?,
-    signedUpAt: identical(signedUpAt, sdkOmittedValue) ? this.signedUpAt : signedUpAt as int?,
-    lastSeenAt: identical(lastSeenAt, sdkOmittedValue) ? this.lastSeenAt : lastSeenAt as int?,
-    ownerId: identical(ownerId, sdkOmittedValue) ? this.ownerId : ownerId as String?,
-    unsubscribedFromEmails: identical(
-      unsubscribedFromEmails,
-      sdkOmittedValue,
-    ) ? this.unsubscribedFromEmails : unsubscribedFromEmails as bool?,
-    companies: identical(
-      companies,
-      sdkOmittedValue,
-    ) ? this.companies : companies as List<BulkCreateContactsRequestContactsItemCompaniesItem>?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as BulkCreateContactsRequestContactsItemTags?,
-    clear: clear,
-  );
+  }) =>
+      BulkCreateContactsRequestContactsItem(
+        externalId: identical(externalId, sdkOmittedValue)
+            ? this.externalId
+            : externalId as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        emailVerified: identical(emailVerified, sdkOmittedValue)
+            ? this.emailVerified
+            : emailVerified as bool?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        role: identical(role, sdkOmittedValue) ? this.role : role as String?,
+        phone:
+            identical(phone, sdkOmittedValue) ? this.phone : phone as String?,
+        avatar: identical(avatar, sdkOmittedValue)
+            ? this.avatar
+            : avatar as String?,
+        languageOverride: identical(
+          languageOverride,
+          sdkOmittedValue,
+        )
+            ? this.languageOverride
+            : languageOverride as String?,
+        customAttributes: identical(
+          customAttributes,
+          sdkOmittedValue,
+        )
+            ? this.customAttributes
+            : customAttributes as Map<String, dynamic>?,
+        signedUpAt: identical(signedUpAt, sdkOmittedValue)
+            ? this.signedUpAt
+            : signedUpAt as int?,
+        lastSeenAt: identical(lastSeenAt, sdkOmittedValue)
+            ? this.lastSeenAt
+            : lastSeenAt as int?,
+        ownerId: identical(ownerId, sdkOmittedValue)
+            ? this.ownerId
+            : ownerId as String?,
+        unsubscribedFromEmails: identical(
+          unsubscribedFromEmails,
+          sdkOmittedValue,
+        )
+            ? this.unsubscribedFromEmails
+            : unsubscribedFromEmails as bool?,
+        companies: identical(
+          companies,
+          sdkOmittedValue,
+        )
+            ? this.companies
+            : companies
+                as List<BulkCreateContactsRequestContactsItemCompaniesItem>?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as BulkCreateContactsRequestContactsItemTags?,
+        clear: clear,
+      );
 
-  factory BulkCreateContactsRequestContactsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BulkCreateContactsRequestContactsItem(
-    externalId: json['external_id'] as String?,
-    email: json['email'] as String?,
-    emailVerified: json['email_verified'] as bool?,
-    name: json['name'] as String?,
-    role: json['role'] as String?,
-    phone: json['phone'] as String?,
-    avatar: json['avatar'] as String?,
-    languageOverride: json['language_override'] as String?,
-    customAttributes: json['custom_attributes'] == null ? null : json['custom_attributes'] as Map<String, dynamic>,
-    signedUpAt: (json['signed_up_at'] as num?)?.toInt(),
-    lastSeenAt: (json['last_seen_at'] as num?)?.toInt(),
-    ownerId: json['owner_id'] as String?,
-    unsubscribedFromEmails: json['unsubscribed_from_emails'] as bool?,
-    companies: (json['companies'] as List?)?.map(
-      (e) => BulkCreateContactsRequestContactsItemCompaniesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    tags: json['tags'] != null
-      ? BulkCreateContactsRequestContactsItemTags.fromJson(json['tags'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory BulkCreateContactsRequestContactsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BulkCreateContactsRequestContactsItem(
+            externalId: json['external_id'] as String?,
+            email: json['email'] as String?,
+            emailVerified: json['email_verified'] as bool?,
+            name: json['name'] as String?,
+            role: json['role'] as String?,
+            phone: json['phone'] as String?,
+            avatar: json['avatar'] as String?,
+            languageOverride: json['language_override'] as String?,
+            customAttributes: json['custom_attributes'] == null
+                ? null
+                : json['custom_attributes'] as Map<String, dynamic>,
+            signedUpAt: (json['signed_up_at'] as num?)?.toInt(),
+            lastSeenAt: (json['last_seen_at'] as num?)?.toInt(),
+            ownerId: json['owner_id'] as String?,
+            unsubscribedFromEmails: json['unsubscribed_from_emails'] as bool?,
+            companies: (json['companies'] as List?)
+                ?.map((e) =>
+                    BulkCreateContactsRequestContactsItemCompaniesItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+            tags: json['tags'] != null
+                ? BulkCreateContactsRequestContactsItemTags.fromJson(
+                    json['tags'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'email_verified'}),
-    if (externalId case final value?) 'external_id': value,
-    if (email case final value?) 'email': value,
-    if (emailVerified case final value?) 'email_verified': value,
-    if (name case final value?) 'name': value,
-    if (role case final value?) 'role': value,
-    if (phone case final value?) 'phone': value,
-    if (avatar case final value?) 'avatar': value,
-    if (languageOverride case final value?) 'language_override': value,
-    if (customAttributes case final value?) 'custom_attributes': value,
-    if (signedUpAt case final value?) 'signed_up_at': value,
-    if (lastSeenAt case final value?) 'last_seen_at': value,
-    if (ownerId case final value?) 'owner_id': value,
-    if (unsubscribedFromEmails case final value?) 'unsubscribed_from_emails': value,
-    if (companies case final value?) 'companies': value.map((item) => item.toJson()).toList(),
-    if (tags case final value?) 'tags': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'email_verified'}),
+        if (externalId case final value?) 'external_id': value,
+        if (email case final value?) 'email': value,
+        if (emailVerified case final value?) 'email_verified': value,
+        if (name case final value?) 'name': value,
+        if (role case final value?) 'role': value,
+        if (phone case final value?) 'phone': value,
+        if (avatar case final value?) 'avatar': value,
+        if (languageOverride case final value?) 'language_override': value,
+        if (customAttributes case final value?) 'custom_attributes': value,
+        if (signedUpAt case final value?) 'signed_up_at': value,
+        if (lastSeenAt case final value?) 'last_seen_at': value,
+        if (ownerId case final value?) 'owner_id': value,
+        if (unsubscribedFromEmails case final value?)
+          'unsubscribed_from_emails': value,
+        if (companies case final value?)
+          'companies': value.map((item) => item.toJson()).toList(),
+        if (tags case final value?) 'tags': value.toJson(),
+      };
 }
 
 /// Request body for bulk creating contacts.
 class BulkCreateContactsRequest implements SdkJsonModel {
   /// An array of contact objects to create. Maximum 100 contacts per request.
   final List<BulkCreateContactsRequestContactsItem> contacts;
+
   /// Optional. Include to append tasks to an existing job.
   final BulkCreateContactsRequestJob? job;
 
@@ -304,27 +381,39 @@ class BulkCreateContactsRequest implements SdkJsonModel {
   BulkCreateContactsRequest _copyWith({
     Object? contacts = sdkOmittedValue,
     Object? job = sdkOmittedValue,
-  }) => BulkCreateContactsRequest(
-    contacts: identical(
-      contacts,
-      sdkOmittedValue,
-    ) ? this.contacts : contacts as List<BulkCreateContactsRequestContactsItem>,
-    job: identical(job, sdkOmittedValue) ? this.job : job as BulkCreateContactsRequestJob?,
-  );
+  }) =>
+      BulkCreateContactsRequest(
+        contacts: identical(
+          contacts,
+          sdkOmittedValue,
+        )
+            ? this.contacts
+            : contacts as List<BulkCreateContactsRequestContactsItem>,
+        job: identical(job, sdkOmittedValue)
+            ? this.job
+            : job as BulkCreateContactsRequestJob?,
+      );
 
-  factory BulkCreateContactsRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BulkCreateContactsRequest(
-    contacts: sdkRequired<List<BulkCreateContactsRequestContactsItem>>(
-      (json['contacts'] as List?)?.map(
-        (e) => BulkCreateContactsRequestContactsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'contacts',
-    ),
-    job: json['job'] != null ? BulkCreateContactsRequestJob.fromJson(json['job'] as Map<String, dynamic>) : null,
-  ), json);
+  factory BulkCreateContactsRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BulkCreateContactsRequest(
+            contacts: sdkRequired<List<BulkCreateContactsRequestContactsItem>>(
+              (json['contacts'] as List?)
+                  ?.map((e) => BulkCreateContactsRequestContactsItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'contacts',
+            ),
+            job: json['job'] != null
+                ? BulkCreateContactsRequestJob.fromJson(
+                    json['job'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'contacts': contacts.map((item) => item.toJson()).toList(),
-    if (job case final value?) 'job': value.toJson(),
-  };
+        'contacts': contacts.map((item) => item.toJson()).toList(),
+        if (job case final value?) 'job': value.toJson(),
+      };
 }

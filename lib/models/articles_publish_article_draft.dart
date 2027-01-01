@@ -13,18 +13,26 @@ class PublishArticleDraftRequest implements SdkJsonModel {
 
   const PublishArticleDraftRequest({this.locales});
 
-  PublishArticleDraftRequest Function({List<String>? locales}) get copyWith => _copyWith;
+  PublishArticleDraftRequest Function({List<String>? locales}) get copyWith =>
+      _copyWith;
 
-  PublishArticleDraftRequest _copyWith({Object? locales = sdkOmittedValue}) => PublishArticleDraftRequest(
-    locales: identical(locales, sdkOmittedValue) ? this.locales : locales as List<String>?,
-  );
+  PublishArticleDraftRequest _copyWith({Object? locales = sdkOmittedValue}) =>
+      PublishArticleDraftRequest(
+        locales: identical(locales, sdkOmittedValue)
+            ? this.locales
+            : locales as List<String>?,
+      );
 
-  factory PublishArticleDraftRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PublishArticleDraftRequest(
-    locales: (json['locales'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory PublishArticleDraftRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PublishArticleDraftRequest(
+            locales:
+                (json['locales'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (locales case final value?) 'locales': value,
-  };
+        if (locales case final value?) 'locales': value,
+      };
 }

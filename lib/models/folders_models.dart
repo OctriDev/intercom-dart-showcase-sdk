@@ -7,8 +7,10 @@ part of 'folders.dart';
 class DeletedFolderObject implements SdkJsonModel {
   /// The unique identifier for the deleted folder
   final String? id;
+
   /// The type of object - `folder`.
   final DeletedFolderObjectObject? object;
+
   /// Whether the folder was successfully deleted.
   final bool? deleted;
 
@@ -24,22 +26,32 @@ class DeletedFolderObject implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => DeletedFolderObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as DeletedFolderObjectObject?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-  );
+  }) =>
+      DeletedFolderObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as DeletedFolderObjectObject?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+      );
 
-  factory DeletedFolderObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeletedFolderObject(
-    id: json['id'] as String?,
-    object: json['object'] != null ? DeletedFolderObjectObject.fromJson(json['object'] as String) : null,
-    deleted: json['deleted'] as bool?,
-  ), json);
+  factory DeletedFolderObject.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeletedFolderObject(
+            id: json['id'] as String?,
+            object: json['object'] != null
+                ? DeletedFolderObjectObject.fromJson(json['object'] as String)
+                : null,
+            deleted: json['deleted'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value.toJson(),
-    if (deleted case final value?) 'deleted': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value.toJson(),
+        if (deleted case final value?) 'deleted': value,
+      };
 }

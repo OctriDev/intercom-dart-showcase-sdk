@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class SubscriptionTypesNamespace {
   final ClientConfig _config;
   SubscriptionTypesNamespace(ClientConfig config) : _config = config;
+
   /// Adds a subscription type preference to a contact. Provide the subscription type `id` and `consent_type` to opt the
   /// contact in or out of messages for that subscription. The response contains the subscription type added to the
   /// contact.
@@ -63,5 +64,4 @@ class SubscriptionTypesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

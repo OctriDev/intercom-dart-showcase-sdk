@@ -6,12 +6,15 @@ part of 'models.dart';
 class FinAgentRepliedEventMessageSourcesItem implements SdkJsonModel {
   /// The title of the source.
   final String title;
+
   /// Whether the source is an Intercom article or external content.
   final FinAgentRepliedEventMessageSourcesItemType type;
+
   /// The URL of the source.
   final String url;
 
-  const FinAgentRepliedEventMessageSourcesItem({required this.title, required this.type, required this.url});
+  const FinAgentRepliedEventMessageSourcesItem(
+      {required this.title, required this.type, required this.url});
 
   FinAgentRepliedEventMessageSourcesItem Function({
     String title,
@@ -23,40 +26,53 @@ class FinAgentRepliedEventMessageSourcesItem implements SdkJsonModel {
     Object? title = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => FinAgentRepliedEventMessageSourcesItem(
-    title: identical(title, sdkOmittedValue) ? this.title : title as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as FinAgentRepliedEventMessageSourcesItemType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-  );
+  }) =>
+      FinAgentRepliedEventMessageSourcesItem(
+        title: identical(title, sdkOmittedValue) ? this.title : title as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FinAgentRepliedEventMessageSourcesItemType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+      );
 
-  factory FinAgentRepliedEventMessageSourcesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FinAgentRepliedEventMessageSourcesItem(
-    title: sdkRequired<String>(json['title'] as String?, 'title'),
-    type: sdkRequired<FinAgentRepliedEventMessageSourcesItemType>(
-      json['type'] != null ? FinAgentRepliedEventMessageSourcesItemType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-  ), json);
+  factory FinAgentRepliedEventMessageSourcesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FinAgentRepliedEventMessageSourcesItem(
+            title: sdkRequired<String>(json['title'] as String?, 'title'),
+            type: sdkRequired<FinAgentRepliedEventMessageSourcesItemType>(
+              json['type'] != null
+                  ? FinAgentRepliedEventMessageSourcesItemType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'title': title,
-    'type': type.toJson(),
-    'url': url,
-  };
+        'title': title,
+        'type': type.toJson(),
+        'url': url,
+      };
 }
 
 /// Fin's answer to the user's query.
 class FinAgentRepliedEventMessage implements SdkJsonModel {
   /// A unique identifier for this message.
   final String? id;
+
   /// The author of the message (always 'fin' for this event).
   final FinAgentRepliedEventMessageAuthor author;
+
   /// The HTML body of Fin's response.
   final String body;
+
   /// The timestamp the message was created at, with millisecond precision.
   final String timestampMs;
+
   /// The content sources Fin used to generate this reply, in the same order as the
   /// [n] citation markers in the body. Present only when Fin cited content.
   final List<FinAgentRepliedEventMessageSourcesItem>? sources;
@@ -83,38 +99,54 @@ class FinAgentRepliedEventMessage implements SdkJsonModel {
     Object? body = sdkOmittedValue,
     Object? timestampMs = sdkOmittedValue,
     Object? sources = sdkOmittedValue,
-  }) => FinAgentRepliedEventMessage(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    author: identical(author, sdkOmittedValue) ? this.author : author as FinAgentRepliedEventMessageAuthor,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-    timestampMs: identical(timestampMs, sdkOmittedValue) ? this.timestampMs : timestampMs as String,
-    sources: identical(
-      sources,
-      sdkOmittedValue,
-    ) ? this.sources : sources as List<FinAgentRepliedEventMessageSourcesItem>?,
-  );
+  }) =>
+      FinAgentRepliedEventMessage(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        author: identical(author, sdkOmittedValue)
+            ? this.author
+            : author as FinAgentRepliedEventMessageAuthor,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+        timestampMs: identical(timestampMs, sdkOmittedValue)
+            ? this.timestampMs
+            : timestampMs as String,
+        sources: identical(
+          sources,
+          sdkOmittedValue,
+        )
+            ? this.sources
+            : sources as List<FinAgentRepliedEventMessageSourcesItem>?,
+      );
 
-  factory FinAgentRepliedEventMessage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FinAgentRepliedEventMessage(
-    id: json['id'] as String?,
-    author: sdkRequired<FinAgentRepliedEventMessageAuthor>(
-      json['author'] != null ? FinAgentRepliedEventMessageAuthor.fromJson(json['author'] as String) : null,
-      'author',
-    ),
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-    timestampMs: sdkRequired<String>(json['timestamp_ms'] as String?, 'timestamp_ms'),
-    sources: (json['sources'] as List?)?.map(
-      (e) => FinAgentRepliedEventMessageSourcesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory FinAgentRepliedEventMessage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FinAgentRepliedEventMessage(
+            id: json['id'] as String?,
+            author: sdkRequired<FinAgentRepliedEventMessageAuthor>(
+              json['author'] != null
+                  ? FinAgentRepliedEventMessageAuthor.fromJson(
+                      json['author'] as String)
+                  : null,
+              'author',
+            ),
+            body: sdkRequired<String>(json['body'] as String?, 'body'),
+            timestampMs: sdkRequired<String>(
+                json['timestamp_ms'] as String?, 'timestamp_ms'),
+            sources: (json['sources'] as List?)
+                ?.map((e) => FinAgentRepliedEventMessageSourcesItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    'author': author.toJson(),
-    'body': body,
-    'timestamp_ms': timestampMs,
-    if (sources case final value?) 'sources': value.map((item) => item.toJson()).toList(),
-  };
+        if (id case final value?) 'id': value,
+        'author': author.toJson(),
+        'body': body,
+        'timestamp_ms': timestampMs,
+        if (sources case final value?)
+          'sources': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Event fired when Fin replies to a user.
@@ -124,21 +156,27 @@ class FinAgentRepliedEventMessage implements SdkJsonModel {
 class FinAgentRepliedEvent implements SdkJsonModel {
   /// The name of the event.
   final FinAgentRepliedEventEventName eventName;
+
   /// The ID of the conversation.
   final String conversationId;
+
   /// The ID of the user.
   final String userId;
+
   /// Fin's answer to the user's query.
   final FinAgentRepliedEventMessage message;
+
   /// Fin's current status.
   /// - replying: Intermediate reply part; more parts may follow
   /// - awaiting_user_reply: Legacy status; instead use the fin_status_updated event with 'awaiting_user_reply', which
   ///   fires once Fin's reply is done
   final FinAgentRepliedEventStatus status;
+
   /// Optional. Present when the reply was generated via streaming.
   /// Correlates this event with the fin_reply_chunk events that preceded it.
   /// Use this to know when to replace streamed chunk_text with the final message body.
   final String? streamId;
+
   /// The timestamp the event was created at, with millisecond precision.
   final String createdAtMs;
 
@@ -170,43 +208,71 @@ class FinAgentRepliedEvent implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? streamId = sdkOmittedValue,
     Object? createdAtMs = sdkOmittedValue,
-  }) => FinAgentRepliedEvent(
-    eventName: identical(eventName, sdkOmittedValue) ? this.eventName : eventName as FinAgentRepliedEventEventName,
-    conversationId: identical(conversationId, sdkOmittedValue) ? this.conversationId : conversationId as String,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as FinAgentRepliedEventMessage,
-    status: identical(status, sdkOmittedValue) ? this.status : status as FinAgentRepliedEventStatus,
-    streamId: identical(streamId, sdkOmittedValue) ? this.streamId : streamId as String?,
-    createdAtMs: identical(createdAtMs, sdkOmittedValue) ? this.createdAtMs : createdAtMs as String,
-  );
+  }) =>
+      FinAgentRepliedEvent(
+        eventName: identical(eventName, sdkOmittedValue)
+            ? this.eventName
+            : eventName as FinAgentRepliedEventEventName,
+        conversationId: identical(conversationId, sdkOmittedValue)
+            ? this.conversationId
+            : conversationId as String,
+        userId:
+            identical(userId, sdkOmittedValue) ? this.userId : userId as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as FinAgentRepliedEventMessage,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as FinAgentRepliedEventStatus,
+        streamId: identical(streamId, sdkOmittedValue)
+            ? this.streamId
+            : streamId as String?,
+        createdAtMs: identical(createdAtMs, sdkOmittedValue)
+            ? this.createdAtMs
+            : createdAtMs as String,
+      );
 
-  factory FinAgentRepliedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FinAgentRepliedEvent(
-    eventName: sdkRequired<FinAgentRepliedEventEventName>(
-      json['event_name'] != null ? FinAgentRepliedEventEventName.fromJson(json['event_name'] as String) : null,
-      'event_name',
-    ),
-    conversationId: sdkRequired<String>(json['conversation_id'] as String?, 'conversation_id'),
-    userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
-    message: sdkRequired<FinAgentRepliedEventMessage>(
-      json['message'] != null ? FinAgentRepliedEventMessage.fromJson(json['message'] as Map<String, dynamic>) : null,
-      'message',
-    ),
-    status: sdkRequired<FinAgentRepliedEventStatus>(
-      json['status'] != null ? FinAgentRepliedEventStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    streamId: json['stream_id'] as String?,
-    createdAtMs: sdkRequired<String>(json['created_at_ms'] as String?, 'created_at_ms'),
-  ), json);
+  factory FinAgentRepliedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FinAgentRepliedEvent(
+            eventName: sdkRequired<FinAgentRepliedEventEventName>(
+              json['event_name'] != null
+                  ? FinAgentRepliedEventEventName.fromJson(
+                      json['event_name'] as String)
+                  : null,
+              'event_name',
+            ),
+            conversationId: sdkRequired<String>(
+                json['conversation_id'] as String?, 'conversation_id'),
+            userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
+            message: sdkRequired<FinAgentRepliedEventMessage>(
+              json['message'] != null
+                  ? FinAgentRepliedEventMessage.fromJson(
+                      json['message'] as Map<String, dynamic>)
+                  : null,
+              'message',
+            ),
+            status: sdkRequired<FinAgentRepliedEventStatus>(
+              json['status'] != null
+                  ? FinAgentRepliedEventStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            streamId: json['stream_id'] as String?,
+            createdAtMs: sdkRequired<String>(
+                json['created_at_ms'] as String?, 'created_at_ms'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'event_name': eventName.toJson(),
-    'conversation_id': conversationId,
-    'user_id': userId,
-    'message': message.toJson(),
-    'status': status.toJson(),
-    if (streamId case final value?) 'stream_id': value,
-    'created_at_ms': createdAtMs,
-  };
+        'event_name': eventName.toJson(),
+        'conversation_id': conversationId,
+        'user_id': userId,
+        'message': message.toJson(),
+        'status': status.toJson(),
+        if (streamId case final value?) 'stream_id': value,
+        'created_at_ms': createdAtMs,
+      };
 }

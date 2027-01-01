@@ -9,21 +9,26 @@ class CreateTicketRequestContactsItemId implements SdkJsonModel {
 
   const CreateTicketRequestContactsItemId({required this.id});
 
-  CreateTicketRequestContactsItemId Function({String id}) get copyWith => _copyWith;
+  CreateTicketRequestContactsItemId Function({String id}) get copyWith =>
+      _copyWith;
 
-  CreateTicketRequestContactsItemId _copyWith({Object? id = sdkOmittedValue}) => CreateTicketRequestContactsItemId(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  CreateTicketRequestContactsItemId _copyWith({Object? id = sdkOmittedValue}) =>
+      CreateTicketRequestContactsItemId(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
-  factory CreateTicketRequestContactsItemId.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateTicketRequestContactsItemId(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+  factory CreateTicketRequestContactsItemId.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTicketRequestContactsItemId(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }
 
 class CreateTicketRequestContactsItemExternalID implements SdkJsonModel {
@@ -32,23 +37,30 @@ class CreateTicketRequestContactsItemExternalID implements SdkJsonModel {
 
   const CreateTicketRequestContactsItemExternalID({required this.externalId});
 
-  CreateTicketRequestContactsItemExternalID Function({String externalId}) get copyWith => _copyWith;
+  CreateTicketRequestContactsItemExternalID Function({String externalId})
+      get copyWith => _copyWith;
 
   CreateTicketRequestContactsItemExternalID _copyWith(
-    {Object? externalId = sdkOmittedValue}
-  ) => CreateTicketRequestContactsItemExternalID(
-    externalId: identical(externalId, sdkOmittedValue) ? this.externalId : externalId as String,
-  );
+          {Object? externalId = sdkOmittedValue}) =>
+      CreateTicketRequestContactsItemExternalID(
+        externalId: identical(externalId, sdkOmittedValue)
+            ? this.externalId
+            : externalId as String,
+      );
 
-  factory CreateTicketRequestContactsItemExternalID.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateTicketRequestContactsItemExternalID(
-    externalId: sdkRequired<String>(json['external_id'] as String?, 'external_id'),
-  ), json);
+  factory CreateTicketRequestContactsItemExternalID.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTicketRequestContactsItemExternalID(
+            externalId: sdkRequired<String>(
+                json['external_id'] as String?, 'external_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'external_id': externalId,
-  };
+        'external_id': externalId,
+      };
 }
 
 class CreateTicketRequestContactsItemEmail implements SdkJsonModel {
@@ -58,23 +70,27 @@ class CreateTicketRequestContactsItemEmail implements SdkJsonModel {
 
   const CreateTicketRequestContactsItemEmail({required this.email});
 
-  CreateTicketRequestContactsItemEmail Function({String email}) get copyWith => _copyWith;
+  CreateTicketRequestContactsItemEmail Function({String email}) get copyWith =>
+      _copyWith;
 
   CreateTicketRequestContactsItemEmail _copyWith(
-    {Object? email = sdkOmittedValue}
-  ) => CreateTicketRequestContactsItemEmail(
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-  );
+          {Object? email = sdkOmittedValue}) =>
+      CreateTicketRequestContactsItemEmail(
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+      );
 
-  factory CreateTicketRequestContactsItemEmail.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateTicketRequestContactsItemEmail(
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-  ), json);
+  factory CreateTicketRequestContactsItemEmail.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTicketRequestContactsItemEmail(
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'email': email,
-  };
+        'email': email,
+      };
 }
 
 sealed class CreateTicketRequestContactsItem extends SdkUnion {
@@ -82,30 +98,42 @@ sealed class CreateTicketRequestContactsItem extends SdkUnion {
   factory CreateTicketRequestContactsItem.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<CreateTicketRequestContactsItem>(json, [
-        () => CreateTicketRequestContactsItemIdModel(CreateTicketRequestContactsItemId.fromJson(json)),
-        () => CreateTicketRequestContactsItemExternalIDModel(CreateTicketRequestContactsItemExternalID.fromJson(json)),
-        () => CreateTicketRequestContactsItemEmailModel(CreateTicketRequestContactsItemEmail.fromJson(json)),
+        () => CreateTicketRequestContactsItemIdModel(
+            CreateTicketRequestContactsItemId.fromJson(json)),
+        () => CreateTicketRequestContactsItemExternalIDModel(
+            CreateTicketRequestContactsItemExternalID.fromJson(json)),
+        () => CreateTicketRequestContactsItemEmailModel(
+            CreateTicketRequestContactsItemEmail.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    throw FormatException("No variant matched for CreateTicketRequestContactsItem");
+    throw FormatException(
+        "No variant matched for CreateTicketRequestContactsItem");
   }
 }
 
-final class CreateTicketRequestContactsItemIdModel extends CreateTicketRequestContactsItem {
+final class CreateTicketRequestContactsItemIdModel
+    extends CreateTicketRequestContactsItem {
   final CreateTicketRequestContactsItemId value;
   const CreateTicketRequestContactsItemIdModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateTicketRequestContactsItemExternalIDModel extends CreateTicketRequestContactsItem {
+final class CreateTicketRequestContactsItemExternalIDModel
+    extends CreateTicketRequestContactsItem {
   final CreateTicketRequestContactsItemExternalID value;
   const CreateTicketRequestContactsItemExternalIDModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateTicketRequestContactsItemEmailModel extends CreateTicketRequestContactsItem {
+final class CreateTicketRequestContactsItemEmailModel
+    extends CreateTicketRequestContactsItem {
   final CreateTicketRequestContactsItemEmail value;
   const CreateTicketRequestContactsItemEmailModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

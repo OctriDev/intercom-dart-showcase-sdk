@@ -31,10 +31,14 @@ Future<PhoneSwitch> createPhoneSwitch(ClientConfig config,
             'phone': phone,
             'custom_attributes': SdkUtils.optional(customAttributes)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createPhoneSwitch',
-          fromJsonRaw: (value) => PhoneSwitch.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PhoneSwitch.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }

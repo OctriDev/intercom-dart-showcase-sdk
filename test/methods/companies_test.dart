@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/companies.dart' as companies_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -20,7 +21,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('attachCompaniesContact answers 400 with its declared error body', () async {
+    test('attachCompaniesContact answers 400 with its declared error body',
+        () async {
       final example = MethodExample('attachCompaniesContact', '400');
       await example.expectError(
         400,
@@ -52,7 +54,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createOrUpdateCompany answers 400 with its declared error body', () async {
+    test('createOrUpdateCompany answers 400 with its declared error body',
+        () async {
       final example = MethodExample('createOrUpdateCompany', '400');
       await example.expectError(
         400,
@@ -106,7 +109,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('detachCompaniesContact answers 401 with its declared error body', () async {
+    test('detachCompaniesContact answers 401 with its declared error body',
+        () async {
       final example = MethodExample('detachCompaniesContact', '401');
       await example.expectError(
         401,
@@ -155,7 +159,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listAttachedContacts answers 401 with its declared error body', () async {
+    test('listAttachedContacts answers 401 with its declared error body',
+        () async {
       final example = MethodExample('ListAttachedContacts', '401');
       await example.expectError(
         401,
@@ -177,7 +182,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listCompaniesAttachedSegments answers 401 with its declared error body', () async {
+    test(
+        'listCompaniesAttachedSegments answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listCompaniesAttachedSegments', '401');
       await example.expectError(
         401,
@@ -199,7 +206,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveCompaniesById answers 401 with its declared error body', () async {
+    test('retrieveCompaniesById answers 401 with its declared error body',
+        () async {
       final example = MethodExample('retrieveCompaniesById', '401');
       await example.expectError(
         401,
@@ -253,7 +261,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('scrollOverAllCompanies answers 401 with its declared error body', () async {
+    test('scrollOverAllCompanies answers 401 with its declared error body',
+        () async {
       final example = MethodExample('scrollOverAllCompanies', '401');
       await example.expectError(
         401,
@@ -269,10 +278,12 @@ void main() {
       final example = MethodExample('searchCompanies');
       final actual = await companies_methods.searchCompanies(
         config,
-        query: CompanySearchRequestQuery.fromJson((example.argument('query') as Map).cast<String, dynamic>()),
+        query: CompanySearchRequestQuery.fromJson(
+            (example.argument('query') as Map).cast<String, dynamic>()),
         intercomVersion: IntercomVersion.fromJson('2.17'),
         pagination: StartingAfterPaging.fromJson({'per_page': 5}),
-        sort: CompanySearchRequestSort.fromJson({'field': 'name', 'order': 'ascending'}),
+        sort: CompanySearchRequestSort.fromJson(
+            {'field': 'name', 'order': 'ascending'}),
       );
       example.expectAnswer(actual);
     });
@@ -283,10 +294,12 @@ void main() {
         400,
         () => companies_methods.searchCompanies(
           config,
-          query: CompanySearchRequestQuery.fromJson((example.argument('query') as Map).cast<String, dynamic>()),
+          query: CompanySearchRequestQuery.fromJson(
+              (example.argument('query') as Map).cast<String, dynamic>()),
           intercomVersion: IntercomVersion.fromJson('2.17'),
           pagination: StartingAfterPaging.fromJson({'per_page': 5}),
-          sort: CompanySearchRequestSort.fromJson({'field': 'name', 'order': 'ascending'}),
+          sort: CompanySearchRequestSort.fromJson(
+              {'field': 'name', 'order': 'ascending'}),
         ),
       );
     });

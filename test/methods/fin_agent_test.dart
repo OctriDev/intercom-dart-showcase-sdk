@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/fin_agent.dart' as fin_agent_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -14,8 +15,13 @@ void main() {
       final actual = await fin_agent_methods.askFin(
         config,
         conversationId: 'ext-123',
-        message: FinAgentMessage.fromJson((example.argument('message') as Map).cast<String, dynamic>()),
-        user: FinAgentUser.fromJson({'id': '123456', 'name': 'John Doe', 'email': 'john.doe@example.com'}),
+        message: FinAgentMessage.fromJson(
+            (example.argument('message') as Map).cast<String, dynamic>()),
+        user: FinAgentUser.fromJson({
+          'id': '123456',
+          'name': 'John Doe',
+          'email': 'john.doe@example.com'
+        }),
         intercomVersion: IntercomVersion.fromJson('2.17'),
         conversationMetadata: null,
         attachments: null,
@@ -31,8 +37,13 @@ void main() {
         () => fin_agent_methods.askFin(
           config,
           conversationId: 'ext-123',
-          message: FinAgentMessage.fromJson((example.argument('message') as Map).cast<String, dynamic>()),
-          user: FinAgentUser.fromJson({'id': '123456', 'name': 'John Doe', 'email': 'john.doe@example.com'}),
+          message: FinAgentMessage.fromJson(
+              (example.argument('message') as Map).cast<String, dynamic>()),
+          user: FinAgentUser.fromJson({
+            'id': '123456',
+            'name': 'John Doe',
+            'email': 'john.doe@example.com'
+          }),
           intercomVersion: IntercomVersion.fromJson('2.17'),
           conversationMetadata: null,
           attachments: null,
@@ -53,7 +64,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('escalateFinConversation answers 400 with its declared error body', () async {
+    test('escalateFinConversation answers 400 with its declared error body',
+        () async {
       final example = MethodExample('escalateFinConversation', '400');
       await example.expectError(
         400,
@@ -77,7 +89,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listFinCapabilities answers 400 with its declared error body', () async {
+    test('listFinCapabilities answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listFinCapabilities', '400');
       await example.expectError(
         400,
@@ -94,8 +107,13 @@ void main() {
       final actual = await fin_agent_methods.replyToFin(
         config,
         conversationId: '123456',
-        message: FinAgentMessage.fromJson((example.argument('message') as Map).cast<String, dynamic>()),
-        user: FinAgentUser.fromJson({'id': '123456', 'name': 'John Doe', 'email': 'john.doe@example.com'}),
+        message: FinAgentMessage.fromJson(
+            (example.argument('message') as Map).cast<String, dynamic>()),
+        user: FinAgentUser.fromJson({
+          'id': '123456',
+          'name': 'John Doe',
+          'email': 'john.doe@example.com'
+        }),
         intercomVersion: IntercomVersion.fromJson('2.17'),
         attachments: null,
       );
@@ -109,8 +127,13 @@ void main() {
         () => fin_agent_methods.replyToFin(
           config,
           conversationId: '123456',
-          message: FinAgentMessage.fromJson((example.argument('message') as Map).cast<String, dynamic>()),
-          user: FinAgentUser.fromJson({'id': '123456', 'name': 'John Doe', 'email': 'john.doe@example.com'}),
+          message: FinAgentMessage.fromJson(
+              (example.argument('message') as Map).cast<String, dynamic>()),
+          user: FinAgentUser.fromJson({
+            'id': '123456',
+            'name': 'John Doe',
+            'email': 'john.doe@example.com'
+          }),
           intercomVersion: IntercomVersion.fromJson('2.17'),
           attachments: null,
         ),
@@ -123,7 +146,11 @@ void main() {
         config,
         procedureId: '12345',
         conversationId: 'ext-123',
-        user: FinAgentUser.fromJson({'id': '123456', 'name': 'John Doe', 'email': 'john.doe@example.com'}),
+        user: FinAgentUser.fromJson({
+          'id': '123456',
+          'name': 'John Doe',
+          'email': 'john.doe@example.com'
+        }),
         intercomVersion: IntercomVersion.fromJson('2.17'),
         message: null,
         conversationMetadata: null,
@@ -140,7 +167,11 @@ void main() {
           config,
           procedureId: '12345',
           conversationId: 'ext-123',
-          user: FinAgentUser.fromJson({'id': '123456', 'name': 'John Doe', 'email': 'john.doe@example.com'}),
+          user: FinAgentUser.fromJson({
+            'id': '123456',
+            'name': 'John Doe',
+            'email': 'john.doe@example.com'
+          }),
           intercomVersion: IntercomVersion.fromJson('2.17'),
           message: null,
           conversationMetadata: null,
@@ -154,8 +185,13 @@ void main() {
       final actual = await fin_agent_methods.startFinConversation(
         config,
         conversationId: 'ext-123',
-        message: FinAgentMessage.fromJson((example.argument('message') as Map).cast<String, dynamic>()),
-        user: FinAgentUser.fromJson({'id': '123456', 'name': 'John Doe', 'email': 'john.doe@example.com'}),
+        message: FinAgentMessage.fromJson(
+            (example.argument('message') as Map).cast<String, dynamic>()),
+        user: FinAgentUser.fromJson({
+          'id': '123456',
+          'name': 'John Doe',
+          'email': 'john.doe@example.com'
+        }),
         intercomVersion: IntercomVersion.fromJson('2.17'),
         attachments: null,
         conversationMetadata: null,
@@ -164,15 +200,21 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('startFinConversation answers 400 with its declared error body', () async {
+    test('startFinConversation answers 400 with its declared error body',
+        () async {
       final example = MethodExample('startFinConversation', '400');
       await example.expectError(
         400,
         () => fin_agent_methods.startFinConversation(
           config,
           conversationId: 'ext-123',
-          message: FinAgentMessage.fromJson((example.argument('message') as Map).cast<String, dynamic>()),
-          user: FinAgentUser.fromJson({'id': '123456', 'name': 'John Doe', 'email': 'john.doe@example.com'}),
+          message: FinAgentMessage.fromJson(
+              (example.argument('message') as Map).cast<String, dynamic>()),
+          user: FinAgentUser.fromJson({
+            'id': '123456',
+            'name': 'John Doe',
+            'email': 'john.doe@example.com'
+          }),
           intercomVersion: IntercomVersion.fromJson('2.17'),
           attachments: null,
           conversationMetadata: null,

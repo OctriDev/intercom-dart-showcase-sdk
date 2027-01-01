@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_intercom/octridev_intercom.dart';
-import 'package:octridev_intercom/methods/dynamic_content.dart' as dynamic_content_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_intercom/methods/dynamic_content.dart'
+    as dynamic_content_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -16,26 +18,30 @@ void main() {
         name: 'Support phone number',
         contentType: DynamicContentCreateRequestContentType.fromJson('inline'),
         defaultLocale: 'en',
-        variations: (example.argument('variations') as List).map(
-          (element) => DynamicContentVariationRequest.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        variations: (example.argument('variations') as List)
+            .map((element) => DynamicContentVariationRequest.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         intercomVersion: IntercomVersion.fromJson('2.17'),
       );
       example.expectAnswer(actual);
     });
 
-    test('createDynamicContent answers 401 with its declared error body', () async {
+    test('createDynamicContent answers 401 with its declared error body',
+        () async {
       final example = MethodExample('createDynamicContent', '401');
       await example.expectError(
         401,
         () => dynamic_content_methods.createDynamicContent(
           config,
           name: 'Support phone number',
-          contentType: DynamicContentCreateRequestContentType.fromJson('inline'),
+          contentType:
+              DynamicContentCreateRequestContentType.fromJson('inline'),
           defaultLocale: 'en',
-          variations: (example.argument('variations') as List).map(
-            (element) => DynamicContentVariationRequest.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          variations: (example.argument('variations') as List)
+              .map((element) => DynamicContentVariationRequest.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           intercomVersion: IntercomVersion.fromJson('2.17'),
         ),
       );
@@ -49,7 +55,8 @@ void main() {
       );
     });
 
-    test('deleteDynamicContent answers 401 with its declared error body', () async {
+    test('deleteDynamicContent answers 401 with its declared error body',
+        () async {
       final example = MethodExample('deleteDynamicContent', '401');
       await example.expectError(
         401,
@@ -71,7 +78,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('getDynamicContent answers 401 with its declared error body', () async {
+    test('getDynamicContent answers 401 with its declared error body',
+        () async {
       final example = MethodExample('getDynamicContent', '401');
       await example.expectError(
         401,
@@ -94,7 +102,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listDynamicContents answers 401 with its declared error body', () async {
+    test('listDynamicContents answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listDynamicContents', '401');
       await example.expectError(
         401,
@@ -115,14 +124,16 @@ void main() {
         intercomVersion: IntercomVersion.fromJson('2.17'),
         name: null,
         defaultLocale: null,
-        variations: (example.argument('variations') as List).map(
-          (element) => DynamicContentVariationRequest.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        variations: (example.argument('variations') as List)
+            .map((element) => DynamicContentVariationRequest.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('updateDynamicContent answers 401 with its declared error body', () async {
+    test('updateDynamicContent answers 401 with its declared error body',
+        () async {
       final example = MethodExample('updateDynamicContent', '401');
       await example.expectError(
         401,
@@ -132,9 +143,10 @@ void main() {
           intercomVersion: IntercomVersion.fromJson('2.17'),
           name: null,
           defaultLocale: null,
-          variations: (example.argument('variations') as List).map(
-            (element) => DynamicContentVariationRequest.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          variations: (example.argument('variations') as List)
+              .map((element) => DynamicContentVariationRequest.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });

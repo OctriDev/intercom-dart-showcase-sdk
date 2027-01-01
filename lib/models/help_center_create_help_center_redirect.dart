@@ -7,11 +7,14 @@ part of 'help_center.dart';
 class CreateHelpCenterRedirectRequest implements SdkJsonModel {
   /// The source URL to redirect. Must be an absolute URL within the help center's URL space.
   final String fromUrl;
+
   /// The locale of the target translation (e.g. `en`, `fr`). For article targets this selects the ArticleContent
   /// variant.
   final String locale;
+
   /// The type of the redirect target.
   final CreateHelpCenterRedirectRequestTargetType targetType;
+
   /// The unique identifier of the target article or collection. The target must be a member of the help center.
   final String targetId;
 
@@ -34,34 +37,47 @@ class CreateHelpCenterRedirectRequest implements SdkJsonModel {
     Object? locale = sdkOmittedValue,
     Object? targetType = sdkOmittedValue,
     Object? targetId = sdkOmittedValue,
-  }) => CreateHelpCenterRedirectRequest(
-    fromUrl: identical(fromUrl, sdkOmittedValue) ? this.fromUrl : fromUrl as String,
-    locale: identical(locale, sdkOmittedValue) ? this.locale : locale as String,
-    targetType: identical(
-      targetType,
-      sdkOmittedValue,
-    ) ? this.targetType : targetType as CreateHelpCenterRedirectRequestTargetType,
-    targetId: identical(targetId, sdkOmittedValue) ? this.targetId : targetId as String,
-  );
+  }) =>
+      CreateHelpCenterRedirectRequest(
+        fromUrl: identical(fromUrl, sdkOmittedValue)
+            ? this.fromUrl
+            : fromUrl as String,
+        locale:
+            identical(locale, sdkOmittedValue) ? this.locale : locale as String,
+        targetType: identical(
+          targetType,
+          sdkOmittedValue,
+        )
+            ? this.targetType
+            : targetType as CreateHelpCenterRedirectRequestTargetType,
+        targetId: identical(targetId, sdkOmittedValue)
+            ? this.targetId
+            : targetId as String,
+      );
 
   factory CreateHelpCenterRedirectRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateHelpCenterRedirectRequest(
-    fromUrl: sdkRequired<String>(json['from_url'] as String?, 'from_url'),
-    locale: sdkRequired<String>(json['locale'] as String?, 'locale'),
-    targetType: sdkRequired<CreateHelpCenterRedirectRequestTargetType>(
-      json['target_type'] != null
-        ? CreateHelpCenterRedirectRequestTargetType.fromJson(json['target_type'] as String)
-        : null,
-      'target_type',
-    ),
-    targetId: sdkRequired<String>(json['target_id'] as String?, 'target_id'),
-  ), json);
+      sdkKeepRawJson(
+          CreateHelpCenterRedirectRequest(
+            fromUrl:
+                sdkRequired<String>(json['from_url'] as String?, 'from_url'),
+            locale: sdkRequired<String>(json['locale'] as String?, 'locale'),
+            targetType: sdkRequired<CreateHelpCenterRedirectRequestTargetType>(
+              json['target_type'] != null
+                  ? CreateHelpCenterRedirectRequestTargetType.fromJson(
+                      json['target_type'] as String)
+                  : null,
+              'target_type',
+            ),
+            targetId:
+                sdkRequired<String>(json['target_id'] as String?, 'target_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from_url': fromUrl,
-    'locale': locale,
-    'target_type': targetType.toJson(),
-    'target_id': targetId,
-  };
+        'from_url': fromUrl,
+        'locale': locale,
+        'target_type': targetType.toJson(),
+        'target_id': targetId,
+      };
 }

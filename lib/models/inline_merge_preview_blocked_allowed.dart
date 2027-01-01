@@ -6,63 +6,77 @@ part of 'inline.dart';
 // Inline operation models
 /// Always false. The merge is not allowed.
 final class MergePreviewBlockedAllowed {
-
   final bool value;
 
   const MergePreviewBlockedAllowed._(this.value);
 
-  factory MergePreviewBlockedAllowed.fromJson(bool value) => MergePreviewBlockedAllowed._(value);
+  factory MergePreviewBlockedAllowed.fromJson(bool value) =>
+      MergePreviewBlockedAllowed._(value);
 
   static const false_ = MergePreviewBlockedAllowed._(false);
 
   bool toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MergePreviewBlockedAllowed && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MergePreviewBlockedAllowed && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A stable code identifying the reason. Branch on this value.
 final class MergePreviewReasonCode {
-
   final String value;
 
   const MergePreviewReasonCode._(this.value);
 
-  factory MergePreviewReasonCode.fromJson(String value) => MergePreviewReasonCode._(value);
+  factory MergePreviewReasonCode.fromJson(String value) =>
+      MergePreviewReasonCode._(value);
 
-  static const sourceSameAsTarget = MergePreviewReasonCode._('source_same_as_target');
-  static const invalidMergeRolePair = MergePreviewReasonCode._('invalid_merge_role_pair');
-  static const noSharedIdentifier = MergePreviewReasonCode._('no_shared_identifier');
+  static const sourceSameAsTarget =
+      MergePreviewReasonCode._('source_same_as_target');
+  static const invalidMergeRolePair =
+      MergePreviewReasonCode._('invalid_merge_role_pair');
+  static const noSharedIdentifier =
+      MergePreviewReasonCode._('no_shared_identifier');
   static const facebookUser = MergePreviewReasonCode._('facebook_user');
-  static const externalLeadChannelNotAllowed = MergePreviewReasonCode._('external_lead_channel_not_allowed');
+  static const externalLeadChannelNotAllowed =
+      MergePreviewReasonCode._('external_lead_channel_not_allowed');
   static const mailingList = MergePreviewReasonCode._('mailing_list');
-  static const whatsappDataCannotBeMerged = MergePreviewReasonCode._('whatsapp_data_cannot_be_merged');
-  static const telegramDataCannotBeMerged = MergePreviewReasonCode._('telegram_data_cannot_be_merged');
-  static const msTeamsDataCannotBeMerged = MergePreviewReasonCode._('ms_teams_data_cannot_be_merged');
-  static const phoneDataCannotBeMerged = MergePreviewReasonCode._('phone_data_cannot_be_merged');
+  static const whatsappDataCannotBeMerged =
+      MergePreviewReasonCode._('whatsapp_data_cannot_be_merged');
+  static const telegramDataCannotBeMerged =
+      MergePreviewReasonCode._('telegram_data_cannot_be_merged');
+  static const msTeamsDataCannotBeMerged =
+      MergePreviewReasonCode._('ms_teams_data_cannot_be_merged');
+  static const phoneDataCannotBeMerged =
+      MergePreviewReasonCode._('phone_data_cannot_be_merged');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MergePreviewReasonCode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MergePreviewReasonCode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of message that was sent. Can be email, inapp, facebook or twitter.
 final class MessageMessageType {
-
   final String value;
 
   const MessageMessageType._(this.value);
 
-  factory MessageMessageType.fromJson(String value) => MessageMessageType._(value);
+  factory MessageMessageType.fromJson(String value) =>
+      MessageMessageType._(value);
 
   static const email = MessageMessageType._('email');
   static const inapp = MessageMessageType._('inapp');
@@ -71,34 +85,40 @@ final class MessageMessageType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessageMessageType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessageMessageType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// An operator to allow boolean inspection between multiple fields.
 final class MultipleFilterSearchRequestOperator {
-
   final String value;
 
   const MultipleFilterSearchRequestOperator._(this.value);
 
-  factory MultipleFilterSearchRequestOperator.fromJson(String value) => MultipleFilterSearchRequestOperator._(value);
+  factory MultipleFilterSearchRequestOperator.fromJson(String value) =>
+      MultipleFilterSearchRequestOperator._(value);
 
   static const and = MultipleFilterSearchRequestOperator._('AND');
   static const or = MultipleFilterSearchRequestOperator._('OR');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MultipleFilterSearchRequestOperator && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MultipleFilterSearchRequestOperator && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of object.
@@ -107,14 +127,17 @@ enum NewsfeedType {
 
   static NewsfeedType fromJson(String value) {
     switch (value) {
-      case 'newsfeed': return NewsfeedType.newsfeed;
-      default: throw ArgumentError('Unknown NewsfeedType: $value');
+      case 'newsfeed':
+        return NewsfeedType.newsfeed;
+      default:
+        throw ArgumentError('Unknown NewsfeedType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case NewsfeedType.newsfeed: return 'newsfeed';
+      case NewsfeedType.newsfeed:
+        return 'newsfeed';
     }
   }
 
@@ -124,7 +147,6 @@ enum NewsfeedType {
 
 /// News items will not be visible to your users in the assigned newsfeeds until they are set live.
 final class NewsItemState {
-
   final String value;
 
   const NewsItemState._(this.value);
@@ -136,12 +158,15 @@ final class NewsItemState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is NewsItemState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is NewsItemState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of object.
@@ -150,14 +175,17 @@ enum NewsItemType {
 
   static NewsItemType fromJson(String value) {
     switch (value) {
-      case 'news-item': return NewsItemType.newsItem;
-      default: throw ArgumentError('Unknown NewsItemType: $value');
+      case 'news-item':
+        return NewsItemType.newsItem;
+      default:
+        throw ArgumentError('Unknown NewsItemType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case NewsItemType.newsItem: return 'news-item';
+      case NewsItemType.newsItem:
+        return 'news-item';
     }
   }
 
@@ -167,46 +195,53 @@ enum NewsItemType {
 
 /// News items will not be visible to your users in the assigned newsfeeds until they are set live.
 final class NewsItemRequestState {
-
   final String value;
 
   const NewsItemRequestState._(this.value);
 
-  factory NewsItemRequestState.fromJson(String value) => NewsItemRequestState._(value);
+  factory NewsItemRequestState.fromJson(String value) =>
+      NewsItemRequestState._(value);
 
   static const draft = NewsItemRequestState._('draft');
   static const live = NewsItemRequestState._('live');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is NewsItemRequestState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is NewsItemRequestState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// `closed` means the workspace is closed all day; `custom_hours` replaces the regular hours with `time_intervals`.
 final class OfficeHoursExceptionExceptionType {
-
   final String value;
 
   const OfficeHoursExceptionExceptionType._(this.value);
 
-  factory OfficeHoursExceptionExceptionType.fromJson(String value) => OfficeHoursExceptionExceptionType._(value);
+  factory OfficeHoursExceptionExceptionType.fromJson(String value) =>
+      OfficeHoursExceptionExceptionType._(value);
 
   static const closed = OfficeHoursExceptionExceptionType._('closed');
-  static const customHours = OfficeHoursExceptionExceptionType._('custom_hours');
+  static const customHours =
+      OfficeHoursExceptionExceptionType._('custom_hours');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OfficeHoursExceptionExceptionType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OfficeHoursExceptionExceptionType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum OpenConversationRequestMessageType {
@@ -214,14 +249,18 @@ enum OpenConversationRequestMessageType {
 
   static OpenConversationRequestMessageType fromJson(String value) {
     switch (value) {
-      case 'open': return OpenConversationRequestMessageType.open;
-      default: throw ArgumentError('Unknown OpenConversationRequestMessageType: $value');
+      case 'open':
+        return OpenConversationRequestMessageType.open;
+      default:
+        throw ArgumentError(
+            'Unknown OpenConversationRequestMessageType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case OpenConversationRequestMessageType.open: return 'open';
+      case OpenConversationRequestMessageType.open:
+        return 'open';
     }
   }
 
@@ -230,7 +269,6 @@ enum OpenConversationRequestMessageType {
 }
 
 final class PagesLinkType {
-
   final String value;
 
   const PagesLinkType._(this.value);
@@ -241,38 +279,43 @@ final class PagesLinkType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PagesLinkType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PagesLinkType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of object
 final class PaginatedResponseType {
-
   final String value;
 
   const PaginatedResponseType._(this.value);
 
-  factory PaginatedResponseType.fromJson(String value) => PaginatedResponseType._(value);
+  factory PaginatedResponseType.fromJson(String value) =>
+      PaginatedResponseType._(value);
 
   static const list = PaginatedResponseType._('list');
   static const conversationList = PaginatedResponseType._('conversation.list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PaginatedResponseType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PaginatedResponseType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PhoneSwitchType {
-
   final String value;
 
   const PhoneSwitchType._(this.value);
@@ -283,10 +326,13 @@ final class PhoneSwitchType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PhoneSwitchType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PhoneSwitchType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

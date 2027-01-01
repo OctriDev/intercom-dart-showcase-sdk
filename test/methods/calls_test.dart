@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/calls.dart' as calls_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,15 +12,19 @@ void main() {
   groupMethodTests('calls', (config) {
     test('collectFinVoiceCallByExternalId', () async {
       final example = MethodExample('collectFinVoiceCallByExternalId');
-      final actual = await calls_methods.collectFinVoiceCallByExternalId(config, externalId: 'external-1');
+      final actual = await calls_methods.collectFinVoiceCallByExternalId(config,
+          externalId: 'external-1');
       example.expectAnswer(actual);
     });
 
-    test('collectFinVoiceCallByExternalId answers 404 with its declared error body', () async {
+    test(
+        'collectFinVoiceCallByExternalId answers 404 with its declared error body',
+        () async {
       final example = MethodExample('collectFinVoiceCallByExternalId', '404');
       await example.expectError(
         404,
-        () => calls_methods.collectFinVoiceCallByExternalId(config, externalId: 'external-1'),
+        () => calls_methods.collectFinVoiceCallByExternalId(config,
+            externalId: 'external-1'),
       );
     });
 
@@ -29,36 +34,49 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('collectFinVoiceCallById answers 404 with its declared error body', () async {
+    test('collectFinVoiceCallById answers 404 with its declared error body',
+        () async {
       final example = MethodExample('collectFinVoiceCallById', '404');
-      await example.expectError(404, () => calls_methods.collectFinVoiceCallById(config, id: 1));
+      await example.expectError(
+          404, () => calls_methods.collectFinVoiceCallById(config, id: 1));
     });
 
     test('collectFinVoiceCallByPhoneNumber', () async {
       final example = MethodExample('collectFinVoiceCallByPhoneNumber');
-      final actual = await calls_methods.collectFinVoiceCallByPhoneNumber(config, phoneNumber: '+15555550100');
+      final actual = await calls_methods.collectFinVoiceCallByPhoneNumber(
+          config,
+          phoneNumber: '+15555550100');
       example.expectAnswer(actual);
     });
 
-    test('collectFinVoiceCallByPhoneNumber answers 401 with its declared error body', () async {
+    test(
+        'collectFinVoiceCallByPhoneNumber answers 401 with its declared error body',
+        () async {
       final example = MethodExample('collectFinVoiceCallByPhoneNumber', '401');
       await example.expectError(
         401,
-        () => calls_methods.collectFinVoiceCallByPhoneNumber(config, phoneNumber: '+15555550100'),
+        () => calls_methods.collectFinVoiceCallByPhoneNumber(config,
+            phoneNumber: '+15555550100'),
       );
     });
 
     test('collectFinVoiceCallsByConversationId', () async {
       final example = MethodExample('collectFinVoiceCallsByConversationId');
-      final actual = await calls_methods.collectFinVoiceCallsByConversationId(config, conversationId: 'conversation-1');
+      final actual = await calls_methods.collectFinVoiceCallsByConversationId(
+          config,
+          conversationId: 'conversation-1');
       example.expectAnswer(actual);
     });
 
-    test('collectFinVoiceCallsByConversationId answers 401 with its declared error body', () async {
-      final example = MethodExample('collectFinVoiceCallsByConversationId', '401');
+    test(
+        'collectFinVoiceCallsByConversationId answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('collectFinVoiceCallsByConversationId', '401');
       await example.expectError(
         401,
-        () => calls_methods.collectFinVoiceCallsByConversationId(config, conversationId: 'conversation-1'),
+        () => calls_methods.collectFinVoiceCallsByConversationId(config,
+            conversationId: 'conversation-1'),
       );
     });
 
@@ -77,7 +95,10 @@ void main() {
       final example = MethodExample('listCalls', '401');
       await example.expectError(
         401,
-        () => calls_methods.listCalls(config, page: 1, perPage: 25, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => calls_methods.listCalls(config,
+            page: 1,
+            perPage: 25,
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -91,7 +112,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listCallsWithTranscripts answers 400 with its declared error body', () async {
+    test('listCallsWithTranscripts answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listCallsWithTranscripts', '400');
       await example.expectError(
         400,
@@ -115,7 +137,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('registerFinVoiceCall answers 400 with its declared error body', () async {
+    test('registerFinVoiceCall answers 400 with its declared error body',
+        () async {
       final example = MethodExample('registerFinVoiceCall', '400');
       await example.expectError(
         400,
@@ -143,7 +166,9 @@ void main() {
       final example = MethodExample('showCall', '401');
       await example.expectError(
         401,
-        () => calls_methods.showCall(config, callId: 'call-1', intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => calls_methods.showCall(config,
+            callId: 'call-1',
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -157,7 +182,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('showCallTranscript answers 404 with its declared error body', () async {
+    test('showCallTranscript answers 404 with its declared error body',
+        () async {
       final example = MethodExample('showCallTranscript', '404');
       await example.expectError(
         404,

@@ -7,90 +7,119 @@ sealed class CreateConversationAttributeRequest extends SdkUnion {
   const CreateConversationAttributeRequest();
   factory CreateConversationAttributeRequest.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      final closest = sdkClosestMember<CreateConversationAttributeRequest>(json, [
-        () => CreateConversationAttributeRequestString(CreateConversationAttributeStringRequest.fromJson(json)),
-        () => CreateConversationAttributeRequestInteger(CreateConversationAttributeIntegerRequest.fromJson(json)),
-        () => CreateConversationAttributeRequestList(CreateConversationAttributeListRequest.fromJson(json)),
-        () => CreateConversationAttributeRequestDecimal(CreateConversationAttributeDecimalRequest.fromJson(json)),
-        () => CreateConversationAttributeRequestBoolean(CreateConversationAttributeBooleanRequest.fromJson(json)),
-        () => CreateConversationAttributeRequestDatetime(CreateConversationAttributeDatetimeRequest.fromJson(json)),
+      final closest =
+          sdkClosestMember<CreateConversationAttributeRequest>(json, [
+        () => CreateConversationAttributeRequestString(
+            CreateConversationAttributeStringRequest.fromJson(json)),
+        () => CreateConversationAttributeRequestInteger(
+            CreateConversationAttributeIntegerRequest.fromJson(json)),
+        () => CreateConversationAttributeRequestList(
+            CreateConversationAttributeListRequest.fromJson(json)),
+        () => CreateConversationAttributeRequestDecimal(
+            CreateConversationAttributeDecimalRequest.fromJson(json)),
+        () => CreateConversationAttributeRequestBoolean(
+            CreateConversationAttributeBooleanRequest.fromJson(json)),
+        () => CreateConversationAttributeRequestDatetime(
+            CreateConversationAttributeDatetimeRequest.fromJson(json)),
         () => CreateConversationAttributeRequestRelationship(
-          CreateConversationAttributeRelationshipRequest.fromJson(json)
-        ),
-        () => CreateConversationAttributeRequestFiles(CreateConversationAttributeFilesRequest.fromJson(json)),
+            CreateConversationAttributeRelationshipRequest.fromJson(json)),
+        () => CreateConversationAttributeRequestFiles(
+            CreateConversationAttributeFilesRequest.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["data_type"] is String && !const {
-        "string",
-        "integer",
-        "list",
-        "decimal",
-        "boolean",
-        "datetime",
-        "relationship",
-        "files",
-      }.contains(json["data_type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["data_type"] is String &&
+        !const {
+          "string",
+          "integer",
+          "list",
+          "decimal",
+          "boolean",
+          "datetime",
+          "relationship",
+          "files",
+        }.contains(json["data_type"])) {
       return UnknownCreateConversationAttributeRequest(json);
     }
-    throw FormatException("No variant matched for CreateConversationAttributeRequest");
+    throw FormatException(
+        "No variant matched for CreateConversationAttributeRequest");
   }
 }
 
-final class CreateConversationAttributeRequestString extends CreateConversationAttributeRequest {
+final class CreateConversationAttributeRequestString
+    extends CreateConversationAttributeRequest {
   final CreateConversationAttributeStringRequest value;
   const CreateConversationAttributeRequestString(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateConversationAttributeRequestInteger extends CreateConversationAttributeRequest {
+final class CreateConversationAttributeRequestInteger
+    extends CreateConversationAttributeRequest {
   final CreateConversationAttributeIntegerRequest value;
   const CreateConversationAttributeRequestInteger(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateConversationAttributeRequestList extends CreateConversationAttributeRequest {
+final class CreateConversationAttributeRequestList
+    extends CreateConversationAttributeRequest {
   final CreateConversationAttributeListRequest value;
   const CreateConversationAttributeRequestList(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateConversationAttributeRequestDecimal extends CreateConversationAttributeRequest {
+final class CreateConversationAttributeRequestDecimal
+    extends CreateConversationAttributeRequest {
   final CreateConversationAttributeDecimalRequest value;
   const CreateConversationAttributeRequestDecimal(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateConversationAttributeRequestBoolean extends CreateConversationAttributeRequest {
+final class CreateConversationAttributeRequestBoolean
+    extends CreateConversationAttributeRequest {
   final CreateConversationAttributeBooleanRequest value;
   const CreateConversationAttributeRequestBoolean(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateConversationAttributeRequestDatetime extends CreateConversationAttributeRequest {
+final class CreateConversationAttributeRequestDatetime
+    extends CreateConversationAttributeRequest {
   final CreateConversationAttributeDatetimeRequest value;
   const CreateConversationAttributeRequestDatetime(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateConversationAttributeRequestRelationship extends CreateConversationAttributeRequest {
+final class CreateConversationAttributeRequestRelationship
+    extends CreateConversationAttributeRequest {
   final CreateConversationAttributeRelationshipRequest value;
   const CreateConversationAttributeRequestRelationship(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CreateConversationAttributeRequestFiles extends CreateConversationAttributeRequest {
+final class CreateConversationAttributeRequestFiles
+    extends CreateConversationAttributeRequest {
   final CreateConversationAttributeFilesRequest value;
   const CreateConversationAttributeRequestFiles(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [CreateConversationAttributeRequest] whose `data_type` names no branch this SDK knows, kept as received.
-final class UnknownCreateConversationAttributeRequest extends CreateConversationAttributeRequest {
+final class UnknownCreateConversationAttributeRequest
+    extends CreateConversationAttributeRequest {
   final Map<String, dynamic> raw;
   const UnknownCreateConversationAttributeRequest(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

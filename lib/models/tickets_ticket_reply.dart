@@ -10,47 +10,67 @@ class TicketReplyTranslations implements SdkJsonModel {
   final String original;
   final Map<String, dynamic> additionalProperties;
 
-  const TicketReplyTranslations({required this.original, this.additionalProperties = const <String, dynamic>{}});
+  const TicketReplyTranslations(
+      {required this.original,
+      this.additionalProperties = const <String, dynamic>{}});
 
   TicketReplyTranslations Function({String original}) get copyWith => _copyWith;
 
-  TicketReplyTranslations _copyWith({Object? original = sdkOmittedValue}) => TicketReplyTranslations(
-    original: identical(original, sdkOmittedValue) ? this.original : original as String,
-    additionalProperties: additionalProperties,
-  );
+  TicketReplyTranslations _copyWith({Object? original = sdkOmittedValue}) =>
+      TicketReplyTranslations(
+        original: identical(original, sdkOmittedValue)
+            ? this.original
+            : original as String,
+        additionalProperties: additionalProperties,
+      );
 
-  factory TicketReplyTranslations.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TicketReplyTranslations(
-    original: sdkRequired<String>(json['original'] as String?, 'original'),
-    additionalProperties: Map.of(json)..removeWhere((key, _) => const <String>{'original'}.contains(key)),
-  ), json);
+  factory TicketReplyTranslations.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TicketReplyTranslations(
+            original:
+                sdkRequired<String>(json['original'] as String?, 'original'),
+            additionalProperties: Map.of(json)
+              ..removeWhere(
+                  (key, _) => const <String>{'original'}.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-    'original': original,
-  };
+        ...additionalProperties,
+        'original': original,
+      };
 }
 
 /// A Ticket Part representing a note, comment, or quick_reply on a ticket
 class TicketReply implements SdkJsonModel {
   /// Always ticket_part
   final TicketReplyType? type;
+
   /// The id representing the part.
   final String? id;
+
   /// Type of the part
   final TicketReplyPartType? partType;
+
   /// The message body, which may contain HTML.
   final String? body;
+
   /// The time the note was created.
   final int? createdAt;
+
   /// The last time the note was updated.
   final int? updatedAt;
+
   /// The author that wrote or triggered the part. Can be a bot, admin, team or user.
   final TicketPartAuthor? author;
+
   /// A list of attachments for the part.
   final List<PartAttachment>? attachments;
+
   /// Whether or not the ticket part has been redacted.
   final bool? redacted;
+
   /// A map of the reply text keyed by locale code. Backs the `ticket.admin.replied.translated` webhook topic.
   /// `original` holds the locale code the reply was written in; every other key holds the reply translated into that
   /// locale.
@@ -93,50 +113,77 @@ class TicketReply implements SdkJsonModel {
     Object? attachments = sdkOmittedValue,
     Object? redacted = sdkOmittedValue,
     Object? translations = sdkOmittedValue,
-  }) => TicketReply(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TicketReplyType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    partType: identical(partType, sdkOmittedValue) ? this.partType : partType as TicketReplyPartType?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    author: identical(author, sdkOmittedValue) ? this.author : author as TicketPartAuthor?,
-    attachments: identical(attachments, sdkOmittedValue) ? this.attachments : attachments as List<PartAttachment>?,
-    redacted: identical(redacted, sdkOmittedValue) ? this.redacted : redacted as bool?,
-    translations: identical(
-      translations,
-      sdkOmittedValue,
-    ) ? this.translations : translations as TicketReplyTranslations?,
-  );
+  }) =>
+      TicketReply(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TicketReplyType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        partType: identical(partType, sdkOmittedValue)
+            ? this.partType
+            : partType as TicketReplyPartType?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        author: identical(author, sdkOmittedValue)
+            ? this.author
+            : author as TicketPartAuthor?,
+        attachments: identical(attachments, sdkOmittedValue)
+            ? this.attachments
+            : attachments as List<PartAttachment>?,
+        redacted: identical(redacted, sdkOmittedValue)
+            ? this.redacted
+            : redacted as bool?,
+        translations: identical(
+          translations,
+          sdkOmittedValue,
+        )
+            ? this.translations
+            : translations as TicketReplyTranslations?,
+      );
 
-  factory TicketReply.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TicketReply(
-    type: json['type'] != null ? TicketReplyType.fromJson(json['type'] as String) : null,
-    id: json['id'] as String?,
-    partType: json['part_type'] != null ? TicketReplyPartType.fromJson(json['part_type'] as String) : null,
-    body: json['body'] as String?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    author: json['author'] != null ? TicketPartAuthor.fromJson(json['author'] as Map<String, dynamic>) : null,
-    attachments: (json['attachments'] as List?)?.map(
-      (e) => PartAttachment.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    redacted: json['redacted'] as bool?,
-    translations: json['translations'] != null ? TicketReplyTranslations.fromJson(
-      json['translations'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory TicketReply.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TicketReply(
+        type: json['type'] != null
+            ? TicketReplyType.fromJson(json['type'] as String)
+            : null,
+        id: json['id'] as String?,
+        partType: json['part_type'] != null
+            ? TicketReplyPartType.fromJson(json['part_type'] as String)
+            : null,
+        body: json['body'] as String?,
+        createdAt: (json['created_at'] as num?)?.toInt(),
+        updatedAt: (json['updated_at'] as num?)?.toInt(),
+        author: json['author'] != null
+            ? TicketPartAuthor.fromJson(json['author'] as Map<String, dynamic>)
+            : null,
+        attachments: (json['attachments'] as List?)
+            ?.map((e) => PartAttachment.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        redacted: json['redacted'] as bool?,
+        translations: json['translations'] != null
+            ? TicketReplyTranslations.fromJson(
+                json['translations'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (partType case final value?) 'part_type': value.toJson(),
-    if (body case final value?) 'body': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (author case final value?) 'author': value.toJson(),
-    if (attachments case final value?) 'attachments': value.map((item) => item.toJson()).toList(),
-    if (redacted case final value?) 'redacted': value,
-    if (translations case final value?) 'translations': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (partType case final value?) 'part_type': value.toJson(),
+        if (body case final value?) 'body': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (author case final value?) 'author': value.toJson(),
+        if (attachments case final value?)
+          'attachments': value.map((item) => item.toJson()).toList(),
+        if (redacted case final value?) 'redacted': value,
+        if (translations case final value?) 'translations': value.toJson(),
+      };
 }

@@ -10,24 +10,32 @@ class MergeConversationsRequest implements SdkJsonModel {
 
   const MergeConversationsRequest({required this.mergeIntoConversationId});
 
-  MergeConversationsRequest Function({int mergeIntoConversationId}) get copyWith => _copyWith;
+  MergeConversationsRequest Function({int mergeIntoConversationId})
+      get copyWith => _copyWith;
 
-  MergeConversationsRequest _copyWith({Object? mergeIntoConversationId = sdkOmittedValue}) => MergeConversationsRequest(
-    mergeIntoConversationId: identical(
-      mergeIntoConversationId,
-      sdkOmittedValue,
-    ) ? this.mergeIntoConversationId : mergeIntoConversationId as int,
-  );
+  MergeConversationsRequest _copyWith(
+          {Object? mergeIntoConversationId = sdkOmittedValue}) =>
+      MergeConversationsRequest(
+        mergeIntoConversationId: identical(
+          mergeIntoConversationId,
+          sdkOmittedValue,
+        )
+            ? this.mergeIntoConversationId
+            : mergeIntoConversationId as int,
+      );
 
-  factory MergeConversationsRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MergeConversationsRequest(
-    mergeIntoConversationId: sdkRequired<int>(
-      (json['merge_into_conversation_id'] as num?)?.toInt(),
-      'merge_into_conversation_id',
-    ),
-  ), json);
+  factory MergeConversationsRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MergeConversationsRequest(
+            mergeIntoConversationId: sdkRequired<int>(
+              (json['merge_into_conversation_id'] as num?)?.toInt(),
+              'merge_into_conversation_id',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'merge_into_conversation_id': mergeIntoConversationId,
-  };
+        'merge_into_conversation_id': mergeIntoConversationId,
+      };
 }

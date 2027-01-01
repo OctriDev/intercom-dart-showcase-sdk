@@ -7,29 +7,45 @@ part of 'companies.dart';
 class CompanyAttachedSegments implements SdkJsonModel {
   /// The type of object - `list`
   final CompanyAttachedSegmentsType? type;
+
   /// An array containing Segment Objects
   final List<Segment>? data;
 
   const CompanyAttachedSegments({this.type, this.data});
 
-  CompanyAttachedSegments Function({CompanyAttachedSegmentsType? type, List<Segment>? data}) get copyWith => _copyWith;
+  CompanyAttachedSegments Function(
+      {CompanyAttachedSegmentsType? type,
+      List<Segment>? data}) get copyWith => _copyWith;
 
   CompanyAttachedSegments _copyWith({
     Object? type = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => CompanyAttachedSegments(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CompanyAttachedSegmentsType?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<Segment>?,
-  );
+  }) =>
+      CompanyAttachedSegments(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CompanyAttachedSegmentsType?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<Segment>?,
+      );
 
-  factory CompanyAttachedSegments.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CompanyAttachedSegments(
-    type: json['type'] != null ? CompanyAttachedSegmentsType.fromJson(json['type'] as String) : null,
-    data: (json['data'] as List?)?.map((e) => Segment.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory CompanyAttachedSegments.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CompanyAttachedSegments(
+            type: json['type'] != null
+                ? CompanyAttachedSegmentsType.fromJson(json['type'] as String)
+                : null,
+            data: (json['data'] as List?)
+                ?.map((e) => Segment.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

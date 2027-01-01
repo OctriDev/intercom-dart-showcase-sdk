@@ -27,11 +27,15 @@ Future<AudienceList> listAudiences(ClientConfig config,
   return (await sdkRequest<AudienceList>('GET', '/audiences',
           config: config,
           query: {'page': page, 'per_page': perPage},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listAudiences',
-          fromJsonRaw: (value) => AudienceList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AudienceList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -43,28 +47,28 @@ Future<AudienceList> listAudiences(ClientConfig config,
 /// [page] The page of results to fetch. Defaults to first page.
 /// [perPage] The number of results to return per page. Defaults to 50. Maximum
 ///   is 50.
-Stream<Audience> listAudiencesPaginated(
-  ClientConfig config,
-  {int? page, int? perPage, IntercomVersion? intercomVersion, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listAudiencesPages(
-      config,
-      page: page,
-      perPage: perPage,
-      intercomVersion: intercomVersion,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<Audience> listAudiencesPaginated(ClientConfig config,
+    {int? page,
+    int? perPage,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listAudiencesPages(
+    config,
+    page: page,
+    perPage: perPage,
+    intercomVersion: intercomVersion,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listAudiencesPaginated], each with the answer it came in.
-Stream<SdkPage<AudienceList, Audience>> listAudiencesPages(
-  ClientConfig config,
-  {int? page, int? perPage, IntercomVersion? intercomVersion, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<AudienceList, Audience>> listAudiencesPages(ClientConfig config,
+    {int? page,
+    int? perPage,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async* {
   var sdkPageNumber = page ?? 1;
   while (true) {
     final sdkPage = await listAudiences(
@@ -77,7 +81,8 @@ Stream<SdkPage<AudienceList, Audience>> listAudiencesPages(
     final sdkItems = sdkPage.data ?? [];
     if (sdkItems.isEmpty) return;
     final sdkNext = sdkPageNumber + 1;
-    final sdkHasMore = sdkPage.totalPages == null || sdkNext <= sdkPage.totalPages!;
+    final sdkHasMore =
+        sdkPage.totalPages == null || sdkNext <= sdkPage.totalPages!;
     yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
     if (!sdkHasMore) return;
     sdkPageNumber = sdkNext;
@@ -108,9 +113,11 @@ Future<Audience> createAudience(ClientConfig config,
             'predicates': SdkUtils.optional(predicates),
             'role_predicates': SdkUtils.optional(rolePredicates)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createAudience',
-          fromJsonRaw: (value) => Audience.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Audience.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -132,14 +139,16 @@ Future<Audience> retrieveAudience(ClientConfig config,
   return (await sdkRequest<Audience>(
           'GET', '/audiences/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveAudience',
-          fromJsonRaw: (value) => Audience.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Audience.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -169,9 +178,11 @@ Future<Audience> updateAudience(ClientConfig config,
             'predicates': SdkUtils.optional(predicates),
             'role_predicates': SdkUtils.optional(rolePredicates)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateAudience',
-          fromJsonRaw: (value) => Audience.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Audience.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -195,12 +206,13 @@ Future<void> deleteAudience(ClientConfig config,
           'DELETE', '/audiences/${SdkUtils.pathSegment('id', id)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteAudience',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

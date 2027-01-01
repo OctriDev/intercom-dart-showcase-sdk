@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_intercom/octridev_intercom.dart';
-import 'package:octridev_intercom/methods/ticket_type_attributes.dart' as ticket_type_attributes_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_intercom/methods/ticket_type_attributes.dart'
+    as ticket_type_attributes_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('ticket_type_attributes', (config) {
     test('createTicketTypeAttribute', () async {
       final example = MethodExample('createTicketTypeAttribute');
-      final actual = await ticket_type_attributes_methods.createTicketTypeAttribute(
+      final actual =
+          await ticket_type_attributes_methods.createTicketTypeAttribute(
         config,
         ticketTypeId: 'ticket_type-1',
         name: 'Attribute Title',
@@ -29,7 +32,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createTicketTypeAttribute answers 401 with its declared error body', () async {
+    test('createTicketTypeAttribute answers 401 with its declared error body',
+        () async {
       final example = MethodExample('createTicketTypeAttribute', '401');
       await example.expectError(
         401,
@@ -53,7 +57,8 @@ void main() {
 
     test('updateTicketTypeAttribute', () async {
       final example = MethodExample('updateTicketTypeAttribute');
-      final actual = await ticket_type_attributes_methods.updateTicketTypeAttribute(
+      final actual =
+          await ticket_type_attributes_methods.updateTicketTypeAttribute(
         config,
         ticketTypeId: 'ticket_type-1',
         attributeId: 'attribute-1',
@@ -72,7 +77,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateTicketTypeAttribute answers 401 with its declared error body', () async {
+    test('updateTicketTypeAttribute answers 401 with its declared error body',
+        () async {
       final example = MethodExample('updateTicketTypeAttribute', '401');
       await example.expectError(
         401,

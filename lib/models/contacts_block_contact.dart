@@ -7,10 +7,13 @@ part of 'contacts.dart';
 class ContactBlocked implements SdkJsonModel {
   /// always contact
   final ContactBlockedType? type;
+
   /// The unique identifier for the contact which is given by Intercom.
   final String? id;
+
   /// The unique identifier for the contact which is provided by the Client.
   final String? externalId;
+
   /// Always true.
   final bool? blocked;
 
@@ -28,25 +31,36 @@ class ContactBlocked implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? externalId = sdkOmittedValue,
     Object? blocked = sdkOmittedValue,
-  }) => ContactBlocked(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContactBlockedType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    externalId: identical(externalId, sdkOmittedValue) ? this.externalId : externalId as String?,
-    blocked: identical(blocked, sdkOmittedValue) ? this.blocked : blocked as bool?,
-  );
+  }) =>
+      ContactBlocked(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContactBlockedType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        externalId: identical(externalId, sdkOmittedValue)
+            ? this.externalId
+            : externalId as String?,
+        blocked: identical(blocked, sdkOmittedValue)
+            ? this.blocked
+            : blocked as bool?,
+      );
 
-  factory ContactBlocked.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactBlocked(
-    type: json['type'] != null ? ContactBlockedType.fromJson(json['type'] as String) : null,
-    id: json['id'] as String?,
-    externalId: json['external_id'] as String?,
-    blocked: json['blocked'] as bool?,
-  ), json);
+  factory ContactBlocked.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ContactBlocked(
+        type: json['type'] != null
+            ? ContactBlockedType.fromJson(json['type'] as String)
+            : null,
+        id: json['id'] as String?,
+        externalId: json['external_id'] as String?,
+        blocked: json['blocked'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (externalId case final value?) 'external_id': value,
-    if (blocked case final value?) 'blocked': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (externalId case final value?) 'external_id': value,
+        if (blocked case final value?) 'blocked': value,
+      };
 }

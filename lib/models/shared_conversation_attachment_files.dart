@@ -7,35 +7,46 @@ part of 'shared_conversation.dart';
 class ConversationAttachmentFiles implements SdkJsonModel {
   /// The content type of the file
   final String? contentType;
+
   /// The base64 encoded file data.
   final String? data;
+
   /// The name of the file.
   final String? name;
 
   const ConversationAttachmentFiles({this.contentType, this.data, this.name});
 
-  ConversationAttachmentFiles Function({String? contentType, String? data, String? name}) get copyWith => _copyWith;
+  ConversationAttachmentFiles Function(
+      {String? contentType,
+      String? data,
+      String? name}) get copyWith => _copyWith;
 
   ConversationAttachmentFiles _copyWith({
     Object? contentType = sdkOmittedValue,
     Object? data = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => ConversationAttachmentFiles(
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      ConversationAttachmentFiles(
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String?,
+        data: identical(data, sdkOmittedValue) ? this.data : data as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory ConversationAttachmentFiles.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConversationAttachmentFiles(
-    contentType: json['content_type'] as String?,
-    data: json['data'] as String?,
-    name: json['name'] as String?,
-  ), json);
+  factory ConversationAttachmentFiles.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationAttachmentFiles(
+            contentType: json['content_type'] as String?,
+            data: json['data'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (contentType case final value?) 'content_type': value,
-    if (data case final value?) 'data': value,
-    if (name case final value?) 'name': value,
-  };
+        if (contentType case final value?) 'content_type': value,
+        if (data case final value?) 'data': value,
+        if (name case final value?) 'name': value,
+      };
 }

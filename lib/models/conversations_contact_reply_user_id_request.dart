@@ -6,49 +6,62 @@ part of 'conversations.dart';
 class ContactReplyUserIdRequestReplyOptionsItem implements SdkJsonModel {
   /// The text of the chosen reply option.
   final String text;
+
   /// The unique identifier for the quick reply option selected.
   final String uuid;
 
-  const ContactReplyUserIdRequestReplyOptionsItem({required this.text, required this.uuid});
+  const ContactReplyUserIdRequestReplyOptionsItem(
+      {required this.text, required this.uuid});
 
-  ContactReplyUserIdRequestReplyOptionsItem Function({String text, String uuid}) get copyWith => _copyWith;
+  ContactReplyUserIdRequestReplyOptionsItem Function({String text, String uuid})
+      get copyWith => _copyWith;
 
   ContactReplyUserIdRequestReplyOptionsItem _copyWith({
     Object? text = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ContactReplyUserIdRequestReplyOptionsItem(
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String,
-  );
+  }) =>
+      ContactReplyUserIdRequestReplyOptionsItem(
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String,
+      );
 
-  factory ContactReplyUserIdRequestReplyOptionsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ContactReplyUserIdRequestReplyOptionsItem(
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-    uuid: sdkRequired<String>(json['uuid'] as String?, 'uuid'),
-  ), json);
+  factory ContactReplyUserIdRequestReplyOptionsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContactReplyUserIdRequestReplyOptionsItem(
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+            uuid: sdkRequired<String>(json['uuid'] as String?, 'uuid'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'text': text,
-    'uuid': uuid,
-  };
+        'text': text,
+        'uuid': uuid,
+      };
 }
 
 /// Payload of the request to reply on behalf of a contact using their `user_id`
 class ContactReplyUserIdRequest implements SdkJsonModel {
   final ContactReplyUserIdRequestMessageType messageType;
   final ContactReplyUserIdRequestType type;
+
   /// The text body of the comment.
   final String body;
+
   /// The time the reply was created. If not provided, the current time will be used.
   final int? createdAt;
+
   /// A list of image URLs that will be added as attachments. You can include up to 10 URLs.
   final List<String>? attachmentUrls;
+
   /// The quick reply selection the contact wishes to respond with. These map to buttons displayed in the Messenger UI
   /// if sent by a bot, or the reply options sent by an Admin via the API.
   final List<ContactReplyUserIdRequestReplyOptionsItem>? replyOptions;
+
   /// The external_id you have defined for the contact.
   final String userId;
+
   /// A list of files that will be added as attachments. You can include up to 10 files.
   final List<ConversationAttachmentFiles>? attachmentFiles;
 
@@ -83,58 +96,85 @@ class ContactReplyUserIdRequest implements SdkJsonModel {
     Object? replyOptions = sdkOmittedValue,
     Object? userId = sdkOmittedValue,
     Object? attachmentFiles = sdkOmittedValue,
-  }) => ContactReplyUserIdRequest(
-    messageType: identical(
-      messageType,
-      sdkOmittedValue,
-    ) ? this.messageType : messageType as ContactReplyUserIdRequestMessageType,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContactReplyUserIdRequestType,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    attachmentUrls: identical(attachmentUrls, sdkOmittedValue) ? this.attachmentUrls : attachmentUrls as List<String>?,
-    replyOptions: identical(
-      replyOptions,
-      sdkOmittedValue,
-    ) ? this.replyOptions : replyOptions as List<ContactReplyUserIdRequestReplyOptionsItem>?,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String,
-    attachmentFiles: identical(
-      attachmentFiles,
-      sdkOmittedValue,
-    ) ? this.attachmentFiles : attachmentFiles as List<ConversationAttachmentFiles>?,
-  );
+  }) =>
+      ContactReplyUserIdRequest(
+        messageType: identical(
+          messageType,
+          sdkOmittedValue,
+        )
+            ? this.messageType
+            : messageType as ContactReplyUserIdRequestMessageType,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContactReplyUserIdRequestType,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        attachmentUrls: identical(attachmentUrls, sdkOmittedValue)
+            ? this.attachmentUrls
+            : attachmentUrls as List<String>?,
+        replyOptions: identical(
+          replyOptions,
+          sdkOmittedValue,
+        )
+            ? this.replyOptions
+            : replyOptions as List<ContactReplyUserIdRequestReplyOptionsItem>?,
+        userId:
+            identical(userId, sdkOmittedValue) ? this.userId : userId as String,
+        attachmentFiles: identical(
+          attachmentFiles,
+          sdkOmittedValue,
+        )
+            ? this.attachmentFiles
+            : attachmentFiles as List<ConversationAttachmentFiles>?,
+      );
 
-  factory ContactReplyUserIdRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactReplyUserIdRequest(
-    messageType: sdkRequired<ContactReplyUserIdRequestMessageType>(
-      json['message_type'] != null
-        ? ContactReplyUserIdRequestMessageType.fromJson(json['message_type'] as String)
-        : null,
-      'message_type',
-    ),
-    type: sdkRequired<ContactReplyUserIdRequestType>(
-      json['type'] != null ? ContactReplyUserIdRequestType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    attachmentUrls: (json['attachment_urls'] as List?)?.map((e) => e as String).toList(),
-    replyOptions: (json['reply_options'] as List?)?.map(
-      (e) => ContactReplyUserIdRequestReplyOptionsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
-    attachmentFiles: (json['attachment_files'] as List?)?.map(
-      (e) => ConversationAttachmentFiles.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ContactReplyUserIdRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContactReplyUserIdRequest(
+            messageType: sdkRequired<ContactReplyUserIdRequestMessageType>(
+              json['message_type'] != null
+                  ? ContactReplyUserIdRequestMessageType.fromJson(
+                      json['message_type'] as String)
+                  : null,
+              'message_type',
+            ),
+            type: sdkRequired<ContactReplyUserIdRequestType>(
+              json['type'] != null
+                  ? ContactReplyUserIdRequestType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            body: sdkRequired<String>(json['body'] as String?, 'body'),
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            attachmentUrls: (json['attachment_urls'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            replyOptions: (json['reply_options'] as List?)
+                ?.map((e) => ContactReplyUserIdRequestReplyOptionsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
+            attachmentFiles: (json['attachment_files'] as List?)
+                ?.map((e) => ConversationAttachmentFiles.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'message_type': messageType.toJson(),
-    'type': type.toJson(),
-    'body': body,
-    if (createdAt case final value?) 'created_at': value,
-    if (attachmentUrls case final value?) 'attachment_urls': value,
-    if (replyOptions case final value?) 'reply_options': value.map((item) => item.toJson()).toList(),
-    'user_id': userId,
-    if (attachmentFiles case final value?) 'attachment_files': value.map((item) => item.toJson()).toList(),
-  };
+        'message_type': messageType.toJson(),
+        'type': type.toJson(),
+        'body': body,
+        if (createdAt case final value?) 'created_at': value,
+        if (attachmentUrls case final value?) 'attachment_urls': value,
+        if (replyOptions case final value?)
+          'reply_options': value.map((item) => item.toJson()).toList(),
+        'user_id': userId,
+        if (attachmentFiles case final value?)
+          'attachment_files': value.map((item) => item.toJson()).toList(),
+      };
 }

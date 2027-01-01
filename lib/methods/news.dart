@@ -14,11 +14,15 @@ Future<PaginatedResponse> listNewsItems(ClientConfig config,
     {IntercomVersion? intercomVersion, RequestOptions? requestOptions}) async {
   return (await sdkRequest<PaginatedResponse>('GET', '/news/news_items',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listNewsItems',
-          fromJsonRaw: (value) => PaginatedResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PaginatedResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -64,11 +68,15 @@ Future<NewsItem> createNewsItem(ClientConfig config,
             'reactions': SdkUtils.optional(reactions),
             'newsfeed_assignments': SdkUtils.optional(newsfeedAssignments)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createNewsItem',
-          fromJsonRaw: (value) => NewsItem.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NewsItem.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -86,14 +94,16 @@ Future<NewsItem> retrieveNewsItem(ClientConfig config,
   return (await sdkRequest<NewsItem>('GET',
           '/news/news_items/${SdkUtils.pathSegment('news_item_id', newsItemId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveNewsItem',
-          fromJsonRaw: (value) => NewsItem.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NewsItem.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -141,9 +151,11 @@ Future<NewsItem> updateNewsItem(ClientConfig config,
             'reactions': SdkUtils.optional(reactions),
             'newsfeed_assignments': SdkUtils.optional(newsfeedAssignments)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateNewsItem',
-          fromJsonRaw: (value) => NewsItem.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NewsItem.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -166,14 +178,16 @@ Future<DeletedObject> deleteNewsItem(ClientConfig config,
   return (await sdkRequest<DeletedObject>('DELETE',
           '/news/news_items/${SdkUtils.pathSegment('news_item_id', newsItemId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteNewsItem',
-          fromJsonRaw: (value) => DeletedObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeletedObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -188,15 +202,20 @@ Future<PaginatedResponse> listLiveNewsfeedItems(ClientConfig config,
     {required String newsfeedId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PaginatedResponse>('GET',
+  return (await sdkRequest<PaginatedResponse>(
+          'GET',
           '/news/newsfeeds/${SdkUtils.pathSegment('newsfeed_id', newsfeedId)}'
               '/items',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listLiveNewsfeedItems',
-          fromJsonRaw: (value) => PaginatedResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PaginatedResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -208,11 +227,15 @@ Future<PaginatedResponse> listNewsfeeds(ClientConfig config,
     {IntercomVersion? intercomVersion, RequestOptions? requestOptions}) async {
   return (await sdkRequest<PaginatedResponse>('GET', '/news/newsfeeds',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listNewsfeeds',
-          fromJsonRaw: (value) => PaginatedResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PaginatedResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -230,10 +253,14 @@ Future<Newsfeed> retrieveNewsfeed(ClientConfig config,
   return (await sdkRequest<Newsfeed>('GET',
           '/news/newsfeeds/${SdkUtils.pathSegment('newsfeed_id', newsfeedId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveNewsfeed',
-          fromJsonRaw: (value) => Newsfeed.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Newsfeed.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }

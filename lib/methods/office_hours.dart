@@ -20,19 +20,22 @@ Future<OfficeHoursException> getOfficeHoursException(ClientConfig config,
     required String id,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OfficeHoursException>('GET',
+  return (await sdkRequest<OfficeHoursException>(
+          'GET',
           '/office_hours_schedules'
               '/${SdkUtils.pathSegment('office_hours_schedule_id', officeHoursScheduleId)}'
               '/office_hours_exceptions/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'getOfficeHoursException',
-          fromJsonRaw: (value) => OfficeHoursException.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OfficeHoursException.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -65,7 +68,8 @@ Future<OfficeHoursException> updateOfficeHoursException(ClientConfig config,
     sdkValidateDate('exception_date', exceptionDate);
   }
 
-  return (await sdkRequest<OfficeHoursException>('PUT',
+  return (await sdkRequest<OfficeHoursException>(
+          'PUT',
           '/office_hours_schedules'
               '/${SdkUtils.pathSegment('office_hours_schedule_id', officeHoursScheduleId)}'
               '/office_hours_exceptions/${SdkUtils.pathSegment('id', id)}',
@@ -77,9 +81,11 @@ Future<OfficeHoursException> updateOfficeHoursException(ClientConfig config,
             'time_intervals': SdkUtils.optional(timeIntervals),
             'recurring_annually': SdkUtils.optional(recurringAnnually)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateOfficeHoursException',
-          fromJsonRaw: (value) => OfficeHoursException.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OfficeHoursException.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -96,25 +102,28 @@ Future<OfficeHoursException> updateOfficeHoursException(ClientConfig config,
 ///
 /// [officeHoursScheduleId] The unique identifier for the office hours schedule.
 /// [id] The unique identifier for the office hours exception.
-Future<DeleteOfficeHoursExceptionResponse>
-    deleteOfficeHoursException(ClientConfig config,
-        {required String officeHoursScheduleId,
-        required String id,
-        IntercomVersion? intercomVersion,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeleteOfficeHoursExceptionResponse>('DELETE',
+Future<DeleteOfficeHoursExceptionResponse> deleteOfficeHoursException(
+    ClientConfig config,
+    {required String officeHoursScheduleId,
+    required String id,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<DeleteOfficeHoursExceptionResponse>(
+          'DELETE',
           '/office_hours_schedules'
               '/${SdkUtils.pathSegment('office_hours_schedule_id', officeHoursScheduleId)}'
               '/office_hours_exceptions/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteOfficeHoursException',
-          fromJsonRaw: (value) => DeleteOfficeHoursExceptionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DeleteOfficeHoursExceptionResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -128,19 +137,22 @@ Future<OfficeHoursExceptionList> listOfficeHoursExceptions(ClientConfig config,
     {required String officeHoursScheduleId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OfficeHoursExceptionList>('GET',
+  return (await sdkRequest<OfficeHoursExceptionList>(
+          'GET',
           '/office_hours_schedules'
               '/${SdkUtils.pathSegment('office_hours_schedule_id', officeHoursScheduleId)}'
               '/office_hours_exceptions',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listOfficeHoursExceptions',
-          fromJsonRaw: (value) => OfficeHoursExceptionList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OfficeHoursExceptionList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -162,7 +174,8 @@ Future<OfficeHoursExceptionList> listOfficeHoursExceptions(ClientConfig config,
 Future<OfficeHoursException> createOfficeHoursException(ClientConfig config,
     {required String officeHoursScheduleId,
     required String exceptionDate,
-    required CreateOfficeHoursExceptionRequestRequestExceptionType exceptionType,
+    required CreateOfficeHoursExceptionRequestRequestExceptionType
+        exceptionType,
     IntercomVersion? intercomVersion,
     String? name,
     List<OfficeHoursTimeIntervalRequest>? timeIntervals,
@@ -170,7 +183,8 @@ Future<OfficeHoursException> createOfficeHoursException(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateDate('exception_date', exceptionDate);
 
-  return (await sdkRequest<OfficeHoursException>('POST',
+  return (await sdkRequest<OfficeHoursException>(
+          'POST',
           '/office_hours_schedules'
               '/${SdkUtils.pathSegment('office_hours_schedule_id', officeHoursScheduleId)}'
               '/office_hours_exceptions',
@@ -182,9 +196,11 @@ Future<OfficeHoursException> createOfficeHoursException(ClientConfig config,
             'time_intervals': SdkUtils.optional(timeIntervals),
             'recurring_annually': SdkUtils.optional(recurringAnnually)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createOfficeHoursException',
-          fromJsonRaw: (value) => OfficeHoursException.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OfficeHoursException.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -207,14 +223,16 @@ Future<OfficeHoursSchedule> getOfficeHoursSchedule(ClientConfig config,
   return (await sdkRequest<OfficeHoursSchedule>(
           'GET', '/office_hours_schedules/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'getOfficeHoursSchedule',
-          fromJsonRaw: (value) => OfficeHoursSchedule.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OfficeHoursSchedule.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -244,9 +262,11 @@ Future<OfficeHoursSchedule> updateOfficeHoursSchedule(ClientConfig config,
             'time_zone_name': SdkUtils.optional(timeZoneName),
             'time_intervals': SdkUtils.optional(timeIntervals)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateOfficeHoursSchedule',
-          fromJsonRaw: (value) => OfficeHoursSchedule.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OfficeHoursSchedule.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -262,22 +282,24 @@ Future<OfficeHoursSchedule> updateOfficeHoursSchedule(ClientConfig config,
 /// You can delete a single office hours schedule.
 ///
 /// [id] The unique identifier for the office hours schedule.
-Future<DeleteOfficeHoursScheduleResponse>
-    deleteOfficeHoursSchedule(ClientConfig config,
-        {required String id,
-        IntercomVersion? intercomVersion,
-        RequestOptions? requestOptions}) async {
+Future<DeleteOfficeHoursScheduleResponse> deleteOfficeHoursSchedule(
+    ClientConfig config,
+    {required String id,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<DeleteOfficeHoursScheduleResponse>(
           'DELETE', '/office_hours_schedules/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteOfficeHoursSchedule',
-          fromJsonRaw: (value) => DeleteOfficeHoursScheduleResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DeleteOfficeHoursScheduleResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -290,11 +312,15 @@ Future<OfficeHoursScheduleList> listOfficeHoursSchedules(ClientConfig config,
   return (await sdkRequest<OfficeHoursScheduleList>(
           'GET', '/office_hours_schedules',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listOfficeHoursSchedules',
-          fromJsonRaw: (value) => OfficeHoursScheduleList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OfficeHoursScheduleList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -322,9 +348,11 @@ Future<OfficeHoursSchedule> createOfficeHoursSchedule(ClientConfig config,
             'time_zone_name': timeZoneName,
             'time_intervals': timeIntervals
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createOfficeHoursSchedule',
-          fromJsonRaw: (value) => OfficeHoursSchedule.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OfficeHoursSchedule.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),

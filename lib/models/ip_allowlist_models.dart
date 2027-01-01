@@ -7,8 +7,10 @@ part of 'ip_allowlist.dart';
 class IpAllowlist implements SdkJsonModel {
   /// String representing the object's type. Always has the value `ip_allowlist`.
   final String? type;
+
   /// Whether the IP allowlist is enabled for the workspace.
   final bool? enabled;
+
   /// List of allowed IP addresses and/or IP ranges in CIDR notation.
   /// Examples:
   /// - Single IP: `192.168.0.1`
@@ -17,28 +19,37 @@ class IpAllowlist implements SdkJsonModel {
 
   const IpAllowlist({this.type, this.enabled, this.ipAllowlist});
 
-  IpAllowlist Function({String? type, bool? enabled, List<String>? ipAllowlist}) get copyWith => _copyWith;
+  IpAllowlist Function({String? type, bool? enabled, List<String>? ipAllowlist})
+      get copyWith => _copyWith;
 
   IpAllowlist _copyWith({
     Object? type = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
     Object? ipAllowlist = sdkOmittedValue,
-  }) => IpAllowlist(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    ipAllowlist: identical(ipAllowlist, sdkOmittedValue) ? this.ipAllowlist : ipAllowlist as List<String>?,
-  );
+  }) =>
+      IpAllowlist(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        ipAllowlist: identical(ipAllowlist, sdkOmittedValue)
+            ? this.ipAllowlist
+            : ipAllowlist as List<String>?,
+      );
 
-  factory IpAllowlist.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(IpAllowlist(
-    type: json['type'] as String?,
-    enabled: json['enabled'] as bool?,
-    ipAllowlist: (json['ip_allowlist'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory IpAllowlist.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      IpAllowlist(
+        type: json['type'] as String?,
+        enabled: json['enabled'] as bool?,
+        ipAllowlist:
+            (json['ip_allowlist'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (enabled case final value?) 'enabled': value,
-    if (ipAllowlist case final value?) 'ip_allowlist': value,
-  };
+        if (type case final value?) 'type': value,
+        if (enabled case final value?) 'enabled': value,
+        if (ipAllowlist case final value?) 'ip_allowlist': value,
+      };
 }

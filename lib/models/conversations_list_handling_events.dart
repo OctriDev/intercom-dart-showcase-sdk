@@ -7,14 +7,21 @@ part of 'conversations.dart';
 class HandlingEvent implements SdkJsonModel {
   /// A reference to a teammate
   final TeammateReference teammate;
+
   /// The type of handling event
   final HandlingEventType type;
+
   /// ISO8601 timestamp when the event occurred
   final String timestamp;
+
   /// Optional reason for the event (e.g., "Paused", "Away")
   final String? reason;
 
-  const HandlingEvent({required this.teammate, required this.type, required this.timestamp, this.reason});
+  const HandlingEvent(
+      {required this.teammate,
+      required this.type,
+      required this.timestamp,
+      this.reason});
 
   HandlingEvent Function({
     TeammateReference teammate,
@@ -28,33 +35,50 @@ class HandlingEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? timestamp = sdkOmittedValue,
     Object? reason = sdkOmittedValue,
-  }) => HandlingEvent(
-    teammate: identical(teammate, sdkOmittedValue) ? this.teammate : teammate as TeammateReference,
-    type: identical(type, sdkOmittedValue) ? this.type : type as HandlingEventType,
-    timestamp: identical(timestamp, sdkOmittedValue) ? this.timestamp : timestamp as String,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-  );
+  }) =>
+      HandlingEvent(
+        teammate: identical(teammate, sdkOmittedValue)
+            ? this.teammate
+            : teammate as TeammateReference,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as HandlingEventType,
+        timestamp: identical(timestamp, sdkOmittedValue)
+            ? this.timestamp
+            : timestamp as String,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+      );
 
-  factory HandlingEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HandlingEvent(
-    teammate: sdkRequired<TeammateReference>(
-      json['teammate'] != null ? TeammateReference.fromJson(json['teammate'] as Map<String, dynamic>) : null,
-      'teammate',
-    ),
-    type: sdkRequired<HandlingEventType>(
-      json['type'] != null ? HandlingEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    timestamp: sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
-    reason: json['reason'] as String?,
-  ), json);
+  factory HandlingEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      HandlingEvent(
+        teammate: sdkRequired<TeammateReference>(
+          json['teammate'] != null
+              ? TeammateReference.fromJson(
+                  json['teammate'] as Map<String, dynamic>)
+              : null,
+          'teammate',
+        ),
+        type: sdkRequired<HandlingEventType>(
+          json['type'] != null
+              ? HandlingEventType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        timestamp:
+            sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
+        reason: json['reason'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'teammate': teammate.toJson(),
-    'type': type.toJson(),
-    'timestamp': timestamp,
-    if (reason case final value?) 'reason': value,
-  };
+        'teammate': teammate.toJson(),
+        'type': type.toJson(),
+        'timestamp': timestamp,
+        if (reason case final value?) 'reason': value,
+      };
 }
 
 /// A list of handling events for a conversation
@@ -64,39 +88,51 @@ class HandlingEventList implements SdkJsonModel {
 
   const HandlingEventList({this.handlingEvents});
 
-  HandlingEventList Function({List<HandlingEvent>? handlingEvents}) get copyWith => _copyWith;
+  HandlingEventList Function({List<HandlingEvent>? handlingEvents})
+      get copyWith => _copyWith;
 
-  HandlingEventList _copyWith({Object? handlingEvents = sdkOmittedValue}) => HandlingEventList(
-    handlingEvents: identical(
-      handlingEvents,
-      sdkOmittedValue,
-    ) ? this.handlingEvents : handlingEvents as List<HandlingEvent>?,
-  );
+  HandlingEventList _copyWith({Object? handlingEvents = sdkOmittedValue}) =>
+      HandlingEventList(
+        handlingEvents: identical(
+          handlingEvents,
+          sdkOmittedValue,
+        )
+            ? this.handlingEvents
+            : handlingEvents as List<HandlingEvent>?,
+      );
 
-  factory HandlingEventList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HandlingEventList(
-    handlingEvents: (json['handling_events'] as List?)?.map(
-      (e) => HandlingEvent.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory HandlingEventList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HandlingEventList(
+            handlingEvents: (json['handling_events'] as List?)
+                ?.map((e) => HandlingEvent.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (handlingEvents case final value?) 'handling_events': value.map((item) => item.toJson()).toList(),
-  };
+        if (handlingEvents case final value?)
+          'handling_events': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// A reference to a teammate
 class TeammateReference implements SdkJsonModel {
   /// The type of teammate
   final TeammateReferenceType type;
+
   /// The unique identifier of the teammate
   final int id;
+
   /// The display name of the teammate
   final String name;
+
   /// The email address of the teammate (optional for teams/bots)
   final String? email;
 
-  const TeammateReference({required this.type, required this.id, required this.name, this.email});
+  const TeammateReference(
+      {required this.type, required this.id, required this.name, this.email});
 
   TeammateReference Function({
     TeammateReferenceType type,
@@ -110,28 +146,37 @@ class TeammateReference implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? email = sdkOmittedValue,
-  }) => TeammateReference(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TeammateReferenceType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-  );
+  }) =>
+      TeammateReference(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TeammateReferenceType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+      );
 
-  factory TeammateReference.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TeammateReference(
-    type: sdkRequired<TeammateReferenceType>(
-      json['type'] != null ? TeammateReferenceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    email: json['email'] as String?,
-  ), json);
+  factory TeammateReference.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TeammateReference(
+            type: sdkRequired<TeammateReferenceType>(
+              json['type'] != null
+                  ? TeammateReferenceType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            email: json['email'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'name': name,
-    if (email case final value?) 'email': value,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'name': name,
+        if (email case final value?) 'email': value,
+      };
 }

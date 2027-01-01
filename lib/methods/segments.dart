@@ -20,11 +20,15 @@ Future<SegmentList> listSegments(ClientConfig config,
   return (await sdkRequest<SegmentList>('GET', '/segments',
           config: config,
           query: {'include_count': includeCount},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listSegments',
-          fromJsonRaw: (value) => SegmentList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SegmentList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -41,13 +45,15 @@ Future<Segment> retrieveSegment(ClientConfig config,
   return (await sdkRequest<Segment>(
           'GET', '/segments/${SdkUtils.pathSegment('segment_id', segmentId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveSegment',
-          fromJsonRaw: (value) => Segment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Segment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

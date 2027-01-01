@@ -7,49 +7,63 @@ part of 'shared_email.dart';
 class EmailAddressHeader implements SdkJsonModel {
   /// The type of email address header
   final String? type;
+
   /// The email address
   final String? emailAddress;
+
   /// The name associated with the email address
   final String? name;
 
   const EmailAddressHeader({this.type, this.emailAddress, this.name});
 
-  EmailAddressHeader Function({String? type, String? emailAddress, String? name}) get copyWith => _copyWith;
+  EmailAddressHeader Function(
+      {String? type,
+      String? emailAddress,
+      String? name}) get copyWith => _copyWith;
 
   EmailAddressHeader _copyWith({
     Object? type = sdkOmittedValue,
     Object? emailAddress = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => EmailAddressHeader(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    emailAddress: identical(emailAddress, sdkOmittedValue) ? this.emailAddress : emailAddress as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      EmailAddressHeader(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        emailAddress: identical(emailAddress, sdkOmittedValue)
+            ? this.emailAddress
+            : emailAddress as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory EmailAddressHeader.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmailAddressHeader(
-    type: json['type'] as String?,
-    emailAddress: json['email_address'] as String?,
-    name: json['name'] as String?,
-  ), json);
+  factory EmailAddressHeader.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EmailAddressHeader(
+            type: json['type'] as String?,
+            emailAddress: json['email_address'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (emailAddress case final value?) 'email_address': value,
-    if (name case final value?) 'name': value,
-  };
+        if (type case final value?) 'type': value,
+        if (emailAddress case final value?) 'email_address': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// Contains metadata if the message was sent as an email
 class EmailMessageMetadata implements SdkJsonModel {
   /// The subject of the email
   final String? subject;
+
   /// A list of an email address headers.
   final List<EmailAddressHeader>? emailAddressHeaders;
+
   /// The unique identifier for the email message as specified in the Message-ID header
   final String? messageId;
 
-  const EmailMessageMetadata({this.subject, this.emailAddressHeaders, this.messageId});
+  const EmailMessageMetadata(
+      {this.subject, this.emailAddressHeaders, this.messageId});
 
   EmailMessageMetadata Function({
     String? subject,
@@ -61,27 +75,39 @@ class EmailMessageMetadata implements SdkJsonModel {
     Object? subject = sdkOmittedValue,
     Object? emailAddressHeaders = sdkOmittedValue,
     Object? messageId = sdkOmittedValue,
-  }) => EmailMessageMetadata(
-    subject: identical(subject, sdkOmittedValue) ? this.subject : subject as String?,
-    emailAddressHeaders: identical(
-      emailAddressHeaders,
-      sdkOmittedValue,
-    ) ? this.emailAddressHeaders : emailAddressHeaders as List<EmailAddressHeader>?,
-    messageId: identical(messageId, sdkOmittedValue) ? this.messageId : messageId as String?,
-  );
+  }) =>
+      EmailMessageMetadata(
+        subject: identical(subject, sdkOmittedValue)
+            ? this.subject
+            : subject as String?,
+        emailAddressHeaders: identical(
+          emailAddressHeaders,
+          sdkOmittedValue,
+        )
+            ? this.emailAddressHeaders
+            : emailAddressHeaders as List<EmailAddressHeader>?,
+        messageId: identical(messageId, sdkOmittedValue)
+            ? this.messageId
+            : messageId as String?,
+      );
 
-  factory EmailMessageMetadata.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmailMessageMetadata(
-    subject: json['subject'] as String?,
-    emailAddressHeaders: (json['email_address_headers'] as List?)?.map(
-      (e) => EmailAddressHeader.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    messageId: json['message_id'] as String?,
-  ), json);
+  factory EmailMessageMetadata.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EmailMessageMetadata(
+            subject: json['subject'] as String?,
+            emailAddressHeaders: (json['email_address_headers'] as List?)
+                ?.map((e) =>
+                    EmailAddressHeader.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            messageId: json['message_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (subject case final value?) 'subject': value,
-    if (emailAddressHeaders case final value?) 'email_address_headers': value.map((item) => item.toJson()).toList(),
-    if (messageId case final value?) 'message_id': value,
-  };
+        if (subject case final value?) 'subject': value,
+        if (emailAddressHeaders case final value?)
+          'email_address_headers': value.map((item) => item.toJson()).toList(),
+        if (messageId case final value?) 'message_id': value,
+      };
 }

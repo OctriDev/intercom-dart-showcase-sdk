@@ -9,21 +9,28 @@ class DetachContactFromConversationRequest implements SdkJsonModel {
 
   const DetachContactFromConversationRequest({required this.adminId});
 
-  DetachContactFromConversationRequest Function({String adminId}) get copyWith => _copyWith;
+  DetachContactFromConversationRequest Function({String adminId})
+      get copyWith => _copyWith;
 
   DetachContactFromConversationRequest _copyWith(
-    {Object? adminId = sdkOmittedValue}
-  ) => DetachContactFromConversationRequest(
-    adminId: identical(adminId, sdkOmittedValue) ? this.adminId : adminId as String,
-  );
+          {Object? adminId = sdkOmittedValue}) =>
+      DetachContactFromConversationRequest(
+        adminId: identical(adminId, sdkOmittedValue)
+            ? this.adminId
+            : adminId as String,
+      );
 
-  factory DetachContactFromConversationRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DetachContactFromConversationRequest(
-    adminId: sdkRequired<String>(json['admin_id'] as String?, 'admin_id'),
-  ), json);
+  factory DetachContactFromConversationRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DetachContactFromConversationRequest(
+            adminId:
+                sdkRequired<String>(json['admin_id'] as String?, 'admin_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'admin_id': adminId,
-  };
+        'admin_id': adminId,
+      };
 }

@@ -8,12 +8,17 @@ sealed class CreateTagBody extends SdkUnion {
   factory CreateTagBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<CreateTagBody>(json, [
-        () => CreateTagBodyOrUpdateRequest(CreateOrUpdateTagRequest.fromJson(json)),
+        () => CreateTagBodyOrUpdateRequest(
+            CreateOrUpdateTagRequest.fromJson(json)),
         () => CreateTagBodyCompanyRequest(TagCompanyRequest.fromJson(json)),
-        () => CreateTagBodyUntagCompanyRequest(UntagCompanyRequest.fromJson(json)),
-        () => CreateTagBodyMultipleUsersRequest(TagMultipleUsersRequest.fromJson(json)),
+        () => CreateTagBodyUntagCompanyRequest(
+            UntagCompanyRequest.fromJson(json)),
+        () => CreateTagBodyMultipleUsersRequest(
+            TagMultipleUsersRequest.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for CreateTagBody");
   }
@@ -22,23 +27,27 @@ sealed class CreateTagBody extends SdkUnion {
 final class CreateTagBodyOrUpdateRequest extends CreateTagBody {
   final CreateOrUpdateTagRequest value;
   const CreateTagBodyOrUpdateRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class CreateTagBodyCompanyRequest extends CreateTagBody {
   final TagCompanyRequest value;
   const CreateTagBodyCompanyRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class CreateTagBodyUntagCompanyRequest extends CreateTagBody {
   final UntagCompanyRequest value;
   const CreateTagBodyUntagCompanyRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class CreateTagBodyMultipleUsersRequest extends CreateTagBody {
   final TagMultipleUsersRequest value;
   const CreateTagBodyMultipleUsersRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

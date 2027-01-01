@@ -7,26 +7,37 @@ part of 'banners.dart';
 class BannerList implements SdkJsonModel {
   /// String representing the object's type. Always has the value `list`.
   final String? type;
+
   /// An array of banners.
   final List<Banner>? data;
 
   const BannerList({this.type, this.data});
 
-  BannerList Function({String? type, List<Banner>? data}) get copyWith => _copyWith;
+  BannerList Function({String? type, List<Banner>? data}) get copyWith =>
+      _copyWith;
 
-  BannerList _copyWith({Object? type = sdkOmittedValue, Object? data = sdkOmittedValue}) => BannerList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<Banner>?,
-  );
+  BannerList _copyWith(
+          {Object? type = sdkOmittedValue, Object? data = sdkOmittedValue}) =>
+      BannerList(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<Banner>?,
+      );
 
-  factory BannerList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BannerList(
-    type: json['type'] as String?,
-    data: (json['data'] as List?)?.map((e) => Banner.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory BannerList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BannerList(
+        type: json['type'] as String?,
+        data: (json['data'] as List?)
+            ?.map((e) => Banner.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

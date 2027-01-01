@@ -6,22 +6,30 @@ part of 'shared_ticket.dart';
 sealed class TicketPartUpdatedAttributeDataValueLabel extends SdkUnion {
   const TicketPartUpdatedAttributeDataValueLabel();
   factory TicketPartUpdatedAttributeDataValueLabel.fromJson(Object? json) {
-    if (json is String) { return TicketPartUpdatedAttributeDataValueLabelString(json); }
-    if (json is List) {
-      return TicketPartUpdatedAttributeDataValueLabelList(json.map((item) => item as String).toList());
+    if (json is String) {
+      return TicketPartUpdatedAttributeDataValueLabelString(json);
     }
-    throw FormatException("No variant matched for TicketPartUpdatedAttributeDataValueLabel");
+    if (json is List) {
+      return TicketPartUpdatedAttributeDataValueLabelList(
+          json.map((item) => item as String).toList());
+    }
+    throw FormatException(
+        "No variant matched for TicketPartUpdatedAttributeDataValueLabel");
   }
 }
 
-final class TicketPartUpdatedAttributeDataValueLabelString extends TicketPartUpdatedAttributeDataValueLabel {
+final class TicketPartUpdatedAttributeDataValueLabelString
+    extends TicketPartUpdatedAttributeDataValueLabel {
   final String value;
   const TicketPartUpdatedAttributeDataValueLabelString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class TicketPartUpdatedAttributeDataValueLabelList extends TicketPartUpdatedAttributeDataValueLabel {
+final class TicketPartUpdatedAttributeDataValueLabelList
+    extends TicketPartUpdatedAttributeDataValueLabel {
   final List<String> value;
   const TicketPartUpdatedAttributeDataValueLabelList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

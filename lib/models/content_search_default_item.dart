@@ -8,8 +8,10 @@ part of 'content.dart';
 class ContentSearchDefaultItem implements SdkJsonModel {
   /// The kind of content item.
   final ContentSearchDefaultItemType type;
+
   /// The unique identifier of the content item.
   final String? id;
+
   /// The display title of the content item.
   final String? title;
 
@@ -25,25 +27,35 @@ class ContentSearchDefaultItem implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? title = sdkOmittedValue,
-  }) => ContentSearchDefaultItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContentSearchDefaultItemType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-  );
+  }) =>
+      ContentSearchDefaultItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContentSearchDefaultItemType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+      );
 
-  factory ContentSearchDefaultItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentSearchDefaultItem(
-    type: sdkRequired<ContentSearchDefaultItemType>(
-      json['type'] != null ? ContentSearchDefaultItemType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: json['id'] as String?,
-    title: json['title'] as String?,
-  ), json);
+  factory ContentSearchDefaultItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContentSearchDefaultItem(
+            type: sdkRequired<ContentSearchDefaultItemType>(
+              json['type'] != null
+                  ? ContentSearchDefaultItemType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: json['id'] as String?,
+            title: json['title'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (id case final value?) 'id': value,
-    if (title case final value?) 'title': value,
-  };
+        'type': type.toJson(),
+        if (id case final value?) 'id': value,
+        if (title case final value?) 'title': value,
+      };
 }

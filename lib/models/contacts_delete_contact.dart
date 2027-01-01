@@ -7,10 +7,13 @@ part of 'contacts.dart';
 class ContactDeleted implements SdkJsonModel {
   /// always contact
   final ContactDeletedType? type;
+
   /// The unique identifier for the contact which is given by Intercom.
   final String? id;
+
   /// The unique identifier for the contact which is provided by the Client.
   final String? externalId;
+
   /// Whether the contact is deleted or not.
   final bool? deleted;
 
@@ -28,25 +31,36 @@ class ContactDeleted implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? externalId = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => ContactDeleted(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContactDeletedType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    externalId: identical(externalId, sdkOmittedValue) ? this.externalId : externalId as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-  );
+  }) =>
+      ContactDeleted(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContactDeletedType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        externalId: identical(externalId, sdkOmittedValue)
+            ? this.externalId
+            : externalId as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+      );
 
-  factory ContactDeleted.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactDeleted(
-    type: json['type'] != null ? ContactDeletedType.fromJson(json['type'] as String) : null,
-    id: json['id'] as String?,
-    externalId: json['external_id'] as String?,
-    deleted: json['deleted'] as bool?,
-  ), json);
+  factory ContactDeleted.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ContactDeleted(
+        type: json['type'] != null
+            ? ContactDeletedType.fromJson(json['type'] as String)
+            : null,
+        id: json['id'] as String?,
+        externalId: json['external_id'] as String?,
+        deleted: json['deleted'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (externalId case final value?) 'external_id': value,
-    if (deleted case final value?) 'deleted': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (externalId case final value?) 'external_id': value,
+        if (deleted case final value?) 'deleted': value,
+      };
 }

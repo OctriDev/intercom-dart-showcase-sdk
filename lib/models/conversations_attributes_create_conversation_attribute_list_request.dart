@@ -6,13 +6,17 @@ part of 'conversations_attributes.dart';
 class CreateConversationAttributeListRequest implements SdkJsonModel {
   /// Name of the attribute.
   final String name;
+
   /// Readable description of the attribute.
   final String? description;
   final CreateConversationAttributeListRequestDataType dataType;
+
   /// Whether this attribute is required.
   final bool? required_;
+
   /// Team IDs that can see this attribute. Empty array means all teams.
   final List<String>? visibleToTeamIds;
+
   /// Initial options for this list attribute. Each option must have a `label`.
   final List<CreateConversationAttributeOptionRequest>? options;
 
@@ -41,48 +45,68 @@ class CreateConversationAttributeListRequest implements SdkJsonModel {
     Object? required_ = sdkOmittedValue,
     Object? visibleToTeamIds = sdkOmittedValue,
     Object? options = sdkOmittedValue,
-  }) => CreateConversationAttributeListRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    dataType: identical(
-      dataType,
-      sdkOmittedValue,
-    ) ? this.dataType : dataType as CreateConversationAttributeListRequestDataType,
-    required_: identical(required_, sdkOmittedValue) ? this.required_ : required_ as bool?,
-    visibleToTeamIds: identical(
-      visibleToTeamIds,
-      sdkOmittedValue,
-    ) ? this.visibleToTeamIds : visibleToTeamIds as List<String>?,
-    options: identical(
-      options,
-      sdkOmittedValue,
-    ) ? this.options : options as List<CreateConversationAttributeOptionRequest>?,
-  );
+  }) =>
+      CreateConversationAttributeListRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        dataType: identical(
+          dataType,
+          sdkOmittedValue,
+        )
+            ? this.dataType
+            : dataType as CreateConversationAttributeListRequestDataType,
+        required_: identical(required_, sdkOmittedValue)
+            ? this.required_
+            : required_ as bool?,
+        visibleToTeamIds: identical(
+          visibleToTeamIds,
+          sdkOmittedValue,
+        )
+            ? this.visibleToTeamIds
+            : visibleToTeamIds as List<String>?,
+        options: identical(
+          options,
+          sdkOmittedValue,
+        )
+            ? this.options
+            : options as List<CreateConversationAttributeOptionRequest>?,
+      );
 
-  factory CreateConversationAttributeListRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateConversationAttributeListRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    dataType: sdkRequired<CreateConversationAttributeListRequestDataType>(
-      json['data_type'] != null
-        ? CreateConversationAttributeListRequestDataType.fromJson(json['data_type'] as String)
-        : null,
-      'data_type',
-    ),
-    required_: json['required'] as bool?,
-    visibleToTeamIds: (json['visible_to_team_ids'] as List?)?.map((e) => e as String).toList(),
-    options: (json['options'] as List?)?.map(
-      (e) => CreateConversationAttributeOptionRequest.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory CreateConversationAttributeListRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateConversationAttributeListRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: json['description'] as String?,
+            dataType:
+                sdkRequired<CreateConversationAttributeListRequestDataType>(
+              json['data_type'] != null
+                  ? CreateConversationAttributeListRequestDataType.fromJson(
+                      json['data_type'] as String)
+                  : null,
+              'data_type',
+            ),
+            required_: json['required'] as bool?,
+            visibleToTeamIds: (json['visible_to_team_ids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            options: (json['options'] as List?)
+                ?.map((e) => CreateConversationAttributeOptionRequest.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (description case final value?) 'description': value,
-    'data_type': dataType.toJson(),
-    if (required_ case final value?) 'required': value,
-    if (visibleToTeamIds case final value?) 'visible_to_team_ids': value,
-    if (options case final value?) 'options': value.map((item) => item.toJson()).toList(),
-  };
+        'name': name,
+        if (description case final value?) 'description': value,
+        'data_type': dataType.toJson(),
+        if (required_ case final value?) 'required': value,
+        if (visibleToTeamIds case final value?) 'visible_to_team_ids': value,
+        if (options case final value?)
+          'options': value.map((item) => item.toJson()).toList(),
+      };
 }

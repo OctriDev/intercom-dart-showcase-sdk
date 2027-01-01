@@ -7,47 +7,65 @@ part of 'notes.dart';
 class DeletedNoteObject implements SdkJsonModel {
   /// The unique identifier for the note which you provided in the URL.
   final String? id;
+
   /// The type of object which was deleted. - `note`
   final DeletedNoteObjectType? type;
+
   /// Whether the note was deleted successfully or not.
   final bool? deleted;
 
   const DeletedNoteObject({this.id, this.type, this.deleted});
 
-  DeletedNoteObject Function({String? id, DeletedNoteObjectType? type, bool? deleted}) get copyWith => _copyWith;
+  DeletedNoteObject Function(
+      {String? id,
+      DeletedNoteObjectType? type,
+      bool? deleted}) get copyWith => _copyWith;
 
   DeletedNoteObject _copyWith({
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => DeletedNoteObject(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as DeletedNoteObjectType?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-  );
+  }) =>
+      DeletedNoteObject(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DeletedNoteObjectType?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+      );
 
-  factory DeletedNoteObject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeletedNoteObject(
-    id: json['id'] as String?,
-    type: json['type'] != null ? DeletedNoteObjectType.fromJson(json['type'] as String) : null,
-    deleted: json['deleted'] as bool?,
-  ), json);
+  factory DeletedNoteObject.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeletedNoteObject(
+            id: json['id'] as String?,
+            type: json['type'] != null
+                ? DeletedNoteObjectType.fromJson(json['type'] as String)
+                : null,
+            deleted: json['deleted'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (deleted case final value?) 'deleted': value,
-  };
+        if (id case final value?) 'id': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (deleted case final value?) 'deleted': value,
+      };
 }
 
 /// A paginated list of notes associated with a contact or a company.
 class NoteList implements SdkJsonModel {
   /// String representing the object's type. Always has the value `list`.
   final String? type;
+
   /// An array of notes.
   final List<Note>? data;
+
   /// A count of the total number of notes.
   final int? totalCount;
+
   /// Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts of data.
   /// A "cursor" or pointer is used to keep track of the current position in the result set, allowing the API to return
   /// the data in small chunks or "pages" as needed.
@@ -55,32 +73,49 @@ class NoteList implements SdkJsonModel {
 
   const NoteList({this.type, this.data, this.totalCount, this.pages});
 
-  NoteList Function({String? type, List<Note>? data, int? totalCount, CursorPages? pages}) get copyWith => _copyWith;
+  NoteList Function(
+      {String? type,
+      List<Note>? data,
+      int? totalCount,
+      CursorPages? pages}) get copyWith => _copyWith;
 
   NoteList _copyWith({
     Object? type = sdkOmittedValue,
     Object? data = sdkOmittedValue,
     Object? totalCount = sdkOmittedValue,
     Object? pages = sdkOmittedValue,
-  }) => NoteList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<Note>?,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as CursorPages?,
-  );
+  }) =>
+      NoteList(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        data:
+            identical(data, sdkOmittedValue) ? this.data : data as List<Note>?,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as CursorPages?,
+      );
 
-  factory NoteList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NoteList(
-    type: json['type'] as String?,
-    data: (json['data'] as List?)?.map((e) => Note.fromJson(e as Map<String, dynamic>)).toList(),
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    pages: json['pages'] != null ? CursorPages.fromJson(json['pages'] as Map<String, dynamic>) : null,
-  ), json);
+  factory NoteList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NoteList(
+        type: json['type'] as String?,
+        data: (json['data'] as List?)
+            ?.map((e) => Note.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        totalCount: (json['total_count'] as num?)?.toInt(),
+        pages: json['pages'] != null
+            ? CursorPages.fromJson(json['pages'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (totalCount case final value?) 'total_count': value,
-    if (pages case final value?) 'pages': value.toJson(),
-  };
+        if (type case final value?) 'type': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (totalCount case final value?) 'total_count': value,
+        if (pages case final value?) 'pages': value.toJson(),
+      };
 }

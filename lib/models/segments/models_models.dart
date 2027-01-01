@@ -7,20 +7,33 @@ part of 'models.dart';
 class Segment implements SdkJsonModel {
   /// The type of object.
   final SegmentType? type;
+
   /// The unique identifier representing the segment.
   final String? id;
+
   /// The name of the segment.
   final String? name;
+
   /// The time the segment was created.
   final int? createdAt;
+
   /// The time the segment was updated.
   final int? updatedAt;
+
   /// Type of the contact: contact (lead) or user.
   final SegmentPersonType? personType;
+
   /// The number of items in the user segment. It's returned when `include_count=true` is included in the request.
   final int? count;
 
-  const Segment({this.type, this.id, this.name, this.createdAt, this.updatedAt, this.personType, this.count});
+  const Segment(
+      {this.type,
+      this.id,
+      this.name,
+      this.createdAt,
+      this.updatedAt,
+      this.personType,
+      this.count});
 
   Segment Function({
     SegmentType? type,
@@ -40,34 +53,48 @@ class Segment implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? personType = sdkOmittedValue,
     Object? count = sdkOmittedValue,
-  }) => Segment(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SegmentType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    personType: identical(personType, sdkOmittedValue) ? this.personType : personType as SegmentPersonType?,
-    count: identical(count, sdkOmittedValue) ? this.count : count as int?,
-  );
+  }) =>
+      Segment(
+        type:
+            identical(type, sdkOmittedValue) ? this.type : type as SegmentType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        personType: identical(personType, sdkOmittedValue)
+            ? this.personType
+            : personType as SegmentPersonType?,
+        count: identical(count, sdkOmittedValue) ? this.count : count as int?,
+      );
 
-  factory Segment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Segment(
-    type: json['type'] != null ? SegmentType.fromJson(json['type'] as String) : null,
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    personType: json['person_type'] != null ? SegmentPersonType.fromJson(json['person_type'] as String) : null,
-    count: (json['count'] as num?)?.toInt(),
-  ), json);
+  factory Segment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Segment(
+        type: json['type'] != null
+            ? SegmentType.fromJson(json['type'] as String)
+            : null,
+        id: json['id'] as String?,
+        name: json['name'] as String?,
+        createdAt: (json['created_at'] as num?)?.toInt(),
+        updatedAt: (json['updated_at'] as num?)?.toInt(),
+        personType: json['person_type'] != null
+            ? SegmentPersonType.fromJson(json['person_type'] as String)
+            : null,
+        count: (json['count'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (personType case final value?) 'person_type': value.toJson(),
-    if (count case final value?) 'count': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (personType case final value?) 'person_type': value.toJson(),
+        if (count case final value?) 'count': value,
+      };
 }

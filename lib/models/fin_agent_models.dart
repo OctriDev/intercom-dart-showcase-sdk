@@ -9,23 +9,30 @@ class SubmitFinCsatUnprocessableEntityError implements SdkJsonModel {
 
   const SubmitFinCsatUnprocessableEntityError({this.errors});
 
-  SubmitFinCsatUnprocessableEntityError Function({Map<String, String>? errors}) get copyWith => _copyWith;
+  SubmitFinCsatUnprocessableEntityError Function({Map<String, String>? errors})
+      get copyWith => _copyWith;
 
   SubmitFinCsatUnprocessableEntityError _copyWith(
-    {Object? errors = sdkOmittedValue}
-  ) => SubmitFinCsatUnprocessableEntityError(
-    errors: identical(errors, sdkOmittedValue) ? this.errors : errors as Map<String, String>?,
-  );
+          {Object? errors = sdkOmittedValue}) =>
+      SubmitFinCsatUnprocessableEntityError(
+        errors: identical(errors, sdkOmittedValue)
+            ? this.errors
+            : errors as Map<String, String>?,
+      );
 
-  factory SubmitFinCsatUnprocessableEntityError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SubmitFinCsatUnprocessableEntityError(
-    errors: json['errors'] == null ? null : Map<String, dynamic>.from(json['errors'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory SubmitFinCsatUnprocessableEntityError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SubmitFinCsatUnprocessableEntityError(
+            errors: json['errors'] == null
+                ? null
+                : Map<String, dynamic>.from(json['errors'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (errors case final value?) 'errors': value,
-  };
+        if (errors case final value?) 'errors': value,
+      };
 }

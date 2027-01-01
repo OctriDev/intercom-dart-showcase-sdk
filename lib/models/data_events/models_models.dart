@@ -7,21 +7,28 @@ part of 'models.dart';
 class DataEvent implements SdkJsonModel {
   /// The type of the object
   final DataEventType? type;
+
   /// The name of the event that occurred. This is presented to your App's admins when filtering and creating segments -
   /// a good event name is typically a past tense 'verb-noun' combination, to improve readability, for example
   /// `updated-plan`.
   final String eventName;
+
   /// The time the event occurred as a UTC Unix timestamp
   final int createdAt;
+
   /// Your identifier for the user.
   final String? userId;
+
   /// Your identifier for a lead or a user.
   final String? id;
+
   /// The Intercom identifier for the user.
   final String? intercomUserId;
+
   /// An email address for your user. An email should only be used where your application uses email to uniquely
   /// identify users.
   final String? email;
+
   /// Optional metadata about the event.
   final Map<String, String>? metadata;
 
@@ -56,39 +63,60 @@ class DataEvent implements SdkJsonModel {
     Object? intercomUserId = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => DataEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DataEventType?,
-    eventName: identical(eventName, sdkOmittedValue) ? this.eventName : eventName as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    intercomUserId: identical(intercomUserId, sdkOmittedValue) ? this.intercomUserId : intercomUserId as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>?,
-  );
+  }) =>
+      DataEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DataEventType?,
+        eventName: identical(eventName, sdkOmittedValue)
+            ? this.eventName
+            : eventName as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        intercomUserId: identical(intercomUserId, sdkOmittedValue)
+            ? this.intercomUserId
+            : intercomUserId as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>?,
+      );
 
-  factory DataEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DataEvent(
-    type: json['type'] != null ? DataEventType.fromJson(json['type'] as String) : null,
-    eventName: sdkRequired<String>(json['event_name'] as String?, 'event_name'),
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    userId: json['user_id'] as String?,
-    id: json['id'] as String?,
-    intercomUserId: json['intercom_user_id'] as String?,
-    email: json['email'] as String?,
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory DataEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DataEvent(
+        type: json['type'] != null
+            ? DataEventType.fromJson(json['type'] as String)
+            : null,
+        eventName:
+            sdkRequired<String>(json['event_name'] as String?, 'event_name'),
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        userId: json['user_id'] as String?,
+        id: json['id'] as String?,
+        intercomUserId: json['intercom_user_id'] as String?,
+        email: json['email'] as String?,
+        metadata: json['metadata'] == null
+            ? null
+            : Map<String, dynamic>.from(json['metadata'] as Map)
+                .map((key, value) => MapEntry(key, value as String)),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    'event_name': eventName,
-    'created_at': createdAt,
-    if (userId case final value?) 'user_id': value,
-    if (id case final value?) 'id': value,
-    if (intercomUserId case final value?) 'intercom_user_id': value,
-    if (email case final value?) 'email': value,
-    if (metadata case final value?) 'metadata': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        'event_name': eventName,
+        'created_at': createdAt,
+        if (userId case final value?) 'user_id': value,
+        if (id case final value?) 'id': value,
+        if (intercomUserId case final value?) 'intercom_user_id': value,
+        if (email case final value?) 'email': value,
+        if (metadata case final value?) 'metadata': value,
+      };
 }

@@ -7,18 +7,25 @@ part of 'contacts.dart';
 class DeletedContact implements SdkJsonModel {
   /// always contact
   final DeletedContactType? type;
+
   /// The unique identifier for the contact which is given by Intercom.
   final String? id;
+
   /// The unique identifier for the contact which is provided by the Client. `null` for permanently deleted contacts.
   final String? externalId;
+
   /// The contact's email address. `null` for permanently deleted contacts.
   final String? email;
+
   /// The role of the contact.
   final DeletedContactRole? role;
+
   /// Why the contact is no longer active.
   final DeletedContactStatus? status;
+
   /// The id of the contact this one was merged into. Present only when `status` is `merged`.
   final String? mergedIntoId;
+
   /// The time the contact record was last updated as a UNIX timestamp. This is a last-modified time, not a deletion
   /// time.
   final int? updatedAt;
@@ -54,39 +61,61 @@ class DeletedContact implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? mergedIntoId = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => DeletedContact(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DeletedContactType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    externalId: identical(externalId, sdkOmittedValue) ? this.externalId : externalId as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as DeletedContactRole?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as DeletedContactStatus?,
-    mergedIntoId: identical(mergedIntoId, sdkOmittedValue) ? this.mergedIntoId : mergedIntoId as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-  );
+  }) =>
+      DeletedContact(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DeletedContactType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        externalId: identical(externalId, sdkOmittedValue)
+            ? this.externalId
+            : externalId as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as DeletedContactRole?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as DeletedContactStatus?,
+        mergedIntoId: identical(mergedIntoId, sdkOmittedValue)
+            ? this.mergedIntoId
+            : mergedIntoId as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+      );
 
-  factory DeletedContact.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeletedContact(
-    type: json['type'] != null ? DeletedContactType.fromJson(json['type'] as String) : null,
-    id: json['id'] as String?,
-    externalId: json['external_id'] as String?,
-    email: json['email'] as String?,
-    role: json['role'] != null ? DeletedContactRole.fromJson(json['role'] as String) : null,
-    status: json['status'] != null ? DeletedContactStatus.fromJson(json['status'] as String) : null,
-    mergedIntoId: json['merged_into_id'] as String?,
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-  ), json);
+  factory DeletedContact.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DeletedContact(
+        type: json['type'] != null
+            ? DeletedContactType.fromJson(json['type'] as String)
+            : null,
+        id: json['id'] as String?,
+        externalId: json['external_id'] as String?,
+        email: json['email'] as String?,
+        role: json['role'] != null
+            ? DeletedContactRole.fromJson(json['role'] as String)
+            : null,
+        status: json['status'] != null
+            ? DeletedContactStatus.fromJson(json['status'] as String)
+            : null,
+        mergedIntoId: json['merged_into_id'] as String?,
+        updatedAt: (json['updated_at'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (externalId case final value?) 'external_id': value,
-    if (email case final value?) 'email': value,
-    if (role case final value?) 'role': value.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-    if (mergedIntoId case final value?) 'merged_into_id': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (externalId case final value?) 'external_id': value,
+        if (email case final value?) 'email': value,
+        if (role case final value?) 'role': value.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+        if (mergedIntoId case final value?) 'merged_into_id': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 /// Offset-based pagination metadata.
@@ -96,7 +125,8 @@ class DeletedContactListPages implements SdkJsonModel {
   final int? perPage;
   final int? totalPages;
 
-  const DeletedContactListPages({this.type, this.page, this.perPage, this.totalPages});
+  const DeletedContactListPages(
+      {this.type, this.page, this.perPage, this.totalPages});
 
   DeletedContactListPages Function({
     DeletedContactListPagesType? type,
@@ -110,37 +140,52 @@ class DeletedContactListPages implements SdkJsonModel {
     Object? page = sdkOmittedValue,
     Object? perPage = sdkOmittedValue,
     Object? totalPages = sdkOmittedValue,
-  }) => DeletedContactListPages(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DeletedContactListPagesType?,
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    perPage: identical(perPage, sdkOmittedValue) ? this.perPage : perPage as int?,
-    totalPages: identical(totalPages, sdkOmittedValue) ? this.totalPages : totalPages as int?,
-  );
+  }) =>
+      DeletedContactListPages(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DeletedContactListPagesType?,
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        perPage: identical(perPage, sdkOmittedValue)
+            ? this.perPage
+            : perPage as int?,
+        totalPages: identical(totalPages, sdkOmittedValue)
+            ? this.totalPages
+            : totalPages as int?,
+      );
 
-  factory DeletedContactListPages.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeletedContactListPages(
-    type: json['type'] != null ? DeletedContactListPagesType.fromJson(json['type'] as String) : null,
-    page: (json['page'] as num?)?.toInt(),
-    perPage: (json['per_page'] as num?)?.toInt(),
-    totalPages: (json['total_pages'] as num?)?.toInt(),
-  ), json);
+  factory DeletedContactListPages.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeletedContactListPages(
+            type: json['type'] != null
+                ? DeletedContactListPagesType.fromJson(json['type'] as String)
+                : null,
+            page: (json['page'] as num?)?.toInt(),
+            perPage: (json['per_page'] as num?)?.toInt(),
+            totalPages: (json['total_pages'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (page case final value?) 'page': value,
-    if (perPage case final value?) 'per_page': value,
-    if (totalPages case final value?) 'total_pages': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (page case final value?) 'page': value,
+        if (perPage case final value?) 'per_page': value,
+        if (totalPages case final value?) 'total_pages': value,
+      };
 }
 
 /// A paginated list of deleted contacts.
 class DeletedContactList implements SdkJsonModel {
   /// Always list
   final DeletedContactListType? type;
+
   /// The list of deleted contact objects.
   final List<DeletedContact>? data;
+
   /// A count of the total number of deleted contacts.
   final int? totalCount;
+
   /// Offset-based pagination metadata.
   final DeletedContactListPages? pages;
 
@@ -158,25 +203,45 @@ class DeletedContactList implements SdkJsonModel {
     Object? data = sdkOmittedValue,
     Object? totalCount = sdkOmittedValue,
     Object? pages = sdkOmittedValue,
-  }) => DeletedContactList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DeletedContactListType?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<DeletedContact>?,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as DeletedContactListPages?,
-  );
+  }) =>
+      DeletedContactList(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DeletedContactListType?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<DeletedContact>?,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as DeletedContactListPages?,
+      );
 
-  factory DeletedContactList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeletedContactList(
-    type: json['type'] != null ? DeletedContactListType.fromJson(json['type'] as String) : null,
-    data: (json['data'] as List?)?.map((e) => DeletedContact.fromJson(e as Map<String, dynamic>)).toList(),
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    pages: json['pages'] != null ? DeletedContactListPages.fromJson(json['pages'] as Map<String, dynamic>) : null,
-  ), json);
+  factory DeletedContactList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeletedContactList(
+            type: json['type'] != null
+                ? DeletedContactListType.fromJson(json['type'] as String)
+                : null,
+            data: (json['data'] as List?)
+                ?.map((e) => DeletedContact.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            totalCount: (json['total_count'] as num?)?.toInt(),
+            pages: json['pages'] != null
+                ? DeletedContactListPages.fromJson(
+                    json['pages'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (totalCount case final value?) 'total_count': value,
-    if (pages case final value?) 'pages': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (totalCount case final value?) 'total_count': value,
+        if (pages case final value?) 'pages': value.toJson(),
+      };
 }

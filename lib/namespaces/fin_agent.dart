@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class FinAgentNamespace {
   final ClientConfig _config;
   FinAgentNamespace(ClientConfig config) : _config = config;
+
   /// Starts a Fin conversation with a user's message and optional conversation history, metadata, attachments, and user
   /// details. Supply `conversation_id`, `message`, and `user`; Fin then processes the conversation asynchronously and
   /// sends status updates through the configured webhook or event channel. Wait for the `complete` status before taking
@@ -226,5 +227,4 @@ class FinAgentNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

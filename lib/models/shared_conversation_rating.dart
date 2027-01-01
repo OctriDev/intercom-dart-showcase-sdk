@@ -7,31 +7,43 @@ part of 'shared_conversation.dart';
 class ConversationRatingTeammate implements SdkJsonModel {
   /// The type of the rated actor. `workflow` when a workflow requested the rating and no teammate took part.
   final ConversationRatingTeammateType? type;
+
   /// The unique identifier for the rated actor.
   final String? id;
 
   const ConversationRatingTeammate({this.type, this.id});
 
-  ConversationRatingTeammate Function({ConversationRatingTeammateType? type, String? id}) get copyWith => _copyWith;
+  ConversationRatingTeammate Function(
+      {ConversationRatingTeammateType? type,
+      String? id}) get copyWith => _copyWith;
 
   ConversationRatingTeammate _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => ConversationRatingTeammate(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ConversationRatingTeammateType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  }) =>
+      ConversationRatingTeammate(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ConversationRatingTeammateType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory ConversationRatingTeammate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConversationRatingTeammate(
-    type: json['type'] != null ? ConversationRatingTeammateType.fromJson(json['type'] as String) : null,
-    id: json['id'] as String?,
-  ), json);
+  factory ConversationRatingTeammate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationRatingTeammate(
+            type: json['type'] != null
+                ? ConversationRatingTeammateType.fromJson(
+                    json['type'] as String)
+                : null,
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// The Conversation Rating object which contains information on the rating and/or remark added by a Contact and the
@@ -39,18 +51,29 @@ class ConversationRatingTeammate implements SdkJsonModel {
 class ConversationRating implements SdkJsonModel {
   /// The rating, between 1 and 5, for the conversation.
   final int? rating;
+
   /// An optional field to add a remark to correspond to the number rating
   final String? remark;
+
   /// The time the rating was requested in the conversation being rated.
   final int? createdAt;
+
   /// The time the rating was last updated.
   final int? updatedAt;
+
   /// reference to contact object
   final ContactReference? contact;
+
   /// The teammate, bot or workflow the rating is attributed to.
   final ConversationRatingTeammate? teammate;
 
-  const ConversationRating({this.rating, this.remark, this.createdAt, this.updatedAt, this.contact, this.teammate});
+  const ConversationRating(
+      {this.rating,
+      this.remark,
+      this.createdAt,
+      this.updatedAt,
+      this.contact,
+      this.teammate});
 
   ConversationRating Function({
     int? rating,
@@ -68,33 +91,52 @@ class ConversationRating implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? contact = sdkOmittedValue,
     Object? teammate = sdkOmittedValue,
-  }) => ConversationRating(
-    rating: identical(rating, sdkOmittedValue) ? this.rating : rating as int?,
-    remark: identical(remark, sdkOmittedValue) ? this.remark : remark as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    contact: identical(contact, sdkOmittedValue) ? this.contact : contact as ContactReference?,
-    teammate: identical(teammate, sdkOmittedValue) ? this.teammate : teammate as ConversationRatingTeammate?,
-  );
+  }) =>
+      ConversationRating(
+        rating:
+            identical(rating, sdkOmittedValue) ? this.rating : rating as int?,
+        remark: identical(remark, sdkOmittedValue)
+            ? this.remark
+            : remark as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        contact: identical(contact, sdkOmittedValue)
+            ? this.contact
+            : contact as ContactReference?,
+        teammate: identical(teammate, sdkOmittedValue)
+            ? this.teammate
+            : teammate as ConversationRatingTeammate?,
+      );
 
-  factory ConversationRating.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConversationRating(
-    rating: (json['rating'] as num?)?.toInt(),
-    remark: json['remark'] as String?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    contact: json['contact'] != null ? ContactReference.fromJson(json['contact'] as Map<String, dynamic>) : null,
-    teammate: json['teammate'] != null ? ConversationRatingTeammate.fromJson(
-      json['teammate'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ConversationRating.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationRating(
+            rating: (json['rating'] as num?)?.toInt(),
+            remark: json['remark'] as String?,
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            updatedAt: (json['updated_at'] as num?)?.toInt(),
+            contact: json['contact'] != null
+                ? ContactReference.fromJson(
+                    json['contact'] as Map<String, dynamic>)
+                : null,
+            teammate: json['teammate'] != null
+                ? ConversationRatingTeammate.fromJson(
+                    json['teammate'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (rating case final value?) 'rating': value,
-    if (remark case final value?) 'remark': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (contact case final value?) 'contact': value.toJson(),
-    if (teammate case final value?) 'teammate': value.toJson(),
-  };
+        if (rating case final value?) 'rating': value,
+        if (remark case final value?) 'remark': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (contact case final value?) 'contact': value.toJson(),
+        if (teammate case final value?) 'teammate': value.toJson(),
+      };
 }

@@ -7,28 +7,40 @@ part of 'workflows.dart';
 class WorkflowExportWorkflow implements SdkJsonModel {
   /// The unique identifier for the workflow.
   final String? id;
+
   /// The title of the workflow.
   final String? title;
+
   /// The description of the workflow.
   final String? description;
+
   /// The type of trigger that starts this workflow.
   final String? triggerType;
+
   /// The current state of the workflow.
   final WorkflowExportWorkflowState? state;
+
   /// The channels this workflow targets.
   final List<String>? targetChannels;
+
   /// The preferred devices for this workflow.
   final List<String>? preferredDevices;
+
   /// When the workflow was created.
   final String? createdAt;
+
   /// When the workflow was last updated.
   final String? updatedAt;
+
   /// The targeting rules for this workflow.
   final Map<String, dynamic>? targeting;
+
   /// The current snapshot of workflow steps and configuration.
   final Map<String, dynamic>? snapshot;
+
   /// Custom attributes defined for this workflow.
   final List<Map<String, dynamic>>? attributes;
+
   /// Rules embedded within the workflow steps.
   final List<Map<String, dynamic>>? embeddedRules;
 
@@ -78,74 +90,119 @@ class WorkflowExportWorkflow implements SdkJsonModel {
     Object? snapshot = sdkOmittedValue,
     Object? attributes = sdkOmittedValue,
     Object? embeddedRules = sdkOmittedValue,
-  }) => WorkflowExportWorkflow(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    triggerType: identical(triggerType, sdkOmittedValue) ? this.triggerType : triggerType as String?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as WorkflowExportWorkflowState?,
-    targetChannels: identical(targetChannels, sdkOmittedValue) ? this.targetChannels : targetChannels as List<String>?,
-    preferredDevices: identical(
-      preferredDevices,
-      sdkOmittedValue,
-    ) ? this.preferredDevices : preferredDevices as List<String>?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    targeting: identical(targeting, sdkOmittedValue) ? this.targeting : targeting as Map<String, dynamic>?,
-    snapshot: identical(snapshot, sdkOmittedValue) ? this.snapshot : snapshot as Map<String, dynamic>?,
-    attributes: identical(attributes, sdkOmittedValue) ? this.attributes : attributes as List<Map<String, dynamic>>?,
-    embeddedRules: identical(
-      embeddedRules,
-      sdkOmittedValue,
-    ) ? this.embeddedRules : embeddedRules as List<Map<String, dynamic>>?,
-  );
+  }) =>
+      WorkflowExportWorkflow(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        triggerType: identical(triggerType, sdkOmittedValue)
+            ? this.triggerType
+            : triggerType as String?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as WorkflowExportWorkflowState?,
+        targetChannels: identical(targetChannels, sdkOmittedValue)
+            ? this.targetChannels
+            : targetChannels as List<String>?,
+        preferredDevices: identical(
+          preferredDevices,
+          sdkOmittedValue,
+        )
+            ? this.preferredDevices
+            : preferredDevices as List<String>?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        targeting: identical(targeting, sdkOmittedValue)
+            ? this.targeting
+            : targeting as Map<String, dynamic>?,
+        snapshot: identical(snapshot, sdkOmittedValue)
+            ? this.snapshot
+            : snapshot as Map<String, dynamic>?,
+        attributes: identical(attributes, sdkOmittedValue)
+            ? this.attributes
+            : attributes as List<Map<String, dynamic>>?,
+        embeddedRules: identical(
+          embeddedRules,
+          sdkOmittedValue,
+        )
+            ? this.embeddedRules
+            : embeddedRules as List<Map<String, dynamic>>?,
+      );
 
-  factory WorkflowExportWorkflow.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WorkflowExportWorkflow(
-    id: json['id'] as String?,
-    title: json['title'] as String?,
-    description: json['description'] as String?,
-    triggerType: json['trigger_type'] as String?,
-    state: json['state'] != null ? WorkflowExportWorkflowState.fromJson(json['state'] as String) : null,
-    targetChannels: (json['target_channels'] as List?)?.map((e) => e as String).toList(),
-    preferredDevices: (json['preferred_devices'] as List?)?.map((e) => e as String).toList(),
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    targeting: json['targeting'] == null ? null : json['targeting'] as Map<String, dynamic>,
-    snapshot: json['snapshot'] == null ? null : json['snapshot'] as Map<String, dynamic>,
-    attributes: (json['attributes'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-    embeddedRules: (json['embedded_rules'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-  ), json);
+  factory WorkflowExportWorkflow.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WorkflowExportWorkflow(
+            id: json['id'] as String?,
+            title: json['title'] as String?,
+            description: json['description'] as String?,
+            triggerType: json['trigger_type'] as String?,
+            state: json['state'] != null
+                ? WorkflowExportWorkflowState.fromJson(json['state'] as String)
+                : null,
+            targetChannels: (json['target_channels'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            preferredDevices: (json['preferred_devices'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            targeting: json['targeting'] == null
+                ? null
+                : json['targeting'] as Map<String, dynamic>,
+            snapshot: json['snapshot'] == null
+                ? null
+                : json['snapshot'] as Map<String, dynamic>,
+            attributes: (json['attributes'] as List?)
+                ?.map((e) => e as Map<String, dynamic>)
+                .toList(),
+            embeddedRules: (json['embedded_rules'] as List?)
+                ?.map((e) => e as Map<String, dynamic>)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (title case final value?) 'title': value,
-    if (description case final value?) 'description': value,
-    if (triggerType case final value?) 'trigger_type': value,
-    if (state case final value?) 'state': value.toJson(),
-    if (targetChannels case final value?) 'target_channels': value,
-    if (preferredDevices case final value?) 'preferred_devices': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (targeting case final value?) 'targeting': value,
-    if (snapshot case final value?) 'snapshot': value,
-    if (attributes case final value?) 'attributes': value,
-    if (embeddedRules case final value?) 'embedded_rules': value,
-  };
+        if (id case final value?) 'id': value,
+        if (title case final value?) 'title': value,
+        if (description case final value?) 'description': value,
+        if (triggerType case final value?) 'trigger_type': value,
+        if (state case final value?) 'state': value.toJson(),
+        if (targetChannels case final value?) 'target_channels': value,
+        if (preferredDevices case final value?) 'preferred_devices': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (targeting case final value?) 'targeting': value,
+        if (snapshot case final value?) 'snapshot': value,
+        if (attributes case final value?) 'attributes': value,
+        if (embeddedRules case final value?) 'embedded_rules': value,
+      };
 }
 
 /// A workflow export containing the complete workflow configuration.
 class WorkflowExport implements SdkJsonModel {
   /// The version of the export format.
   final String? exportVersion;
+
   /// The timestamp when the export was generated.
   final String? exportedAt;
+
   /// The workspace identifier.
   final int? appId;
+
   /// The workflow configuration.
   final WorkflowExportWorkflow? workflow;
 
-  const WorkflowExport({this.exportVersion, this.exportedAt, this.appId, this.workflow});
+  const WorkflowExport(
+      {this.exportVersion, this.exportedAt, this.appId, this.workflow});
 
   WorkflowExport Function({
     String? exportVersion,
@@ -159,27 +216,37 @@ class WorkflowExport implements SdkJsonModel {
     Object? exportedAt = sdkOmittedValue,
     Object? appId = sdkOmittedValue,
     Object? workflow = sdkOmittedValue,
-  }) => WorkflowExport(
-    exportVersion: identical(exportVersion, sdkOmittedValue) ? this.exportVersion : exportVersion as String?,
-    exportedAt: identical(exportedAt, sdkOmittedValue) ? this.exportedAt : exportedAt as String?,
-    appId: identical(appId, sdkOmittedValue) ? this.appId : appId as int?,
-    workflow: identical(workflow, sdkOmittedValue) ? this.workflow : workflow as WorkflowExportWorkflow?,
-  );
+  }) =>
+      WorkflowExport(
+        exportVersion: identical(exportVersion, sdkOmittedValue)
+            ? this.exportVersion
+            : exportVersion as String?,
+        exportedAt: identical(exportedAt, sdkOmittedValue)
+            ? this.exportedAt
+            : exportedAt as String?,
+        appId: identical(appId, sdkOmittedValue) ? this.appId : appId as int?,
+        workflow: identical(workflow, sdkOmittedValue)
+            ? this.workflow
+            : workflow as WorkflowExportWorkflow?,
+      );
 
-  factory WorkflowExport.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WorkflowExport(
-    exportVersion: json['export_version'] as String?,
-    exportedAt: json['exported_at'] as String?,
-    appId: (json['app_id'] as num?)?.toInt(),
-    workflow: json['workflow'] != null ? WorkflowExportWorkflow.fromJson(
-      json['workflow'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory WorkflowExport.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      WorkflowExport(
+        exportVersion: json['export_version'] as String?,
+        exportedAt: json['exported_at'] as String?,
+        appId: (json['app_id'] as num?)?.toInt(),
+        workflow: json['workflow'] != null
+            ? WorkflowExportWorkflow.fromJson(
+                json['workflow'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (exportVersion case final value?) 'export_version': value,
-    if (exportedAt case final value?) 'exported_at': value,
-    if (appId case final value?) 'app_id': value,
-    if (workflow case final value?) 'workflow': value.toJson(),
-  };
+        if (exportVersion case final value?) 'export_version': value,
+        if (exportedAt case final value?) 'exported_at': value,
+        if (appId case final value?) 'app_id': value,
+        if (workflow case final value?) 'workflow': value.toJson(),
+      };
 }

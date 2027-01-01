@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_intercom/octridev_intercom.dart';
-import 'package:octridev_intercom/methods/reporting_data_export.dart' as reporting_data_export_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_intercom/methods/reporting_data_export.dart'
+    as reporting_data_export_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -42,12 +44,14 @@ void main() {
         config,
         jobIdentifier: 'job_identifier',
         appId: 'app-1',
-        accept: GetDownloadReportingDataAccept.fromJson('application/octet-stream'),
+        accept:
+            GetDownloadReportingDataAccept.fromJson('application/octet-stream'),
         intercomVersion: IntercomVersion.fromJson('2.17'),
       );
     });
 
-    test('getDownloadReportingData answers 404 with its declared error body', () async {
+    test('getDownloadReportingData answers 404 with its declared error body',
+        () async {
       final example = MethodExample('getDownloadReportingData', '404');
       await example.expectError(
         404,
@@ -55,7 +59,8 @@ void main() {
           config,
           jobIdentifier: 'job_identifier',
           appId: 'app-1',
-          accept: GetDownloadReportingDataAccept.fromJson('application/octet-stream'),
+          accept: GetDownloadReportingDataAccept.fromJson(
+              'application/octet-stream'),
           intercomVersion: IntercomVersion.fromJson('2.17'),
         ),
       );

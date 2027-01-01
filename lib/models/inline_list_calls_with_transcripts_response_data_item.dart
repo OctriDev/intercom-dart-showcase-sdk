@@ -7,14 +7,19 @@ part of 'inline.dart';
 class ListCallsWithTranscriptsResponseDataItem implements SdkJsonModel {
   /// String representing the object's type. Always has the value `call`.
   final String? type;
+
   /// The id of the call.
   final String? id;
+
   /// The id of the conversation associated with the call, if any.
   final String? conversationId;
+
   /// The id of the admin associated with the call, if any.
   final String? adminId;
+
   /// The id of the contact associated with the call, if any.
   final String? contactId;
+
   /// The current state of the call.
   final String? state;
   final Datetime? initiatedAt;
@@ -22,24 +27,34 @@ class ListCallsWithTranscriptsResponseDataItem implements SdkJsonModel {
   final Datetime? endedAt;
   final Datetime? createdAt;
   final Datetime? updatedAt;
+
   /// API URL to download or redirect to the call recording if available.
   final String? recordingUrl;
+
   /// API URL to download or redirect to the call transcript if available.
   final String? transcriptionUrl;
+
   /// The type of call.
   final String? callType;
+
   /// The direction of the call.
   final String? direction;
+
   /// The reason for the call end, if applicable.
   final String? endedReason;
+
   /// The phone number involved in the call, in E.164 format.
   final String? phone;
+
   /// API URL to the AI Agent (Fin) call recording if available.
   final String? finRecordingUrl;
+
   /// API URL to the AI Agent (Fin) call transcript if available.
   final String? finTranscriptionUrl;
+
   /// The call transcript if available, otherwise an empty array.
   final List<Map<String, Object?>>? transcript;
+
   /// The status of the transcript if available.
   final String? transcriptStatus;
 
@@ -113,90 +128,142 @@ class ListCallsWithTranscriptsResponseDataItem implements SdkJsonModel {
     Object? finTranscriptionUrl = sdkOmittedValue,
     Object? transcript = sdkOmittedValue,
     Object? transcriptStatus = sdkOmittedValue,
-  }) => ListCallsWithTranscriptsResponseDataItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    conversationId: identical(conversationId, sdkOmittedValue) ? this.conversationId : conversationId as String?,
-    adminId: identical(adminId, sdkOmittedValue) ? this.adminId : adminId as String?,
-    contactId: identical(contactId, sdkOmittedValue) ? this.contactId : contactId as String?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as String?,
-    initiatedAt: identical(initiatedAt, sdkOmittedValue) ? this.initiatedAt : initiatedAt as Datetime?,
-    answeredAt: identical(answeredAt, sdkOmittedValue) ? this.answeredAt : answeredAt as Datetime?,
-    endedAt: identical(endedAt, sdkOmittedValue) ? this.endedAt : endedAt as Datetime?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as Datetime?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as Datetime?,
-    recordingUrl: identical(recordingUrl, sdkOmittedValue) ? this.recordingUrl : recordingUrl as String?,
-    transcriptionUrl: identical(
-      transcriptionUrl,
-      sdkOmittedValue,
-    ) ? this.transcriptionUrl : transcriptionUrl as String?,
-    callType: identical(callType, sdkOmittedValue) ? this.callType : callType as String?,
-    direction: identical(direction, sdkOmittedValue) ? this.direction : direction as String?,
-    endedReason: identical(endedReason, sdkOmittedValue) ? this.endedReason : endedReason as String?,
-    phone: identical(phone, sdkOmittedValue) ? this.phone : phone as String?,
-    finRecordingUrl: identical(finRecordingUrl, sdkOmittedValue) ? this.finRecordingUrl : finRecordingUrl as String?,
-    finTranscriptionUrl: identical(
-      finTranscriptionUrl,
-      sdkOmittedValue,
-    ) ? this.finTranscriptionUrl : finTranscriptionUrl as String?,
-    transcript: identical(transcript, sdkOmittedValue) ? this.transcript : transcript as List<Map<String, Object?>>?,
-    transcriptStatus: identical(
-      transcriptStatus,
-      sdkOmittedValue,
-    ) ? this.transcriptStatus : transcriptStatus as String?,
-  );
+  }) =>
+      ListCallsWithTranscriptsResponseDataItem(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        conversationId: identical(conversationId, sdkOmittedValue)
+            ? this.conversationId
+            : conversationId as String?,
+        adminId: identical(adminId, sdkOmittedValue)
+            ? this.adminId
+            : adminId as String?,
+        contactId: identical(contactId, sdkOmittedValue)
+            ? this.contactId
+            : contactId as String?,
+        state:
+            identical(state, sdkOmittedValue) ? this.state : state as String?,
+        initiatedAt: identical(initiatedAt, sdkOmittedValue)
+            ? this.initiatedAt
+            : initiatedAt as Datetime?,
+        answeredAt: identical(answeredAt, sdkOmittedValue)
+            ? this.answeredAt
+            : answeredAt as Datetime?,
+        endedAt: identical(endedAt, sdkOmittedValue)
+            ? this.endedAt
+            : endedAt as Datetime?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as Datetime?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as Datetime?,
+        recordingUrl: identical(recordingUrl, sdkOmittedValue)
+            ? this.recordingUrl
+            : recordingUrl as String?,
+        transcriptionUrl: identical(
+          transcriptionUrl,
+          sdkOmittedValue,
+        )
+            ? this.transcriptionUrl
+            : transcriptionUrl as String?,
+        callType: identical(callType, sdkOmittedValue)
+            ? this.callType
+            : callType as String?,
+        direction: identical(direction, sdkOmittedValue)
+            ? this.direction
+            : direction as String?,
+        endedReason: identical(endedReason, sdkOmittedValue)
+            ? this.endedReason
+            : endedReason as String?,
+        phone:
+            identical(phone, sdkOmittedValue) ? this.phone : phone as String?,
+        finRecordingUrl: identical(finRecordingUrl, sdkOmittedValue)
+            ? this.finRecordingUrl
+            : finRecordingUrl as String?,
+        finTranscriptionUrl: identical(
+          finTranscriptionUrl,
+          sdkOmittedValue,
+        )
+            ? this.finTranscriptionUrl
+            : finTranscriptionUrl as String?,
+        transcript: identical(transcript, sdkOmittedValue)
+            ? this.transcript
+            : transcript as List<Map<String, Object?>>?,
+        transcriptStatus: identical(
+          transcriptStatus,
+          sdkOmittedValue,
+        )
+            ? this.transcriptStatus
+            : transcriptStatus as String?,
+      );
 
-  factory ListCallsWithTranscriptsResponseDataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListCallsWithTranscriptsResponseDataItem(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-    conversationId: json['conversation_id'] as String?,
-    adminId: json['admin_id'] as String?,
-    contactId: json['contact_id'] as String?,
-    state: json['state'] as String?,
-    initiatedAt: json['initiated_at'] != null ? Datetime.fromJson(json['initiated_at']) : null,
-    answeredAt: json['answered_at'] != null ? Datetime.fromJson(json['answered_at']) : null,
-    endedAt: json['ended_at'] != null ? Datetime.fromJson(json['ended_at']) : null,
-    createdAt: json['created_at'] != null ? Datetime.fromJson(json['created_at']) : null,
-    updatedAt: json['updated_at'] != null ? Datetime.fromJson(json['updated_at']) : null,
-    recordingUrl: json['recording_url'] as String?,
-    transcriptionUrl: json['transcription_url'] as String?,
-    callType: json['call_type'] as String?,
-    direction: json['direction'] as String?,
-    endedReason: json['ended_reason'] as String?,
-    phone: json['phone'] as String?,
-    finRecordingUrl: json['fin_recording_url'] as String?,
-    finTranscriptionUrl: json['fin_transcription_url'] as String?,
-    transcript: (json['transcript'] as List?)?.map(
-      (e) => Map<String, dynamic>.from(e as Map).map((key, value) => MapEntry(key, value))
-    ).toList(),
-    transcriptStatus: json['transcript_status'] as String?,
-  ), json);
+  factory ListCallsWithTranscriptsResponseDataItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListCallsWithTranscriptsResponseDataItem(
+            type: json['type'] as String?,
+            id: json['id'] as String?,
+            conversationId: json['conversation_id'] as String?,
+            adminId: json['admin_id'] as String?,
+            contactId: json['contact_id'] as String?,
+            state: json['state'] as String?,
+            initiatedAt: json['initiated_at'] != null
+                ? Datetime.fromJson(json['initiated_at'])
+                : null,
+            answeredAt: json['answered_at'] != null
+                ? Datetime.fromJson(json['answered_at'])
+                : null,
+            endedAt: json['ended_at'] != null
+                ? Datetime.fromJson(json['ended_at'])
+                : null,
+            createdAt: json['created_at'] != null
+                ? Datetime.fromJson(json['created_at'])
+                : null,
+            updatedAt: json['updated_at'] != null
+                ? Datetime.fromJson(json['updated_at'])
+                : null,
+            recordingUrl: json['recording_url'] as String?,
+            transcriptionUrl: json['transcription_url'] as String?,
+            callType: json['call_type'] as String?,
+            direction: json['direction'] as String?,
+            endedReason: json['ended_reason'] as String?,
+            phone: json['phone'] as String?,
+            finRecordingUrl: json['fin_recording_url'] as String?,
+            finTranscriptionUrl: json['fin_transcription_url'] as String?,
+            transcript: (json['transcript'] as List?)
+                ?.map((e) => Map<String, dynamic>.from(e as Map)
+                    .map((key, value) => MapEntry(key, value)))
+                .toList(),
+            transcriptStatus: json['transcript_status'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-    if (conversationId case final value?) 'conversation_id': value,
-    if (adminId case final value?) 'admin_id': value,
-    if (contactId case final value?) 'contact_id': value,
-    if (state case final value?) 'state': value,
-    if (initiatedAt case final value?) 'initiated_at': value.toJson(),
-    if (answeredAt case final value?) 'answered_at': value.toJson(),
-    if (endedAt case final value?) 'ended_at': value.toJson(),
-    if (createdAt case final value?) 'created_at': value.toJson(),
-    if (updatedAt case final value?) 'updated_at': value.toJson(),
-    if (recordingUrl case final value?) 'recording_url': value,
-    if (transcriptionUrl case final value?) 'transcription_url': value,
-    if (callType case final value?) 'call_type': value,
-    if (direction case final value?) 'direction': value,
-    if (endedReason case final value?) 'ended_reason': value,
-    if (phone case final value?) 'phone': value,
-    if (finRecordingUrl case final value?) 'fin_recording_url': value,
-    if (finTranscriptionUrl case final value?) 'fin_transcription_url': value,
-    if (transcript case final value?) 'transcript': value,
-    if (transcriptStatus case final value?) 'transcript_status': value,
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+        if (conversationId case final value?) 'conversation_id': value,
+        if (adminId case final value?) 'admin_id': value,
+        if (contactId case final value?) 'contact_id': value,
+        if (state case final value?) 'state': value,
+        if (initiatedAt case final value?) 'initiated_at': value.toJson(),
+        if (answeredAt case final value?) 'answered_at': value.toJson(),
+        if (endedAt case final value?) 'ended_at': value.toJson(),
+        if (createdAt case final value?) 'created_at': value.toJson(),
+        if (updatedAt case final value?) 'updated_at': value.toJson(),
+        if (recordingUrl case final value?) 'recording_url': value,
+        if (transcriptionUrl case final value?) 'transcription_url': value,
+        if (callType case final value?) 'call_type': value,
+        if (direction case final value?) 'direction': value,
+        if (endedReason case final value?) 'ended_reason': value,
+        if (phone case final value?) 'phone': value,
+        if (finRecordingUrl case final value?) 'fin_recording_url': value,
+        if (finTranscriptionUrl case final value?)
+          'fin_transcription_url': value,
+        if (transcript case final value?) 'transcript': value,
+        if (transcriptStatus case final value?) 'transcript_status': value,
+      };
 }
 
 class ListCallsWithTranscriptsResponse implements SdkJsonModel {
@@ -213,24 +280,32 @@ class ListCallsWithTranscriptsResponse implements SdkJsonModel {
   ListCallsWithTranscriptsResponse _copyWith({
     Object? type = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListCallsWithTranscriptsResponse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ListCallsWithTranscriptsResponseDataItem>?,
-  );
+  }) =>
+      ListCallsWithTranscriptsResponse(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ListCallsWithTranscriptsResponseDataItem>?,
+      );
 
-  factory ListCallsWithTranscriptsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListCallsWithTranscriptsResponse(
-    type: json['type'] as String?,
-    data: (json['data'] as List?)?.map(
-      (e) => ListCallsWithTranscriptsResponseDataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListCallsWithTranscriptsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListCallsWithTranscriptsResponse(
+            type: json['type'] as String?,
+            data: (json['data'] as List?)
+                ?.map((e) => ListCallsWithTranscriptsResponseDataItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class LinkTicketsConversationRequestBody implements SdkJsonModel {
@@ -239,32 +314,41 @@ class LinkTicketsConversationRequestBody implements SdkJsonModel {
 
   const LinkTicketsConversationRequestBody({required this.conversationId});
 
-  LinkTicketsConversationRequestBody Function({String conversationId}) get copyWith => _copyWith;
+  LinkTicketsConversationRequestBody Function({String conversationId})
+      get copyWith => _copyWith;
 
-  LinkTicketsConversationRequestBody _copyWith({
-    Object? conversationId = sdkOmittedValue
-  }) => LinkTicketsConversationRequestBody(
-    conversationId: identical(conversationId, sdkOmittedValue) ? this.conversationId : conversationId as String,
-  );
+  LinkTicketsConversationRequestBody _copyWith(
+          {Object? conversationId = sdkOmittedValue}) =>
+      LinkTicketsConversationRequestBody(
+        conversationId: identical(conversationId, sdkOmittedValue)
+            ? this.conversationId
+            : conversationId as String,
+      );
 
-  factory LinkTicketsConversationRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LinkTicketsConversationRequestBody(
-    conversationId: sdkRequired<String>(json['conversation_id'] as String?, 'conversation_id'),
-  ), json);
+  factory LinkTicketsConversationRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LinkTicketsConversationRequestBody(
+            conversationId: sdkRequired<String>(
+                json['conversation_id'] as String?, 'conversation_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'conversation_id': conversationId,
-  };
+        'conversation_id': conversationId,
+      };
 }
 
 class CreateTicketRequestBodyAssignment implements SdkJsonModel {
   /// The ID of the admin to which the ticket is assigned. If not provided, the ticket will be unassigned.
   final String? adminAssigneeId;
+
   /// The ID of the team to which the ticket is assigned. If not provided, the ticket will be unassigned.
   final String? teamAssigneeId;
 
-  const CreateTicketRequestBodyAssignment({this.adminAssigneeId, this.teamAssigneeId});
+  const CreateTicketRequestBodyAssignment(
+      {this.adminAssigneeId, this.teamAssigneeId});
 
   CreateTicketRequestBodyAssignment Function({
     String? adminAssigneeId,
@@ -274,40 +358,53 @@ class CreateTicketRequestBodyAssignment implements SdkJsonModel {
   CreateTicketRequestBodyAssignment _copyWith({
     Object? adminAssigneeId = sdkOmittedValue,
     Object? teamAssigneeId = sdkOmittedValue,
-  }) => CreateTicketRequestBodyAssignment(
-    adminAssigneeId: identical(adminAssigneeId, sdkOmittedValue) ? this.adminAssigneeId : adminAssigneeId as String?,
-    teamAssigneeId: identical(teamAssigneeId, sdkOmittedValue) ? this.teamAssigneeId : teamAssigneeId as String?,
-  );
+  }) =>
+      CreateTicketRequestBodyAssignment(
+        adminAssigneeId: identical(adminAssigneeId, sdkOmittedValue)
+            ? this.adminAssigneeId
+            : adminAssigneeId as String?,
+        teamAssigneeId: identical(teamAssigneeId, sdkOmittedValue)
+            ? this.teamAssigneeId
+            : teamAssigneeId as String?,
+      );
 
-  factory CreateTicketRequestBodyAssignment.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateTicketRequestBodyAssignment(
-    adminAssigneeId: json['admin_assignee_id'] as String?,
-    teamAssigneeId: json['team_assignee_id'] as String?,
-  ), json);
+  factory CreateTicketRequestBodyAssignment.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTicketRequestBodyAssignment(
+            adminAssigneeId: json['admin_assignee_id'] as String?,
+            teamAssigneeId: json['team_assignee_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (adminAssigneeId case final value?) 'admin_assignee_id': value,
-    if (teamAssigneeId case final value?) 'team_assignee_id': value,
-  };
+        if (adminAssigneeId case final value?) 'admin_assignee_id': value,
+        if (teamAssigneeId case final value?) 'team_assignee_id': value,
+      };
 }
 
 class CreateTicketRequestBody implements SdkJsonModel {
   /// The ID of the type of ticket you want to create
   final String ticketTypeId;
+
   /// The list of contacts (users or leads) affected by this ticket. Currently only one is allowed
   final List<CreateTicketRequestContactsItem> contacts;
+
   /// The ID of the conversation you want to link to the ticket. Here are the valid ways of linking two tickets:
   ///  - conversation | back-office ticket
   ///  - customer tickets | non-shared back-office ticket
   ///  - conversation | tracker ticket
   ///  - customer ticket | tracker ticket
   final String? conversationToLinkId;
+
   /// The ID of the company that the ticket is associated with. The unique identifier for the company which is given by
   /// Intercom
   final String? companyId;
+
   /// The time the ticket was created. If not provided, the current time will be used.
   final int? createdAt;
+
   /// The attributes set on the ticket. When setting the default title and description attributes, the attribute keys
   /// that should be used are `_default_title_` and `_default_description_`. When setting ticket type attributes of the
   /// list attribute type, the key should be the attribute name and the value of the attribute should be the list item
@@ -316,8 +413,10 @@ class CreateTicketRequestBody implements SdkJsonModel {
   /// the guid of the list item (e.g. `de1825a0-0164-4070-8ca6-13e22462fa7e`).
   final Map<String, dynamic>? ticketAttributes;
   final CreateTicketRequestBodyAssignment? assignment;
+
   /// The channel for the ticket. Only supported for customer ticket types. Defaults to messenger if not provided.
   final CreateTicketRequestBodyChannel? channel;
+
   /// Option to disable notifications when a Ticket is created.
   final bool? skipNotifications;
 
@@ -355,68 +454,102 @@ class CreateTicketRequestBody implements SdkJsonModel {
     Object? assignment = sdkOmittedValue,
     Object? channel = sdkOmittedValue,
     Object? skipNotifications = sdkOmittedValue,
-  }) => CreateTicketRequestBody(
-    ticketTypeId: identical(ticketTypeId, sdkOmittedValue) ? this.ticketTypeId : ticketTypeId as String,
-    contacts: identical(contacts, sdkOmittedValue) ? this.contacts : contacts as List<CreateTicketRequestContactsItem>,
-    conversationToLinkId: identical(
-      conversationToLinkId,
-      sdkOmittedValue,
-    ) ? this.conversationToLinkId : conversationToLinkId as String?,
-    companyId: identical(companyId, sdkOmittedValue) ? this.companyId : companyId as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    ticketAttributes: identical(
-      ticketAttributes,
-      sdkOmittedValue,
-    ) ? this.ticketAttributes : ticketAttributes as Map<String, dynamic>?,
-    assignment: identical(
-      assignment,
-      sdkOmittedValue,
-    ) ? this.assignment : assignment as CreateTicketRequestBodyAssignment?,
-    channel: identical(channel, sdkOmittedValue) ? this.channel : channel as CreateTicketRequestBodyChannel?,
-    skipNotifications: identical(
-      skipNotifications,
-      sdkOmittedValue,
-    ) ? this.skipNotifications : skipNotifications as bool?,
-  );
+  }) =>
+      CreateTicketRequestBody(
+        ticketTypeId: identical(ticketTypeId, sdkOmittedValue)
+            ? this.ticketTypeId
+            : ticketTypeId as String,
+        contacts: identical(contacts, sdkOmittedValue)
+            ? this.contacts
+            : contacts as List<CreateTicketRequestContactsItem>,
+        conversationToLinkId: identical(
+          conversationToLinkId,
+          sdkOmittedValue,
+        )
+            ? this.conversationToLinkId
+            : conversationToLinkId as String?,
+        companyId: identical(companyId, sdkOmittedValue)
+            ? this.companyId
+            : companyId as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        ticketAttributes: identical(
+          ticketAttributes,
+          sdkOmittedValue,
+        )
+            ? this.ticketAttributes
+            : ticketAttributes as Map<String, dynamic>?,
+        assignment: identical(
+          assignment,
+          sdkOmittedValue,
+        )
+            ? this.assignment
+            : assignment as CreateTicketRequestBodyAssignment?,
+        channel: identical(channel, sdkOmittedValue)
+            ? this.channel
+            : channel as CreateTicketRequestBodyChannel?,
+        skipNotifications: identical(
+          skipNotifications,
+          sdkOmittedValue,
+        )
+            ? this.skipNotifications
+            : skipNotifications as bool?,
+      );
 
-  factory CreateTicketRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateTicketRequestBody(
-    ticketTypeId: sdkRequired<String>(json['ticket_type_id'] as String?, 'ticket_type_id'),
-    contacts: sdkRequired<List<CreateTicketRequestContactsItem>>(
-      (json['contacts'] as List?)?.map((e) => CreateTicketRequestContactsItem.fromJson(e)).toList(),
-      'contacts',
-    ),
-    conversationToLinkId: json['conversation_to_link_id'] as String?,
-    companyId: json['company_id'] as String?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    ticketAttributes: json['ticket_attributes'] == null ? null : json['ticket_attributes'] as Map<String, dynamic>,
-    assignment: json['assignment'] != null ? CreateTicketRequestBodyAssignment.fromJson(
-      json['assignment'] as Map<String, dynamic>
-    ) : null,
-    channel: json['channel'] != null ? CreateTicketRequestBodyChannel.fromJson(json['channel'] as String) : null,
-    skipNotifications: json['skip_notifications'] as bool?,
-  ), json);
+  factory CreateTicketRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTicketRequestBody(
+            ticketTypeId: sdkRequired<String>(
+                json['ticket_type_id'] as String?, 'ticket_type_id'),
+            contacts: sdkRequired<List<CreateTicketRequestContactsItem>>(
+              (json['contacts'] as List?)
+                  ?.map((e) => CreateTicketRequestContactsItem.fromJson(e))
+                  .toList(),
+              'contacts',
+            ),
+            conversationToLinkId: json['conversation_to_link_id'] as String?,
+            companyId: json['company_id'] as String?,
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            ticketAttributes: json['ticket_attributes'] == null
+                ? null
+                : json['ticket_attributes'] as Map<String, dynamic>,
+            assignment: json['assignment'] != null
+                ? CreateTicketRequestBodyAssignment.fromJson(
+                    json['assignment'] as Map<String, dynamic>)
+                : null,
+            channel: json['channel'] != null
+                ? CreateTicketRequestBodyChannel.fromJson(
+                    json['channel'] as String)
+                : null,
+            skipNotifications: json['skip_notifications'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ticket_type_id': ticketTypeId,
-    'contacts': contacts.map((item) => item.toJson()).toList(),
-    if (conversationToLinkId case final value?) 'conversation_to_link_id': value,
-    if (companyId case final value?) 'company_id': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (ticketAttributes case final value?) 'ticket_attributes': value,
-    if (assignment case final value?) 'assignment': value.toJson(),
-    if (channel case final value?) 'channel': value.toJson(),
-    if (skipNotifications case final value?) 'skip_notifications': value,
-  };
+        'ticket_type_id': ticketTypeId,
+        'contacts': contacts.map((item) => item.toJson()).toList(),
+        if (conversationToLinkId case final value?)
+          'conversation_to_link_id': value,
+        if (companyId case final value?) 'company_id': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (ticketAttributes case final value?) 'ticket_attributes': value,
+        if (assignment case final value?) 'assignment': value.toJson(),
+        if (channel case final value?) 'channel': value.toJson(),
+        if (skipNotifications case final value?) 'skip_notifications': value,
+      };
 }
 
 class EnqueueCreateTicketRequestBodyAssignment implements SdkJsonModel {
   /// The ID of the admin to which the ticket is assigned. If not provided, the ticket will be unassigned.
   final String? adminAssigneeId;
+
   /// The ID of the team to which the ticket is assigned. If not provided, the ticket will be unassigned.
   final String? teamAssigneeId;
 
-  const EnqueueCreateTicketRequestBodyAssignment({this.adminAssigneeId, this.teamAssigneeId});
+  const EnqueueCreateTicketRequestBodyAssignment(
+      {this.adminAssigneeId, this.teamAssigneeId});
 
   EnqueueCreateTicketRequestBodyAssignment Function({
     String? adminAssigneeId,
@@ -426,20 +559,28 @@ class EnqueueCreateTicketRequestBodyAssignment implements SdkJsonModel {
   EnqueueCreateTicketRequestBodyAssignment _copyWith({
     Object? adminAssigneeId = sdkOmittedValue,
     Object? teamAssigneeId = sdkOmittedValue,
-  }) => EnqueueCreateTicketRequestBodyAssignment(
-    adminAssigneeId: identical(adminAssigneeId, sdkOmittedValue) ? this.adminAssigneeId : adminAssigneeId as String?,
-    teamAssigneeId: identical(teamAssigneeId, sdkOmittedValue) ? this.teamAssigneeId : teamAssigneeId as String?,
-  );
+  }) =>
+      EnqueueCreateTicketRequestBodyAssignment(
+        adminAssigneeId: identical(adminAssigneeId, sdkOmittedValue)
+            ? this.adminAssigneeId
+            : adminAssigneeId as String?,
+        teamAssigneeId: identical(teamAssigneeId, sdkOmittedValue)
+            ? this.teamAssigneeId
+            : teamAssigneeId as String?,
+      );
 
-  factory EnqueueCreateTicketRequestBodyAssignment.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(EnqueueCreateTicketRequestBodyAssignment(
-    adminAssigneeId: json['admin_assignee_id'] as String?,
-    teamAssigneeId: json['team_assignee_id'] as String?,
-  ), json);
+  factory EnqueueCreateTicketRequestBodyAssignment.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EnqueueCreateTicketRequestBodyAssignment(
+            adminAssigneeId: json['admin_assignee_id'] as String?,
+            teamAssigneeId: json['team_assignee_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (adminAssigneeId case final value?) 'admin_assignee_id': value,
-    if (teamAssigneeId case final value?) 'team_assignee_id': value,
-  };
+        if (adminAssigneeId case final value?) 'admin_assignee_id': value,
+        if (teamAssigneeId case final value?) 'team_assignee_id': value,
+      };
 }

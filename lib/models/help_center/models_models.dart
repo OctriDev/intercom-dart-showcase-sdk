@@ -7,34 +7,46 @@ part of 'models.dart';
 class Collection implements SdkJsonModel {
   /// The unique identifier for the collection which is given by Intercom.
   final String? id;
+
   /// The id of the workspace which the collection belongs to.
   final String? workspaceId;
+
   /// The name of the collection. For multilingual collections, this will be the name of the default language's content.
   final String? name;
+
   /// The description of the collection. For multilingual help centers, this will be the description of the collection
   /// for the default language.
   final String? description;
+
   /// The time when the article was created (seconds). For multilingual articles, this will be the timestamp of creation
   /// of the default language's content.
   final int? createdAt;
+
   /// The time when the article was last updated (seconds). For multilingual articles, this will be the timestamp of
   /// last update of the default language's content.
   final int? updatedAt;
+
   /// The URL of the collection. For multilingual help centers, this will be the URL of the collection for the default
   /// language.
   final String? url;
+
   /// The icon of the collection.
   final String? icon;
+
   /// The order of the section in relation to others sections within a collection. Values go from `0` upwards. `0` is
   /// the default if there's no order.
   final int? order;
+
   /// The default locale of the help center. This field is only returned for multilingual help centers.
   final String? defaultLocale;
+
   /// The Translated Content of an Group. The keys are the locale codes and the values are the translated content of the
   /// Group.
   final GroupTranslatedContent? translatedContent;
+
   /// The id of the parent collection. If `null` then it is the first level collection.
   final String? parentId;
+
   /// The id of the help center the collection is in.
   final int? helpCenterId;
 
@@ -84,83 +96,114 @@ class Collection implements SdkJsonModel {
     Object? translatedContent = sdkOmittedValue,
     Object? parentId = sdkOmittedValue,
     Object? helpCenterId = sdkOmittedValue,
-  }) => Collection(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    icon: identical(icon, sdkOmittedValue) ? this.icon : icon as String?,
-    order: identical(order, sdkOmittedValue) ? this.order : order as int?,
-    defaultLocale: identical(defaultLocale, sdkOmittedValue) ? this.defaultLocale : defaultLocale as String?,
-    translatedContent: identical(
-      translatedContent,
-      sdkOmittedValue,
-    ) ? this.translatedContent : translatedContent as GroupTranslatedContent?,
-    parentId: identical(parentId, sdkOmittedValue) ? this.parentId : parentId as String?,
-    helpCenterId: identical(helpCenterId, sdkOmittedValue) ? this.helpCenterId : helpCenterId as int?,
-  );
+  }) =>
+      Collection(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        icon: identical(icon, sdkOmittedValue) ? this.icon : icon as String?,
+        order: identical(order, sdkOmittedValue) ? this.order : order as int?,
+        defaultLocale: identical(defaultLocale, sdkOmittedValue)
+            ? this.defaultLocale
+            : defaultLocale as String?,
+        translatedContent: identical(
+          translatedContent,
+          sdkOmittedValue,
+        )
+            ? this.translatedContent
+            : translatedContent as GroupTranslatedContent?,
+        parentId: identical(parentId, sdkOmittedValue)
+            ? this.parentId
+            : parentId as String?,
+        helpCenterId: identical(helpCenterId, sdkOmittedValue)
+            ? this.helpCenterId
+            : helpCenterId as int?,
+      );
 
-  factory Collection.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Collection(
-    id: json['id'] as String?,
-    workspaceId: json['workspace_id'] as String?,
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    url: json['url'] as String?,
-    icon: json['icon'] as String?,
-    order: (json['order'] as num?)?.toInt(),
-    defaultLocale: json['default_locale'] as String?,
-    translatedContent: json['translated_content'] != null ? GroupTranslatedContent.fromJson(
-      json['translated_content'] as Map<String, dynamic>
-    ) : null,
-    parentId: json['parent_id'] as String?,
-    helpCenterId: (json['help_center_id'] as num?)?.toInt(),
-  ), json);
+  factory Collection.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Collection(
+        id: json['id'] as String?,
+        workspaceId: json['workspace_id'] as String?,
+        name: json['name'] as String?,
+        description: json['description'] as String?,
+        createdAt: (json['created_at'] as num?)?.toInt(),
+        updatedAt: (json['updated_at'] as num?)?.toInt(),
+        url: json['url'] as String?,
+        icon: json['icon'] as String?,
+        order: (json['order'] as num?)?.toInt(),
+        defaultLocale: json['default_locale'] as String?,
+        translatedContent: json['translated_content'] != null
+            ? GroupTranslatedContent.fromJson(
+                json['translated_content'] as Map<String, dynamic>)
+            : null,
+        parentId: json['parent_id'] as String?,
+        helpCenterId: (json['help_center_id'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (workspaceId case final value?) 'workspace_id': value,
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (url case final value?) 'url': value,
-    if (icon case final value?) 'icon': value,
-    if (order case final value?) 'order': value,
-    if (defaultLocale case final value?) 'default_locale': value,
-    if (translatedContent case final value?) 'translated_content': value.toJson(),
-    if (parentId case final value?) 'parent_id': value,
-    if (helpCenterId case final value?) 'help_center_id': value,
-  };
+        if (id case final value?) 'id': value,
+        if (workspaceId case final value?) 'workspace_id': value,
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (url case final value?) 'url': value,
+        if (icon case final value?) 'icon': value,
+        if (order case final value?) 'order': value,
+        if (defaultLocale case final value?) 'default_locale': value,
+        if (translatedContent case final value?)
+          'translated_content': value.toJson(),
+        if (parentId case final value?) 'parent_id': value,
+        if (helpCenterId case final value?) 'help_center_id': value,
+      };
 }
 
 /// Help Centers contain collections
 class HelpCenter implements SdkJsonModel {
   /// The unique identifier for the Help Center which is given by Intercom.
   final String? id;
+
   /// The id of the workspace which the Help Center belongs to.
   final String? workspaceId;
+
   /// The time when the Help Center was created.
   final int? createdAt;
+
   /// The time when the Help Center was last updated.
   final int? updatedAt;
+
   /// The identifier of the Help Center. This is used in the URL of the Help Center.
   final String? identifier;
+
   /// Whether the Help Center is turned on or not. This is controlled in your Help Center settings.
   final bool? websiteTurnedOn;
+
   /// The display name of the Help Center only seen by teammates.
   final String? displayName;
+
   /// The URL for the help center, if you have a custom domain then this will show the URL using the custom domain.
   final String? url;
+
   /// Custom domain configured for the help center
   final String? customDomain;
+
   /// Whether this help center is the default for the workspace.
   final bool? default_;
+
   /// The locales in which the help center is available.
   final List<String>? locales;
 
@@ -204,76 +247,112 @@ class HelpCenter implements SdkJsonModel {
     Object? customDomain = sdkOmittedValue,
     Object? default_ = sdkOmittedValue,
     Object? locales = sdkOmittedValue,
-  }) => HelpCenter(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    workspaceId: identical(workspaceId, sdkOmittedValue) ? this.workspaceId : workspaceId as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    identifier: identical(identifier, sdkOmittedValue) ? this.identifier : identifier as String?,
-    websiteTurnedOn: identical(websiteTurnedOn, sdkOmittedValue) ? this.websiteTurnedOn : websiteTurnedOn as bool?,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    customDomain: identical(customDomain, sdkOmittedValue) ? this.customDomain : customDomain as String?,
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as bool?,
-    locales: identical(locales, sdkOmittedValue) ? this.locales : locales as List<String>?,
-  );
+  }) =>
+      HelpCenter(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        workspaceId: identical(workspaceId, sdkOmittedValue)
+            ? this.workspaceId
+            : workspaceId as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        identifier: identical(identifier, sdkOmittedValue)
+            ? this.identifier
+            : identifier as String?,
+        websiteTurnedOn: identical(websiteTurnedOn, sdkOmittedValue)
+            ? this.websiteTurnedOn
+            : websiteTurnedOn as bool?,
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        customDomain: identical(customDomain, sdkOmittedValue)
+            ? this.customDomain
+            : customDomain as String?,
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as bool?,
+        locales: identical(locales, sdkOmittedValue)
+            ? this.locales
+            : locales as List<String>?,
+      );
 
-  factory HelpCenter.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HelpCenter(
-    id: json['id'] as String?,
-    workspaceId: json['workspace_id'] as String?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    identifier: json['identifier'] as String?,
-    websiteTurnedOn: json['website_turned_on'] as bool?,
-    displayName: json['display_name'] as String?,
-    url: json['url'] as String?,
-    customDomain: json['custom_domain'] as String?,
-    default_: json['default'] as bool?,
-    locales: (json['locales'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory HelpCenter.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      HelpCenter(
+        id: json['id'] as String?,
+        workspaceId: json['workspace_id'] as String?,
+        createdAt: (json['created_at'] as num?)?.toInt(),
+        updatedAt: (json['updated_at'] as num?)?.toInt(),
+        identifier: json['identifier'] as String?,
+        websiteTurnedOn: json['website_turned_on'] as bool?,
+        displayName: json['display_name'] as String?,
+        url: json['url'] as String?,
+        customDomain: json['custom_domain'] as String?,
+        default_: json['default'] as bool?,
+        locales: (json['locales'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (workspaceId case final value?) 'workspace_id': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (identifier case final value?) 'identifier': value,
-    if (websiteTurnedOn case final value?) 'website_turned_on': value,
-    if (displayName case final value?) 'display_name': value,
-    if (url case final value?) 'url': value,
-    if (customDomain case final value?) 'custom_domain': value,
-    if (default_ case final value?) 'default': value,
-    if (locales case final value?) 'locales': value,
-  };
+        if (id case final value?) 'id': value,
+        if (workspaceId case final value?) 'workspace_id': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (identifier case final value?) 'identifier': value,
+        if (websiteTurnedOn case final value?) 'website_turned_on': value,
+        if (displayName case final value?) 'display_name': value,
+        if (url case final value?) 'url': value,
+        if (customDomain case final value?) 'custom_domain': value,
+        if (default_ case final value?) 'default': value,
+        if (locales case final value?) 'locales': value,
+      };
 }
 
 /// A list of Help Centers belonging to the App
 class HelpCenterList implements SdkJsonModel {
   /// The type of the object - `list`.
   final HelpCenterListType? type;
+
   /// An array of Help Center objects
   final List<HelpCenter>? data;
 
   const HelpCenterList({this.type, this.data});
 
-  HelpCenterList Function({HelpCenterListType? type, List<HelpCenter>? data}) get copyWith => _copyWith;
+  HelpCenterList Function({HelpCenterListType? type, List<HelpCenter>? data})
+      get copyWith => _copyWith;
 
-  HelpCenterList _copyWith({Object? type = sdkOmittedValue, Object? data = sdkOmittedValue}) => HelpCenterList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as HelpCenterListType?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<HelpCenter>?,
-  );
+  HelpCenterList _copyWith(
+          {Object? type = sdkOmittedValue, Object? data = sdkOmittedValue}) =>
+      HelpCenterList(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as HelpCenterListType?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<HelpCenter>?,
+      );
 
-  factory HelpCenterList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HelpCenterList(
-    type: json['type'] != null ? HelpCenterListType.fromJson(json['type'] as String) : null,
-    data: (json['data'] as List?)?.map((e) => HelpCenter.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory HelpCenterList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      HelpCenterList(
+        type: json['type'] != null
+            ? HelpCenterListType.fromJson(json['type'] as String)
+            : null,
+        data: (json['data'] as List?)
+            ?.map((e) => HelpCenter.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// A redirect maps a source URL (`from_url`) to an article or collection within a
@@ -281,21 +360,29 @@ class HelpCenterList implements SdkJsonModel {
 class HelpCenterRedirect implements SdkJsonModel {
   /// The unique identifier for the redirect.
   final String? id;
+
   /// The type of the object - `help_center_redirect`.
   final HelpCenterRedirectType? type;
+
   /// The source URL that is redirected. An absolute URL within the help center's URL space.
   final String? fromUrl;
+
   /// The locale of the redirect's target. For article targets this is the bound translation's locale, which may differ
   /// from the requested locale if no translation exists in that locale.
   final String? locale;
+
   /// The unique identifier for the help center the redirect belongs to.
   final String? helpCenterId;
+
   /// The type of the redirect target.
   final HelpCenterRedirectTargetType? targetType;
+
   /// The unique identifier of the target article or collection. For article targets this is the Article ID.
   final String? targetId;
+
   /// The time the redirect was created as a UTC Unix timestamp.
   final int? createdAt;
+
   /// The time the redirect was last updated as a UTC Unix timestamp.
   final int? updatedAt;
 
@@ -333,42 +420,65 @@ class HelpCenterRedirect implements SdkJsonModel {
     Object? targetId = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => HelpCenterRedirect(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as HelpCenterRedirectType?,
-    fromUrl: identical(fromUrl, sdkOmittedValue) ? this.fromUrl : fromUrl as String?,
-    locale: identical(locale, sdkOmittedValue) ? this.locale : locale as String?,
-    helpCenterId: identical(helpCenterId, sdkOmittedValue) ? this.helpCenterId : helpCenterId as String?,
-    targetType: identical(targetType, sdkOmittedValue) ? this.targetType : targetType as HelpCenterRedirectTargetType?,
-    targetId: identical(targetId, sdkOmittedValue) ? this.targetId : targetId as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-  );
+  }) =>
+      HelpCenterRedirect(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as HelpCenterRedirectType?,
+        fromUrl: identical(fromUrl, sdkOmittedValue)
+            ? this.fromUrl
+            : fromUrl as String?,
+        locale: identical(locale, sdkOmittedValue)
+            ? this.locale
+            : locale as String?,
+        helpCenterId: identical(helpCenterId, sdkOmittedValue)
+            ? this.helpCenterId
+            : helpCenterId as String?,
+        targetType: identical(targetType, sdkOmittedValue)
+            ? this.targetType
+            : targetType as HelpCenterRedirectTargetType?,
+        targetId: identical(targetId, sdkOmittedValue)
+            ? this.targetId
+            : targetId as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+      );
 
-  factory HelpCenterRedirect.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HelpCenterRedirect(
-    id: json['id'] as String?,
-    type: json['type'] != null ? HelpCenterRedirectType.fromJson(json['type'] as String) : null,
-    fromUrl: json['from_url'] as String?,
-    locale: json['locale'] as String?,
-    helpCenterId: json['help_center_id'] as String?,
-    targetType: json['target_type'] != null
-      ? HelpCenterRedirectTargetType.fromJson(json['target_type'] as String)
-      : null,
-    targetId: json['target_id'] as String?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-  ), json);
+  factory HelpCenterRedirect.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HelpCenterRedirect(
+            id: json['id'] as String?,
+            type: json['type'] != null
+                ? HelpCenterRedirectType.fromJson(json['type'] as String)
+                : null,
+            fromUrl: json['from_url'] as String?,
+            locale: json['locale'] as String?,
+            helpCenterId: json['help_center_id'] as String?,
+            targetType: json['target_type'] != null
+                ? HelpCenterRedirectTargetType.fromJson(
+                    json['target_type'] as String)
+                : null,
+            targetId: json['target_id'] as String?,
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            updatedAt: (json['updated_at'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (fromUrl case final value?) 'from_url': value,
-    if (locale case final value?) 'locale': value,
-    if (helpCenterId case final value?) 'help_center_id': value,
-    if (targetType case final value?) 'target_type': value.toJson(),
-    if (targetId case final value?) 'target_id': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (fromUrl case final value?) 'from_url': value,
+        if (locale case final value?) 'locale': value,
+        if (helpCenterId case final value?) 'help_center_id': value,
+        if (targetType case final value?) 'target_type': value.toJson(),
+        if (targetId case final value?) 'target_id': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }

@@ -7,56 +7,72 @@ part of 'admins.dart';
 class ActivityLogPerformedBy implements SdkJsonModel {
   /// String representing the object's type. Always has the value `admin`.
   final String? type;
+
   /// The id representing the admin.
   final String? id;
+
   /// The email of the admin.
   final String? email;
+
   /// The IP address of the admin.
   final String? ip;
 
   const ActivityLogPerformedBy({this.type, this.id, this.email, this.ip});
 
-  ActivityLogPerformedBy Function({String? type, String? id, String? email, String? ip}) get copyWith => _copyWith;
+  ActivityLogPerformedBy Function(
+      {String? type,
+      String? id,
+      String? email,
+      String? ip}) get copyWith => _copyWith;
 
   ActivityLogPerformedBy _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? ip = sdkOmittedValue,
-  }) => ActivityLogPerformedBy(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    ip: identical(ip, sdkOmittedValue) ? this.ip : ip as String?,
-  );
+  }) =>
+      ActivityLogPerformedBy(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        ip: identical(ip, sdkOmittedValue) ? this.ip : ip as String?,
+      );
 
-  factory ActivityLogPerformedBy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ActivityLogPerformedBy(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-    email: json['email'] as String?,
-    ip: json['ip'] as String?,
-  ), json);
+  factory ActivityLogPerformedBy.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActivityLogPerformedBy(
+            type: json['type'] as String?,
+            id: json['id'] as String?,
+            email: json['email'] as String?,
+            ip: json['ip'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-    if (email case final value?) 'email': value,
-    if (ip case final value?) 'ip': value,
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+        if (email case final value?) 'email': value,
+        if (ip case final value?) 'ip': value,
+      };
 }
 
 /// Activities performed by Admins.
 class ActivityLog implements SdkJsonModel {
   /// The id representing the activity.
   final String? id;
+
   /// Details about the Admin involved in the activity.
   final ActivityLogPerformedBy? performedBy;
+
   /// Additional data provided about Admin activity.
   final ActivityLogMetadata? metadata;
+
   /// The time the activity was created.
   final int? createdAt;
   final ActivityLogActivityType? activityType;
+
   /// A sentence or two describing the activity.
   final String? activityDescription;
 
@@ -85,41 +101,59 @@ class ActivityLog implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? activityType = sdkOmittedValue,
     Object? activityDescription = sdkOmittedValue,
-  }) => ActivityLog(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    performedBy: identical(performedBy, sdkOmittedValue) ? this.performedBy : performedBy as ActivityLogPerformedBy?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as ActivityLogMetadata?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    activityType: identical(
-      activityType,
-      sdkOmittedValue,
-    ) ? this.activityType : activityType as ActivityLogActivityType?,
-    activityDescription: identical(
-      activityDescription,
-      sdkOmittedValue,
-    ) ? this.activityDescription : activityDescription as String?,
-  );
+  }) =>
+      ActivityLog(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        performedBy: identical(performedBy, sdkOmittedValue)
+            ? this.performedBy
+            : performedBy as ActivityLogPerformedBy?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as ActivityLogMetadata?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        activityType: identical(
+          activityType,
+          sdkOmittedValue,
+        )
+            ? this.activityType
+            : activityType as ActivityLogActivityType?,
+        activityDescription: identical(
+          activityDescription,
+          sdkOmittedValue,
+        )
+            ? this.activityDescription
+            : activityDescription as String?,
+      );
 
-  factory ActivityLog.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ActivityLog(
-    id: json['id'] as String?,
-    performedBy: json['performed_by'] != null ? ActivityLogPerformedBy.fromJson(
-      json['performed_by'] as Map<String, dynamic>
-    ) : null,
-    metadata: json['metadata'] != null ? ActivityLogMetadata.fromJson(json['metadata'] as Map<String, dynamic>) : null,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    activityType: json['activity_type'] != null
-      ? ActivityLogActivityType.fromJson(json['activity_type'] as String)
-      : null,
-    activityDescription: json['activity_description'] as String?,
-  ), json);
+  factory ActivityLog.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ActivityLog(
+        id: json['id'] as String?,
+        performedBy: json['performed_by'] != null
+            ? ActivityLogPerformedBy.fromJson(
+                json['performed_by'] as Map<String, dynamic>)
+            : null,
+        metadata: json['metadata'] != null
+            ? ActivityLogMetadata.fromJson(
+                json['metadata'] as Map<String, dynamic>)
+            : null,
+        createdAt: (json['created_at'] as num?)?.toInt(),
+        activityType: json['activity_type'] != null
+            ? ActivityLogActivityType.fromJson(json['activity_type'] as String)
+            : null,
+        activityDescription: json['activity_description'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (performedBy case final value?) 'performed_by': value.toJson(),
-    if (metadata case final value?) 'metadata': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (activityType case final value?) 'activity_type': value.toJson(),
-    if (activityDescription case final value?) 'activity_description': value,
-  };
+        if (id case final value?) 'id': value,
+        if (performedBy case final value?) 'performed_by': value.toJson(),
+        if (metadata case final value?) 'metadata': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (activityType case final value?) 'activity_type': value.toJson(),
+        if (activityDescription case final value?)
+          'activity_description': value,
+      };
 }

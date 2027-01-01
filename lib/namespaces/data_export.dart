@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class DataExportNamespace {
   final ClientConfig _config;
   DataExportNamespace(ClientConfig config) : _config = config;
+
   /// Creates an asynchronous export job for message delivery and engagement data about outbound content. Provide
   /// `created_at_after` and `created_at_before` as Unix timestamps; the inclusive date range selects messages by when
   /// they were sent, not when they were updated. Only one export job can be active per workspace.
@@ -95,5 +96,4 @@ class DataExportNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

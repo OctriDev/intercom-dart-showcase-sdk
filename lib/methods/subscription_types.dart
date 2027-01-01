@@ -25,14 +25,17 @@ Future<SubscriptionType> attachSubscriptionTypeToContact(ClientConfig config,
     required String consentType,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SubscriptionType>('POST',
+  return (await sdkRequest<SubscriptionType>(
+          'POST',
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}'
               '/subscriptions',
           config: config,
           body: {'id': id, 'consent_type': consentType},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'attachSubscriptionTypeToContact',
-          fromJsonRaw: (value) => SubscriptionType.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SubscriptionType.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -55,19 +58,22 @@ Future<SubscriptionType> detachSubscriptionTypeToContact(ClientConfig config,
     required String subscriptionId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SubscriptionType>('DELETE',
+  return (await sdkRequest<SubscriptionType>(
+          'DELETE',
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}'
               '/subscriptions'
               '/${SdkUtils.pathSegment('subscription_id', subscriptionId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'detachSubscriptionTypeToContact',
-          fromJsonRaw: (value) => SubscriptionType.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SubscriptionType.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -79,10 +85,14 @@ Future<SubscriptionTypeList> listSubscriptionTypes(ClientConfig config,
     {IntercomVersion? intercomVersion, RequestOptions? requestOptions}) async {
   return (await sdkRequest<SubscriptionTypeList>('GET', '/subscription_types',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listSubscriptionTypes',
-          fromJsonRaw: (value) => SubscriptionTypeList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SubscriptionTypeList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }

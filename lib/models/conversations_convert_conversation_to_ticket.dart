@@ -7,8 +7,10 @@ part of 'conversations.dart';
 class ConvertConversationToTicketRequest implements SdkJsonModel {
   /// The ID of the type of ticket you want to convert the conversation to
   final String ticketTypeId;
+
   /// The ID of the ticket state associated with the ticket type.
   final String? ticketStateId;
+
   /// The attributes set on the ticket. When setting the default title and description attributes, the attribute keys
   /// that should be used are `_default_title_` and `_default_description_`. When setting ticket type attributes of the
   /// list attribute type, the key should be the attribute name and the value of the attribute should be the list item
@@ -17,7 +19,8 @@ class ConvertConversationToTicketRequest implements SdkJsonModel {
   /// the guid of the list item (e.g. `de1825a0-0164-4070-8ca6-13e22462fa7e`).
   final Map<String, dynamic>? attributes;
 
-  const ConvertConversationToTicketRequest({required this.ticketTypeId, this.ticketStateId, this.attributes});
+  const ConvertConversationToTicketRequest(
+      {required this.ticketTypeId, this.ticketStateId, this.attributes});
 
   ConvertConversationToTicketRequest Function({
     String ticketTypeId,
@@ -29,23 +32,36 @@ class ConvertConversationToTicketRequest implements SdkJsonModel {
     Object? ticketTypeId = sdkOmittedValue,
     Object? ticketStateId = sdkOmittedValue,
     Object? attributes = sdkOmittedValue,
-  }) => ConvertConversationToTicketRequest(
-    ticketTypeId: identical(ticketTypeId, sdkOmittedValue) ? this.ticketTypeId : ticketTypeId as String,
-    ticketStateId: identical(ticketStateId, sdkOmittedValue) ? this.ticketStateId : ticketStateId as String?,
-    attributes: identical(attributes, sdkOmittedValue) ? this.attributes : attributes as Map<String, dynamic>?,
-  );
+  }) =>
+      ConvertConversationToTicketRequest(
+        ticketTypeId: identical(ticketTypeId, sdkOmittedValue)
+            ? this.ticketTypeId
+            : ticketTypeId as String,
+        ticketStateId: identical(ticketStateId, sdkOmittedValue)
+            ? this.ticketStateId
+            : ticketStateId as String?,
+        attributes: identical(attributes, sdkOmittedValue)
+            ? this.attributes
+            : attributes as Map<String, dynamic>?,
+      );
 
-  factory ConvertConversationToTicketRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConvertConversationToTicketRequest(
-    ticketTypeId: sdkRequired<String>(json['ticket_type_id'] as String?, 'ticket_type_id'),
-    ticketStateId: json['ticket_state_id'] as String?,
-    attributes: json['attributes'] == null ? null : json['attributes'] as Map<String, dynamic>,
-  ), json);
+  factory ConvertConversationToTicketRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConvertConversationToTicketRequest(
+            ticketTypeId: sdkRequired<String>(
+                json['ticket_type_id'] as String?, 'ticket_type_id'),
+            ticketStateId: json['ticket_state_id'] as String?,
+            attributes: json['attributes'] == null
+                ? null
+                : json['attributes'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ticket_type_id': ticketTypeId,
-    if (ticketStateId case final value?) 'ticket_state_id': value,
-    if (attributes case final value?) 'attributes': value,
-  };
+        'ticket_type_id': ticketTypeId,
+        if (ticketStateId case final value?) 'ticket_state_id': value,
+        if (attributes case final value?) 'attributes': value,
+      };
 }

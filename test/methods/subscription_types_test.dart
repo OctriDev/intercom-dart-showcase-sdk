@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_intercom/octridev_intercom.dart';
-import 'package:octridev_intercom/methods/subscription_types.dart' as subscription_types_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_intercom/methods/subscription_types.dart'
+    as subscription_types_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('subscription_types', (config) {
     test('attachSubscriptionTypeToContact', () async {
       final example = MethodExample('attachSubscriptionTypeToContact');
-      final actual = await subscription_types_methods.attachSubscriptionTypeToContact(
+      final actual =
+          await subscription_types_methods.attachSubscriptionTypeToContact(
         config,
         contactId: '63a07ddf05a32042dffac965',
         id: '37846',
@@ -21,7 +24,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('attachSubscriptionTypeToContact answers 401 with its declared error body', () async {
+    test(
+        'attachSubscriptionTypeToContact answers 401 with its declared error body',
+        () async {
       final example = MethodExample('attachSubscriptionTypeToContact', '401');
       await example.expectError(
         401,
@@ -37,7 +42,8 @@ void main() {
 
     test('detachSubscriptionTypeToContact', () async {
       final example = MethodExample('detachSubscriptionTypeToContact');
-      final actual = await subscription_types_methods.detachSubscriptionTypeToContact(
+      final actual =
+          await subscription_types_methods.detachSubscriptionTypeToContact(
         config,
         contactId: '63a07ddf05a32042dffac965',
         subscriptionId: '37846',
@@ -46,7 +52,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('detachSubscriptionTypeToContact answers 401 with its declared error body', () async {
+    test(
+        'detachSubscriptionTypeToContact answers 401 with its declared error body',
+        () async {
       final example = MethodExample('detachSubscriptionTypeToContact', '401');
       await example.expectError(
         401,
@@ -68,7 +76,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listSubscriptionTypes answers 401 with its declared error body', () async {
+    test('listSubscriptionTypes answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listSubscriptionTypes', '401');
       await example.expectError(
         401,

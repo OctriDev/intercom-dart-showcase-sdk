@@ -10,14 +10,21 @@ part of 'models.dart';
 class DataExport implements SdkJsonModel {
   /// The identifier for your job.
   final String? jobIdentifier;
+
   /// The current state of your job.
   final DataExportStatus? status;
+
   /// The time after which you will not be able to access the data.
   final String? downloadExpiresAt;
+
   /// The location where you can download your data.
   final String? downloadUrl;
 
-  const DataExport({this.jobIdentifier, this.status, this.downloadExpiresAt, this.downloadUrl});
+  const DataExport(
+      {this.jobIdentifier,
+      this.status,
+      this.downloadExpiresAt,
+      this.downloadUrl});
 
   DataExport Function({
     String? jobIdentifier,
@@ -31,28 +38,41 @@ class DataExport implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? downloadExpiresAt = sdkOmittedValue,
     Object? downloadUrl = sdkOmittedValue,
-  }) => DataExport(
-    jobIdentifier: identical(jobIdentifier, sdkOmittedValue) ? this.jobIdentifier : jobIdentifier as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as DataExportStatus?,
-    downloadExpiresAt: identical(
-      downloadExpiresAt,
-      sdkOmittedValue,
-    ) ? this.downloadExpiresAt : downloadExpiresAt as String?,
-    downloadUrl: identical(downloadUrl, sdkOmittedValue) ? this.downloadUrl : downloadUrl as String?,
-  );
+  }) =>
+      DataExport(
+        jobIdentifier: identical(jobIdentifier, sdkOmittedValue)
+            ? this.jobIdentifier
+            : jobIdentifier as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as DataExportStatus?,
+        downloadExpiresAt: identical(
+          downloadExpiresAt,
+          sdkOmittedValue,
+        )
+            ? this.downloadExpiresAt
+            : downloadExpiresAt as String?,
+        downloadUrl: identical(downloadUrl, sdkOmittedValue)
+            ? this.downloadUrl
+            : downloadUrl as String?,
+      );
 
-  factory DataExport.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DataExport(
-    jobIdentifier: json['job_identifier'] as String?,
-    status: json['status'] != null ? DataExportStatus.fromJson(json['status'] as String) : null,
-    downloadExpiresAt: json['download_expires_at'] as String?,
-    downloadUrl: json['download_url'] as String?,
-  ), json);
+  factory DataExport.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DataExport(
+        jobIdentifier: json['job_identifier'] as String?,
+        status: json['status'] != null
+            ? DataExportStatus.fromJson(json['status'] as String)
+            : null,
+        downloadExpiresAt: json['download_expires_at'] as String?,
+        downloadUrl: json['download_url'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (jobIdentifier case final value?) 'job_identifier': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (downloadExpiresAt case final value?) 'download_expires_at': value,
-    if (downloadUrl case final value?) 'download_url': value,
-  };
+        if (jobIdentifier case final value?) 'job_identifier': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (downloadExpiresAt case final value?) 'download_expires_at': value,
+        if (downloadUrl case final value?) 'download_url': value,
+      };
 }

@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class AudiencesNamespace {
   final ClientConfig _config;
   AudiencesNamespace(ClientConfig config) : _config = config;
+
   /// Lists audiences configured for the workspace. Use `page` and `per_page` to paginate the results; each audience
   /// represents a group of contacts that can be targeted by Fin.
   ///
@@ -119,5 +120,4 @@ class AudiencesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

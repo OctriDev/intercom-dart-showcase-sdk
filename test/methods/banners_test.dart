@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/banners.dart' as banners_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -20,7 +21,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dismissContactBanner answers 404 with its declared error body', () async {
+    test('dismissContactBanner answers 404 with its declared error body',
+        () async {
       final example = MethodExample('dismissContactBanner', '404');
       await example.expectError(
         404,
@@ -43,11 +45,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listContactBanners answers 404 with its declared error body', () async {
+    test('listContactBanners answers 404 with its declared error body',
+        () async {
       final example = MethodExample('listContactBanners', '404');
       await example.expectError(
         404,
-        () => banners_methods.listContactBanners(config, id: 'id-1', intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => banners_methods.listContactBanners(config,
+            id: 'id-1', intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
   });

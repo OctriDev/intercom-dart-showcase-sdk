@@ -7,35 +7,51 @@ part of 'shared_search.dart';
 class SearchRequest implements SdkJsonModel {
   final SearchRequestQuery query;
   final StartingAfterPaging? pagination;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const SearchRequest({required this.query, this.pagination, this.clear = const {}});
+  const SearchRequest(
+      {required this.query, this.pagination, this.clear = const {}});
 
-  SearchRequest Function({SearchRequestQuery query, StartingAfterPaging? pagination}) get copyWith => _copyWith;
+  SearchRequest Function(
+      {SearchRequestQuery query,
+      StartingAfterPaging? pagination}) get copyWith => _copyWith;
 
-  SearchRequest _copyWith({Object? query = sdkOmittedValue, Object? pagination = sdkOmittedValue}) => SearchRequest(
-    query: identical(query, sdkOmittedValue) ? this.query : query as SearchRequestQuery,
-    pagination: identical(pagination, sdkOmittedValue) ? this.pagination : pagination as StartingAfterPaging?,
-    clear: clear,
-  );
+  SearchRequest _copyWith(
+          {Object? query = sdkOmittedValue,
+          Object? pagination = sdkOmittedValue}) =>
+      SearchRequest(
+        query: identical(query, sdkOmittedValue)
+            ? this.query
+            : query as SearchRequestQuery,
+        pagination: identical(pagination, sdkOmittedValue)
+            ? this.pagination
+            : pagination as StartingAfterPaging?,
+        clear: clear,
+      );
 
-  factory SearchRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SearchRequest(
-    query: sdkRequired<SearchRequestQuery>(
-      json['query'] != null ? SearchRequestQuery.fromJson(json['query']) : null,
-      'query',
-    ),
-    pagination: json['pagination'] != null ? StartingAfterPaging.fromJson(
-      json['pagination'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory SearchRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SearchRequest(
+        query: sdkRequired<SearchRequestQuery>(
+          json['query'] != null
+              ? SearchRequestQuery.fromJson(json['query'])
+              : null,
+          'query',
+        ),
+        pagination: json['pagination'] != null
+            ? StartingAfterPaging.fromJson(
+                json['pagination'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'pagination'}),
-    'query': query.toJson(),
-    if (pagination case final value?) 'pagination': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'pagination'}),
+        'query': query.toJson(),
+        if (pagination case final value?) 'pagination': value.toJson(),
+      };
 }
 
 sealed class SearchRequestQuery extends SdkUnion {
@@ -43,10 +59,14 @@ sealed class SearchRequestQuery extends SdkUnion {
   factory SearchRequestQuery.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<SearchRequestQuery>(json, [
-        () => SearchRequestQuerySingleFilter(SingleFilterSearchRequest.fromJson(json)),
-        () => SearchRequestQueryMultipleFilter(MultipleFilterSearchRequest.fromJson(json)),
+        () => SearchRequestQuerySingleFilter(
+            SingleFilterSearchRequest.fromJson(json)),
+        () => SearchRequestQueryMultipleFilter(
+            MultipleFilterSearchRequest.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for SearchRequestQuery");
   }
@@ -55,11 +75,13 @@ sealed class SearchRequestQuery extends SdkUnion {
 final class SearchRequestQuerySingleFilter extends SearchRequestQuery {
   final SingleFilterSearchRequest value;
   const SearchRequestQuerySingleFilter(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class SearchRequestQueryMultipleFilter extends SearchRequestQuery {
   final MultipleFilterSearchRequest value;
   const SearchRequestQueryMultipleFilter(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

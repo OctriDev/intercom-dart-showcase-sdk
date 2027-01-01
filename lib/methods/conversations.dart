@@ -42,9 +42,11 @@ Future<ConversationList> listConversations(ClientConfig config,
             'include_monitors': includeMonitors,
             'include_scorecards': includeScorecards
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listConversations',
-          fromJsonRaw: (value) => ConversationList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ConversationList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -96,9 +98,11 @@ Future<CreateConversationResponse> createConversation(ClientConfig config,
             'created_at': SdkUtils.optional(createdAt),
             'brand_id': SdkUtils.optional(brandId)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createConversation',
-          fromJsonRaw: (value) => CreateConversationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CreateConversationResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -138,7 +142,8 @@ Future<Conversation> retrieveConversation(ClientConfig config,
     bool? includeScorecards,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Conversation>('GET',
+  return (await sdkRequest<Conversation>(
+          'GET',
           '/conversations'
               '/${SdkUtils.pathSegment('conversation_id', conversationId)}',
           config: config,
@@ -148,9 +153,11 @@ Future<Conversation> retrieveConversation(ClientConfig config,
             'include_monitors': includeMonitors,
             'include_scorecards': includeScorecards
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveConversation',
-          fromJsonRaw: (value) => Conversation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Conversation.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -198,7 +205,8 @@ Future<Conversation> updateConversation(ClientConfig config,
     Map<String, dynamic>? customAttributes,
     String? companyId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Conversation>('PUT',
+  return (await sdkRequest<Conversation>(
+          'PUT',
           '/conversations'
               '/${SdkUtils.pathSegment('conversation_id', conversationId)}',
           config: config,
@@ -209,9 +217,11 @@ Future<Conversation> updateConversation(ClientConfig config,
             'custom_attributes': SdkUtils.optional(customAttributes),
             'company_id': SdkUtils.optional(companyId)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateConversation',
-          fromJsonRaw: (value) => Conversation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Conversation.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -245,14 +255,17 @@ Future<ConversationDeleted> deleteConversation(ClientConfig config,
     bool? retainMetrics,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ConversationDeleted>('DELETE',
+  return (await sdkRequest<ConversationDeleted>(
+          'DELETE',
           '/conversations'
               '/${SdkUtils.pathSegment('conversation_id', conversationId)}',
           config: config,
           query: {'retain_metrics': retainMetrics},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteConversation',
-          fromJsonRaw: (value) => ConversationDeleted.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ConversationDeleted.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -303,9 +316,11 @@ Future<ConversationList> searchConversations(ClientConfig config,
             'include_scorecards': includeScorecards
           },
           body: {'query': query, 'pagination': SdkUtils.optional(pagination)},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'searchConversations',
-          fromJsonRaw: (value) => ConversationList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ConversationList.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -330,20 +345,23 @@ Future<Conversation> replyConversation(ClientConfig config,
     IntercomVersion? intercomVersion,
     ReplyConversationRequest? body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Conversation>('POST',
+  return (await sdkRequest<Conversation>(
+          'POST',
           '/conversations'
               '/${SdkUtils.pathSegment('conversation_id', conversationId)}/reply',
           config: config,
           body: SdkUtils.optional(body),
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'replyConversation',
-          fromJsonRaw: (value) => Conversation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Conversation.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -362,20 +380,23 @@ Future<Conversation> manageConversation(ClientConfig config,
     IntercomVersion? intercomVersion,
     ManageConversationBody? body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Conversation>('POST',
+  return (await sdkRequest<Conversation>(
+          'POST',
           '/conversations'
               '/${SdkUtils.pathSegment('conversation_id', conversationId)}/parts',
           config: config,
           body: SdkUtils.optional(body),
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'manageConversation',
-          fromJsonRaw: (value) => Conversation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Conversation.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -390,14 +411,15 @@ Future<Conversation> manageConversation(ClientConfig config,
 ///
 /// [conversationId] The identifier for the conversation as given by Intercom.
 /// [adminId] The `id` of the admin who is adding the new participant.
-Future<ConversationParticipantsResponse>
-    attachConversationsContact(ClientConfig config,
-        {required String conversationId,
-        IntercomVersion? intercomVersion,
-        String? adminId,
-        AttachContactToConversationRequestCustomer? customer,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ConversationParticipantsResponse>('POST',
+Future<ConversationParticipantsResponse> attachConversationsContact(
+    ClientConfig config,
+    {required String conversationId,
+    IntercomVersion? intercomVersion,
+    String? adminId,
+    AttachContactToConversationRequestCustomer? customer,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ConversationParticipantsResponse>(
+          'POST',
           '/conversations'
               '/${SdkUtils.pathSegment('conversation_id', conversationId)}'
               '/customers',
@@ -406,9 +428,11 @@ Future<ConversationParticipantsResponse>
             'admin_id': SdkUtils.optional(adminId),
             'customer': SdkUtils.optional(customer)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'attachConversationsContact',
-          fromJsonRaw: (value) => ConversationParticipantsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ConversationParticipantsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -428,22 +452,25 @@ Future<ConversationParticipantsResponse>
 /// [conversationId] The identifier for the conversation as given by Intercom.
 /// [contactId] The identifier for the contact as given by Intercom.
 /// [adminId] The `id` of the admin who is performing the action.
-Future<ConversationParticipantsResponse>
-    detachConversationsContact(ClientConfig config,
-        {required String conversationId,
-        required String contactId,
-        required String adminId,
-        IntercomVersion? intercomVersion,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ConversationParticipantsResponse>('DELETE',
+Future<ConversationParticipantsResponse> detachConversationsContact(
+    ClientConfig config,
+    {required String conversationId,
+    required String contactId,
+    required String adminId,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ConversationParticipantsResponse>(
+          'DELETE',
           '/conversations'
               '/${SdkUtils.pathSegment('conversation_id', conversationId)}'
               '/customers/${SdkUtils.pathSegment('contact_id', contactId)}',
           config: config,
           body: {'admin_id': adminId},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'detachConversationsContact',
-          fromJsonRaw: (value) => ConversationParticipantsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ConversationParticipantsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -469,14 +496,16 @@ Future<HandlingEventList> listHandlingEvents(ClientConfig config,
   return (await sdkRequest<HandlingEventList>('GET',
           '/conversations/${SdkUtils.pathSegment('id', id)}/handling_events',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listHandlingEvents',
-          fromJsonRaw: (value) => HandlingEventList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              HandlingEventList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -513,14 +542,16 @@ Future<HitlEventList> listHitlEvents(ClientConfig config,
   return (await sdkRequest<HitlEventList>(
           'GET', '/conversations/${SdkUtils.pathSegment('id', id)}/hitl_events',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listHitlEvents',
-          fromJsonRaw: (value) => HitlEventList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              HitlEventList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -549,9 +580,11 @@ Future<SideConversationList> listSideConversations(ClientConfig config,
           '/conversations/${SdkUtils.pathSegment('id', id)}/side_conversations',
           config: config,
           query: {'page': page, 'per_page': perPage},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listSideConversations',
-          fromJsonRaw: (value) => SideConversationList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SideConversationList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -575,14 +608,16 @@ Future<Conversation> redactConversation(ClientConfig config,
   return (await sdkRequest<Conversation>('POST', '/conversations/redact',
           config: config,
           body: SdkUtils.optional(body),
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'redactConversation',
-          fromJsonRaw: (value) => Conversation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Conversation.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -607,9 +642,11 @@ Future<Conversation> mergeConversation(ClientConfig config,
           'POST', '/conversations/${SdkUtils.pathSegment('id', id)}/merge',
           config: config,
           body: {'merge_into_conversation_id': mergeIntoConversationId},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'mergeConversation',
-          fromJsonRaw: (value) => Conversation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Conversation.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -645,7 +682,8 @@ Future<Ticket> convertConversationToTicket(ClientConfig config,
     String? ticketStateId,
     Map<String, dynamic>? attributes,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Ticket>('POST',
+  return (await sdkRequest<Ticket>(
+          'POST',
           '/conversations'
               '/${SdkUtils.pathSegment('conversation_id', conversationId)}/convert',
           config: config,
@@ -654,11 +692,15 @@ Future<Ticket> convertConversationToTicket(ClientConfig config,
             'ticket_state_id': SdkUtils.optional(ticketStateId),
             'attributes': SdkUtils.optional(attributes)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'convertConversationToTicket',
-          fromJsonRaw: (value) => Ticket.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Ticket.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'400': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -687,9 +729,11 @@ Future<DeletedConversationList> listDeletedConversationIds(ClientConfig config,
           'GET', '/conversations/deleted',
           config: config,
           query: {'page': page, 'per_page': perPage, 'order': order},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listDeletedConversationIds',
-          fromJsonRaw: (value) => DeletedConversationList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeletedConversationList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),

@@ -6,32 +6,47 @@ part of 'shared_custom.dart';
 sealed class CustomAttributesValue extends SdkUnion {
   const CustomAttributesValue();
   factory CustomAttributesValue.fromJson(Object? json) {
-    if (json is String) { return CustomAttributesValueString(json); }
-    if (json is int) { return CustomAttributesValueInt(json); }
-    if (json is num) { return CustomAttributesValueDouble(json.toDouble()); }
-    if (json is bool) { return CustomAttributesValueBool(json); }
+    if (json is String) {
+      return CustomAttributesValueString(json);
+    }
+    if (json is int) {
+      return CustomAttributesValueInt(json);
+    }
+    if (json is num) {
+      return CustomAttributesValueDouble(json.toDouble());
+    }
+    if (json is bool) {
+      return CustomAttributesValueBool(json);
+    }
     if (json is List) {
       try {
-        return CustomAttributesValueListAiTopicSubtopicListItem(
-          json.map((item) => AiTopicSubtopicListItem.fromJson(item as Map<String, dynamic>)).toList()
-        );
+        return CustomAttributesValueListAiTopicSubtopicListItem(json
+            .map((item) =>
+                AiTopicSubtopicListItem.fromJson(item as Map<String, dynamic>))
+            .toList());
       } catch (_) {}
     }
     if (json is List) {
       try {
-        return CustomAttributesValueListCxScoreReasonListItem(
-          json.map((item) => CxScoreReasonListItem.fromJson(item as Map<String, dynamic>)).toList()
-        );
+        return CustomAttributesValueListCxScoreReasonListItem(json
+            .map((item) =>
+                CxScoreReasonListItem.fromJson(item as Map<String, dynamic>))
+            .toList());
       } catch (_) {}
     }
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<CustomAttributesValue>(json, [
         () => CustomAttributesValueDatetime(Datetime.fromJson(json)),
-        () => CustomAttributesValueObjectInstanceList(CustomObjectInstanceList.fromJson(json)),
+        () => CustomAttributesValueObjectInstanceList(
+            CustomObjectInstanceList.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    try { return CustomAttributesValueDatetime(Datetime.fromJson(json)); } catch (_) {}
+    try {
+      return CustomAttributesValueDatetime(Datetime.fromJson(json));
+    } catch (_) {}
     throw FormatException("No variant matched for CustomAttributesValue");
   }
 }
@@ -39,47 +54,58 @@ sealed class CustomAttributesValue extends SdkUnion {
 final class CustomAttributesValueString extends CustomAttributesValue {
   final String value;
   const CustomAttributesValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class CustomAttributesValueInt extends CustomAttributesValue {
   final int value;
   const CustomAttributesValueInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class CustomAttributesValueDouble extends CustomAttributesValue {
   final double value;
   const CustomAttributesValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class CustomAttributesValueBool extends CustomAttributesValue {
   final bool value;
   const CustomAttributesValueBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class CustomAttributesValueDatetime extends CustomAttributesValue {
   final Datetime value;
   const CustomAttributesValueDatetime(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CustomAttributesValueObjectInstanceList extends CustomAttributesValue {
+final class CustomAttributesValueObjectInstanceList
+    extends CustomAttributesValue {
   final CustomObjectInstanceList value;
   const CustomAttributesValueObjectInstanceList(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CustomAttributesValueListAiTopicSubtopicListItem extends CustomAttributesValue {
+final class CustomAttributesValueListAiTopicSubtopicListItem
+    extends CustomAttributesValue {
   final List<AiTopicSubtopicListItem> value;
   const CustomAttributesValueListAiTopicSubtopicListItem(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
-final class CustomAttributesValueListCxScoreReasonListItem extends CustomAttributesValue {
+final class CustomAttributesValueListCxScoreReasonListItem
+    extends CustomAttributesValue {
   final List<CxScoreReasonListItem> value;
   const CustomAttributesValueListCxScoreReasonListItem(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

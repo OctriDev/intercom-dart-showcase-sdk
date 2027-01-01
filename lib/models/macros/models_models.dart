@@ -7,22 +7,31 @@ part of 'models.dart';
 class Macro implements SdkJsonModel {
   /// String representing the object's type. Always has the value `macro`.
   final MacroType? type;
+
   /// The unique identifier for the macro.
   final String? id;
+
   /// The name of the macro.
   final String? name;
+
   /// The body of the macro in HTML format with placeholders transformed to XML-like format.
   final String? body;
+
   /// The plain text version of the macro body with original Intercom placeholder format.
   final String? bodyText;
+
   /// The time the macro was created in ISO 8601 format.
   final String? createdAt;
+
   /// The time the macro was last updated in ISO 8601 format.
   final String? updatedAt;
+
   /// Who can view this macro.
   final MacroVisibleTo? visibleTo;
+
   /// The team IDs that can view this macro when visible_to is set to specific_teams.
   final List<String>? visibleToTeamIds;
+
   /// Where the macro is available for use.
   final List<MacroAvailableOnItem>? availableOn;
 
@@ -63,51 +72,75 @@ class Macro implements SdkJsonModel {
     Object? visibleTo = sdkOmittedValue,
     Object? visibleToTeamIds = sdkOmittedValue,
     Object? availableOn = sdkOmittedValue,
-  }) => Macro(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MacroType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    bodyText: identical(bodyText, sdkOmittedValue) ? this.bodyText : bodyText as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    visibleTo: identical(visibleTo, sdkOmittedValue) ? this.visibleTo : visibleTo as MacroVisibleTo?,
-    visibleToTeamIds: identical(
-      visibleToTeamIds,
-      sdkOmittedValue,
-    ) ? this.visibleToTeamIds : visibleToTeamIds as List<String>?,
-    availableOn: identical(
-      availableOn,
-      sdkOmittedValue,
-    ) ? this.availableOn : availableOn as List<MacroAvailableOnItem>?,
-  );
+  }) =>
+      Macro(
+        type: identical(type, sdkOmittedValue) ? this.type : type as MacroType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        bodyText: identical(bodyText, sdkOmittedValue)
+            ? this.bodyText
+            : bodyText as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        visibleTo: identical(visibleTo, sdkOmittedValue)
+            ? this.visibleTo
+            : visibleTo as MacroVisibleTo?,
+        visibleToTeamIds: identical(
+          visibleToTeamIds,
+          sdkOmittedValue,
+        )
+            ? this.visibleToTeamIds
+            : visibleToTeamIds as List<String>?,
+        availableOn: identical(
+          availableOn,
+          sdkOmittedValue,
+        )
+            ? this.availableOn
+            : availableOn as List<MacroAvailableOnItem>?,
+      );
 
-  factory Macro.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Macro(
-    type: json['type'] != null ? MacroType.fromJson(json['type'] as String) : null,
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    body: json['body'] as String?,
-    bodyText: json['body_text'] as String?,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    visibleTo: json['visible_to'] != null ? MacroVisibleTo.fromJson(json['visible_to'] as String) : null,
-    visibleToTeamIds: (json['visible_to_team_ids'] as List?)?.map((e) => e as String).toList(),
-    availableOn: (json['available_on'] as List?)?.map((e) => MacroAvailableOnItem.fromJson(e as String)).toList(),
-  ), json);
+  factory Macro.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Macro(
+        type: json['type'] != null
+            ? MacroType.fromJson(json['type'] as String)
+            : null,
+        id: json['id'] as String?,
+        name: json['name'] as String?,
+        body: json['body'] as String?,
+        bodyText: json['body_text'] as String?,
+        createdAt: json['created_at'] as String?,
+        updatedAt: json['updated_at'] as String?,
+        visibleTo: json['visible_to'] != null
+            ? MacroVisibleTo.fromJson(json['visible_to'] as String)
+            : null,
+        visibleToTeamIds: (json['visible_to_team_ids'] as List?)
+            ?.map((e) => e as String)
+            .toList(),
+        availableOn: (json['available_on'] as List?)
+            ?.map((e) => MacroAvailableOnItem.fromJson(e as String))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (body case final value?) 'body': value,
-    if (bodyText case final value?) 'body_text': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (visibleTo case final value?) 'visible_to': value.toJson(),
-    if (visibleToTeamIds case final value?) 'visible_to_team_ids': value,
-    if (availableOn case final value?) 'available_on': value.map((item) => item.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (body case final value?) 'body': value,
+        if (bodyText case final value?) 'body_text': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (visibleTo case final value?) 'visible_to': value.toJson(),
+        if (visibleToTeamIds case final value?) 'visible_to_team_ids': value,
+        if (availableOn case final value?)
+          'available_on': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Cursor for the next page
@@ -117,92 +150,139 @@ class MacroListPagesNext implements SdkJsonModel {
 
   const MacroListPagesNext({this.startingAfter});
 
-  MacroListPagesNext Function({String? startingAfter}) get copyWith => _copyWith;
+  MacroListPagesNext Function({String? startingAfter}) get copyWith =>
+      _copyWith;
 
-  MacroListPagesNext _copyWith({Object? startingAfter = sdkOmittedValue}) => MacroListPagesNext(
-    startingAfter: identical(startingAfter, sdkOmittedValue) ? this.startingAfter : startingAfter as String?,
-  );
+  MacroListPagesNext _copyWith({Object? startingAfter = sdkOmittedValue}) =>
+      MacroListPagesNext(
+        startingAfter: identical(startingAfter, sdkOmittedValue)
+            ? this.startingAfter
+            : startingAfter as String?,
+      );
 
-  factory MacroListPagesNext.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MacroListPagesNext(
-    startingAfter: json['starting_after'] as String?,
-  ), json);
+  factory MacroListPagesNext.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MacroListPagesNext(
+            startingAfter: json['starting_after'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (startingAfter case final value?) 'starting_after': value,
-  };
+        if (startingAfter case final value?) 'starting_after': value,
+      };
 }
 
 /// Pagination information
 class MacroListPages implements SdkJsonModel {
   /// The type of pagination
   final MacroListPagesType? type;
+
   /// Number of results per page
   final int? perPage;
+
   /// Cursor for the next page
   final MacroListPagesNext? next;
 
   const MacroListPages({this.type, this.perPage, this.next});
 
-  MacroListPages Function({MacroListPagesType? type, int? perPage, MacroListPagesNext? next}) get copyWith => _copyWith;
+  MacroListPages Function(
+      {MacroListPagesType? type,
+      int? perPage,
+      MacroListPagesNext? next}) get copyWith => _copyWith;
 
   MacroListPages _copyWith({
     Object? type = sdkOmittedValue,
     Object? perPage = sdkOmittedValue,
     Object? next = sdkOmittedValue,
-  }) => MacroListPages(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MacroListPagesType?,
-    perPage: identical(perPage, sdkOmittedValue) ? this.perPage : perPage as int?,
-    next: identical(next, sdkOmittedValue) ? this.next : next as MacroListPagesNext?,
-  );
+  }) =>
+      MacroListPages(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MacroListPagesType?,
+        perPage: identical(perPage, sdkOmittedValue)
+            ? this.perPage
+            : perPage as int?,
+        next: identical(next, sdkOmittedValue)
+            ? this.next
+            : next as MacroListPagesNext?,
+      );
 
-  factory MacroListPages.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MacroListPages(
-    type: json['type'] != null ? MacroListPagesType.fromJson(json['type'] as String) : null,
-    perPage: (json['per_page'] as num?)?.toInt(),
-    next: json['next'] != null ? MacroListPagesNext.fromJson(json['next'] as Map<String, dynamic>) : null,
-  ), json);
+  factory MacroListPages.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MacroListPages(
+        type: json['type'] != null
+            ? MacroListPagesType.fromJson(json['type'] as String)
+            : null,
+        perPage: (json['per_page'] as num?)?.toInt(),
+        next: json['next'] != null
+            ? MacroListPagesNext.fromJson(json['next'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (perPage case final value?) 'per_page': value,
-    if (next case final value?) 'next': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (perPage case final value?) 'per_page': value,
+        if (next case final value?) 'next': value.toJson(),
+      };
 }
 
 /// A paginated list of macros (saved replies) in the workspace.
 class MacroList implements SdkJsonModel {
   /// Always list
   final MacroListType? type;
+
   /// The list of macro objects
   final List<Macro?>? data;
+
   /// Pagination information
   final MacroListPages? pages;
 
   const MacroList({this.type, this.data, this.pages});
 
-  MacroList Function({MacroListType? type, List<Macro?>? data, MacroListPages? pages}) get copyWith => _copyWith;
+  MacroList Function(
+      {MacroListType? type,
+      List<Macro?>? data,
+      MacroListPages? pages}) get copyWith => _copyWith;
 
   MacroList _copyWith({
     Object? type = sdkOmittedValue,
     Object? data = sdkOmittedValue,
     Object? pages = sdkOmittedValue,
-  }) => MacroList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MacroListType?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<Macro?>?,
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as MacroListPages?,
-  );
+  }) =>
+      MacroList(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MacroListType?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<Macro?>?,
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as MacroListPages?,
+      );
 
-  factory MacroList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MacroList(
-    type: json['type'] != null ? MacroListType.fromJson(json['type'] as String) : null,
-    data: (json['data'] as List?)?.map((e) => e == null ? null : Macro.fromJson(e as Map<String, dynamic>)).toList(),
-    pages: json['pages'] != null ? MacroListPages.fromJson(json['pages'] as Map<String, dynamic>) : null,
-  ), json);
+  factory MacroList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MacroList(
+        type: json['type'] != null
+            ? MacroListType.fromJson(json['type'] as String)
+            : null,
+        data: (json['data'] as List?)
+            ?.map((e) =>
+                e == null ? null : Macro.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        pages: json['pages'] != null
+            ? MacroListPages.fromJson(json['pages'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (data case final value?) 'data': value.map((item) => item?.toJson()).toList(),
-    if (pages case final value?) 'pages': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (data case final value?)
+          'data': value.map((item) => item?.toJson()).toList(),
+        if (pages case final value?) 'pages': value.toJson(),
+      };
 }

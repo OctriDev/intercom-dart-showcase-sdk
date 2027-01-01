@@ -8,29 +8,39 @@ sealed class ConversationAttribute extends SdkUnion {
   factory ConversationAttribute.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<ConversationAttribute>(json, [
-        () => ConversationAttributeStringTypeModel(ConversationAttributeStringType.fromJson(json)),
-        () => ConversationAttributeIntegerTypeModel(ConversationAttributeIntegerType.fromJson(json)),
-        () => ConversationAttributeListTypeModel(ConversationAttributeListType.fromJson(json)),
-        () => ConversationAttributeDecimalTypeModel(ConversationAttributeDecimalType.fromJson(json)),
-        () => ConversationAttributeBooleanTypeModel(ConversationAttributeBooleanType.fromJson(json)),
-        () => ConversationAttributeDatetimeTypeModel(ConversationAttributeDatetimeType.fromJson(json)),
-        () => ConversationAttributeRelationshipTypeModel(ConversationAttributeRelationshipType.fromJson(json)),
-        () => ConversationAttributeFilesTypeModel(ConversationAttributeFilesType.fromJson(json)),
+        () => ConversationAttributeStringTypeModel(
+            ConversationAttributeStringType.fromJson(json)),
+        () => ConversationAttributeIntegerTypeModel(
+            ConversationAttributeIntegerType.fromJson(json)),
+        () => ConversationAttributeListTypeModel(
+            ConversationAttributeListType.fromJson(json)),
+        () => ConversationAttributeDecimalTypeModel(
+            ConversationAttributeDecimalType.fromJson(json)),
+        () => ConversationAttributeBooleanTypeModel(
+            ConversationAttributeBooleanType.fromJson(json)),
+        () => ConversationAttributeDatetimeTypeModel(
+            ConversationAttributeDatetimeType.fromJson(json)),
+        () => ConversationAttributeRelationshipTypeModel(
+            ConversationAttributeRelationshipType.fromJson(json)),
+        () => ConversationAttributeFilesTypeModel(
+            ConversationAttributeFilesType.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["data_type"] is String && !const {
-        "string",
-        "integer",
-        "list",
-        "decimal",
-        "boolean",
-        "datetime",
-        "relationship",
-        "files",
-      }.contains(json["data_type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["data_type"] is String &&
+        !const {
+          "string",
+          "integer",
+          "list",
+          "decimal",
+          "boolean",
+          "datetime",
+          "relationship",
+          "files",
+        }.contains(json["data_type"])) {
       return UnknownConversationAttribute(json);
     }
     throw FormatException("No variant matched for ConversationAttribute");
@@ -40,55 +50,70 @@ sealed class ConversationAttribute extends SdkUnion {
 final class ConversationAttributeStringTypeModel extends ConversationAttribute {
   final ConversationAttributeStringType value;
   const ConversationAttributeStringTypeModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ConversationAttributeIntegerTypeModel extends ConversationAttribute {
+final class ConversationAttributeIntegerTypeModel
+    extends ConversationAttribute {
   final ConversationAttributeIntegerType value;
   const ConversationAttributeIntegerTypeModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ConversationAttributeListTypeModel extends ConversationAttribute {
   final ConversationAttributeListType value;
   const ConversationAttributeListTypeModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ConversationAttributeDecimalTypeModel extends ConversationAttribute {
+final class ConversationAttributeDecimalTypeModel
+    extends ConversationAttribute {
   final ConversationAttributeDecimalType value;
   const ConversationAttributeDecimalTypeModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ConversationAttributeBooleanTypeModel extends ConversationAttribute {
+final class ConversationAttributeBooleanTypeModel
+    extends ConversationAttribute {
   final ConversationAttributeBooleanType value;
   const ConversationAttributeBooleanTypeModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ConversationAttributeDatetimeTypeModel extends ConversationAttribute {
+final class ConversationAttributeDatetimeTypeModel
+    extends ConversationAttribute {
   final ConversationAttributeDatetimeType value;
   const ConversationAttributeDatetimeTypeModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ConversationAttributeRelationshipTypeModel extends ConversationAttribute {
+final class ConversationAttributeRelationshipTypeModel
+    extends ConversationAttribute {
   final ConversationAttributeRelationshipType value;
   const ConversationAttributeRelationshipTypeModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ConversationAttributeFilesTypeModel extends ConversationAttribute {
   final ConversationAttributeFilesType value;
   const ConversationAttributeFilesTypeModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ConversationAttribute] whose `data_type` names no branch this SDK knows, kept as received.
 final class UnknownConversationAttribute extends ConversationAttribute {
   final Map<String, dynamic> raw;
   const UnknownConversationAttribute(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

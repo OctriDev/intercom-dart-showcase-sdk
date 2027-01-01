@@ -9,21 +9,26 @@ class TagMultipleUsersRequestUsersItem implements SdkJsonModel {
 
   const TagMultipleUsersRequestUsersItem({this.id});
 
-  TagMultipleUsersRequestUsersItem Function({String? id}) get copyWith => _copyWith;
+  TagMultipleUsersRequestUsersItem Function({String? id}) get copyWith =>
+      _copyWith;
 
-  TagMultipleUsersRequestUsersItem _copyWith({Object? id = sdkOmittedValue}) => TagMultipleUsersRequestUsersItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  TagMultipleUsersRequestUsersItem _copyWith({Object? id = sdkOmittedValue}) =>
+      TagMultipleUsersRequestUsersItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory TagMultipleUsersRequestUsersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TagMultipleUsersRequestUsersItem(
-    id: json['id'] as String?,
-  ), json);
+  factory TagMultipleUsersRequestUsersItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TagMultipleUsersRequestUsersItem(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// You can tag a list of users.
@@ -42,24 +47,31 @@ class TagMultipleUsersRequest implements SdkJsonModel {
   TagMultipleUsersRequest _copyWith({
     Object? name = sdkOmittedValue,
     Object? users = sdkOmittedValue,
-  }) => TagMultipleUsersRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    users: identical(users, sdkOmittedValue) ? this.users : users as List<TagMultipleUsersRequestUsersItem>,
-  );
+  }) =>
+      TagMultipleUsersRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        users: identical(users, sdkOmittedValue)
+            ? this.users
+            : users as List<TagMultipleUsersRequestUsersItem>,
+      );
 
-  factory TagMultipleUsersRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TagMultipleUsersRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    users: sdkRequired<List<TagMultipleUsersRequestUsersItem>>(
-      (json['users'] as List?)?.map(
-        (e) => TagMultipleUsersRequestUsersItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'users',
-    ),
-  ), json);
+  factory TagMultipleUsersRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TagMultipleUsersRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            users: sdkRequired<List<TagMultipleUsersRequestUsersItem>>(
+              (json['users'] as List?)
+                  ?.map((e) => TagMultipleUsersRequestUsersItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'users',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'users': users.map((item) => item.toJson()).toList(),
-  };
+        'name': name,
+        'users': users.map((item) => item.toJson()).toList(),
+      };
 }

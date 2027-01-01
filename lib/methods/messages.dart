@@ -60,11 +60,14 @@ Future<Message> createMessage(ClientConfig config,
             'cc': SdkUtils.optional(cc),
             'bcc': SdkUtils.optional(bcc),
             'created_at': SdkUtils.optional(createdAt),
-            'create_conversation_without_contact_reply': SdkUtils.optional(createConversationWithoutContactReply)
+            'create_conversation_without_contact_reply':
+                SdkUtils.optional(createConversationWithoutContactReply)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createMessage',
-          fromJsonRaw: (value) => Message.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Message.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -90,9 +93,11 @@ Future<WhatsappMessageStatus> retrieveWhatsAppMessageStatus(ClientConfig config,
           'GET', '/messages/whatsapp/status',
           config: config,
           query: {'message_id': messageId},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveWhatsAppMessageStatus',
-          fromJsonRaw: (value) => WhatsappMessageStatus.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WhatsappMessageStatus.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -131,9 +136,11 @@ Future<WhatsappMessageStatusList> getWhatsAppMessageStatus(ClientConfig config,
             'per_page': perPage,
             'starting_after': startingAfter
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'getWhatsAppMessageStatus',
-          fromJsonRaw: (value) => WhatsappMessageStatusList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WhatsappMessageStatusList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),

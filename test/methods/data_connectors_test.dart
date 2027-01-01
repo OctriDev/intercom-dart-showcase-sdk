@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_intercom/octridev_intercom.dart';
-import 'package:octridev_intercom/methods/data_connectors.dart' as data_connectors_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_intercom/methods/data_connectors.dart'
+    as data_connectors_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -20,15 +22,18 @@ void main() {
         url: 'https://api.example.com/orders/{{order_id}}/status',
         body: null,
         directFinUsage: true,
-        audiences: (example.argument('audiences') as List).map(
-          (element) => CreateDataConnectorRequestAudiencesItem.fromJson(element as String)
-        ).toList(),
+        audiences: (example.argument('audiences') as List)
+            .map((element) => CreateDataConnectorRequestAudiencesItem.fromJson(
+                element as String))
+            .toList(),
         headers: [
-          CreateDataConnectorRequestHeadersItem.fromJson({'name': 'Content-Type', 'value': 'application/json'})
+          CreateDataConnectorRequestHeadersItem.fromJson(
+              {'name': 'Content-Type', 'value': 'application/json'})
         ],
-        dataInputs: (example.argument('dataInputs') as List).map(
-          (element) => CreateDataConnectorRequestDataInputsItem.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        dataInputs: (example.argument('dataInputs') as List)
+            .map((element) => CreateDataConnectorRequestDataInputsItem.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         customerAuthentication: true,
         bypassAuthentication: false,
         validateMissingAttributes: true,
@@ -38,7 +43,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createDataConnector answers 401 with its declared error body', () async {
+    test('createDataConnector answers 401 with its declared error body',
+        () async {
       final example = MethodExample('createDataConnector', '401');
       await example.expectError(
         401,
@@ -51,15 +57,20 @@ void main() {
           url: 'https://api.example.com/orders/{{order_id}}/status',
           body: null,
           directFinUsage: true,
-          audiences: (example.argument('audiences') as List).map(
-            (element) => CreateDataConnectorRequestAudiencesItem.fromJson(element as String)
-          ).toList(),
+          audiences: (example.argument('audiences') as List)
+              .map((element) =>
+                  CreateDataConnectorRequestAudiencesItem.fromJson(
+                      element as String))
+              .toList(),
           headers: [
-            CreateDataConnectorRequestHeadersItem.fromJson({'name': 'Content-Type', 'value': 'application/json'})
+            CreateDataConnectorRequestHeadersItem.fromJson(
+                {'name': 'Content-Type', 'value': 'application/json'})
           ],
-          dataInputs: (example.argument('dataInputs') as List).map(
-            (element) => CreateDataConnectorRequestDataInputsItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          dataInputs: (example.argument('dataInputs') as List)
+              .map((element) =>
+                  CreateDataConnectorRequestDataInputsItem.fromJson(
+                      (element as Map).cast<String, dynamic>()))
+              .toList(),
           customerAuthentication: true,
           bypassAuthentication: false,
           validateMissingAttributes: true,
@@ -79,7 +90,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('deleteDataConnector answers 401 with its declared error body', () async {
+    test('deleteDataConnector answers 401 with its declared error body',
+        () async {
       final example = MethodExample('deleteDataConnector', '401');
       await example.expectError(
         401,
@@ -93,22 +105,27 @@ void main() {
 
     test('listDataConnectorExecutionResults', () async {
       final example = MethodExample('listDataConnectorExecutionResults');
-      final actual = await data_connectors_methods.listDataConnectorExecutionResults(
+      final actual =
+          await data_connectors_methods.listDataConnectorExecutionResults(
         config,
         dataConnectorId: '12345',
         perPage: 10,
         startingAfter: 'starting_after',
         success: ListDataConnectorExecutionResultsSuccess.fromJson('true'),
-        errorType: ListDataConnectorExecutionResultsErrorType.fromJson('request_configuration_error'),
+        errorType: ListDataConnectorExecutionResultsErrorType.fromJson(
+            'request_configuration_error'),
         startTs: 1,
         endTs: 1,
-        includeBodies: ListDataConnectorExecutionResultsIncludeBodies.fromJson('true'),
+        includeBodies:
+            ListDataConnectorExecutionResultsIncludeBodies.fromJson('true'),
         intercomVersion: IntercomVersion.fromJson('2.17'),
       );
       example.expectAnswer(actual);
     });
 
-    test('listDataConnectorExecutionResults answers 400 with its declared error body', () async {
+    test(
+        'listDataConnectorExecutionResults answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listDataConnectorExecutionResults', '400');
       await example.expectError(
         400,
@@ -118,10 +135,12 @@ void main() {
           perPage: 10,
           startingAfter: 'starting_after',
           success: ListDataConnectorExecutionResultsSuccess.fromJson('true'),
-          errorType: ListDataConnectorExecutionResultsErrorType.fromJson('request_configuration_error'),
+          errorType: ListDataConnectorExecutionResultsErrorType.fromJson(
+              'request_configuration_error'),
           startTs: 1,
           endTs: 1,
-          includeBodies: ListDataConnectorExecutionResultsIncludeBodies.fromJson('true'),
+          includeBodies:
+              ListDataConnectorExecutionResultsIncludeBodies.fromJson('true'),
           intercomVersion: IntercomVersion.fromJson('2.17'),
         ),
       );
@@ -138,7 +157,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listDataConnectors answers 400 with its declared error body', () async {
+    test('listDataConnectors answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listDataConnectors', '400');
       await example.expectError(
         400,
@@ -163,7 +183,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listDataConnectorVersions answers 400 with its declared error body', () async {
+    test('listDataConnectorVersions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('listDataConnectorVersions', '400');
       await example.expectError(
         400,
@@ -188,7 +209,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveDataConnector answers 400 with its declared error body', () async {
+    test('retrieveDataConnector answers 400 with its declared error body',
+        () async {
       final example = MethodExample('RetrieveDataConnector', '400');
       await example.expectError(
         400,
@@ -212,7 +234,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveDataConnectorVersion answers 401 with its declared error body', () async {
+    test(
+        'retrieveDataConnectorVersion answers 401 with its declared error body',
+        () async {
       final example = MethodExample('retrieveDataConnectorVersion', '401');
       await example.expectError(
         401,
@@ -227,7 +251,8 @@ void main() {
 
     test('showDataConnectorExecutionResult', () async {
       final example = MethodExample('showDataConnectorExecutionResult');
-      final actual = await data_connectors_methods.showDataConnectorExecutionResult(
+      final actual =
+          await data_connectors_methods.showDataConnectorExecutionResult(
         config,
         dataConnectorId: '12345',
         id: '99001',
@@ -236,7 +261,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('showDataConnectorExecutionResult answers 401 with its declared error body', () async {
+    test(
+        'showDataConnectorExecutionResult answers 401 with its declared error body',
+        () async {
       final example = MethodExample('showDataConnectorExecutionResult', '401');
       await example.expectError(
         401,
@@ -274,7 +301,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateDataConnector answers 401 with its declared error body', () async {
+    test('updateDataConnector answers 401 with its declared error body',
+        () async {
       final example = MethodExample('updateDataConnector', '401');
       await example.expectError(
         401,
@@ -313,7 +341,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('updateDataConnectorVersion answers 400 with its declared error body', () async {
+    test('updateDataConnectorVersion answers 400 with its declared error body',
+        () async {
       final example = MethodExample('updateDataConnectorVersion', '400');
       await example.expectError(
         400,

@@ -6,13 +6,12 @@ part of 'inline.dart';
 // Inline operation models
 /// The type of message that was sent. Can be email, inapp, facebook or twitter.
 final class CreateConversationResponseMessageType {
-
   final String value;
 
   const CreateConversationResponseMessageType._(this.value);
 
   factory CreateConversationResponseMessageType.fromJson(String value) =>
-    CreateConversationResponseMessageType._(value);
+      CreateConversationResponseMessageType._(value);
 
   static const email = CreateConversationResponseMessageType._('email');
   static const inapp = CreateConversationResponseMessageType._('inapp');
@@ -21,22 +20,25 @@ final class CreateConversationResponseMessageType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateConversationResponseMessageType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateConversationResponseMessageType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Fin's current status in the conversation workflow.
 final class AskFinResponseStatus {
-
   final String value;
 
   const AskFinResponseStatus._(this.value);
 
-  factory AskFinResponseStatus.fromJson(String value) => AskFinResponseStatus._(value);
+  factory AskFinResponseStatus.fromJson(String value) =>
+      AskFinResponseStatus._(value);
 
   static const thinking = AskFinResponseStatus._('thinking');
   static const replying = AskFinResponseStatus._('replying');
@@ -45,22 +47,25 @@ final class AskFinResponseStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AskFinResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AskFinResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The rating the user selected — one of the `key` values from the `csat_requested` event's options.
 final class SubmitFinCsatRequestBodyRating {
-
   final String value;
 
   const SubmitFinCsatRequestBodyRating._(this.value);
 
-  factory SubmitFinCsatRequestBodyRating.fromJson(String value) => SubmitFinCsatRequestBodyRating._(value);
+  factory SubmitFinCsatRequestBodyRating.fromJson(String value) =>
+      SubmitFinCsatRequestBodyRating._(value);
 
   static const terrible = SubmitFinCsatRequestBodyRating._('terrible');
   static const bad = SubmitFinCsatRequestBodyRating._('bad');
@@ -70,22 +75,25 @@ final class SubmitFinCsatRequestBodyRating {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SubmitFinCsatRequestBodyRating && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SubmitFinCsatRequestBodyRating && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The rating now recorded on the conversation.
 final class SubmitFinCsatResponseRating {
-
   final String value;
 
   const SubmitFinCsatResponseRating._(this.value);
 
-  factory SubmitFinCsatResponseRating.fromJson(String value) => SubmitFinCsatResponseRating._(value);
+  factory SubmitFinCsatResponseRating.fromJson(String value) =>
+      SubmitFinCsatResponseRating._(value);
 
   static const terrible = SubmitFinCsatResponseRating._('terrible');
   static const bad = SubmitFinCsatResponseRating._('bad');
@@ -95,194 +103,222 @@ final class SubmitFinCsatResponseRating {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SubmitFinCsatResponseRating && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SubmitFinCsatResponseRating && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The result of the submission.
 final class SubmitFinCsatResponseStatus {
-
   final String value;
 
   const SubmitFinCsatResponseStatus._(this.value);
 
-  factory SubmitFinCsatResponseStatus.fromJson(String value) => SubmitFinCsatResponseStatus._(value);
+  factory SubmitFinCsatResponseStatus.fromJson(String value) =>
+      SubmitFinCsatResponseStatus._(value);
 
   static const rated = SubmitFinCsatResponseStatus._('rated');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SubmitFinCsatResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SubmitFinCsatResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The resulting status of the conversation.
 final class EscalateFinConversationResponseStatus {
-
   final String value;
 
   const EscalateFinConversationResponseStatus._(this.value);
 
   factory EscalateFinConversationResponseStatus.fromJson(String value) =>
-    EscalateFinConversationResponseStatus._(value);
+      EscalateFinConversationResponseStatus._(value);
 
   static const escalated = EscalateFinConversationResponseStatus._('escalated');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EscalateFinConversationResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EscalateFinConversationResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Fin's current status in the conversation workflow.
 final class RunFinProcedureResponseStatus {
-
   final String value;
 
   const RunFinProcedureResponseStatus._(this.value);
 
-  factory RunFinProcedureResponseStatus.fromJson(String value) => RunFinProcedureResponseStatus._(value);
+  factory RunFinProcedureResponseStatus.fromJson(String value) =>
+      RunFinProcedureResponseStatus._(value);
 
   static const thinking = RunFinProcedureResponseStatus._('thinking');
   static const replying = RunFinProcedureResponseStatus._('replying');
-  static const awaitingUserReply = RunFinProcedureResponseStatus._('awaiting_user_reply');
+  static const awaitingUserReply =
+      RunFinProcedureResponseStatus._('awaiting_user_reply');
   static const escalated = RunFinProcedureResponseStatus._('escalated');
   static const resolved = RunFinProcedureResponseStatus._('resolved');
   static const complete = RunFinProcedureResponseStatus._('complete');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RunFinProcedureResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RunFinProcedureResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Fin's current status in the conversation workflow.
 final class ReplyToFinResponseStatus {
-
   final String value;
 
   const ReplyToFinResponseStatus._(this.value);
 
-  factory ReplyToFinResponseStatus.fromJson(String value) => ReplyToFinResponseStatus._(value);
+  factory ReplyToFinResponseStatus.fromJson(String value) =>
+      ReplyToFinResponseStatus._(value);
 
   static const thinking = ReplyToFinResponseStatus._('thinking');
   static const replying = ReplyToFinResponseStatus._('replying');
-  static const awaitingUserReply = ReplyToFinResponseStatus._('awaiting_user_reply');
+  static const awaitingUserReply =
+      ReplyToFinResponseStatus._('awaiting_user_reply');
   static const escalated = ReplyToFinResponseStatus._('escalated');
   static const resolved = ReplyToFinResponseStatus._('resolved');
   static const complete = ReplyToFinResponseStatus._('complete');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReplyToFinResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReplyToFinResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Fin's current status in the conversation workflow.
 final class StartFinConversationResponseStatus {
-
   final String value;
 
   const StartFinConversationResponseStatus._(this.value);
 
-  factory StartFinConversationResponseStatus.fromJson(String value) => StartFinConversationResponseStatus._(value);
+  factory StartFinConversationResponseStatus.fromJson(String value) =>
+      StartFinConversationResponseStatus._(value);
 
   static const thinking = StartFinConversationResponseStatus._('thinking');
   static const replying = StartFinConversationResponseStatus._('replying');
-  static const awaitingUserReply = StartFinConversationResponseStatus._('awaiting_user_reply');
+  static const awaitingUserReply =
+      StartFinConversationResponseStatus._('awaiting_user_reply');
   static const escalated = StartFinConversationResponseStatus._('escalated');
   static const resolved = StartFinConversationResponseStatus._('resolved');
   static const complete = StartFinConversationResponseStatus._('complete');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is StartFinConversationResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is StartFinConversationResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ListFoldersResponseType {
-
   final String value;
 
   const ListFoldersResponseType._(this.value);
 
-  factory ListFoldersResponseType.fromJson(String value) => ListFoldersResponseType._(value);
+  factory ListFoldersResponseType.fromJson(String value) =>
+      ListFoldersResponseType._(value);
 
   static const list = ListFoldersResponseType._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListFoldersResponseType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListFoldersResponseType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The channel for the ticket. Only supported for customer ticket types. Defaults to messenger if not provided.
 final class CreateTicketRequestBodyChannel {
-
   final String value;
 
   const CreateTicketRequestBodyChannel._(this.value);
 
-  factory CreateTicketRequestBodyChannel.fromJson(String value) => CreateTicketRequestBodyChannel._(value);
+  factory CreateTicketRequestBodyChannel.fromJson(String value) =>
+      CreateTicketRequestBodyChannel._(value);
 
   static const email = CreateTicketRequestBodyChannel._('email');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateTicketRequestBodyChannel && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateTicketRequestBodyChannel && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The channel for the ticket. Only supported for customer ticket types. Defaults to messenger if not provided.
 final class EnqueueCreateTicketRequestBodyChannel {
-
   final String value;
 
   const EnqueueCreateTicketRequestBodyChannel._(this.value);
 
   factory EnqueueCreateTicketRequestBodyChannel.fromJson(String value) =>
-    EnqueueCreateTicketRequestBodyChannel._(value);
+      EnqueueCreateTicketRequestBodyChannel._(value);
 
   static const email = EnqueueCreateTicketRequestBodyChannel._('email');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EnqueueCreateTicketRequestBodyChannel && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EnqueueCreateTicketRequestBodyChannel && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/visitors.dart' as visitors_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -15,7 +16,8 @@ void main() {
         config,
         type: 'user',
         user: ConvertVisitorRequestUser.fromJson({'email': 'foo@bar.com'}),
-        visitor: ConvertVisitorRequestVisitor.fromJson({'user_id': '3ecf64d0-9ed1-4e9f-88e1-da7d6e6782f3'}),
+        visitor: ConvertVisitorRequestVisitor.fromJson(
+            {'user_id': '3ecf64d0-9ed1-4e9f-88e1-da7d6e6782f3'}),
         intercomVersion: IntercomVersion.fromJson('2.17'),
       );
       example.expectAnswer(actual);
@@ -29,7 +31,8 @@ void main() {
           config,
           type: 'user',
           user: ConvertVisitorRequestUser.fromJson({'email': 'foo@bar.com'}),
-          visitor: ConvertVisitorRequestVisitor.fromJson({'user_id': '3ecf64d0-9ed1-4e9f-88e1-da7d6e6782f3'}),
+          visitor: ConvertVisitorRequestVisitor.fromJson(
+              {'user_id': '3ecf64d0-9ed1-4e9f-88e1-da7d6e6782f3'}),
           intercomVersion: IntercomVersion.fromJson('2.17'),
         ),
       );
@@ -45,7 +48,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('retrieveVisitorWithUserId answers 401 with its declared error body', () async {
+    test('retrieveVisitorWithUserId answers 401 with its declared error body',
+        () async {
       final example = MethodExample('retrieveVisitorWithUserId', '401');
       await example.expectError(
         401,

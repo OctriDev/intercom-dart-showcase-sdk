@@ -8,65 +8,85 @@ sealed class EventDetails extends SdkUnion {
   factory EventDetails.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<EventDetails>(json, [
-        () => EventDetailsConversationAttributeUpdatedByWorkflow(ConversationAttributeUpdatedByWorkflow.fromJson(json)),
-        () => EventDetailsConversationAttributeUpdatedByAdmin(ConversationAttributeUpdatedByAdmin.fromJson(json)),
-        () => EventDetailsConversationAttributeUpdatedByUser(ConversationAttributeUpdatedByUser.fromJson(json)),
-        () => EventDetailsCustomActionStarted(CustomActionStarted.fromJson(json)),
-        () => EventDetailsCustomActionFinished(CustomActionFinished.fromJson(json)),
-        () => EventDetailsOperatorWorkflow(OperatorWorkflowEvent.fromJson(json)),
+        () => EventDetailsConversationAttributeUpdatedByWorkflow(
+            ConversationAttributeUpdatedByWorkflow.fromJson(json)),
+        () => EventDetailsConversationAttributeUpdatedByAdmin(
+            ConversationAttributeUpdatedByAdmin.fromJson(json)),
+        () => EventDetailsConversationAttributeUpdatedByUser(
+            ConversationAttributeUpdatedByUser.fromJson(json)),
+        () =>
+            EventDetailsCustomActionStarted(CustomActionStarted.fromJson(json)),
+        () => EventDetailsCustomActionFinished(
+            CustomActionFinished.fromJson(json)),
+        () =>
+            EventDetailsOperatorWorkflow(OperatorWorkflowEvent.fromJson(json)),
         () => EventDetailsCallSummary(CallSummary.fromJson(json)),
-        () => EventDetailsAiAgentOtpEmailVerificationFailed(AiAgentEventOtpEmailVerificationFailed.fromJson(json)),
+        () => EventDetailsAiAgentOtpEmailVerificationFailed(
+            AiAgentEventOtpEmailVerificationFailed.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for EventDetails");
   }
 }
 
-final class EventDetailsConversationAttributeUpdatedByWorkflow extends EventDetails {
+final class EventDetailsConversationAttributeUpdatedByWorkflow
+    extends EventDetails {
   final ConversationAttributeUpdatedByWorkflow value;
   const EventDetailsConversationAttributeUpdatedByWorkflow(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class EventDetailsConversationAttributeUpdatedByAdmin extends EventDetails {
+final class EventDetailsConversationAttributeUpdatedByAdmin
+    extends EventDetails {
   final ConversationAttributeUpdatedByAdmin value;
   const EventDetailsConversationAttributeUpdatedByAdmin(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class EventDetailsConversationAttributeUpdatedByUser extends EventDetails {
+final class EventDetailsConversationAttributeUpdatedByUser
+    extends EventDetails {
   final ConversationAttributeUpdatedByUser value;
   const EventDetailsConversationAttributeUpdatedByUser(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventDetailsCustomActionStarted extends EventDetails {
   final CustomActionStarted value;
   const EventDetailsCustomActionStarted(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventDetailsCustomActionFinished extends EventDetails {
   final CustomActionFinished value;
   const EventDetailsCustomActionFinished(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventDetailsOperatorWorkflow extends EventDetails {
   final OperatorWorkflowEvent value;
   const EventDetailsOperatorWorkflow(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventDetailsCallSummary extends EventDetails {
   final CallSummary value;
   const EventDetailsCallSummary(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class EventDetailsAiAgentOtpEmailVerificationFailed extends EventDetails {
   final AiAgentEventOtpEmailVerificationFailed value;
   const EventDetailsAiAgentOtpEmailVerificationFailed(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

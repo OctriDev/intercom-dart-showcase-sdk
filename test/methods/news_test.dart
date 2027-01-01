@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/news.dart' as news_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -21,7 +22,10 @@ void main() {
         deliverSilently: true,
         labels: ['Product', 'Update', 'New'],
         reactions: ['😆', '😅'],
-        newsfeedAssignments: [NewsfeedAssignment.fromJson({'newsfeed_id': 53, 'published_at': 1664638214})],
+        newsfeedAssignments: [
+          NewsfeedAssignment.fromJson(
+              {'newsfeed_id': 53, 'published_at': 1664638214})
+        ],
       );
       example.expectAnswer(actual);
     });
@@ -40,7 +44,10 @@ void main() {
           deliverSilently: true,
           labels: ['Product', 'Update', 'New'],
           reactions: ['😆', '😅'],
-          newsfeedAssignments: [NewsfeedAssignment.fromJson({'newsfeed_id': 53, 'published_at': 1664638214})],
+          newsfeedAssignments: [
+            NewsfeedAssignment.fromJson(
+                {'newsfeed_id': 53, 'published_at': 1664638214})
+          ],
         ),
       );
     });
@@ -59,7 +66,8 @@ void main() {
       final example = MethodExample('deleteNewsItem', '401');
       await example.expectError(
         401,
-        () => news_methods.deleteNewsItem(config, newsItemId: 123, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => news_methods.deleteNewsItem(config,
+            newsItemId: 123, intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -73,7 +81,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listLiveNewsfeedItems answers 401 with its declared error body', () async {
+    test('listLiveNewsfeedItems answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listLiveNewsfeedItems', '401');
       await example.expectError(
         401,
@@ -87,7 +96,8 @@ void main() {
 
     test('listNewsfeeds', () async {
       final example = MethodExample('listNewsfeeds');
-      final actual = await news_methods.listNewsfeeds(config, intercomVersion: IntercomVersion.fromJson('2.17'));
+      final actual = await news_methods.listNewsfeeds(config,
+          intercomVersion: IntercomVersion.fromJson('2.17'));
       example.expectAnswer(actual);
     });
 
@@ -95,13 +105,15 @@ void main() {
       final example = MethodExample('listNewsfeeds', '401');
       await example.expectError(
         401,
-        () => news_methods.listNewsfeeds(config, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => news_methods.listNewsfeeds(config,
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
     test('listNewsItems', () async {
       final example = MethodExample('listNewsItems');
-      final actual = await news_methods.listNewsItems(config, intercomVersion: IntercomVersion.fromJson('2.17'));
+      final actual = await news_methods.listNewsItems(config,
+          intercomVersion: IntercomVersion.fromJson('2.17'));
       example.expectAnswer(actual);
     });
 
@@ -109,7 +121,8 @@ void main() {
       final example = MethodExample('listNewsItems', '401');
       await example.expectError(
         401,
-        () => news_methods.listNewsItems(config, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => news_methods.listNewsItems(config,
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -149,7 +162,8 @@ void main() {
       final example = MethodExample('retrieveNewsItem', '401');
       await example.expectError(
         401,
-        () => news_methods.retrieveNewsItem(config, newsItemId: 123, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => news_methods.retrieveNewsItem(config,
+            newsItemId: 123, intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 

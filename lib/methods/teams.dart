@@ -13,11 +13,15 @@ Future<TeamList> listTeams(ClientConfig config,
     {IntercomVersion? intercomVersion, RequestOptions? requestOptions}) async {
   return (await sdkRequest<TeamList>('GET', '/teams',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listTeams',
-          fromJsonRaw: (value) => TeamList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TeamList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -33,14 +37,15 @@ Future<Team> retrieveTeam(ClientConfig config,
   return (await sdkRequest<Team>(
           'GET', '/teams/${SdkUtils.pathSegment('team_id', teamId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveTeam',
           fromJsonRaw: (value) => Team.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -66,9 +71,11 @@ Future<TeamMetricList> getTeamMetrics(ClientConfig config,
           'GET', '/teams/${SdkUtils.pathSegment('team_id', teamId)}/metrics',
           config: config,
           query: {'idle_threshold': idleThreshold},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'getTeamMetrics',
-          fromJsonRaw: (value) => TeamMetricList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TeamMetricList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),

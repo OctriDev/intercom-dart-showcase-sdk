@@ -22,7 +22,8 @@ Future<Tag> attachTagToContact(ClientConfig config,
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}/tags',
           config: config,
           body: {'id': id},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'attachTagToContact',
           fromJsonRaw: (value) => Tag.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
@@ -46,18 +47,20 @@ Future<Tag> detachTagFromContact(ClientConfig config,
     required String tagId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Tag>('DELETE',
+  return (await sdkRequest<Tag>(
+          'DELETE',
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}/tags'
               '/${SdkUtils.pathSegment('tag_id', tagId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'detachTagFromContact',
           fromJsonRaw: (value) => Tag.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -75,12 +78,14 @@ Future<Tag> attachTagToConversation(ClientConfig config,
     required String adminId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Tag>('POST',
+  return (await sdkRequest<Tag>(
+          'POST',
           '/conversations'
               '/${SdkUtils.pathSegment('conversation_id', conversationId)}/tags',
           config: config,
           body: {'id': id, 'admin_id': adminId},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'attachTagToConversation',
           fromJsonRaw: (value) => Tag.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
@@ -106,13 +111,15 @@ Future<Tag> detachTagFromConversation(ClientConfig config,
     required String adminId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Tag>('DELETE',
+  return (await sdkRequest<Tag>(
+          'DELETE',
           '/conversations'
               '/${SdkUtils.pathSegment('conversation_id', conversationId)}/tags'
               '/${SdkUtils.pathSegment('tag_id', tagId)}',
           config: config,
           body: {'admin_id': adminId},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'detachTagFromConversation',
           fromJsonRaw: (value) => Tag.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
@@ -131,11 +138,15 @@ Future<TagList> listTags(ClientConfig config,
     {IntercomVersion? intercomVersion, RequestOptions? requestOptions}) async {
   return (await sdkRequest<TagList>('GET', '/tags',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listTags',
-          fromJsonRaw: (value) => TagList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TagList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -160,14 +171,16 @@ Future<TagCreateResponse> createTag(ClientConfig config,
   return (await sdkRequest<TagCreateResponse>('POST', '/tags',
           config: config,
           body: SdkUtils.optional(body),
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createTag',
-          fromJsonRaw: (value) => TagCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TagCreateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -184,14 +197,16 @@ Future<TagBasic> findTag(ClientConfig config,
   return (await sdkRequest<TagBasic>(
           'GET', '/tags/${SdkUtils.pathSegment('tag_id', tagId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'findTag',
-          fromJsonRaw: (value) => TagBasic.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TagBasic.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -209,14 +224,15 @@ Future<void> deleteTag(ClientConfig config,
           'DELETE', '/tags/${SdkUtils.pathSegment('tag_id', tagId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteTag',
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -238,7 +254,8 @@ Future<Tag> attachTagToTicket(ClientConfig config,
           '/tickets/${SdkUtils.pathSegment('ticket_id', ticketId)}/tags',
           config: config,
           body: {'id': id, 'admin_id': adminId},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'attachTagToTicket',
           fromJsonRaw: (value) => Tag.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
@@ -264,12 +281,14 @@ Future<Tag> detachTagFromTicket(ClientConfig config,
     required String adminId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Tag>('DELETE',
+  return (await sdkRequest<Tag>(
+          'DELETE',
           '/tickets/${SdkUtils.pathSegment('ticket_id', ticketId)}/tags'
               '/${SdkUtils.pathSegment('tag_id', tagId)}',
           config: config,
           body: {'admin_id': adminId},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'detachTagFromTicket',
           fromJsonRaw: (value) => Tag.fromJson(value as Map<String, dynamic>),
           options: requestOptions,

@@ -8,12 +8,19 @@ sealed class ReplyConversationRequest extends SdkUnion {
   factory ReplyConversationRequest.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<ReplyConversationRequest>(json, [
-        () => ReplyConversationRequestContact(ContactReplyConversationRequest.fromJson(json)),
-        () => ReplyConversationRequestAdmin(AdminReplyConversationRequest.fromJson(json)),
+        () => ReplyConversationRequestContact(
+            ContactReplyConversationRequest.fromJson(json)),
+        () => ReplyConversationRequestAdmin(
+            AdminReplyConversationRequest.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    try { return ReplyConversationRequestContact(ContactReplyConversationRequest.fromJson(json)); } catch (_) {}
+    try {
+      return ReplyConversationRequestContact(
+          ContactReplyConversationRequest.fromJson(json));
+    } catch (_) {}
     throw FormatException("No variant matched for ReplyConversationRequest");
   }
 }
@@ -21,11 +28,13 @@ sealed class ReplyConversationRequest extends SdkUnion {
 final class ReplyConversationRequestContact extends ReplyConversationRequest {
   final ContactReplyConversationRequest value;
   const ReplyConversationRequestContact(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ReplyConversationRequestAdmin extends ReplyConversationRequest {
   final AdminReplyConversationRequest value;
   const ReplyConversationRequestAdmin(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -4,22 +4,25 @@
 part of 'content.dart';
 
 final class SearchContentTagOperator {
-
   final String value;
 
   const SearchContentTagOperator._(this.value);
 
-  factory SearchContentTagOperator.fromJson(String value) => SearchContentTagOperator._(value);
+  factory SearchContentTagOperator.fromJson(String value) =>
+      SearchContentTagOperator._(value);
 
   static const in_ = SearchContentTagOperator._('IN');
   static const nin = SearchContentTagOperator._('NIN');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SearchContentTagOperator && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SearchContentTagOperator && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

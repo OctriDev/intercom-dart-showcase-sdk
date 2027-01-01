@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class CallsNamespace {
   final ClientConfig _config;
   CallsNamespace(ClientConfig config) : _config = config;
+
   /// Lists calls in a paginated result set. Use `page` and `per_page` to paginate the results; `per_page` defaults to
   /// 25 and cannot exceed 25.
   ///
@@ -112,7 +113,8 @@ class CallsNamespace {
   /// Retrieve information about a Fin Voice call using the external reference ID.
   Future<AiCallResponse> collectFinVoiceById(
       {required int id, RequestOptions? requestOptions}) async {
-    return calls_methods.collectFinVoiceCallById(_config, id: id, requestOptions: requestOptions);
+    return calls_methods.collectFinVoiceCallById(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Retrieve information about a Fin Voice call using the external call identifier.
@@ -146,5 +148,4 @@ class CallsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

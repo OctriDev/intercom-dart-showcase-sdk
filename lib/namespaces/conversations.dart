@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class ConversationsNamespace {
   final ClientConfig _config;
   ConversationsNamespace(ClientConfig config) : _config = config;
+
   /// Lists conversations with cursor-based pagination. Use `per_page` to set the page size and `starting_after` to
   /// continue from a cursor; you can also request QA monitor evaluations or scorecards for each conversation.
   ///
@@ -453,5 +454,4 @@ class ConversationsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

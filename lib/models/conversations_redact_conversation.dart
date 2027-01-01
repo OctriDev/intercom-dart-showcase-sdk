@@ -4,11 +4,14 @@
 part of 'conversations.dart';
 
 /// Payload of the request to redact a conversation part
-class RedactConversationRequestRedactConversationPartRequest implements SdkJsonModel {
+class RedactConversationRequestRedactConversationPartRequest
+    implements SdkJsonModel {
   /// The type of resource being redacted.
   final RedactConversationRequestRedactConversationPartRequestType type;
+
   /// The id of the conversation.
   final String conversationId;
+
   /// The id of the conversation_part.
   final String conversationPartId;
 
@@ -28,44 +31,63 @@ class RedactConversationRequestRedactConversationPartRequest implements SdkJsonM
     Object? type = sdkOmittedValue,
     Object? conversationId = sdkOmittedValue,
     Object? conversationPartId = sdkOmittedValue,
-  }) => RedactConversationRequestRedactConversationPartRequest(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RedactConversationRequestRedactConversationPartRequestType,
-    conversationId: identical(conversationId, sdkOmittedValue) ? this.conversationId : conversationId as String,
-    conversationPartId: identical(
-      conversationPartId,
-      sdkOmittedValue,
-    ) ? this.conversationPartId : conversationPartId as String,
-  );
+  }) =>
+      RedactConversationRequestRedactConversationPartRequest(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as RedactConversationRequestRedactConversationPartRequestType,
+        conversationId: identical(conversationId, sdkOmittedValue)
+            ? this.conversationId
+            : conversationId as String,
+        conversationPartId: identical(
+          conversationPartId,
+          sdkOmittedValue,
+        )
+            ? this.conversationPartId
+            : conversationPartId as String,
+      );
 
-  factory RedactConversationRequestRedactConversationPartRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RedactConversationRequestRedactConversationPartRequest(
-    type: sdkRequired<RedactConversationRequestRedactConversationPartRequestType>(
-      json['type'] != null
-        ? RedactConversationRequestRedactConversationPartRequestType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    conversationId: sdkRequired<String>(json['conversation_id'] as String?, 'conversation_id'),
-    conversationPartId: sdkRequired<String>(json['conversation_part_id'] as String?, 'conversation_part_id'),
-  ), json);
+  factory RedactConversationRequestRedactConversationPartRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RedactConversationRequestRedactConversationPartRequest(
+            type: sdkRequired<
+                RedactConversationRequestRedactConversationPartRequestType>(
+              json['type'] != null
+                  ? RedactConversationRequestRedactConversationPartRequestType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            conversationId: sdkRequired<String>(
+                json['conversation_id'] as String?, 'conversation_id'),
+            conversationPartId: sdkRequired<String>(
+                json['conversation_part_id'] as String?,
+                'conversation_part_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'conversation_id': conversationId,
-    'conversation_part_id': conversationPartId,
-  };
+        'type': type.toJson(),
+        'conversation_id': conversationId,
+        'conversation_part_id': conversationPartId,
+      };
 }
 
 /// Payload of the request to redact a conversation source
-class RedactConversationRequestRedactConversationSourceRequest implements SdkJsonModel {
+class RedactConversationRequestRedactConversationSourceRequest
+    implements SdkJsonModel {
   /// The type of resource being redacted.
   final RedactConversationRequestRedactConversationSourceRequestType type;
+
   /// The id of the conversation.
   final String conversationId;
+
   /// The id of the source.
   final String sourceId;
 
@@ -85,33 +107,48 @@ class RedactConversationRequestRedactConversationSourceRequest implements SdkJso
     Object? type = sdkOmittedValue,
     Object? conversationId = sdkOmittedValue,
     Object? sourceId = sdkOmittedValue,
-  }) => RedactConversationRequestRedactConversationSourceRequest(
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as RedactConversationRequestRedactConversationSourceRequestType,
-    conversationId: identical(conversationId, sdkOmittedValue) ? this.conversationId : conversationId as String,
-    sourceId: identical(sourceId, sdkOmittedValue) ? this.sourceId : sourceId as String,
-  );
+  }) =>
+      RedactConversationRequestRedactConversationSourceRequest(
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type
+                as RedactConversationRequestRedactConversationSourceRequestType,
+        conversationId: identical(conversationId, sdkOmittedValue)
+            ? this.conversationId
+            : conversationId as String,
+        sourceId: identical(sourceId, sdkOmittedValue)
+            ? this.sourceId
+            : sourceId as String,
+      );
 
-  factory RedactConversationRequestRedactConversationSourceRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RedactConversationRequestRedactConversationSourceRequest(
-    type: sdkRequired<RedactConversationRequestRedactConversationSourceRequestType>(
-      json['type'] != null
-        ? RedactConversationRequestRedactConversationSourceRequestType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    conversationId: sdkRequired<String>(json['conversation_id'] as String?, 'conversation_id'),
-    sourceId: sdkRequired<String>(json['source_id'] as String?, 'source_id'),
-  ), json);
+  factory RedactConversationRequestRedactConversationSourceRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RedactConversationRequestRedactConversationSourceRequest(
+            type: sdkRequired<
+                RedactConversationRequestRedactConversationSourceRequestType>(
+              json['type'] != null
+                  ? RedactConversationRequestRedactConversationSourceRequestType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            conversationId: sdkRequired<String>(
+                json['conversation_id'] as String?, 'conversation_id'),
+            sourceId:
+                sdkRequired<String>(json['source_id'] as String?, 'source_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'conversation_id': conversationId,
-    'source_id': sourceId,
-  };
+        'type': type.toJson(),
+        'conversation_id': conversationId,
+        'source_id': sourceId,
+      };
 }
 
 sealed class RedactConversationRequest extends SdkUnion {
@@ -119,10 +156,16 @@ sealed class RedactConversationRequest extends SdkUnion {
   factory RedactConversationRequest.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<RedactConversationRequest>(json, [
-        () => RedactConversationRequestPart(RedactConversationRequestRedactConversationPartRequest.fromJson(json)),
-        () => RedactConversationRequestSource(RedactConversationRequestRedactConversationSourceRequest.fromJson(json)),
+        () => RedactConversationRequestPart(
+            RedactConversationRequestRedactConversationPartRequest.fromJson(
+                json)),
+        () => RedactConversationRequestSource(
+            RedactConversationRequestRedactConversationSourceRequest.fromJson(
+                json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for RedactConversationRequest");
   }
@@ -131,11 +174,13 @@ sealed class RedactConversationRequest extends SdkUnion {
 final class RedactConversationRequestPart extends RedactConversationRequest {
   final RedactConversationRequestRedactConversationPartRequest value;
   const RedactConversationRequestPart(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class RedactConversationRequestSource extends RedactConversationRequest {
   final RedactConversationRequestRedactConversationSourceRequest value;
   const RedactConversationRequestSource(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

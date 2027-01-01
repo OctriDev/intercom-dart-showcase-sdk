@@ -8,20 +8,24 @@ sealed class ContentSearchResult extends SdkUnion {
   factory ContentSearchResult.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<ContentSearchResult>(json, [
-        () => ContentSearchResultDefaultItem(ContentSearchDefaultItem.fromJson(json)),
-        () => ContentSearchResultArticleItem(ContentSearchArticleItem.fromJson(json)),
+        () => ContentSearchResultDefaultItem(
+            ContentSearchDefaultItem.fromJson(json)),
+        () => ContentSearchResultArticleItem(
+            ContentSearchArticleItem.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "content_snippet",
-        "external_content",
-        "file_source_content",
-        "internal_article",
-        "article",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "content_snippet",
+          "external_content",
+          "file_source_content",
+          "internal_article",
+          "article",
+        }.contains(json["type"])) {
       return UnknownContentSearchResult(json);
     }
     throw FormatException("No variant matched for ContentSearchResult");
@@ -31,19 +35,23 @@ sealed class ContentSearchResult extends SdkUnion {
 final class ContentSearchResultDefaultItem extends ContentSearchResult {
   final ContentSearchDefaultItem value;
   const ContentSearchResultDefaultItem(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ContentSearchResultArticleItem extends ContentSearchResult {
   final ContentSearchArticleItem value;
   const ContentSearchResultArticleItem(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ContentSearchResult] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownContentSearchResult extends ContentSearchResult {
   final Map<String, dynamic> raw;
   const UnknownContentSearchResult(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

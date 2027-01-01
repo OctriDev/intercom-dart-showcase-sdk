@@ -10,19 +10,25 @@ class UpdateDataConnectorVersionRequest implements SdkJsonModel {
 
   const UpdateDataConnectorVersionRequest({required this.note});
 
-  UpdateDataConnectorVersionRequest Function({String? note}) get copyWith => _copyWith;
+  UpdateDataConnectorVersionRequest Function({String? note}) get copyWith =>
+      _copyWith;
 
-  UpdateDataConnectorVersionRequest _copyWith({Object? note = sdkOmittedValue}) => UpdateDataConnectorVersionRequest(
-    note: identical(note, sdkOmittedValue) ? this.note : note as String?,
-  );
+  UpdateDataConnectorVersionRequest _copyWith(
+          {Object? note = sdkOmittedValue}) =>
+      UpdateDataConnectorVersionRequest(
+        note: identical(note, sdkOmittedValue) ? this.note : note as String?,
+      );
 
-  factory UpdateDataConnectorVersionRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateDataConnectorVersionRequest(
-    note: json['note'] as String?,
-  ), json);
+  factory UpdateDataConnectorVersionRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateDataConnectorVersionRequest(
+            note: json['note'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'note': note,
-  };
+        'note': note,
+      };
 }

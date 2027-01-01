@@ -7,17 +7,23 @@ part of 'models.dart';
 class ConversationScorecardEvaluatorResult implements SdkJsonModel {
   /// The evaluator's selected value (typically a label such as `pass`, `fail`, or a category identifier).
   final String? value;
+
   /// The label of the rating option matching `value` (for example `Needs improvement`). Omitted when the label could
   /// not be resolved.
   final String? valueLabel;
+
   /// The origin of the result (for example, `ai` or `human`).
   final String? source;
+
   /// A free-text explanation of the result.
   final String? reasoning;
+
   /// Identifiers for structured reasons assigned to the result, if any.
   final List<String>? reasonIds;
+
   /// The structured reasons chosen for this result. Omitted when none were chosen.
   final List<ConversationScorecardEvaluatorReason>? reasons;
+
   /// Free-text entered by the reviewer to supplement or stand in for the structured `reason_ids` — typically captured
   /// when the reviewer selects an "Other" option or adds a custom note. Null when not provided.
   final String? otherText;
@@ -50,40 +56,60 @@ class ConversationScorecardEvaluatorResult implements SdkJsonModel {
     Object? reasonIds = sdkOmittedValue,
     Object? reasons = sdkOmittedValue,
     Object? otherText = sdkOmittedValue,
-  }) => ConversationScorecardEvaluatorResult(
-    value: identical(value, sdkOmittedValue) ? this.value : value as String?,
-    valueLabel: identical(valueLabel, sdkOmittedValue) ? this.valueLabel : valueLabel as String?,
-    source: identical(source, sdkOmittedValue) ? this.source : source as String?,
-    reasoning: identical(reasoning, sdkOmittedValue) ? this.reasoning : reasoning as String?,
-    reasonIds: identical(reasonIds, sdkOmittedValue) ? this.reasonIds : reasonIds as List<String>?,
-    reasons: identical(
-      reasons,
-      sdkOmittedValue,
-    ) ? this.reasons : reasons as List<ConversationScorecardEvaluatorReason>?,
-    otherText: identical(otherText, sdkOmittedValue) ? this.otherText : otherText as String?,
-  );
+  }) =>
+      ConversationScorecardEvaluatorResult(
+        value:
+            identical(value, sdkOmittedValue) ? this.value : value as String?,
+        valueLabel: identical(valueLabel, sdkOmittedValue)
+            ? this.valueLabel
+            : valueLabel as String?,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as String?,
+        reasoning: identical(reasoning, sdkOmittedValue)
+            ? this.reasoning
+            : reasoning as String?,
+        reasonIds: identical(reasonIds, sdkOmittedValue)
+            ? this.reasonIds
+            : reasonIds as List<String>?,
+        reasons: identical(
+          reasons,
+          sdkOmittedValue,
+        )
+            ? this.reasons
+            : reasons as List<ConversationScorecardEvaluatorReason>?,
+        otherText: identical(otherText, sdkOmittedValue)
+            ? this.otherText
+            : otherText as String?,
+      );
 
-  factory ConversationScorecardEvaluatorResult.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationScorecardEvaluatorResult(
-    value: json['value'] as String?,
-    valueLabel: json['value_label'] as String?,
-    source: json['source'] as String?,
-    reasoning: json['reasoning'] as String?,
-    reasonIds: (json['reason_ids'] as List?)?.map((e) => e as String).toList(),
-    reasons: (json['reasons'] as List?)?.map(
-      (e) => ConversationScorecardEvaluatorReason.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    otherText: json['other_text'] as String?,
-  ), json);
+  factory ConversationScorecardEvaluatorResult.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationScorecardEvaluatorResult(
+            value: json['value'] as String?,
+            valueLabel: json['value_label'] as String?,
+            source: json['source'] as String?,
+            reasoning: json['reasoning'] as String?,
+            reasonIds:
+                (json['reason_ids'] as List?)?.map((e) => e as String).toList(),
+            reasons: (json['reasons'] as List?)
+                ?.map((e) => ConversationScorecardEvaluatorReason.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            otherText: json['other_text'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (value case final value?) 'value': value,
-    if (valueLabel case final value?) 'value_label': value,
-    if (source case final value?) 'source': value,
-    if (reasoning case final value?) 'reasoning': value,
-    if (reasonIds case final value?) 'reason_ids': value,
-    if (reasons case final value?) 'reasons': value.map((item) => item.toJson()).toList(),
-    if (otherText case final value?) 'other_text': value,
-  };
+        if (value case final value?) 'value': value,
+        if (valueLabel case final value?) 'value_label': value,
+        if (source case final value?) 'source': value,
+        if (reasoning case final value?) 'reasoning': value,
+        if (reasonIds case final value?) 'reason_ids': value,
+        if (reasons case final value?)
+          'reasons': value.map((item) => item.toJson()).toList(),
+        if (otherText case final value?) 'other_text': value,
+      };
 }

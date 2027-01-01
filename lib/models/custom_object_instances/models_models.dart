@@ -9,20 +9,28 @@ part of 'models.dart';
 class CustomObjectInstance implements SdkJsonModel {
   /// The Intercom defined id representing the custom object instance.
   final String? id;
+
   /// The id you have defined for the custom object instance.
   final String? externalId;
+
   /// The time when the Custom Object instance was created in the external system it originated from.
   final int? externalCreatedAt;
+
   /// The time when the Custom Object instance was last updated in the external system it originated from.
   final int? externalUpdatedAt;
+
   /// The time the attribute was created as a UTC Unix timestamp
   final int? createdAt;
+
   /// The time the attribute was last updated as a UTC Unix timestamp
   final int? updatedAt;
+
   /// The identifier of the custom object type that defines the structure of the custom object instance.
   final String? type;
+
   /// The custom attributes you have set on the custom object instance.
   final Map<String, String>? customAttributes;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -58,71 +66,91 @@ class CustomObjectInstance implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? customAttributes = sdkOmittedValue,
-  }) => CustomObjectInstance(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    externalId: identical(externalId, sdkOmittedValue) ? this.externalId : externalId as String?,
-    externalCreatedAt: identical(
-      externalCreatedAt,
-      sdkOmittedValue,
-    ) ? this.externalCreatedAt : externalCreatedAt as int?,
-    externalUpdatedAt: identical(
-      externalUpdatedAt,
-      sdkOmittedValue,
-    ) ? this.externalUpdatedAt : externalUpdatedAt as int?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    customAttributes: identical(
-      customAttributes,
-      sdkOmittedValue,
-    ) ? this.customAttributes : customAttributes as Map<String, String>?,
-    clear: clear,
-  );
+  }) =>
+      CustomObjectInstance(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        externalId: identical(externalId, sdkOmittedValue)
+            ? this.externalId
+            : externalId as String?,
+        externalCreatedAt: identical(
+          externalCreatedAt,
+          sdkOmittedValue,
+        )
+            ? this.externalCreatedAt
+            : externalCreatedAt as int?,
+        externalUpdatedAt: identical(
+          externalUpdatedAt,
+          sdkOmittedValue,
+        )
+            ? this.externalUpdatedAt
+            : externalUpdatedAt as int?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        customAttributes: identical(
+          customAttributes,
+          sdkOmittedValue,
+        )
+            ? this.customAttributes
+            : customAttributes as Map<String, String>?,
+        clear: clear,
+      );
 
-  factory CustomObjectInstance.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CustomObjectInstance(
-    id: json['id'] as String?,
-    externalId: json['external_id'] as String?,
-    externalCreatedAt: (json['external_created_at'] as num?)?.toInt(),
-    externalUpdatedAt: (json['external_updated_at'] as num?)?.toInt(),
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    type: json['type'] as String?,
-    customAttributes: json['custom_attributes'] == null
-      ? null
-      : Map<String, dynamic>.from(json['custom_attributes'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory CustomObjectInstance.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CustomObjectInstance(
+            id: json['id'] as String?,
+            externalId: json['external_id'] as String?,
+            externalCreatedAt: (json['external_created_at'] as num?)?.toInt(),
+            externalUpdatedAt: (json['external_updated_at'] as num?)?.toInt(),
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            updatedAt: (json['updated_at'] as num?)?.toInt(),
+            type: json['type'] as String?,
+            customAttributes: json['custom_attributes'] == null
+                ? null
+                : Map<String, dynamic>.from(json['custom_attributes'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'external_created_at', 'external_updated_at'}),
-    if (id case final value?) 'id': value,
-    if (externalId case final value?) 'external_id': value,
-    if (externalCreatedAt case final value?) 'external_created_at': value,
-    if (externalUpdatedAt case final value?) 'external_updated_at': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (type case final value?) 'type': value,
-    if (customAttributes case final value?) 'custom_attributes': value,
-  };
+        ...sdkClearedFields(
+            clear, const {'external_created_at', 'external_updated_at'}),
+        if (id case final value?) 'id': value,
+        if (externalId case final value?) 'external_id': value,
+        if (externalCreatedAt case final value?) 'external_created_at': value,
+        if (externalUpdatedAt case final value?) 'external_updated_at': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (type case final value?) 'type': value,
+        if (customAttributes case final value?) 'custom_attributes': value,
+      };
 }
 
 /// A paginated list of custom object instances.
 class CustomObjectInstancesPaginatedList implements SdkJsonModel {
   /// The type of the object - `list`.
   final CustomObjectInstancesPaginatedListType? type;
+
   /// The majority of list resources in the API are paginated to allow clients to traverse data over multiple requests.
   /// Their responses are likely to contain a pages object that hosts pagination links which a client can use to
   /// paginate through the data without having to construct a query. The link relations for the pages field are as
   /// follows.
   final PagesLink? pages;
+
   /// A count of the total number of custom object instances.
   final int? totalCount;
+
   /// An array of Custom Object Instance objects.
   final List<CustomObjectInstance?>? data;
 
-  const CustomObjectInstancesPaginatedList({this.type, this.pages, this.totalCount, this.data});
+  const CustomObjectInstancesPaginatedList(
+      {this.type, this.pages, this.totalCount, this.data});
 
   CustomObjectInstancesPaginatedList Function({
     CustomObjectInstancesPaginatedListType? type,
@@ -136,28 +164,48 @@ class CustomObjectInstancesPaginatedList implements SdkJsonModel {
     Object? pages = sdkOmittedValue,
     Object? totalCount = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => CustomObjectInstancesPaginatedList(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CustomObjectInstancesPaginatedListType?,
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as PagesLink?,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<CustomObjectInstance?>?,
-  );
+  }) =>
+      CustomObjectInstancesPaginatedList(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CustomObjectInstancesPaginatedListType?,
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as PagesLink?,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<CustomObjectInstance?>?,
+      );
 
-  factory CustomObjectInstancesPaginatedList.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CustomObjectInstancesPaginatedList(
-    type: json['type'] != null ? CustomObjectInstancesPaginatedListType.fromJson(json['type'] as String) : null,
-    pages: json['pages'] != null ? PagesLink.fromJson(json['pages'] as Map<String, dynamic>) : null,
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    data: (json['data'] as List?)?.map(
-      (e) => e == null ? null : CustomObjectInstance.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory CustomObjectInstancesPaginatedList.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CustomObjectInstancesPaginatedList(
+            type: json['type'] != null
+                ? CustomObjectInstancesPaginatedListType.fromJson(
+                    json['type'] as String)
+                : null,
+            pages: json['pages'] != null
+                ? PagesLink.fromJson(json['pages'] as Map<String, dynamic>)
+                : null,
+            totalCount: (json['total_count'] as num?)?.toInt(),
+            data: (json['data'] as List?)
+                ?.map((e) => e == null
+                    ? null
+                    : CustomObjectInstance.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (pages case final value?) 'pages': value.toJson(),
-    if (totalCount case final value?) 'total_count': value,
-    if (data case final value?) 'data': value.map((item) => item?.toJson()).toList(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (pages case final value?) 'pages': value.toJson(),
+        if (totalCount case final value?) 'total_count': value,
+        if (data case final value?)
+          'data': value.map((item) => item?.toJson()).toList(),
+      };
 }

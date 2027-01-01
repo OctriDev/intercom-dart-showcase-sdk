@@ -7,49 +7,66 @@ part of 'messages.dart';
 class WhatsappMessageStatusError implements SdkJsonModel {
   /// Error message
   final String? message;
+
   /// Detailed error information
   final String? details;
 
   const WhatsappMessageStatusError({this.message, this.details});
 
-  WhatsappMessageStatusError Function({String? message, String? details}) get copyWith => _copyWith;
+  WhatsappMessageStatusError Function({String? message, String? details})
+      get copyWith => _copyWith;
 
   WhatsappMessageStatusError _copyWith({
     Object? message = sdkOmittedValue,
     Object? details = sdkOmittedValue,
-  }) => WhatsappMessageStatusError(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    details: identical(details, sdkOmittedValue) ? this.details : details as String?,
-  );
+  }) =>
+      WhatsappMessageStatusError(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        details: identical(details, sdkOmittedValue)
+            ? this.details
+            : details as String?,
+      );
 
-  factory WhatsappMessageStatusError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WhatsappMessageStatusError(
-    message: json['message'] as String?,
-    details: json['details'] as String?,
-  ), json);
+  factory WhatsappMessageStatusError.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WhatsappMessageStatusError(
+            message: json['message'] as String?,
+            details: json['details'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (message case final value?) 'message': value,
-    if (details case final value?) 'details': value,
-  };
+        if (message case final value?) 'message': value,
+        if (details case final value?) 'details': value,
+      };
 }
 
 /// The delivery status of a specific WhatsApp message.
 class WhatsappMessageStatus implements SdkJsonModel {
   /// ID of the conversation
   final String? conversationId;
+
   /// Current delivery status of the message
   final WhatsappMessageStatusStatus? status;
+
   /// Event type
   final String? type;
+
   /// Creation timestamp
   final int? createdAt;
+
   /// Last update timestamp
   final int? updatedAt;
+
   /// Name of the WhatsApp template used
   final String? templateName;
+
   /// The WhatsApp message ID
   final String? messageId;
+
   /// Error details, present only when status is "failed"
   final WhatsappMessageStatusError? error;
 
@@ -84,37 +101,60 @@ class WhatsappMessageStatus implements SdkJsonModel {
     Object? templateName = sdkOmittedValue,
     Object? messageId = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => WhatsappMessageStatus(
-    conversationId: identical(conversationId, sdkOmittedValue) ? this.conversationId : conversationId as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as WhatsappMessageStatusStatus?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    templateName: identical(templateName, sdkOmittedValue) ? this.templateName : templateName as String?,
-    messageId: identical(messageId, sdkOmittedValue) ? this.messageId : messageId as String?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as WhatsappMessageStatusError?,
-  );
+  }) =>
+      WhatsappMessageStatus(
+        conversationId: identical(conversationId, sdkOmittedValue)
+            ? this.conversationId
+            : conversationId as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as WhatsappMessageStatusStatus?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        templateName: identical(templateName, sdkOmittedValue)
+            ? this.templateName
+            : templateName as String?,
+        messageId: identical(messageId, sdkOmittedValue)
+            ? this.messageId
+            : messageId as String?,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as WhatsappMessageStatusError?,
+      );
 
-  factory WhatsappMessageStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WhatsappMessageStatus(
-    conversationId: json['conversation_id'] as String?,
-    status: json['status'] != null ? WhatsappMessageStatusStatus.fromJson(json['status'] as String) : null,
-    type: json['type'] as String?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    templateName: json['template_name'] as String?,
-    messageId: json['message_id'] as String?,
-    error: json['error'] != null ? WhatsappMessageStatusError.fromJson(json['error'] as Map<String, dynamic>) : null,
-  ), json);
+  factory WhatsappMessageStatus.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WhatsappMessageStatus(
+            conversationId: json['conversation_id'] as String?,
+            status: json['status'] != null
+                ? WhatsappMessageStatusStatus.fromJson(json['status'] as String)
+                : null,
+            type: json['type'] as String?,
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            updatedAt: (json['updated_at'] as num?)?.toInt(),
+            templateName: json['template_name'] as String?,
+            messageId: json['message_id'] as String?,
+            error: json['error'] != null
+                ? WhatsappMessageStatusError.fromJson(
+                    json['error'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (conversationId case final value?) 'conversation_id': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (type case final value?) 'type': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (templateName case final value?) 'template_name': value,
-    if (messageId case final value?) 'message_id': value,
-    if (error case final value?) 'error': value.toJson(),
-  };
+        if (conversationId case final value?) 'conversation_id': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (type case final value?) 'type': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (templateName case final value?) 'template_name': value,
+        if (messageId case final value?) 'message_id': value,
+        if (error case final value?) 'error': value.toJson(),
+      };
 }

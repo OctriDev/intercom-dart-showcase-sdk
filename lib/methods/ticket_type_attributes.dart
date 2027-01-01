@@ -46,7 +46,8 @@ Future<TicketTypeAttribute> createTicketTypeAttribute(ClientConfig config,
     String? listItems,
     bool? allowMultipleValues,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<TicketTypeAttribute>('POST',
+  return (await sdkRequest<TicketTypeAttribute>(
+          'POST',
           '/ticket_types'
               '/${SdkUtils.pathSegment('ticket_type_id', ticketTypeId)}/attributes',
           config: config,
@@ -55,18 +56,23 @@ Future<TicketTypeAttribute> createTicketTypeAttribute(ClientConfig config,
             'description': description,
             'data_type': dataType,
             'required_to_create': SdkUtils.optional(requiredToCreate),
-            'required_to_create_for_contacts': SdkUtils.optional(requiredToCreateForContacts),
+            'required_to_create_for_contacts':
+                SdkUtils.optional(requiredToCreateForContacts),
             'visible_on_create': SdkUtils.optional(visibleOnCreate),
             'visible_to_contacts': SdkUtils.optional(visibleToContacts),
             'multiline': SdkUtils.optional(multiline),
             'list_items': SdkUtils.optional(listItems),
             'allow_multiple_values': SdkUtils.optional(allowMultipleValues)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createTicketTypeAttribute',
-          fromJsonRaw: (value) => TicketTypeAttribute.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TicketTypeAttribute.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -114,7 +120,8 @@ Future<TicketTypeAttribute> updateTicketTypeAttribute(ClientConfig config,
     bool? allowMultipleValues,
     bool? archived,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<TicketTypeAttribute>('PUT',
+  return (await sdkRequest<TicketTypeAttribute>(
+          'PUT',
           '/ticket_types'
               '/${SdkUtils.pathSegment('ticket_type_id', ticketTypeId)}/attributes'
               '/${SdkUtils.pathSegment('attribute_id', attributeId)}',
@@ -123,7 +130,8 @@ Future<TicketTypeAttribute> updateTicketTypeAttribute(ClientConfig config,
             'name': SdkUtils.optional(name),
             'description': SdkUtils.optional(description),
             'required_to_create': SdkUtils.optional(requiredToCreate),
-            'required_to_create_for_contacts': SdkUtils.optional(requiredToCreateForContacts),
+            'required_to_create_for_contacts':
+                SdkUtils.optional(requiredToCreateForContacts),
             'visible_on_create': SdkUtils.optional(visibleOnCreate),
             'visible_to_contacts': SdkUtils.optional(visibleToContacts),
             'multiline': SdkUtils.optional(multiline),
@@ -131,10 +139,14 @@ Future<TicketTypeAttribute> updateTicketTypeAttribute(ClientConfig config,
             'allow_multiple_values': SdkUtils.optional(allowMultipleValues),
             'archived': SdkUtils.optional(archived)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateTicketTypeAttribute',
-          fromJsonRaw: (value) => TicketTypeAttribute.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TicketTypeAttribute.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }

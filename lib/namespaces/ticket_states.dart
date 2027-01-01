@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class TicketStatesNamespace {
   final ClientConfig _config;
   TicketStatesNamespace(ClientConfig config) : _config = config;
+
   /// Lists the ticket states associated with ticket types in the workspace. Use the returned state details to see their
   /// labels, categories, and ticket type associations.
   ///
@@ -19,5 +20,4 @@ class TicketStatesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

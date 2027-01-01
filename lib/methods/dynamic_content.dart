@@ -23,9 +23,11 @@ Future<DynamicContentList> listDynamicContents(ClientConfig config,
   return (await sdkRequest<DynamicContentList>('GET', '/dynamic_contents',
           config: config,
           query: {'page': page, 'per_page': perPage},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listDynamicContents',
-          fromJsonRaw: (value) => DynamicContentList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DynamicContentList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -42,28 +44,29 @@ Future<DynamicContentList> listDynamicContents(ClientConfig config,
 ///
 /// [page] The page of results to fetch.
 /// [perPage] The number of results to return per page. Max value of 50.
-Stream<DynamicContent> listDynamicContentsPaginated(
-  ClientConfig config,
-  {int? page, int? perPage, IntercomVersion? intercomVersion, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in listDynamicContentsPages(
-      config,
-      page: page,
-      perPage: perPage,
-      intercomVersion: intercomVersion,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<DynamicContent> listDynamicContentsPaginated(ClientConfig config,
+    {int? page,
+    int? perPage,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in listDynamicContentsPages(
+    config,
+    page: page,
+    perPage: perPage,
+    intercomVersion: intercomVersion,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listDynamicContentsPaginated], each with the answer it came in.
 Stream<SdkPage<DynamicContentList, DynamicContent>> listDynamicContentsPages(
-  ClientConfig config,
-  {int? page, int? perPage, IntercomVersion? intercomVersion, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {int? page,
+    int? perPage,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async* {
   var sdkPageNumber = page ?? 1;
   while (true) {
     final sdkPage = await listDynamicContents(
@@ -76,7 +79,8 @@ Stream<SdkPage<DynamicContentList, DynamicContent>> listDynamicContentsPages(
     final sdkItems = sdkPage.data ?? [];
     if (sdkItems.isEmpty) return;
     final sdkNext = sdkPageNumber + 1;
-    final sdkHasMore = sdkPage.totalPages == null || sdkNext <= sdkPage.totalPages!;
+    final sdkHasMore =
+        sdkPage.totalPages == null || sdkNext <= sdkPage.totalPages!;
     yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
     if (!sdkHasMore) return;
     sdkPageNumber = sdkNext;
@@ -116,9 +120,11 @@ Future<DynamicContent> createDynamicContent(ClientConfig config,
             'default_locale': defaultLocale,
             'variations': variations
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createDynamicContent',
-          fromJsonRaw: (value) => DynamicContent.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DynamicContent.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -141,15 +147,17 @@ Future<DynamicContent> getDynamicContent(ClientConfig config,
   return (await sdkRequest<DynamicContent>(
           'GET', '/dynamic_contents/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'getDynamicContent',
-          fromJsonRaw: (value) => DynamicContent.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DynamicContent.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -190,9 +198,11 @@ Future<DynamicContent> updateDynamicContent(ClientConfig config,
             'default_locale': SdkUtils.optional(defaultLocale),
             'variations': SdkUtils.optional(variations)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateDynamicContent',
-          fromJsonRaw: (value) => DynamicContent.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DynamicContent.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -218,14 +228,15 @@ Future<void> deleteDynamicContent(ClientConfig config,
           'DELETE', '/dynamic_contents/${SdkUtils.pathSegment('id', id)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteDynamicContent',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

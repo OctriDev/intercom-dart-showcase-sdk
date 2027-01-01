@@ -7,14 +7,18 @@ part of 'models.dart';
 class DeletedConversationItem implements SdkJsonModel {
   /// String representing the object's type. Always has the value `conversation`.
   final String? type;
+
   /// The ID of the deleted conversation.
   final String? id;
+
   /// Whether reporting metrics are retained for this conversation ID
   final bool? metricsRetained;
+
   /// The time when the conversation was deleted.
   final int? deletedAt;
 
-  const DeletedConversationItem({this.type, this.id, this.metricsRetained, this.deletedAt});
+  const DeletedConversationItem(
+      {this.type, this.id, this.metricsRetained, this.deletedAt});
 
   DeletedConversationItem Function({
     String? type,
@@ -28,25 +32,33 @@ class DeletedConversationItem implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? metricsRetained = sdkOmittedValue,
     Object? deletedAt = sdkOmittedValue,
-  }) => DeletedConversationItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    metricsRetained: identical(metricsRetained, sdkOmittedValue) ? this.metricsRetained : metricsRetained as bool?,
-    deletedAt: identical(deletedAt, sdkOmittedValue) ? this.deletedAt : deletedAt as int?,
-  );
+  }) =>
+      DeletedConversationItem(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        metricsRetained: identical(metricsRetained, sdkOmittedValue)
+            ? this.metricsRetained
+            : metricsRetained as bool?,
+        deletedAt: identical(deletedAt, sdkOmittedValue)
+            ? this.deletedAt
+            : deletedAt as int?,
+      );
 
-  factory DeletedConversationItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeletedConversationItem(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-    metricsRetained: json['metrics_retained'] as bool?,
-    deletedAt: (json['deleted_at'] as num?)?.toInt(),
-  ), json);
+  factory DeletedConversationItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeletedConversationItem(
+            type: json['type'] as String?,
+            id: json['id'] as String?,
+            metricsRetained: json['metrics_retained'] as bool?,
+            deletedAt: (json['deleted_at'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-    if (metricsRetained case final value?) 'metrics_retained': value,
-    if (deletedAt case final value?) 'deleted_at': value,
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+        if (metricsRetained case final value?) 'metrics_retained': value,
+        if (deletedAt case final value?) 'deleted_at': value,
+      };
 }

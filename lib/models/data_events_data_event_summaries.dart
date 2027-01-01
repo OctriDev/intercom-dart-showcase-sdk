@@ -10,14 +10,18 @@ class CreateDataEventSummariesRequestEventSummaries implements SdkJsonModel {
   /// The name of the event that occurred. A good event name is typically a past tense 'verb-noun' combination, to
   /// improve readability, for example `updated-plan`.
   final String? eventName;
+
   /// The number of times the event occurred.
   final int? count;
+
   /// The first time the event was sent
   final int? first;
+
   /// The last time the event was sent
   final int? last;
 
-  const CreateDataEventSummariesRequestEventSummaries({this.eventName, this.count, this.first, this.last});
+  const CreateDataEventSummariesRequestEventSummaries(
+      {this.eventName, this.count, this.first, this.last});
 
   CreateDataEventSummariesRequestEventSummaries Function({
     String? eventName,
@@ -31,28 +35,34 @@ class CreateDataEventSummariesRequestEventSummaries implements SdkJsonModel {
     Object? count = sdkOmittedValue,
     Object? first = sdkOmittedValue,
     Object? last = sdkOmittedValue,
-  }) => CreateDataEventSummariesRequestEventSummaries(
-    eventName: identical(eventName, sdkOmittedValue) ? this.eventName : eventName as String?,
-    count: identical(count, sdkOmittedValue) ? this.count : count as int?,
-    first: identical(first, sdkOmittedValue) ? this.first : first as int?,
-    last: identical(last, sdkOmittedValue) ? this.last : last as int?,
-  );
+  }) =>
+      CreateDataEventSummariesRequestEventSummaries(
+        eventName: identical(eventName, sdkOmittedValue)
+            ? this.eventName
+            : eventName as String?,
+        count: identical(count, sdkOmittedValue) ? this.count : count as int?,
+        first: identical(first, sdkOmittedValue) ? this.first : first as int?,
+        last: identical(last, sdkOmittedValue) ? this.last : last as int?,
+      );
 
-  factory CreateDataEventSummariesRequestEventSummaries.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateDataEventSummariesRequestEventSummaries(
-    eventName: json['event_name'] as String?,
-    count: (json['count'] as num?)?.toInt(),
-    first: (json['first'] as num?)?.toInt(),
-    last: (json['last'] as num?)?.toInt(),
-  ), json);
+  factory CreateDataEventSummariesRequestEventSummaries.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateDataEventSummariesRequestEventSummaries(
+            eventName: json['event_name'] as String?,
+            count: (json['count'] as num?)?.toInt(),
+            first: (json['first'] as num?)?.toInt(),
+            last: (json['last'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventName case final value?) 'event_name': value,
-    if (count case final value?) 'count': value,
-    if (first case final value?) 'first': value,
-    if (last case final value?) 'last': value,
-  };
+        if (eventName case final value?) 'event_name': value,
+        if (count case final value?) 'count': value,
+        if (first case final value?) 'first': value,
+        if (last case final value?) 'last': value,
+      };
 }
 
 /// You can send a list of event summaries for a user. Each event summary should contain the event name, the time the
@@ -61,6 +71,7 @@ class CreateDataEventSummariesRequestEventSummaries implements SdkJsonModel {
 class CreateDataEventSummariesRequest implements SdkJsonModel {
   /// Your identifier for the user.
   final String? userId;
+
   /// A list of event summaries for the user. Each event summary should contain the event name, the time the event
   /// occurred, and the number of times the event occurred. The event name should be a past tense 'verb-noun'
   /// combination, to improve readability, for example `updated-plan`.
@@ -76,25 +87,33 @@ class CreateDataEventSummariesRequest implements SdkJsonModel {
   CreateDataEventSummariesRequest _copyWith({
     Object? userId = sdkOmittedValue,
     Object? eventSummaries = sdkOmittedValue,
-  }) => CreateDataEventSummariesRequest(
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    eventSummaries: identical(
-      eventSummaries,
-      sdkOmittedValue,
-    ) ? this.eventSummaries : eventSummaries as CreateDataEventSummariesRequestEventSummaries?,
-  );
+  }) =>
+      CreateDataEventSummariesRequest(
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        eventSummaries: identical(
+          eventSummaries,
+          sdkOmittedValue,
+        )
+            ? this.eventSummaries
+            : eventSummaries as CreateDataEventSummariesRequestEventSummaries?,
+      );
 
   factory CreateDataEventSummariesRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateDataEventSummariesRequest(
-    userId: json['user_id'] as String?,
-    eventSummaries: json['event_summaries'] != null ? CreateDataEventSummariesRequestEventSummaries.fromJson(
-      json['event_summaries'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          CreateDataEventSummariesRequest(
+            userId: json['user_id'] as String?,
+            eventSummaries: json['event_summaries'] != null
+                ? CreateDataEventSummariesRequestEventSummaries.fromJson(
+                    json['event_summaries'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (userId case final value?) 'user_id': value,
-    if (eventSummaries case final value?) 'event_summaries': value.toJson(),
-  };
+        if (userId case final value?) 'user_id': value,
+        if (eventSummaries case final value?) 'event_summaries': value.toJson(),
+      };
 }

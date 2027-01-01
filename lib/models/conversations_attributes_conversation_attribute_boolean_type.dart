@@ -6,23 +6,32 @@ part of 'conversations_attributes.dart';
 class ConversationAttributeBooleanType implements SdkJsonModel {
   /// Value is `conversation_attribute`.
   final ConversationAttributeBaseType? type;
+
   /// The unique identifier for the conversation attribute.
   final int? id;
+
   /// Name of the attribute.
   final String? name;
+
   /// Readable description of the attribute.
   final String? description;
   final ConversationAttributeBooleanTypeDataType? dataType;
+
   /// Whether this attribute is required.
   final bool? required_;
+
   /// Team IDs that can see this attribute. Empty array means all teams.
   final List<String>? visibleToTeamIds;
+
   /// Whether this attribute is archived.
   final bool? archived;
+
   /// The time the attribute was created as a UTC Unix timestamp.
   final int? createdAt;
+
   /// The time the attribute was last updated as a UTC Unix timestamp.
   final int? updatedAt;
+
   /// ID of the admin who created the attribute.
   final String? adminId;
 
@@ -66,55 +75,82 @@ class ConversationAttributeBooleanType implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? adminId = sdkOmittedValue,
-  }) => ConversationAttributeBooleanType(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ConversationAttributeBaseType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    dataType: identical(
-      dataType,
-      sdkOmittedValue,
-    ) ? this.dataType : dataType as ConversationAttributeBooleanTypeDataType?,
-    required_: identical(required_, sdkOmittedValue) ? this.required_ : required_ as bool?,
-    visibleToTeamIds: identical(
-      visibleToTeamIds,
-      sdkOmittedValue,
-    ) ? this.visibleToTeamIds : visibleToTeamIds as List<String>?,
-    archived: identical(archived, sdkOmittedValue) ? this.archived : archived as bool?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as int?,
-    adminId: identical(adminId, sdkOmittedValue) ? this.adminId : adminId as String?,
-  );
+  }) =>
+      ConversationAttributeBooleanType(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ConversationAttributeBaseType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        dataType: identical(
+          dataType,
+          sdkOmittedValue,
+        )
+            ? this.dataType
+            : dataType as ConversationAttributeBooleanTypeDataType?,
+        required_: identical(required_, sdkOmittedValue)
+            ? this.required_
+            : required_ as bool?,
+        visibleToTeamIds: identical(
+          visibleToTeamIds,
+          sdkOmittedValue,
+        )
+            ? this.visibleToTeamIds
+            : visibleToTeamIds as List<String>?,
+        archived: identical(archived, sdkOmittedValue)
+            ? this.archived
+            : archived as bool?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as int?,
+        adminId: identical(adminId, sdkOmittedValue)
+            ? this.adminId
+            : adminId as String?,
+      );
 
-  factory ConversationAttributeBooleanType.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationAttributeBooleanType(
-    type: json['type'] != null ? ConversationAttributeBaseType.fromJson(json['type'] as String) : null,
-    id: (json['id'] as num?)?.toInt(),
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    dataType: json['data_type'] != null
-      ? ConversationAttributeBooleanTypeDataType.fromJson(json['data_type'] as String)
-      : null,
-    required_: json['required'] as bool?,
-    visibleToTeamIds: (json['visible_to_team_ids'] as List?)?.map((e) => e as String).toList(),
-    archived: json['archived'] as bool?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    updatedAt: (json['updated_at'] as num?)?.toInt(),
-    adminId: json['admin_id'] as String?,
-  ), json);
+  factory ConversationAttributeBooleanType.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationAttributeBooleanType(
+            type: json['type'] != null
+                ? ConversationAttributeBaseType.fromJson(json['type'] as String)
+                : null,
+            id: (json['id'] as num?)?.toInt(),
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            dataType: json['data_type'] != null
+                ? ConversationAttributeBooleanTypeDataType.fromJson(
+                    json['data_type'] as String)
+                : null,
+            required_: json['required'] as bool?,
+            visibleToTeamIds: (json['visible_to_team_ids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            archived: json['archived'] as bool?,
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            updatedAt: (json['updated_at'] as num?)?.toInt(),
+            adminId: json['admin_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (dataType case final value?) 'data_type': value.toJson(),
-    if (required_ case final value?) 'required': value,
-    if (visibleToTeamIds case final value?) 'visible_to_team_ids': value,
-    if (archived case final value?) 'archived': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (adminId case final value?) 'admin_id': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (dataType case final value?) 'data_type': value.toJson(),
+        if (required_ case final value?) 'required': value,
+        if (visibleToTeamIds case final value?) 'visible_to_team_ids': value,
+        if (archived case final value?) 'archived': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (adminId case final value?) 'admin_id': value,
+      };
 }

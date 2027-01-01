@@ -9,23 +9,27 @@ class ConversationAttributeUpdatedByWorkflowWorkflow implements SdkJsonModel {
 
   const ConversationAttributeUpdatedByWorkflowWorkflow({this.name});
 
-  ConversationAttributeUpdatedByWorkflowWorkflow Function({String? name}) get copyWith => _copyWith;
+  ConversationAttributeUpdatedByWorkflowWorkflow Function({String? name})
+      get copyWith => _copyWith;
 
   ConversationAttributeUpdatedByWorkflowWorkflow _copyWith(
-    {Object? name = sdkOmittedValue}
-  ) => ConversationAttributeUpdatedByWorkflowWorkflow(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+          {Object? name = sdkOmittedValue}) =>
+      ConversationAttributeUpdatedByWorkflowWorkflow(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory ConversationAttributeUpdatedByWorkflowWorkflow.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationAttributeUpdatedByWorkflowWorkflow(
-    name: json['name'] as String?,
-  ), json);
+  factory ConversationAttributeUpdatedByWorkflowWorkflow.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationAttributeUpdatedByWorkflowWorkflow(
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-  };
+        if (name case final value?) 'name': value,
+      };
 }
 
 class ConversationAttributeUpdatedByWorkflowAttribute implements SdkJsonModel {
@@ -34,23 +38,27 @@ class ConversationAttributeUpdatedByWorkflowAttribute implements SdkJsonModel {
 
   const ConversationAttributeUpdatedByWorkflowAttribute({this.name});
 
-  ConversationAttributeUpdatedByWorkflowAttribute Function({String? name}) get copyWith => _copyWith;
+  ConversationAttributeUpdatedByWorkflowAttribute Function({String? name})
+      get copyWith => _copyWith;
 
   ConversationAttributeUpdatedByWorkflowAttribute _copyWith(
-    {Object? name = sdkOmittedValue}
-  ) => ConversationAttributeUpdatedByWorkflowAttribute(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+          {Object? name = sdkOmittedValue}) =>
+      ConversationAttributeUpdatedByWorkflowAttribute(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory ConversationAttributeUpdatedByWorkflowAttribute.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationAttributeUpdatedByWorkflowAttribute(
-    name: json['name'] as String?,
-  ), json);
+  factory ConversationAttributeUpdatedByWorkflowAttribute.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationAttributeUpdatedByWorkflowAttribute(
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-  };
+        if (name case final value?) 'name': value,
+      };
 }
 
 class ConversationAttributeUpdatedByWorkflowValue implements SdkJsonModel {
@@ -59,23 +67,27 @@ class ConversationAttributeUpdatedByWorkflowValue implements SdkJsonModel {
 
   const ConversationAttributeUpdatedByWorkflowValue({this.name});
 
-  ConversationAttributeUpdatedByWorkflowValue Function({String? name}) get copyWith => _copyWith;
+  ConversationAttributeUpdatedByWorkflowValue Function({String? name})
+      get copyWith => _copyWith;
 
   ConversationAttributeUpdatedByWorkflowValue _copyWith(
-    {Object? name = sdkOmittedValue}
-  ) => ConversationAttributeUpdatedByWorkflowValue(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+          {Object? name = sdkOmittedValue}) =>
+      ConversationAttributeUpdatedByWorkflowValue(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory ConversationAttributeUpdatedByWorkflowValue.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationAttributeUpdatedByWorkflowValue(
-    name: json['name'] as String?,
-  ), json);
+  factory ConversationAttributeUpdatedByWorkflowValue.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationAttributeUpdatedByWorkflowValue(
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-  };
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// Contains details about the workflow that was triggered and any Custom Data Attributes (CDAs) that were modified
@@ -86,7 +98,8 @@ class ConversationAttributeUpdatedByWorkflow implements SdkJsonModel {
   final ConversationAttributeUpdatedByWorkflowAttribute? attribute;
   final ConversationAttributeUpdatedByWorkflowValue? value;
 
-  const ConversationAttributeUpdatedByWorkflow({this.workflow, this.attribute, this.value});
+  const ConversationAttributeUpdatedByWorkflow(
+      {this.workflow, this.attribute, this.value});
 
   ConversationAttributeUpdatedByWorkflow Function({
     ConversationAttributeUpdatedByWorkflowWorkflow? workflow,
@@ -98,35 +111,48 @@ class ConversationAttributeUpdatedByWorkflow implements SdkJsonModel {
     Object? workflow = sdkOmittedValue,
     Object? attribute = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => ConversationAttributeUpdatedByWorkflow(
-    workflow: identical(
-      workflow,
-      sdkOmittedValue,
-    ) ? this.workflow : workflow as ConversationAttributeUpdatedByWorkflowWorkflow?,
-    attribute: identical(
-      attribute,
-      sdkOmittedValue,
-    ) ? this.attribute : attribute as ConversationAttributeUpdatedByWorkflowAttribute?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as ConversationAttributeUpdatedByWorkflowValue?,
-  );
+  }) =>
+      ConversationAttributeUpdatedByWorkflow(
+        workflow: identical(
+          workflow,
+          sdkOmittedValue,
+        )
+            ? this.workflow
+            : workflow as ConversationAttributeUpdatedByWorkflowWorkflow?,
+        attribute: identical(
+          attribute,
+          sdkOmittedValue,
+        )
+            ? this.attribute
+            : attribute as ConversationAttributeUpdatedByWorkflowAttribute?,
+        value: identical(value, sdkOmittedValue)
+            ? this.value
+            : value as ConversationAttributeUpdatedByWorkflowValue?,
+      );
 
-  factory ConversationAttributeUpdatedByWorkflow.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConversationAttributeUpdatedByWorkflow(
-    workflow: json['workflow'] != null ? ConversationAttributeUpdatedByWorkflowWorkflow.fromJson(
-      json['workflow'] as Map<String, dynamic>
-    ) : null,
-    attribute: json['attribute'] != null ? ConversationAttributeUpdatedByWorkflowAttribute.fromJson(
-      json['attribute'] as Map<String, dynamic>
-    ) : null,
-    value: json['value'] != null
-      ? ConversationAttributeUpdatedByWorkflowValue.fromJson(json['value'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory ConversationAttributeUpdatedByWorkflow.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConversationAttributeUpdatedByWorkflow(
+            workflow: json['workflow'] != null
+                ? ConversationAttributeUpdatedByWorkflowWorkflow.fromJson(
+                    json['workflow'] as Map<String, dynamic>)
+                : null,
+            attribute: json['attribute'] != null
+                ? ConversationAttributeUpdatedByWorkflowAttribute.fromJson(
+                    json['attribute'] as Map<String, dynamic>)
+                : null,
+            value: json['value'] != null
+                ? ConversationAttributeUpdatedByWorkflowValue.fromJson(
+                    json['value'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (workflow case final value?) 'workflow': value.toJson(),
-    if (attribute case final value?) 'attribute': value.toJson(),
-    if (value case final value?) 'value': value.toJson(),
-  };
+        if (workflow case final value?) 'workflow': value.toJson(),
+        if (attribute case final value?) 'attribute': value.toJson(),
+        if (value case final value?) 'value': value.toJson(),
+      };
 }

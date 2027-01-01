@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class ContentSnippetsNamespace {
   final ClientConfig _config;
   ContentSnippetsNamespace(ClientConfig config) : _config = config;
+
   /// Lists content snippets in a workspace. Use `page` and `per_page` to paginate the results; each page includes
   /// snippet objects and pagination metadata.
   ///
@@ -180,5 +181,4 @@ class ContentSnippetsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

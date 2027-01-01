@@ -4,25 +4,29 @@
 part of 'content.dart';
 
 final class SearchContentContentType {
-
   final String value;
 
   const SearchContentContentType._(this.value);
 
-  factory SearchContentContentType.fromJson(String value) => SearchContentContentType._(value);
+  factory SearchContentContentType.fromJson(String value) =>
+      SearchContentContentType._(value);
 
   static const snippet = SearchContentContentType._('snippet');
   static const externalContent = SearchContentContentType._('external_content');
-  static const fileSourceContent = SearchContentContentType._('file_source_content');
+  static const fileSourceContent =
+      SearchContentContentType._('file_source_content');
   static const internalArticle = SearchContentContentType._('internal_article');
   static const article = SearchContentContentType._('article');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SearchContentContentType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SearchContentContentType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

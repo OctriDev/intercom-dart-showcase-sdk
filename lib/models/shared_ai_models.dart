@@ -4,81 +4,99 @@
 part of 'shared_ai.dart';
 
 /// Details of the failed verification
-class AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed implements SdkJsonModel {
+class AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed
+    implements SdkJsonModel {
   /// Why the one-time passcode email could not verify the contact. Treat this as a free-form string and fall back to
   /// &lt;code&gt;value&lt;/code&gt; for a reason you do not recognise. &lt;code&gt;no_email&lt;/code&gt; means the
   /// contact has no email address on record.
   final String? reason;
 
-  const AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed({this.reason});
+  const AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed(
+      {this.reason});
 
-  AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed Function(
-    {String? reason}
-  ) get copyWith => _copyWith;
+  AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed
+      Function({String? reason}) get copyWith => _copyWith;
 
-  AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed _copyWith(
-    {Object? reason = sdkOmittedValue}
-  ) => AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed(
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-  );
+  AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed
+      _copyWith({Object? reason = sdkOmittedValue}) =>
+          AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed(
+            reason: identical(reason, sdkOmittedValue)
+                ? this.reason
+                : reason as String?,
+          );
 
-  factory AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed(
-    reason: json['reason'] as String?,
-  ), json);
+  factory AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed(
+            reason: json['reason'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reason case final value?) 'reason': value,
-  };
+        if (reason case final value?) 'reason': value,
+      };
 }
 
 /// Data recorded with the event. Empty when the failure was recorded without a reason.
 class AiAgentEventOtpEmailVerificationFailedEventData implements SdkJsonModel {
   /// Details of the failed verification
-  final AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed? otpEmailVerificationFailed;
+  final AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed?
+      otpEmailVerificationFailed;
 
-  const AiAgentEventOtpEmailVerificationFailedEventData({this.otpEmailVerificationFailed});
+  const AiAgentEventOtpEmailVerificationFailedEventData(
+      {this.otpEmailVerificationFailed});
 
-  AiAgentEventOtpEmailVerificationFailedEventData Function({
-    AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed? otpEmailVerificationFailed
-  }) get copyWith => _copyWith;
+  AiAgentEventOtpEmailVerificationFailedEventData Function(
+      {AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed?
+          otpEmailVerificationFailed}) get copyWith => _copyWith;
 
-  AiAgentEventOtpEmailVerificationFailedEventData _copyWith({
-    Object? otpEmailVerificationFailed = sdkOmittedValue
-  }) => AiAgentEventOtpEmailVerificationFailedEventData(
-    otpEmailVerificationFailed: identical(
-      otpEmailVerificationFailed,
-      sdkOmittedValue,
-    )
-      ? this.otpEmailVerificationFailed
-      : otpEmailVerificationFailed as AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed?,
-  );
+  AiAgentEventOtpEmailVerificationFailedEventData _copyWith(
+          {Object? otpEmailVerificationFailed = sdkOmittedValue}) =>
+      AiAgentEventOtpEmailVerificationFailedEventData(
+        otpEmailVerificationFailed: identical(
+          otpEmailVerificationFailed,
+          sdkOmittedValue,
+        )
+            ? this.otpEmailVerificationFailed
+            : otpEmailVerificationFailed
+                as AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed?,
+      );
 
-  factory AiAgentEventOtpEmailVerificationFailedEventData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AiAgentEventOtpEmailVerificationFailedEventData(
-    otpEmailVerificationFailed: json['otp_email_verification_failed'] != null
-      ? AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed.fromJson(
-      json['otp_email_verification_failed'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AiAgentEventOtpEmailVerificationFailedEventData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AiAgentEventOtpEmailVerificationFailedEventData(
+            otpEmailVerificationFailed: json['otp_email_verification_failed'] !=
+                    null
+                ? AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed
+                    .fromJson(json['otp_email_verification_failed']
+                        as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (otpEmailVerificationFailed case final value?) 'otp_email_verification_failed': value.toJson(),
-  };
+        if (otpEmailVerificationFailed case final value?)
+          'otp_email_verification_failed': value.toJson(),
+      };
 }
 
 /// The event the part records
 class AiAgentEventOtpEmailVerificationFailedEvent implements SdkJsonModel {
   /// The event type
   final String? type;
+
   /// A readable label for the event
   final String? value;
+
   /// Data recorded with the event. Empty when the failure was recorded without a reason.
   final AiAgentEventOtpEmailVerificationFailedEventData? data;
 
-  const AiAgentEventOtpEmailVerificationFailedEvent({this.type, this.value, this.data});
+  const AiAgentEventOtpEmailVerificationFailedEvent(
+      {this.type, this.value, this.data});
 
   AiAgentEventOtpEmailVerificationFailedEvent Function({
     String? type,
@@ -90,27 +108,35 @@ class AiAgentEventOtpEmailVerificationFailedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? value = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => AiAgentEventOtpEmailVerificationFailedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as AiAgentEventOtpEmailVerificationFailedEventData?,
-  );
+  }) =>
+      AiAgentEventOtpEmailVerificationFailedEvent(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        value:
+            identical(value, sdkOmittedValue) ? this.value : value as String?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as AiAgentEventOtpEmailVerificationFailedEventData?,
+      );
 
-  factory AiAgentEventOtpEmailVerificationFailedEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AiAgentEventOtpEmailVerificationFailedEvent(
-    type: json['type'] as String?,
-    value: json['value'] as String?,
-    data: json['data'] != null
-      ? AiAgentEventOtpEmailVerificationFailedEventData.fromJson(json['data'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory AiAgentEventOtpEmailVerificationFailedEvent.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AiAgentEventOtpEmailVerificationFailedEvent(
+            type: json['type'] as String?,
+            value: json['value'] as String?,
+            data: json['data'] != null
+                ? AiAgentEventOtpEmailVerificationFailedEventData.fromJson(
+                    json['data'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (value case final value?) 'value': value,
-    if (data case final value?) 'data': value.toJson(),
-  };
+        if (type case final value?) 'type': value,
+        if (value case final value?) 'value': value,
+        if (data case final value?) 'data': value.toJson(),
+      };
 }
 
 /// Contains the reason Fin could not verify a contact by one-time passcode email, for conversation part type
@@ -123,63 +149,82 @@ class AiAgentEventOtpEmailVerificationFailed implements SdkJsonModel {
 
   const AiAgentEventOtpEmailVerificationFailed({this.event});
 
-  AiAgentEventOtpEmailVerificationFailed Function({
-    AiAgentEventOtpEmailVerificationFailedEvent? event
-  }) get copyWith => _copyWith;
+  AiAgentEventOtpEmailVerificationFailed Function(
+          {AiAgentEventOtpEmailVerificationFailedEvent? event})
+      get copyWith => _copyWith;
 
   AiAgentEventOtpEmailVerificationFailed _copyWith(
-    {Object? event = sdkOmittedValue}
-  ) => AiAgentEventOtpEmailVerificationFailed(
-    event: identical(event, sdkOmittedValue) ? this.event : event as AiAgentEventOtpEmailVerificationFailedEvent?,
-  );
+          {Object? event = sdkOmittedValue}) =>
+      AiAgentEventOtpEmailVerificationFailed(
+        event: identical(event, sdkOmittedValue)
+            ? this.event
+            : event as AiAgentEventOtpEmailVerificationFailedEvent?,
+      );
 
-  factory AiAgentEventOtpEmailVerificationFailed.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AiAgentEventOtpEmailVerificationFailed(
-    event: json['event'] != null
-      ? AiAgentEventOtpEmailVerificationFailedEvent.fromJson(json['event'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory AiAgentEventOtpEmailVerificationFailed.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AiAgentEventOtpEmailVerificationFailed(
+            event: json['event'] != null
+                ? AiAgentEventOtpEmailVerificationFailedEvent.fromJson(
+                    json['event'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (event case final value?) 'event': value.toJson(),
-  };
+        if (event case final value?) 'event': value.toJson(),
+      };
 }
 
 class AiTopicSubtopicListItem implements SdkJsonModel {
   /// The name of the topic.
   final String? topicName;
+
   /// The name of the subtopic, where the topic has one.
   final String? subtopicName;
+
   /// The unique identifier for the subtopic.
   final int? id;
 
   const AiTopicSubtopicListItem({this.topicName, this.subtopicName, this.id});
 
-  AiTopicSubtopicListItem Function({String? topicName, String? subtopicName, int? id}) get copyWith => _copyWith;
+  AiTopicSubtopicListItem Function(
+      {String? topicName,
+      String? subtopicName,
+      int? id}) get copyWith => _copyWith;
 
   AiTopicSubtopicListItem _copyWith({
     Object? topicName = sdkOmittedValue,
     Object? subtopicName = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => AiTopicSubtopicListItem(
-    topicName: identical(topicName, sdkOmittedValue) ? this.topicName : topicName as String?,
-    subtopicName: identical(subtopicName, sdkOmittedValue) ? this.subtopicName : subtopicName as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-  );
+  }) =>
+      AiTopicSubtopicListItem(
+        topicName: identical(topicName, sdkOmittedValue)
+            ? this.topicName
+            : topicName as String?,
+        subtopicName: identical(subtopicName, sdkOmittedValue)
+            ? this.subtopicName
+            : subtopicName as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+      );
 
-  factory AiTopicSubtopicListItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AiTopicSubtopicListItem(
-    topicName: json['topic_name'] as String?,
-    subtopicName: json['subtopic_name'] as String?,
-    id: (json['id'] as num?)?.toInt(),
-  ), json);
+  factory AiTopicSubtopicListItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AiTopicSubtopicListItem(
+            topicName: json['topic_name'] as String?,
+            subtopicName: json['subtopic_name'] as String?,
+            id: (json['id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (topicName case final value?) 'topic_name': value,
-    if (subtopicName case final value?) 'subtopic_name': value,
-    if (id case final value?) 'id': value,
-  };
+        if (topicName case final value?) 'topic_name': value,
+        if (subtopicName case final value?) 'subtopic_name': value,
+        if (id case final value?) 'id': value,
+      };
 }
 
 // AiTopicSubtopicList = List<AiTopicSubtopicListItem>

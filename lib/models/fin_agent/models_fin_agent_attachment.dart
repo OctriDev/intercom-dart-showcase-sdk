@@ -9,16 +9,21 @@ part of 'models.dart';
 class FinAgentAttachment implements SdkJsonModel {
   /// The type of attachment.
   final FinAgentAttachmentType type;
+
   /// The URL of the attachment. Required when type is 'url'. Must be publicly accessible.
   final String? url;
+
   /// The name of the file. Required when type is 'file'.
   final String? name;
+
   /// The MIME type of the file. Required when type is 'file'.
   final String? contentType;
+
   /// Base64-encoded file data. Required when type is 'file'.
   final List<int>? data;
 
-  const FinAgentAttachment({required this.type, this.url, this.name, this.contentType, this.data});
+  const FinAgentAttachment(
+      {required this.type, this.url, this.name, this.contentType, this.data});
 
   FinAgentAttachment Function({
     FinAgentAttachmentType type,
@@ -34,31 +39,43 @@ class FinAgentAttachment implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? contentType = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => FinAgentAttachment(
-    type: identical(type, sdkOmittedValue) ? this.type : type as FinAgentAttachmentType,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<int>?,
-  );
+  }) =>
+      FinAgentAttachment(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FinAgentAttachmentType,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String?,
+        data: identical(data, sdkOmittedValue) ? this.data : data as List<int>?,
+      );
 
-  factory FinAgentAttachment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FinAgentAttachment(
-    type: sdkRequired<FinAgentAttachmentType>(
-      json['type'] != null ? FinAgentAttachmentType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    url: json['url'] as String?,
-    name: json['name'] as String?,
-    contentType: json['content_type'] as String?,
-    data: json['data'] != null ? base64Decode(json['data'] as String) : null,
-  ), json);
+  factory FinAgentAttachment.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FinAgentAttachment(
+            type: sdkRequired<FinAgentAttachmentType>(
+              json['type'] != null
+                  ? FinAgentAttachmentType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            url: json['url'] as String?,
+            name: json['name'] as String?,
+            contentType: json['content_type'] as String?,
+            data: json['data'] != null
+                ? base64Decode(json['data'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (url case final value?) 'url': value,
-    if (name case final value?) 'name': value,
-    if (contentType case final value?) 'content_type': value,
-    if (data case final value?) 'data': base64Encode(value),
-  };
+        'type': type.toJson(),
+        if (url case final value?) 'url': value,
+        if (name case final value?) 'name': value,
+        if (contentType case final value?) 'content_type': value,
+        if (data case final value?) 'data': base64Encode(value),
+      };
 }

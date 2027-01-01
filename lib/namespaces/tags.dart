@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class TagsNamespace {
   final ClientConfig _config;
   TagsNamespace(ClientConfig config) : _config = config;
+
   /// Attaches a tag to a specific contact. Provide the tag's `id` in the request body and use `contact_id` to identify
   /// the contact. The response contains the tag that was added.
   ///
@@ -91,7 +92,8 @@ class TagsNamespace {
   Future<TagList> list(
       {IntercomVersion? intercomVersion,
       RequestOptions? requestOptions}) async {
-    return tags_methods.listTags(_config, intercomVersion: intercomVersion, requestOptions: requestOptions);
+    return tags_methods.listTags(_config,
+        intercomVersion: intercomVersion, requestOptions: requestOptions);
   }
 
   /// Creates or updates a tag, or applies or removes tags from companies and users. Supply `name` to create or update a
@@ -192,5 +194,4 @@ class TagsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

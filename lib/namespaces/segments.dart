@@ -6,6 +6,7 @@ part of '../intercom.dart';
 class SegmentsNamespace {
   final ClientConfig _config;
   SegmentsNamespace(ClientConfig config) : _config = config;
+
   /// Lists segments in the workspace, which group contacts according to configured rules. Set `include_count` to
   /// include the number of contacts in each segment. Use `page` and `per_page` to paginate the results.
   ///
@@ -37,5 +38,4 @@ class SegmentsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

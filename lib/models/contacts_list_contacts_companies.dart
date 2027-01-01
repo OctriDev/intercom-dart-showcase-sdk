@@ -7,17 +7,21 @@ part of 'contacts.dart';
 class ContactAttachedCompanies implements SdkJsonModel {
   /// The type of object
   final ContactAttachedCompaniesType? type;
+
   /// An array containing Company Objects
   final List<Company>? companies;
+
   /// The total number of companies associated to this contact
   final int? totalCount;
+
   /// The majority of list resources in the API are paginated to allow clients to traverse data over multiple requests.
   /// Their responses are likely to contain a pages object that hosts pagination links which a client can use to
   /// paginate through the data without having to construct a query. The link relations for the pages field are as
   /// follows.
   final PagesLink? pages;
 
-  const ContactAttachedCompanies({this.type, this.companies, this.totalCount, this.pages});
+  const ContactAttachedCompanies(
+      {this.type, this.companies, this.totalCount, this.pages});
 
   ContactAttachedCompanies Function({
     ContactAttachedCompaniesType? type,
@@ -31,25 +35,44 @@ class ContactAttachedCompanies implements SdkJsonModel {
     Object? companies = sdkOmittedValue,
     Object? totalCount = sdkOmittedValue,
     Object? pages = sdkOmittedValue,
-  }) => ContactAttachedCompanies(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContactAttachedCompaniesType?,
-    companies: identical(companies, sdkOmittedValue) ? this.companies : companies as List<Company>?,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as PagesLink?,
-  );
+  }) =>
+      ContactAttachedCompanies(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContactAttachedCompaniesType?,
+        companies: identical(companies, sdkOmittedValue)
+            ? this.companies
+            : companies as List<Company>?,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as PagesLink?,
+      );
 
-  factory ContactAttachedCompanies.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactAttachedCompanies(
-    type: json['type'] != null ? ContactAttachedCompaniesType.fromJson(json['type'] as String) : null,
-    companies: (json['companies'] as List?)?.map((e) => Company.fromJson(e as Map<String, dynamic>)).toList(),
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    pages: json['pages'] != null ? PagesLink.fromJson(json['pages'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ContactAttachedCompanies.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContactAttachedCompanies(
+            type: json['type'] != null
+                ? ContactAttachedCompaniesType.fromJson(json['type'] as String)
+                : null,
+            companies: (json['companies'] as List?)
+                ?.map((e) => Company.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            totalCount: (json['total_count'] as num?)?.toInt(),
+            pages: json['pages'] != null
+                ? PagesLink.fromJson(json['pages'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (companies case final value?) 'companies': value.map((item) => item.toJson()).toList(),
-    if (totalCount case final value?) 'total_count': value,
-    if (pages case final value?) 'pages': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (companies case final value?)
+          'companies': value.map((item) => item.toJson()).toList(),
+        if (totalCount case final value?) 'total_count': value,
+        if (pages case final value?) 'pages': value.toJson(),
+      };
 }

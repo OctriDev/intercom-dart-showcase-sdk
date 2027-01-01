@@ -20,14 +20,16 @@ Future<ContactAttachedCompanies> listContactsCompanies(ClientConfig config,
   return (await sdkRequest<ContactAttachedCompanies>('GET',
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}/companies',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listContactsCompanies',
-          fromJsonRaw: (value) => ContactAttachedCompanies.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContactAttachedCompanies.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -44,14 +46,16 @@ Future<ContactSegments> listContactsSegments(ClientConfig config,
   return (await sdkRequest<ContactSegments>('GET',
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}/segments',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listContactsSegments',
-          fromJsonRaw: (value) => ContactSegments.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContactSegments.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -71,18 +75,21 @@ Future<SubscriptionTypeList> listContactsSubscriptions(ClientConfig config,
     {required String contactId,
     IntercomVersion? intercomVersion,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SubscriptionTypeList>('GET',
+  return (await sdkRequest<SubscriptionTypeList>(
+          'GET',
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}'
               '/subscriptions',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listContactsSubscriptions',
-          fromJsonRaw: (value) => SubscriptionTypeList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SubscriptionTypeList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -99,14 +106,16 @@ Future<TagList> listContactsTags(ClientConfig config,
   return (await sdkRequest<TagList>('GET',
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}/tags',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listContactsTags',
-          fromJsonRaw: (value) => TagList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TagList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -138,9 +147,11 @@ Future<DeletedContactList> listDeletedContacts(ClientConfig config,
   return (await sdkRequest<DeletedContactList>('GET', '/contacts/deleted',
           config: config,
           query: {'per_page': perPage, 'page': page},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listDeletedContacts',
-          fromJsonRaw: (value) => DeletedContactList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeletedContactList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -171,11 +182,15 @@ Future<UpdateContactResponse> updateContact(ClientConfig config,
           config: config,
           query: {'include_merge_history': includeMergeHistory},
           body: SdkUtils.optional(body),
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateContact',
-          fromJsonRaw: (value) => UpdateContactResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UpdateContactResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -202,9 +217,11 @@ Future<ShowContactResponse> showContact(ClientConfig config,
           'GET', '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}',
           config: config,
           query: {'include_merge_history': includeMergeHistory},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'showContact',
-          fromJsonRaw: (value) => ShowContactResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ShowContactResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -226,11 +243,15 @@ Future<ContactDeleted> deleteContact(ClientConfig config,
   return (await sdkRequest<ContactDeleted>('DELETE',
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteContact',
-          fromJsonRaw: (value) => ContactDeleted.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContactDeleted.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -268,11 +289,14 @@ Future<MergeContactResponse> mergeContact(ClientConfig config,
           body: {
             'from': from,
             'into': into,
-            'skip_duplicate_validation': SdkUtils.optional(skipDuplicateValidation)
+            'skip_duplicate_validation':
+                SdkUtils.optional(skipDuplicateValidation)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'mergeContact',
-          fromJsonRaw: (value) => MergeContactResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MergeContactResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -326,14 +350,18 @@ Future<MergePreviewResponse> previewMergeContact(ClientConfig config,
           body: {
             'from': from,
             'into': into,
-            'skip_duplicate_validation': SdkUtils.optional(skipDuplicateValidation),
+            'skip_duplicate_validation':
+                SdkUtils.optional(skipDuplicateValidation),
             'custom_attribute_names': SdkUtils.optional(customAttributeNames)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'previewMergeContact',
           fromJsonRaw: (value) => MergePreviewResponse.fromJson(value),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -379,9 +407,11 @@ Future<ContactList> searchContacts(ClientConfig config,
             'pagination': SdkUtils.optional(pagination),
             'sort': SdkUtils.optional(sort)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'searchContacts',
-          fromJsonRaw: (value) => ContactList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContactList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -417,11 +447,15 @@ Future<ContactActivityList> listContactActivities(ClientConfig config,
   return (await sdkRequest<ContactActivityList>('GET', '/contacts/activities',
           config: config,
           query: {'per_page': perPage, 'starting_after': startingAfter},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listContactActivities',
-          fromJsonRaw: (value) => ContactActivityList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContactActivityList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -446,11 +480,15 @@ Future<ContactList> listContacts(ClientConfig config,
   return (await sdkRequest<ContactList>('GET', '/contacts',
           config: config,
           query: {'include_merge_history': includeMergeHistory},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listContacts',
-          fromJsonRaw: (value) => ContactList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContactList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -466,11 +504,15 @@ Future<CreateContactResponse> createContact(ClientConfig config,
   return (await sdkRequest<CreateContactResponse>('POST', '/contacts',
           config: config,
           body: SdkUtils.optional(body),
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createContact',
-          fromJsonRaw: (value) => CreateContactResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreateContactResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -486,20 +528,23 @@ Future<CreateContactResponse> createContact(ClientConfig config,
 /// [externalId] The external ID of the user that you want to retrieve
 /// [includeMergeHistory] Pass `true` to include the contact's merge history in
 ///   the response. Only returned for contacts with a `user` role.
-Future<ShowContactByExternalIdResponse>
-    showContactByExternalId(ClientConfig config,
-        {required String externalId,
-        bool? includeMergeHistory,
-        IntercomVersion? intercomVersion,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ShowContactByExternalIdResponse>('GET',
+Future<ShowContactByExternalIdResponse> showContactByExternalId(
+    ClientConfig config,
+    {required String externalId,
+    bool? includeMergeHistory,
+    IntercomVersion? intercomVersion,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ShowContactByExternalIdResponse>(
+          'GET',
           '/contacts/find_by_external_id'
               '/${SdkUtils.pathSegment('external_id', externalId)}',
           config: config,
           query: {'include_merge_history': includeMergeHistory},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'showContactByExternalId',
-          fromJsonRaw: (value) => ShowContactByExternalIdResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ShowContactByExternalIdResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -521,9 +566,11 @@ Future<ContactArchived> archiveContact(ClientConfig config,
   return (await sdkRequest<ContactArchived>('POST',
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}/archive',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'archiveContact',
-          fromJsonRaw: (value) => ContactArchived.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContactArchived.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -541,9 +588,11 @@ Future<ContactUnarchived> unarchiveContact(ClientConfig config,
   return (await sdkRequest<ContactUnarchived>('POST',
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}/unarchive',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'unarchiveContact',
-          fromJsonRaw: (value) => ContactUnarchived.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContactUnarchived.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -562,9 +611,11 @@ Future<ContactBlocked> blockContact(ClientConfig config,
   return (await sdkRequest<ContactBlocked>('POST',
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}/block',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'blockContact',
-          fromJsonRaw: (value) => ContactBlocked.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContactBlocked.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -595,9 +646,11 @@ Future<MergeHistoryList> listContactMergeHistory(ClientConfig config,
           'GET', '/contacts/${SdkUtils.pathSegment('id', id)}/merge_history',
           config: config,
           query: {'cursor': cursor, 'per_page': perPage, 'order': order},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listContactMergeHistory',
-          fromJsonRaw: (value) => MergeHistoryList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MergeHistoryList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -618,43 +671,38 @@ Future<MergeHistoryList> listContactMergeHistory(ClientConfig config,
 /// [perPage] The number of results to return per page (default 50, max 150).
 /// [order] The order to return results in. Defaults to descending.
 Stream<MergeHistoryItem> listContactMergeHistoryPaginated(
-  ClientConfig config,
-  {
-    required String id,
-    String? cursor,
-    int? perPage,
-    ListContactMergeHistoryOrder? order,
-    IntercomVersion? intercomVersion,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in listContactMergeHistoryPages(
-      config,
-      id: id,
-      cursor: cursor,
-      perPage: perPage,
-      order: order,
-      intercomVersion: intercomVersion,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String id,
+  String? cursor,
+  int? perPage,
+  ListContactMergeHistoryOrder? order,
+  IntercomVersion? intercomVersion,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in listContactMergeHistoryPages(
+    config,
+    id: id,
+    cursor: cursor,
+    perPage: perPage,
+    order: order,
+    intercomVersion: intercomVersion,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [listContactMergeHistoryPaginated], each with the answer it came in.
-Stream<SdkPage<MergeHistoryList, MergeHistoryItem>> listContactMergeHistoryPages(
-  ClientConfig config,
-  {
-    required String id,
-    String? cursor,
-    int? perPage,
-    ListContactMergeHistoryOrder? order,
-    IntercomVersion? intercomVersion,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<MergeHistoryList, MergeHistoryItem>>
+    listContactMergeHistoryPages(
+  ClientConfig config, {
+  required String id,
+  String? cursor,
+  int? perPage,
+  ListContactMergeHistoryOrder? order,
+  IntercomVersion? intercomVersion,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = cursor;
   while (true) {
     final sdkPage = await listContactMergeHistory(
@@ -669,7 +717,8 @@ Stream<SdkPage<MergeHistoryList, MergeHistoryItem>> listContactMergeHistoryPages
     final sdkItems = sdkPage.data ?? [];
     if (sdkItems.isEmpty) return;
     final sdkNext = sdkPage.nextCursor;
-    final sdkHasMore = sdkPage.hasMore == true && sdkNext != null && sdkNext.isNotEmpty;
+    final sdkHasMore =
+        sdkPage.hasMore == true && sdkNext != null && sdkNext.isNotEmpty;
     yield SdkPage(data: sdkPage, items: sdkItems, hasMore: sdkHasMore);
     if (!sdkHasMore) return;
     sdkCursor = sdkNext;
@@ -707,9 +756,11 @@ Future<ContactsBulkJob> bulkCreateContacts(ClientConfig config,
   return (await sdkRequest<ContactsBulkJob>('POST', '/contacts/bulk',
           config: config,
           body: {'contacts': contacts, 'job': SdkUtils.optional(job)},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'bulkCreateContacts',
-          fromJsonRaw: (value) => ContactsBulkJob.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContactsBulkJob.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -746,9 +797,11 @@ Future<ContactsBulkJob> bulkUpdateContacts(ClientConfig config,
   return (await sdkRequest<ContactsBulkJob>('PUT', '/contacts/bulk',
           config: config,
           body: {'contacts': contacts, 'job': SdkUtils.optional(job)},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'bulkUpdateContacts',
-          fromJsonRaw: (value) => ContactsBulkJob.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContactsBulkJob.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -785,9 +838,11 @@ Future<ContactsBulkJob> bulkDeleteContacts(ClientConfig config,
   return (await sdkRequest<ContactsBulkJob>('POST', '/contacts/bulk/delete',
           config: config,
           body: {'contacts': contacts, 'job': SdkUtils.optional(job)},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'bulkDeleteContacts',
-          fromJsonRaw: (value) => ContactsBulkJob.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContactsBulkJob.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -813,10 +868,14 @@ Future<ContactsBulkJob> showBulkUpdateContactsJob(ClientConfig config,
   return (await sdkRequest<ContactsBulkJob>(
           'GET', '/contacts/bulk/${SdkUtils.pathSegment('id', id)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'showBulkUpdateContactsJob',
-          fromJsonRaw: (value) => ContactsBulkJob.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ContactsBulkJob.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'401': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }

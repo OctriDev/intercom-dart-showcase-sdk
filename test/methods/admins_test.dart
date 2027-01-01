@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/admins.dart' as admins_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +12,8 @@ void main() {
   groupMethodTests('admins', (config) {
     test('identifyAdmin', () async {
       final example = MethodExample('identifyAdmin');
-      final actual = await admins_methods.identifyAdmin(config, intercomVersion: IntercomVersion.fromJson('2.17'));
+      final actual = await admins_methods.identifyAdmin(config,
+          intercomVersion: IntercomVersion.fromJson('2.17'));
       example.expectAnswer(actual);
     });
 
@@ -24,11 +26,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('listActivityLogEventTypes answers 401 with its declared error body', () async {
+    test('listActivityLogEventTypes answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listActivityLogEventTypes', '401');
       await example.expectError(
         401,
-        () => admins_methods.listActivityLogEventTypes(config, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => admins_methods.listActivityLogEventTypes(config,
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -70,7 +74,9 @@ void main() {
       final example = MethodExample('listAdmins', '401');
       await example.expectError(
         401,
-        () => admins_methods.listAdmins(config, displayAvatar: true, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => admins_methods.listAdmins(config,
+            displayAvatar: true,
+            intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -88,7 +94,8 @@ void main() {
       final example = MethodExample('retrieveAdmin', '401');
       await example.expectError(
         401,
-        () => admins_methods.retrieveAdmin(config, adminId: 123, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => admins_methods.retrieveAdmin(config,
+            adminId: 123, intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -106,7 +113,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('searchActivityLogs answers 401 with its declared error body', () async {
+    test('searchActivityLogs answers 401 with its declared error body',
+        () async {
       final example = MethodExample('searchActivityLogs', '401');
       await example.expectError(
         401,

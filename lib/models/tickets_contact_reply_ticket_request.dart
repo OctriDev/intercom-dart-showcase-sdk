@@ -8,30 +8,39 @@ sealed class ContactReplyTicketRequest extends SdkUnion {
   factory ContactReplyTicketRequest.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<ContactReplyTicketRequest>(json, [
-        () => ContactReplyTicketRequestIntercomUserId(ContactReplyTicketIntercomUserIdRequest.fromJson(json)),
-        () => ContactReplyTicketRequestUserId(ContactReplyTicketUserIdRequest.fromJson(json)),
-        () => ContactReplyTicketRequestEmail(ContactReplyTicketEmailRequest.fromJson(json)),
+        () => ContactReplyTicketRequestIntercomUserId(
+            ContactReplyTicketIntercomUserIdRequest.fromJson(json)),
+        () => ContactReplyTicketRequestUserId(
+            ContactReplyTicketUserIdRequest.fromJson(json)),
+        () => ContactReplyTicketRequestEmail(
+            ContactReplyTicketEmailRequest.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for ContactReplyTicketRequest");
   }
 }
 
-final class ContactReplyTicketRequestIntercomUserId extends ContactReplyTicketRequest {
+final class ContactReplyTicketRequestIntercomUserId
+    extends ContactReplyTicketRequest {
   final ContactReplyTicketIntercomUserIdRequest value;
   const ContactReplyTicketRequestIntercomUserId(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ContactReplyTicketRequestUserId extends ContactReplyTicketRequest {
   final ContactReplyTicketUserIdRequest value;
   const ContactReplyTicketRequestUserId(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ContactReplyTicketRequestEmail extends ContactReplyTicketRequest {
   final ContactReplyTicketEmailRequest value;
   const ContactReplyTicketRequestEmail(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

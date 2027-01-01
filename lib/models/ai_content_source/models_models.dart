@@ -7,10 +7,13 @@ part of 'models.dart';
 class ContentSource implements SdkJsonModel {
   /// The type of the content source.
   final ContentSourceContentType? contentType;
+
   /// The internal URL linking to the content source for teammates.
   final String? url;
+
   /// The title of the content source.
   final String? title;
+
   /// The ISO 639 language code of the content source.
   final String? locale;
 
@@ -28,27 +31,35 @@ class ContentSource implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? locale = sdkOmittedValue,
-  }) => ContentSource(
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as ContentSourceContentType?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    locale: identical(locale, sdkOmittedValue) ? this.locale : locale as String?,
-  );
+  }) =>
+      ContentSource(
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as ContentSourceContentType?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        locale: identical(locale, sdkOmittedValue)
+            ? this.locale
+            : locale as String?,
+      );
 
-  factory ContentSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContentSource(
-    contentType: json['content_type'] != null
-      ? ContentSourceContentType.fromJson(json['content_type'] as String)
-      : null,
-    url: json['url'] as String?,
-    title: json['title'] as String?,
-    locale: json['locale'] as String?,
-  ), json);
+  factory ContentSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ContentSource(
+        contentType: json['content_type'] != null
+            ? ContentSourceContentType.fromJson(json['content_type'] as String)
+            : null,
+        url: json['url'] as String?,
+        title: json['title'] as String?,
+        locale: json['locale'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (contentType case final value?) 'content_type': value.toJson(),
-    if (url case final value?) 'url': value,
-    if (title case final value?) 'title': value,
-    if (locale case final value?) 'locale': value,
-  };
+        if (contentType case final value?) 'content_type': value.toJson(),
+        if (url case final value?) 'url': value,
+        if (title case final value?) 'title': value,
+        if (locale case final value?) 'locale': value,
+      };
 }

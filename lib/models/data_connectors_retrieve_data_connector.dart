@@ -4,22 +4,25 @@
 part of 'data_connectors.dart';
 
 final class RetrieveDataConnectorStateVersion {
-
   final String value;
 
   const RetrieveDataConnectorStateVersion._(this.value);
 
-  factory RetrieveDataConnectorStateVersion.fromJson(String value) => RetrieveDataConnectorStateVersion._(value);
+  factory RetrieveDataConnectorStateVersion.fromJson(String value) =>
+      RetrieveDataConnectorStateVersion._(value);
 
   static const draft = RetrieveDataConnectorStateVersion._('draft');
   static const live = RetrieveDataConnectorStateVersion._('live');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RetrieveDataConnectorStateVersion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RetrieveDataConnectorStateVersion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

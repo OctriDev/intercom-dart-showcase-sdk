@@ -12,19 +12,23 @@ class Reference implements SdkJsonModel {
 
   Reference Function({String? type, String? id}) get copyWith => _copyWith;
 
-  Reference _copyWith({Object? type = sdkOmittedValue, Object? id = sdkOmittedValue}) => Reference(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  Reference _copyWith(
+          {Object? type = sdkOmittedValue, Object? id = sdkOmittedValue}) =>
+      Reference(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory Reference.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Reference(
-    type: json['type'] as String?,
-    id: json['id'] as String?,
-  ), json);
+  factory Reference.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Reference(
+        type: json['type'] as String?,
+        id: json['id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (id case final value?) 'id': value,
-  };
+        if (type case final value?) 'type': value,
+        if (id case final value?) 'id': value,
+      };
 }

@@ -27,9 +27,11 @@ Future<DataAttributeList> listDataAttributes(ClientConfig config,
   return (await sdkRequest<DataAttributeList>('GET', '/data_attributes',
           config: config,
           query: {'model': model, 'include_archived': includeArchived},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listDataAttributes',
-          fromJsonRaw: (value) => DataAttributeList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DataAttributeList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -62,9 +64,11 @@ Future<DataAttribute> createDataAttribute(ClientConfig config,
             'description': SdkUtils.optional(description),
             'messenger_writable': SdkUtils.optional(messengerWritable)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createDataAttribute',
-          fromJsonRaw: (value) => DataAttribute.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DataAttribute.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -92,7 +96,8 @@ Future<DataAttribute> updateDataAttribute(ClientConfig config,
     String? description,
     bool? messengerWritable,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DataAttribute>('PUT',
+  return (await sdkRequest<DataAttribute>(
+          'PUT',
           '/data_attributes'
               '/${SdkUtils.pathSegment('data_attribute_id', dataAttributeId)}',
           config: config,
@@ -101,9 +106,11 @@ Future<DataAttribute> updateDataAttribute(ClientConfig config,
             'description': SdkUtils.optional(description),
             'messenger_writable': SdkUtils.optional(messengerWritable)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'updateDataAttribute',
-          fromJsonRaw: (value) => DataAttribute.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DataAttribute.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),

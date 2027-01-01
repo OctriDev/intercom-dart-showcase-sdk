@@ -6,50 +6,66 @@ part of 'conversations.dart';
 class CreateConversationRequestFrom implements SdkJsonModel {
   /// The role associated to the contact - user or lead.
   final CreateConversationRequestFromType type;
+
   /// The identifier for the contact which is given by Intercom.
   final String id;
 
   const CreateConversationRequestFrom({required this.type, required this.id});
 
-  CreateConversationRequestFrom Function({CreateConversationRequestFromType type, String id}) get copyWith => _copyWith;
+  CreateConversationRequestFrom Function(
+      {CreateConversationRequestFromType type,
+      String id}) get copyWith => _copyWith;
 
   CreateConversationRequestFrom _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => CreateConversationRequestFrom(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateConversationRequestFromType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  }) =>
+      CreateConversationRequestFrom(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateConversationRequestFromType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
   factory CreateConversationRequestFrom.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateConversationRequestFrom(
-    type: sdkRequired<CreateConversationRequestFromType>(
-      json['type'] != null ? CreateConversationRequestFromType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+      sdkKeepRawJson(
+          CreateConversationRequestFrom(
+            type: sdkRequired<CreateConversationRequestFromType>(
+              json['type'] != null
+                  ? CreateConversationRequestFromType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-  };
+        'type': type.toJson(),
+        'id': id,
+      };
 }
 
 /// Conversations are how you can communicate with users in Intercom. They are created when a contact replies to an
 /// outbound message, or when one admin directly sends a message to a single contact.
 class CreateConversationRequest implements SdkJsonModel {
   final CreateConversationRequestFrom from;
+
   /// The content of the message. HTML is not supported.
   final String body;
+
   /// The title of the email. Only applicable if the message type is email.
   final String? subject;
+
   /// A list of image URLs that will be added as attachments. You can include up to 10 URLs.
   final List<String>? attachmentUrls;
+
   /// The time the conversation was created as a UTC Unix timestamp. If not provided, the current time will be used.
   /// This field is only recommneded for migrating past conversations from another source into Intercom.
   final int? createdAt;
+
   /// The unique identifier of the brand to associate with this conversation.
   final String? brandId;
 
@@ -78,34 +94,53 @@ class CreateConversationRequest implements SdkJsonModel {
     Object? attachmentUrls = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? brandId = sdkOmittedValue,
-  }) => CreateConversationRequest(
-    from: identical(from, sdkOmittedValue) ? this.from : from as CreateConversationRequestFrom,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String,
-    subject: identical(subject, sdkOmittedValue) ? this.subject : subject as String?,
-    attachmentUrls: identical(attachmentUrls, sdkOmittedValue) ? this.attachmentUrls : attachmentUrls as List<String>?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    brandId: identical(brandId, sdkOmittedValue) ? this.brandId : brandId as String?,
-  );
+  }) =>
+      CreateConversationRequest(
+        from: identical(from, sdkOmittedValue)
+            ? this.from
+            : from as CreateConversationRequestFrom,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String,
+        subject: identical(subject, sdkOmittedValue)
+            ? this.subject
+            : subject as String?,
+        attachmentUrls: identical(attachmentUrls, sdkOmittedValue)
+            ? this.attachmentUrls
+            : attachmentUrls as List<String>?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        brandId: identical(brandId, sdkOmittedValue)
+            ? this.brandId
+            : brandId as String?,
+      );
 
-  factory CreateConversationRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateConversationRequest(
-    from: sdkRequired<CreateConversationRequestFrom>(
-      json['from'] != null ? CreateConversationRequestFrom.fromJson(json['from'] as Map<String, dynamic>) : null,
-      'from',
-    ),
-    body: sdkRequired<String>(json['body'] as String?, 'body'),
-    subject: json['subject'] as String?,
-    attachmentUrls: (json['attachment_urls'] as List?)?.map((e) => e as String).toList(),
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    brandId: json['brand_id'] as String?,
-  ), json);
+  factory CreateConversationRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateConversationRequest(
+            from: sdkRequired<CreateConversationRequestFrom>(
+              json['from'] != null
+                  ? CreateConversationRequestFrom.fromJson(
+                      json['from'] as Map<String, dynamic>)
+                  : null,
+              'from',
+            ),
+            body: sdkRequired<String>(json['body'] as String?, 'body'),
+            subject: json['subject'] as String?,
+            attachmentUrls: (json['attachment_urls'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            brandId: json['brand_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from.toJson(),
-    'body': body,
-    if (subject case final value?) 'subject': value,
-    if (attachmentUrls case final value?) 'attachment_urls': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (brandId case final value?) 'brand_id': value,
-  };
+        'from': from.toJson(),
+        'body': body,
+        if (subject case final value?) 'subject': value,
+        if (attachmentUrls case final value?) 'attachment_urls': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (brandId case final value?) 'brand_id': value,
+      };
 }

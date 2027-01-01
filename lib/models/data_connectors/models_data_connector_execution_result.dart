@@ -7,36 +7,52 @@ part of 'models.dart';
 class DataConnectorExecutionResult implements SdkJsonModel {
   /// The type of object - `data_connector.execution`.
   final DataConnectorExecutionResultType? type;
+
   /// The unique identifier for the execution result.
   final String? id;
+
   /// The unique identifier of the data connector that produced this result.
   final String? dataConnectorId;
+
   /// Whether the execution was successful.
   final bool? success;
+
   /// The HTTP status code returned by the external API.
   final int? httpStatus;
+
   /// The HTTP method used for the request.
   final DataConnectorExecutionResultHttpMethod? httpMethod;
+
   /// The type of error that occurred, if any.
   final DataConnectorExecutionResultErrorType? errorType;
+
   /// A human-readable error message. Query parameters, userinfo, and fragments in URLs are redacted.
   final String? errorMessage;
+
   /// The execution time in milliseconds.
   final int? executionTimeMs;
+
   /// The type of source that triggered this execution.
   final DataConnectorExecutionResultSourceType? sourceType;
+
   /// The identifier of the source that triggered this execution.
   final String? sourceId;
+
   /// The conversation associated with this execution, if any.
   final String? conversationId;
+
   /// The time the execution occurred.
   final String? createdAt;
+
   /// The request URL. Query parameters, userinfo, and fragments are redacted.
   final String? requestUrl;
+
   /// The request body sent to the external API.
   final String? requestBody;
+
   /// The response body from the external API.
   final String? responseBody;
+
   /// The raw (unmapped) response body.
   final String? rawResponseBody;
 
@@ -98,80 +114,121 @@ class DataConnectorExecutionResult implements SdkJsonModel {
     Object? requestBody = sdkOmittedValue,
     Object? responseBody = sdkOmittedValue,
     Object? rawResponseBody = sdkOmittedValue,
-  }) => DataConnectorExecutionResult(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DataConnectorExecutionResultType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    dataConnectorId: identical(dataConnectorId, sdkOmittedValue) ? this.dataConnectorId : dataConnectorId as String?,
-    success: identical(success, sdkOmittedValue) ? this.success : success as bool?,
-    httpStatus: identical(httpStatus, sdkOmittedValue) ? this.httpStatus : httpStatus as int?,
-    httpMethod: identical(
-      httpMethod,
-      sdkOmittedValue,
-    ) ? this.httpMethod : httpMethod as DataConnectorExecutionResultHttpMethod?,
-    errorType: identical(
-      errorType,
-      sdkOmittedValue,
-    ) ? this.errorType : errorType as DataConnectorExecutionResultErrorType?,
-    errorMessage: identical(errorMessage, sdkOmittedValue) ? this.errorMessage : errorMessage as String?,
-    executionTimeMs: identical(executionTimeMs, sdkOmittedValue) ? this.executionTimeMs : executionTimeMs as int?,
-    sourceType: identical(
-      sourceType,
-      sdkOmittedValue,
-    ) ? this.sourceType : sourceType as DataConnectorExecutionResultSourceType?,
-    sourceId: identical(sourceId, sdkOmittedValue) ? this.sourceId : sourceId as String?,
-    conversationId: identical(conversationId, sdkOmittedValue) ? this.conversationId : conversationId as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    requestUrl: identical(requestUrl, sdkOmittedValue) ? this.requestUrl : requestUrl as String?,
-    requestBody: identical(requestBody, sdkOmittedValue) ? this.requestBody : requestBody as String?,
-    responseBody: identical(responseBody, sdkOmittedValue) ? this.responseBody : responseBody as String?,
-    rawResponseBody: identical(rawResponseBody, sdkOmittedValue) ? this.rawResponseBody : rawResponseBody as String?,
-  );
+  }) =>
+      DataConnectorExecutionResult(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DataConnectorExecutionResultType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        dataConnectorId: identical(dataConnectorId, sdkOmittedValue)
+            ? this.dataConnectorId
+            : dataConnectorId as String?,
+        success: identical(success, sdkOmittedValue)
+            ? this.success
+            : success as bool?,
+        httpStatus: identical(httpStatus, sdkOmittedValue)
+            ? this.httpStatus
+            : httpStatus as int?,
+        httpMethod: identical(
+          httpMethod,
+          sdkOmittedValue,
+        )
+            ? this.httpMethod
+            : httpMethod as DataConnectorExecutionResultHttpMethod?,
+        errorType: identical(
+          errorType,
+          sdkOmittedValue,
+        )
+            ? this.errorType
+            : errorType as DataConnectorExecutionResultErrorType?,
+        errorMessage: identical(errorMessage, sdkOmittedValue)
+            ? this.errorMessage
+            : errorMessage as String?,
+        executionTimeMs: identical(executionTimeMs, sdkOmittedValue)
+            ? this.executionTimeMs
+            : executionTimeMs as int?,
+        sourceType: identical(
+          sourceType,
+          sdkOmittedValue,
+        )
+            ? this.sourceType
+            : sourceType as DataConnectorExecutionResultSourceType?,
+        sourceId: identical(sourceId, sdkOmittedValue)
+            ? this.sourceId
+            : sourceId as String?,
+        conversationId: identical(conversationId, sdkOmittedValue)
+            ? this.conversationId
+            : conversationId as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        requestUrl: identical(requestUrl, sdkOmittedValue)
+            ? this.requestUrl
+            : requestUrl as String?,
+        requestBody: identical(requestBody, sdkOmittedValue)
+            ? this.requestBody
+            : requestBody as String?,
+        responseBody: identical(responseBody, sdkOmittedValue)
+            ? this.responseBody
+            : responseBody as String?,
+        rawResponseBody: identical(rawResponseBody, sdkOmittedValue)
+            ? this.rawResponseBody
+            : rawResponseBody as String?,
+      );
 
   factory DataConnectorExecutionResult.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DataConnectorExecutionResult(
-    type: json['type'] != null ? DataConnectorExecutionResultType.fromJson(json['type'] as String) : null,
-    id: json['id'] as String?,
-    dataConnectorId: json['data_connector_id'] as String?,
-    success: json['success'] as bool?,
-    httpStatus: (json['http_status'] as num?)?.toInt(),
-    httpMethod: json['http_method'] != null
-      ? DataConnectorExecutionResultHttpMethod.fromJson(json['http_method'] as String)
-      : null,
-    errorType: json['error_type'] != null
-      ? DataConnectorExecutionResultErrorType.fromJson(json['error_type'] as String)
-      : null,
-    errorMessage: json['error_message'] as String?,
-    executionTimeMs: (json['execution_time_ms'] as num?)?.toInt(),
-    sourceType: json['source_type'] != null
-      ? DataConnectorExecutionResultSourceType.fromJson(json['source_type'] as String)
-      : null,
-    sourceId: json['source_id'] as String?,
-    conversationId: json['conversation_id'] as String?,
-    createdAt: json['created_at'] as String?,
-    requestUrl: json['request_url'] as String?,
-    requestBody: json['request_body'] as String?,
-    responseBody: json['response_body'] as String?,
-    rawResponseBody: json['raw_response_body'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          DataConnectorExecutionResult(
+            type: json['type'] != null
+                ? DataConnectorExecutionResultType.fromJson(
+                    json['type'] as String)
+                : null,
+            id: json['id'] as String?,
+            dataConnectorId: json['data_connector_id'] as String?,
+            success: json['success'] as bool?,
+            httpStatus: (json['http_status'] as num?)?.toInt(),
+            httpMethod: json['http_method'] != null
+                ? DataConnectorExecutionResultHttpMethod.fromJson(
+                    json['http_method'] as String)
+                : null,
+            errorType: json['error_type'] != null
+                ? DataConnectorExecutionResultErrorType.fromJson(
+                    json['error_type'] as String)
+                : null,
+            errorMessage: json['error_message'] as String?,
+            executionTimeMs: (json['execution_time_ms'] as num?)?.toInt(),
+            sourceType: json['source_type'] != null
+                ? DataConnectorExecutionResultSourceType.fromJson(
+                    json['source_type'] as String)
+                : null,
+            sourceId: json['source_id'] as String?,
+            conversationId: json['conversation_id'] as String?,
+            createdAt: json['created_at'] as String?,
+            requestUrl: json['request_url'] as String?,
+            requestBody: json['request_body'] as String?,
+            responseBody: json['response_body'] as String?,
+            rawResponseBody: json['raw_response_body'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (dataConnectorId case final value?) 'data_connector_id': value,
-    if (success case final value?) 'success': value,
-    if (httpStatus case final value?) 'http_status': value,
-    if (httpMethod case final value?) 'http_method': value.toJson(),
-    if (errorType case final value?) 'error_type': value.toJson(),
-    if (errorMessage case final value?) 'error_message': value,
-    if (executionTimeMs case final value?) 'execution_time_ms': value,
-    if (sourceType case final value?) 'source_type': value.toJson(),
-    if (sourceId case final value?) 'source_id': value,
-    if (conversationId case final value?) 'conversation_id': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (requestUrl case final value?) 'request_url': value,
-    if (requestBody case final value?) 'request_body': value,
-    if (responseBody case final value?) 'response_body': value,
-    if (rawResponseBody case final value?) 'raw_response_body': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (dataConnectorId case final value?) 'data_connector_id': value,
+        if (success case final value?) 'success': value,
+        if (httpStatus case final value?) 'http_status': value,
+        if (httpMethod case final value?) 'http_method': value.toJson(),
+        if (errorType case final value?) 'error_type': value.toJson(),
+        if (errorMessage case final value?) 'error_message': value,
+        if (executionTimeMs case final value?) 'execution_time_ms': value,
+        if (sourceType case final value?) 'source_type': value.toJson(),
+        if (sourceId case final value?) 'source_id': value,
+        if (conversationId case final value?) 'conversation_id': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (requestUrl case final value?) 'request_url': value,
+        if (requestBody case final value?) 'request_body': value,
+        if (responseBody case final value?) 'response_body': value,
+        if (rawResponseBody case final value?) 'raw_response_body': value,
+      };
 }

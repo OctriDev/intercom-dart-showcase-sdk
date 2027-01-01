@@ -19,11 +19,15 @@ Future<NoteList> listCompanyNotes(ClientConfig config,
   return (await sdkRequest<NoteList>('GET',
           '/companies/${SdkUtils.pathSegment('company_id', companyId)}/notes',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listCompanyNotes',
-          fromJsonRaw: (value) => NoteList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NoteList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -47,7 +51,8 @@ Future<Note> createCompanyNote(ClientConfig config,
           '/companies/${SdkUtils.pathSegment('company_id', companyId)}/notes',
           config: config,
           body: {'body': body, 'admin_id': SdkUtils.optional(adminId)},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createCompanyNote',
           fromJsonRaw: (value) => Note.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
@@ -71,11 +76,15 @@ Future<NoteList> listNotes(ClientConfig config,
   return (await sdkRequest<NoteList>('GET',
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}/notes',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'listNotes',
-          fromJsonRaw: (value) => NoteList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NoteList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+      }))
       .data;
 }
 
@@ -97,11 +106,14 @@ Future<Note> createNote(ClientConfig config,
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}/notes',
           config: config,
           body: {'body': body, 'admin_id': SdkUtils.optional(adminId)},
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'createNote',
           fromJsonRaw: (value) => Note.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
-          errors: {'404': (value) => ApiError.fromJson(value as Map<String, dynamic>)}))
+          errors: {
+            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>)
+          }))
       .data;
 }
 
@@ -119,14 +131,15 @@ Future<Note> retrieveNote(ClientConfig config,
   return (await sdkRequest<Note>(
           'GET', '/notes/${SdkUtils.pathSegment('note_id', noteId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'retrieveNote',
           fromJsonRaw: (value) => Note.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -143,14 +156,16 @@ Future<DeletedNoteObject> deleteNote(ClientConfig config,
   return (await sdkRequest<DeletedNoteObject>(
           'DELETE', '/notes/${SdkUtils.pathSegment('note_id', noteId)}',
           config: config,
-          extraHeaders: SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Intercom-Version': intercomVersion}),
           operationId: 'deleteNote',
-          fromJsonRaw: (value) => DeletedNoteObject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeletedNoteObject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

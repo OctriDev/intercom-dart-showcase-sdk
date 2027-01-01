@@ -5,12 +5,12 @@ part of 'inline.dart';
 
 // Inline operation models
 final class DataConnectorDetailAudiencesItem {
-
   final String value;
 
   const DataConnectorDetailAudiencesItem._(this.value);
 
-  factory DataConnectorDetailAudiencesItem.fromJson(String value) => DataConnectorDetailAudiencesItem._(value);
+  factory DataConnectorDetailAudiencesItem.fromJson(String value) =>
+      DataConnectorDetailAudiencesItem._(value);
 
   static const users = DataConnectorDetailAudiencesItem._('users');
   static const leads = DataConnectorDetailAudiencesItem._('leads');
@@ -18,47 +18,53 @@ final class DataConnectorDetailAudiencesItem {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DataConnectorDetailAudiencesItem && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DataConnectorDetailAudiencesItem && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The expected response format from the connector.
 final class DataConnectorDetailConfigurationResponseType {
-
   final String value;
 
   const DataConnectorDetailConfigurationResponseType._(this.value);
 
   factory DataConnectorDetailConfigurationResponseType.fromJson(String value) =>
-    DataConnectorDetailConfigurationResponseType._(value);
+      DataConnectorDetailConfigurationResponseType._(value);
 
-  static const testResponseType = DataConnectorDetailConfigurationResponseType._('test_response_type');
-  static const mockResponseType = DataConnectorDetailConfigurationResponseType._('mock_response_type');
+  static const testResponseType =
+      DataConnectorDetailConfigurationResponseType._('test_response_type');
+  static const mockResponseType =
+      DataConnectorDetailConfigurationResponseType._('mock_response_type');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is DataConnectorDetailConfigurationResponseType && other.value == value;
+  bool operator ==(Object other) =>
+      other is DataConnectorDetailConfigurationResponseType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The data type of the input.
 final class DataConnectorDetailDataInputsItemType {
-
   final String value;
 
   const DataConnectorDetailDataInputsItemType._(this.value);
 
   factory DataConnectorDetailDataInputsItemType.fromJson(String value) =>
-    DataConnectorDetailDataInputsItemType._(value);
+      DataConnectorDetailDataInputsItemType._(value);
 
   static const string = DataConnectorDetailDataInputsItemType._('string');
   static const integer = DataConnectorDetailDataInputsItemType._('integer');
@@ -67,69 +73,80 @@ final class DataConnectorDetailDataInputsItemType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DataConnectorDetailDataInputsItemType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DataConnectorDetailDataInputsItemType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of data transformation applied to the response.
 final class DataConnectorDetailDataTransformationType {
-
   final String value;
 
   const DataConnectorDetailDataTransformationType._(this.value);
 
   factory DataConnectorDetailDataTransformationType.fromJson(String value) =>
-    DataConnectorDetailDataTransformationType._(value);
+      DataConnectorDetailDataTransformationType._(value);
 
-  static const fullAccess = DataConnectorDetailDataTransformationType._('full_access');
-  static const redactedAccess = DataConnectorDetailDataTransformationType._('redacted_access');
-  static const codeBlockTransformation = DataConnectorDetailDataTransformationType._('code_block_transformation');
+  static const fullAccess =
+      DataConnectorDetailDataTransformationType._('full_access');
+  static const redactedAccess =
+      DataConnectorDetailDataTransformationType._('redacted_access');
+  static const codeBlockTransformation =
+      DataConnectorDetailDataTransformationType._('code_block_transformation');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is DataConnectorDetailDataTransformationType && other.value == value;
+  bool operator ==(Object other) =>
+      other is DataConnectorDetailDataTransformationType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// How the connector executes.
 final class DataConnectorDetailExecutionType {
-
   final String value;
 
   const DataConnectorDetailExecutionType._(this.value);
 
-  factory DataConnectorDetailExecutionType.fromJson(String value) => DataConnectorDetailExecutionType._(value);
+  factory DataConnectorDetailExecutionType.fromJson(String value) =>
+      DataConnectorDetailExecutionType._(value);
 
   static const serverSide = DataConnectorDetailExecutionType._('server_side');
   static const clientSide = DataConnectorDetailExecutionType._('client_side');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DataConnectorDetailExecutionType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DataConnectorDetailExecutionType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The HTTP method used by the data connector.
 final class DataConnectorDetailHttpMethod {
-
   final String value;
 
   const DataConnectorDetailHttpMethod._(this.value);
 
-  factory DataConnectorDetailHttpMethod.fromJson(String value) => DataConnectorDetailHttpMethod._(value);
+  factory DataConnectorDetailHttpMethod.fromJson(String value) =>
+      DataConnectorDetailHttpMethod._(value);
 
   static const get = DataConnectorDetailHttpMethod._('get');
   static const post = DataConnectorDetailHttpMethod._('post');
@@ -139,153 +156,187 @@ final class DataConnectorDetailHttpMethod {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
-
-  @override bool operator ==(Object other) => other is DataConnectorDetailHttpMethod && other.value == value;
-
-  @override int get hashCode => value.hashCode;
-
-}
-
-final class DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingType {
-
-  final String value;
-
-  const DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingType._(this.value);
-
-  factory DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingType.fromJson(String value) =>
-    DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingType._(value);
-
-  static const primitiveMapping = DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingType._('primitive_mapping');
-  static const contextMapping = DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingType._('context_mapping');
-
-  String toJson() => value;
-
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingType && other.value == value;
+      other is DataConnectorDetailHttpMethod && other.value == value;
 
-  @override int get hashCode => value.hashCode;
+  @override
+  int get hashCode => value.hashCode;
+}
 
+final class DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingType {
+  final String value;
+
+  const DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingType._(
+      this.value);
+
+  factory DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingType.fromJson(
+          String value) =>
+      DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingType._(
+          value);
+
+  static const primitiveMapping =
+      DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingType._(
+          'primitive_mapping');
+  static const contextMapping =
+      DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingType._(
+          'context_mapping');
+
+  String toJson() => value;
+
+  @override
+  String toString() => value.toString();
+
+  @override
+  bool operator ==(Object other) =>
+      other
+          is DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingType &&
+      other.value == value;
+
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class DataConnectorDetailObjectMappingsItemIntercomObjectType {
-
   final String value;
 
   const DataConnectorDetailObjectMappingsItemIntercomObjectType._(this.value);
 
-  factory DataConnectorDetailObjectMappingsItemIntercomObjectType.fromJson(String value) =>
-    DataConnectorDetailObjectMappingsItemIntercomObjectType._(value);
+  factory DataConnectorDetailObjectMappingsItemIntercomObjectType.fromJson(
+          String value) =>
+      DataConnectorDetailObjectMappingsItemIntercomObjectType._(value);
 
-  static const conversation = DataConnectorDetailObjectMappingsItemIntercomObjectType._('conversation');
-  static const user = DataConnectorDetailObjectMappingsItemIntercomObjectType._('user');
+  static const conversation =
+      DataConnectorDetailObjectMappingsItemIntercomObjectType._('conversation');
+  static const user =
+      DataConnectorDetailObjectMappingsItemIntercomObjectType._('user');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is DataConnectorDetailObjectMappingsItemIntercomObjectType && other.value == value;
+      other is DataConnectorDetailObjectMappingsItemIntercomObjectType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectType {
-
   final String value;
 
-  const DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectType._(this.value);
+  const DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectType._(
+      this.value);
 
-  factory DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectType.fromJson(String value) =>
-    DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectType._(value);
+  factory DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectType.fromJson(
+          String value) =>
+      DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectType
+          ._(value);
 
-  static const conversation = DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectType._('conversation');
-  static const user = DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectType._('user');
+  static const conversation =
+      DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectType
+          ._('conversation');
+  static const user =
+      DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectType
+          ._('user');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectType && other.value == value;
+      other
+          is DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The data type of the response field.
 final class DataConnectorDetailResponseFieldsItemType {
-
   final String value;
 
   const DataConnectorDetailResponseFieldsItemType._(this.value);
 
   factory DataConnectorDetailResponseFieldsItemType.fromJson(String value) =>
-    DataConnectorDetailResponseFieldsItemType._(value);
+      DataConnectorDetailResponseFieldsItemType._(value);
 
   static const unknown = DataConnectorDetailResponseFieldsItemType._('unknown');
   static const string = DataConnectorDetailResponseFieldsItemType._('string');
   static const integer = DataConnectorDetailResponseFieldsItemType._('integer');
   static const decimal = DataConnectorDetailResponseFieldsItemType._('decimal');
-  static const datetime = DataConnectorDetailResponseFieldsItemType._('datetime');
+  static const datetime =
+      DataConnectorDetailResponseFieldsItemType._('datetime');
   static const boolean = DataConnectorDetailResponseFieldsItemType._('boolean');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is DataConnectorDetailResponseFieldsItemType && other.value == value;
+  bool operator ==(Object other) =>
+      other is DataConnectorDetailResponseFieldsItemType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The current state of the data connector.
 final class DataConnectorDetailState {
-
   final String value;
 
   const DataConnectorDetailState._(this.value);
 
-  factory DataConnectorDetailState.fromJson(String value) => DataConnectorDetailState._(value);
+  factory DataConnectorDetailState.fromJson(String value) =>
+      DataConnectorDetailState._(value);
 
   static const draft = DataConnectorDetailState._('draft');
   static const live = DataConnectorDetailState._('live');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DataConnectorDetailState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DataConnectorDetailState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of object - `data_connector`.
 final class DataConnectorDetailType {
-
   final String value;
 
   const DataConnectorDetailType._(this.value);
 
-  factory DataConnectorDetailType.fromJson(String value) => DataConnectorDetailType._(value);
+  factory DataConnectorDetailType.fromJson(String value) =>
+      DataConnectorDetailType._(value);
 
   static const dataConnector = DataConnectorDetailType._('data_connector');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DataConnectorDetailType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DataConnectorDetailType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

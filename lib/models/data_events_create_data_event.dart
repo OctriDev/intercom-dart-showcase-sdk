@@ -8,19 +8,30 @@ class CreateDataEventRequest implements SdkJsonModel {
   /// a good event name is typically a past tense 'verb-noun' combination, to improve readability, for example
   /// `updated-plan`.
   final String? eventName;
+
   /// The time the event occurred as a UTC Unix timestamp
   final int? createdAt;
+
   /// Your identifier for the user.
   final String? userId;
+
   /// The unique identifier for the contact (lead or user) which is given by Intercom.
   final String? id;
+
   /// An email address for your user. An email should only be used where your application uses email to uniquely
   /// identify users.
   final String? email;
+
   /// Optional metadata about the event.
   final Map<String, String>? metadata;
 
-  const CreateDataEventRequest({this.eventName, this.createdAt, this.userId, this.id, this.email, this.metadata});
+  const CreateDataEventRequest(
+      {this.eventName,
+      this.createdAt,
+      this.userId,
+      this.id,
+      this.email,
+      this.metadata});
 
   CreateDataEventRequest Function({
     String? eventName,
@@ -38,33 +49,47 @@ class CreateDataEventRequest implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
-  }) => CreateDataEventRequest(
-    eventName: identical(eventName, sdkOmittedValue) ? this.eventName : eventName as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>?,
-  );
+  }) =>
+      CreateDataEventRequest(
+        eventName: identical(eventName, sdkOmittedValue)
+            ? this.eventName
+            : eventName as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>?,
+      );
 
-  factory CreateDataEventRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateDataEventRequest(
-    eventName: json['event_name'] as String?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    userId: json['user_id'] as String?,
-    id: json['id'] as String?,
-    email: json['email'] as String?,
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory CreateDataEventRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateDataEventRequest(
+            eventName: json['event_name'] as String?,
+            createdAt: (json['created_at'] as num?)?.toInt(),
+            userId: json['user_id'] as String?,
+            id: json['id'] as String?,
+            email: json['email'] as String?,
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventName case final value?) 'event_name': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (userId case final value?) 'user_id': value,
-    if (id case final value?) 'id': value,
-    if (email case final value?) 'email': value,
-    if (metadata case final value?) 'metadata': value,
-  };
+        if (eventName case final value?) 'event_name': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (userId case final value?) 'user_id': value,
+        if (id case final value?) 'id': value,
+        if (email case final value?) 'email': value,
+        if (metadata case final value?) 'metadata': value,
+      };
 }

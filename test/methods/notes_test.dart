@@ -3,7 +3,8 @@
 
 import 'package:octridev_intercom/octridev_intercom.dart';
 import 'package:octridev_intercom/methods/notes.dart' as notes_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -21,7 +22,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('createCompanyNote answers 401 with its declared error body', () async {
+    test('createCompanyNote answers 401 with its declared error body',
+        () async {
       final example = MethodExample('createCompanyNote', '401');
       await example.expectError(
         401,
@@ -75,7 +77,8 @@ void main() {
       final example = MethodExample('deleteNote', '400');
       await example.expectError(
         400,
-        () => notes_methods.deleteNote(config, noteId: 1, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => notes_methods.deleteNote(config,
+            noteId: 1, intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
 
@@ -137,7 +140,8 @@ void main() {
       final example = MethodExample('retrieveNote', '401');
       await example.expectError(
         401,
-        () => notes_methods.retrieveNote(config, noteId: 1, intercomVersion: IntercomVersion.fromJson('2.17')),
+        () => notes_methods.retrieveNote(config,
+            noteId: 1, intercomVersion: IntercomVersion.fromJson('2.17')),
       );
     });
   });

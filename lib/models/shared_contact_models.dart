@@ -8,10 +8,13 @@ part of 'shared_contact.dart';
 class ContactCompanies implements SdkJsonModel {
   /// An array of company data objects attached to the contact.
   final List<CompanyData>? data;
+
   /// Url to get more company resources for this contact
   final String? url;
+
   /// Integer representing the total number of companies attached to this contact
   final int? totalCount;
+
   /// Whether there's more Addressable Objects to be viewed. If true, use the url to view all
   final bool? hasMore;
 
@@ -29,70 +32,97 @@ class ContactCompanies implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? totalCount = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => ContactCompanies(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<CompanyData>?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-  );
+  }) =>
+      ContactCompanies(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<CompanyData>?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+      );
 
-  factory ContactCompanies.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactCompanies(
-    data: (json['data'] as List?)?.map((e) => CompanyData.fromJson(e as Map<String, dynamic>)).toList(),
-    url: json['url'] as String?,
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    hasMore: json['has_more'] as bool?,
-  ), json);
+  factory ContactCompanies.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContactCompanies(
+            data: (json['data'] as List?)
+                ?.map((e) => CompanyData.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            url: json['url'] as String?,
+            totalCount: (json['total_count'] as num?)?.toInt(),
+            hasMore: json['has_more'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (url case final value?) 'url': value,
-    if (totalCount case final value?) 'total_count': value,
-    if (hasMore case final value?) 'has_more': value,
-  };
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (url case final value?) 'url': value,
+        if (totalCount case final value?) 'total_count': value,
+        if (hasMore case final value?) 'has_more': value,
+      };
 }
 
 /// An object containing location meta data about a Intercom contact.
 class ContactLocation implements SdkJsonModel {
   /// Always location
   final String? type;
+
   /// The country that the contact is located in
   final String? country;
+
   /// The overal region that the contact is located in
   final String? region;
+
   /// The city that the contact is located in
   final String? city;
 
   const ContactLocation({this.type, this.country, this.region, this.city});
 
-  ContactLocation Function({String? type, String? country, String? region, String? city}) get copyWith => _copyWith;
+  ContactLocation Function(
+      {String? type,
+      String? country,
+      String? region,
+      String? city}) get copyWith => _copyWith;
 
   ContactLocation _copyWith({
     Object? type = sdkOmittedValue,
     Object? country = sdkOmittedValue,
     Object? region = sdkOmittedValue,
     Object? city = sdkOmittedValue,
-  }) => ContactLocation(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    country: identical(country, sdkOmittedValue) ? this.country : country as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    city: identical(city, sdkOmittedValue) ? this.city : city as String?,
-  );
+  }) =>
+      ContactLocation(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        country: identical(country, sdkOmittedValue)
+            ? this.country
+            : country as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        city: identical(city, sdkOmittedValue) ? this.city : city as String?,
+      );
 
-  factory ContactLocation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactLocation(
-    type: json['type'] as String?,
-    country: json['country'] as String?,
-    region: json['region'] as String?,
-    city: json['city'] as String?,
-  ), json);
+  factory ContactLocation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ContactLocation(
+        type: json['type'] as String?,
+        country: json['country'] as String?,
+        region: json['region'] as String?,
+        city: json['city'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (country case final value?) 'country': value,
-    if (region case final value?) 'region': value,
-    if (city case final value?) 'city': value,
-  };
+        if (type case final value?) 'type': value,
+        if (country case final value?) 'country': value,
+        if (region case final value?) 'region': value,
+        if (city case final value?) 'city': value,
+      };
 }
 
 /// An object containing notes meta data about the notes that a contact has. Up to 10 will be displayed here. Use the
@@ -100,10 +130,13 @@ class ContactLocation implements SdkJsonModel {
 class ContactNotes implements SdkJsonModel {
   /// This object represents the notes attached to a contact.
   final List<AddressableList>? data;
+
   /// Url to get more company resources for this contact
   final String? url;
+
   /// Int representing the total number of companyies attached to this contact
   final int? totalCount;
+
   /// Whether there's more Addressable Objects to be viewed. If true, use the url to view all
   final bool? hasMore;
 
@@ -121,64 +154,91 @@ class ContactNotes implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? totalCount = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => ContactNotes(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<AddressableList>?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-  );
+  }) =>
+      ContactNotes(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<AddressableList>?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+      );
 
-  factory ContactNotes.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactNotes(
-    data: (json['data'] as List?)?.map((e) => AddressableList.fromJson(e as Map<String, dynamic>)).toList(),
-    url: json['url'] as String?,
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    hasMore: json['has_more'] as bool?,
-  ), json);
+  factory ContactNotes.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ContactNotes(
+        data: (json['data'] as List?)
+            ?.map((e) => AddressableList.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        url: json['url'] as String?,
+        totalCount: (json['total_count'] as num?)?.toInt(),
+        hasMore: json['has_more'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (url case final value?) 'url': value,
-    if (totalCount case final value?) 'total_count': value,
-    if (hasMore case final value?) 'has_more': value,
-  };
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (url case final value?) 'url': value,
+        if (totalCount case final value?) 'total_count': value,
+        if (hasMore case final value?) 'has_more': value,
+      };
 }
 
 /// reference to contact object
 class ContactReference implements SdkJsonModel {
   /// always contact
   final ContactReferenceType? type;
+
   /// The unique identifier for the contact which is given by Intercom.
   final String? id;
+
   /// The unique identifier for the contact which is provided by the Client.
   final String? externalId;
 
   const ContactReference({this.type, this.id, this.externalId});
 
-  ContactReference Function({ContactReferenceType? type, String? id, String? externalId}) get copyWith => _copyWith;
+  ContactReference Function(
+      {ContactReferenceType? type,
+      String? id,
+      String? externalId}) get copyWith => _copyWith;
 
   ContactReference _copyWith({
     Object? type = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? externalId = sdkOmittedValue,
-  }) => ContactReference(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContactReferenceType?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    externalId: identical(externalId, sdkOmittedValue) ? this.externalId : externalId as String?,
-  );
+  }) =>
+      ContactReference(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContactReferenceType?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        externalId: identical(externalId, sdkOmittedValue)
+            ? this.externalId
+            : externalId as String?,
+      );
 
-  factory ContactReference.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactReference(
-    type: json['type'] != null ? ContactReferenceType.fromJson(json['type'] as String) : null,
-    id: json['id'] as String?,
-    externalId: json['external_id'] as String?,
-  ), json);
+  factory ContactReference.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContactReference(
+            type: json['type'] != null
+                ? ContactReferenceType.fromJson(json['type'] as String)
+                : null,
+            id: json['id'] as String?,
+            externalId: json['external_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (externalId case final value?) 'external_id': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (externalId case final value?) 'external_id': value,
+      };
 }
 
 /// An object containing social profiles that a contact has.
@@ -188,20 +248,30 @@ class ContactSocialProfiles implements SdkJsonModel {
 
   const ContactSocialProfiles({this.data});
 
-  ContactSocialProfiles Function({List<SocialProfile>? data}) get copyWith => _copyWith;
+  ContactSocialProfiles Function({List<SocialProfile>? data}) get copyWith =>
+      _copyWith;
 
-  ContactSocialProfiles _copyWith({Object? data = sdkOmittedValue}) => ContactSocialProfiles(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<SocialProfile>?,
-  );
+  ContactSocialProfiles _copyWith({Object? data = sdkOmittedValue}) =>
+      ContactSocialProfiles(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<SocialProfile>?,
+      );
 
-  factory ContactSocialProfiles.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactSocialProfiles(
-    data: (json['data'] as List?)?.map((e) => SocialProfile.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ContactSocialProfiles.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContactSocialProfiles(
+            data: (json['data'] as List?)
+                ?.map((e) => SocialProfile.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// An object containing tags meta data about the tags that a contact has. Up to 10 will be displayed here. Use the url
@@ -209,10 +279,13 @@ class ContactSocialProfiles implements SdkJsonModel {
 class ContactTags implements SdkJsonModel {
   /// This object represents the tags attached to a contact.
   final List<AddressableList>? data;
+
   /// url to get more tag resources for this contact
   final String? url;
+
   /// Int representing the total number of tags attached to this contact
   final int? totalCount;
+
   /// Whether there's more Addressable Objects to be viewed. If true, use the url to view all
   final bool? hasMore;
 
@@ -230,25 +303,37 @@ class ContactTags implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? totalCount = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => ContactTags(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<AddressableList>?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-  );
+  }) =>
+      ContactTags(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<AddressableList>?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+      );
 
-  factory ContactTags.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactTags(
-    data: (json['data'] as List?)?.map((e) => AddressableList.fromJson(e as Map<String, dynamic>)).toList(),
-    url: json['url'] as String?,
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    hasMore: json['has_more'] as bool?,
-  ), json);
+  factory ContactTags.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ContactTags(
+        data: (json['data'] as List?)
+            ?.map((e) => AddressableList.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        url: json['url'] as String?,
+        totalCount: (json['total_count'] as num?)?.toInt(),
+        hasMore: json['has_more'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (url case final value?) 'url': value,
-    if (totalCount case final value?) 'total_count': value,
-    if (hasMore case final value?) 'has_more': value,
-  };
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (url case final value?) 'url': value,
+        if (totalCount case final value?) 'total_count': value,
+        if (hasMore case final value?) 'has_more': value,
+      };
 }
